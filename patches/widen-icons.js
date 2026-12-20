@@ -5,6 +5,8 @@ var Bytes=J('java.io.ByteArrayOutputStream'), ImageIO=J('javax.imageio.ImageIO')
 var descriptor='(IILjavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/Image;III)V';
 var input=new Zip(arguments[0]), output=new Out(Files.newOutputStream(new File(arguments[1]).toPath()));
 var stats={};
+var width = readContent(arguments[2]).interface.itemCellWidth;
+var extra = width - 31, inset = extra / 2;
 function bits(stream){
     var buffer=new Bytes(), block=new (J('byte[]'))(8192), n;
     while((n=stream.read(block))!==-1)buffer.write(block,0,n);
@@ -20,11 +22,11 @@ function widen(bytes, name){
     var source=ImageIO.read(new (J('java.io.ByteArrayInputStream'))(swap(bytes)));
     var count=source.getWidth()/31;
     if(count!==(name.indexOf('_sel')>=0?1:5)||source.getHeight()!==15)throw name;
-    var target=new Image(count*37,15,Image.TYPE_INT_ARGB);
-    // Duplicate the central background column six times. This keeps both curved ends intact.
-    for(var cell=0;cell<count;cell++)for(var y=0;y<15;y++)for(var x=0;x<37;x++){
-        var from=x<15?x:x<=21?15:x-6;
-        target.setRGB(cell*37+x,y,source.getRGB(cell*31+from,y));
+    var target=new Image(count*width,15,Image.TYPE_INT_ARGB);
+    // Duplicate the central background column. This keeps both curved ends intact.
+    for(var cell=0;cell<count;cell++)for(var y=0;y<15;y++)for(var x=0;x<width;x++){
+        var from=x<15?x:x<=15+extra?15:x-extra;
+        target.setRGB(cell*width+x,y,source.getRGB(cell*31+from,y));
     }
     var buffer=new Bytes();ImageIO.write(target,'png',buffer);
     return swap(buffer.toByteArray());
@@ -40,10 +42,10 @@ function patch(bytes, name){
             var positions=0;
             for each(var q in wide.instructions.toArray()){
                 if(q.getOpcode()===O.GETSTATIC&&q.owner==='e'&&q.name==='a'){
-                    wide.instructions.set(q,new Num(O.BIPUSH,37));widthReads++;
+                    wide.instructions.set(q,new Num(O.BIPUSH,width));widthReads++;
                 }
                 if(q.getOpcode()===O.ILOAD&&q.var===4&&++positions===2){
-                    var shift=new List(); shift.add(new Insn(O.ICONST_3));shift.add(new Insn(O.IADD));
+                    var shift=new List(); shift.add(new Insn(O.ICONST_0+inset));shift.add(new Insn(O.IADD));
                     wide.instructions.insert(q,shift);
                 }
             }
@@ -57,7 +59,7 @@ function patch(bytes, name){
                 q.name='drawWideItem';calls++;itemRow=true;
             }
             if(itemRow&&q.getOpcode()===O.GETSTATIC&&q.owner==='e'&&q.name==='a'&&q.desc==='I'){
-                method.instructions.set(q,new Num(O.BIPUSH,37));widthReads++;
+                method.instructions.set(q,new Num(O.BIPUSH,width));widthReads++;
             }
             if(q.getOpcode()>=O.IRETURN&&q.getOpcode()<=O.RETURN&&calls<3)itemRow=false;
         }
@@ -76,6 +78,3 @@ try{
     }
 }finally{output.close();input.close();}
 print(JSON.stringify(stats));
-
-
-

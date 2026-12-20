@@ -2,19 +2,25 @@
 param(
     [Parameter(Mandatory)][string]$BaseJar,
     [Parameter(Mandatory)][string]$OutputJar,
-    [string]$Jjs = 'jjs.exe'
+    [string]$Jjs = 'jjs.exe',
+    [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json')
 )
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $base = (Resolve-Path -LiteralPath $BaseJar).Path
+$content = (Resolve-Path -LiteralPath $ContentFile).Path
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputJar)
 if ($base -eq $output) { throw 'Choose an output path distinct from the input JAR.' }
+$expected = 'CA819F67A135A321CDC60B35D4F0474B3DBCD28AB5C0329327FE0D008563E4C4'
+$hash = (Get-FileHash -LiteralPath $base).Hash
+if ($hash -ne $expected) { throw "Expected the original Mascot V3 1.0.4 JAR ($expected). Got $hash." }
 
 function Invoke-JarPatch([string]$Name, [string[]]$Arguments) {
+    $helpers = Join-Path $PSScriptRoot 'patches/content.js'
     $script = Join-Path $PSScriptRoot "patches/$Name.js"
-    & $Jjs $script -- @Arguments
+    & $Jjs '-J-Duser.timezone=UTC' $helpers $script -- @Arguments
     if ($LASTEXITCODE -ne 0) { throw "Patch failed: $Name" }
 }
 
@@ -28,40 +34,47 @@ function Set-JarEntry([string]$Jar, [string]$Name, [string]$File) {
     finally { $archive.Dispose() }
 }
 
-# All stages run in an isolated temporary directory. The supplied JAR is read-only.
-$temp = Join-Path ([IO.Path]::GetTempPath()) ('gof2-java-' + [Guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $temp | Out-Null
+Invoke-JarPatch 'validate-content' @($base, $content)
+$temp = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ('gof2-java-' + [Guid]::NewGuid().ToString('N')))).FullName
 try {
-    $hash = (Get-FileHash -LiteralPath $base).Hash
-    $legacy = 'E7096ACCBAC735AE24540DEA0DE4387B2353ECB581FF95C8E8F4AA944FEA4E2B'
-    $recovery = '6E977114C096AF18C0BD657BCFCE53BE1B9B4AAA79CCB8424FDC829D25310645'
-    if ($hash -eq $legacy) {
-        $old = Join-Path $temp 'particle.jar'
-        $overlay = Join-Path $temp 'overlay'
-        Invoke-JarPatch 'patch-particle' @($base, $overlay)
-        Copy-Item -LiteralPath $base -Destination $old
-        foreach ($file in (Get-ChildItem -LiteralPath $overlay -Recurse -File)) {
-            $name = $file.FullName.Substring($overlay.Length + 1).Replace('\', '/')
-            Set-JarEntry $old $name $file.FullName
-        }
-        $class = Join-Path $temp 'replacement.class'
-        $atlas = Join-Path $temp 'items.png'
-        Invoke-JarPatch 'patch-particle-info' @($old, $class)
-        Set-JarEntry $old 'Main/b.class' $class
-        Invoke-JarPatch 'install-approved-icon' @($old, $atlas, (Join-Path $PSScriptRoot 'assets/particle-shield.png'))
-        Set-JarEntry $old 'data/interface/items.png' $atlas
-        Invoke-JarPatch 'patch-hangar-sort' @($old, $class)
-        Set-JarEntry $old 'Main/h.class' $class
-        Invoke-JarPatch 'patch-recovery-info' @($old, $class)
-        Set-JarEntry $old 'Main/b.class' $class
+    $foundation = Join-Path $temp 'foundation.jar'
+    $class = Join-Path $temp 'replacement.class'
+    Copy-Item -LiteralPath $base -Destination $foundation
+
+    Invoke-JarPatch 'patch-ship-stock' @($base, $class, $content)
+    Set-JarEntry $foundation 'be.class' $class
+
+    $fog = Join-Path $temp 'fog.bin'
+    Invoke-JarPatch 'pack-fog' @((Join-Path $PSScriptRoot 'assets/fog-512.png'), $fog)
+    Set-JarEntry $foundation 'data/interface/fog.png' $fog
+
+    $overlay = Join-Path $temp 'overlay'
+    Invoke-JarPatch 'patch-particle' @($foundation, $overlay, $content)
+    foreach ($file in (Get-ChildItem -LiteralPath $overlay -Recurse -File | Sort-Object FullName)) {
+        $name = $file.FullName.Substring($overlay.Length + 1).Replace('\', '/')
+        Set-JarEntry $foundation $name $file.FullName
     }
-    elseif ($hash -eq $recovery) { $old = $base }
-    else { throw "Unsupported base JAR SHA-256: $hash" }
+
+    Invoke-JarPatch 'patch-particle-info' @($foundation, $class, $content)
+    Set-JarEntry $foundation 'Main/b.class' $class
+
+    $atlas = Join-Path $temp 'items.png'
+    Invoke-JarPatch 'install-approved-icon' @($foundation, $atlas, (Join-Path $PSScriptRoot 'assets/particle-shield.png'))
+    Set-JarEntry $foundation 'data/interface/items.png' $atlas
+
+    Invoke-JarPatch 'patch-hangar-sort' @($foundation, $class)
+    Set-JarEntry $foundation 'Main/h.class' $class
+
+    Invoke-JarPatch 'patch-recovery-info' @($foundation, $class)
+    Set-JarEntry $foundation 'Main/b.class' $class
 
     $wide = Join-Path $temp 'wide.jar'
     $built = Join-Path $temp 'release.jar'
-    Invoke-JarPatch 'widen-icons-37' @($old, $wide)
-    Invoke-JarPatch 'particle-blueprint' @($wide, $built)
+    Invoke-JarPatch 'widen-icons' @($foundation, $wide, $content)
+    Invoke-JarPatch 'particle-blueprint' @($wide, $built, $content)
+
+    $parent = Split-Path -Parent $output
+    if (!(Test-Path -LiteralPath $parent -PathType Container)) { New-Item -ItemType Directory -Path $parent | Out-Null }
     Copy-Item -LiteralPath $built -Destination $output
 }
 finally {

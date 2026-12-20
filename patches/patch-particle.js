@@ -1,3 +1,4 @@
+var shield = readContent(arguments[2]).particleShield;
 var A='jdk.internal.org.objectweb.asm.';
 var O=Java.type(A+'Opcodes'), R=Java.type(A+'ClassReader'), W=Java.type(A+'ClassWriter'), N=Java.type(A+'tree.ClassNode');
 var Insn=Java.type(A+'tree.InsnNode'), IntInsn=Java.type(A+'tree.IntInsnNode'), Label=Java.type(A+'Label');
@@ -43,7 +44,7 @@ while(es.hasMoreElements()){
   var m=writer.visitMethod(O.ACC_PUBLIC,'particleItemName','(I)Ljava/lang/String;',null,null);
   var vanilla=new Label();
   m.visitCode();m.visitVarInsn(O.ILOAD,1);m.visitIntInsn(O.SIPUSH,745);m.visitJumpInsn(O.IF_ICMPNE,vanilla);
-  m.visitLdcInsn('Particle Shield'); m.visitInsn(O.ARETURN);
+  m.visitLdcInsn(shield.name); m.visitInsn(O.ARETURN);
   m.visitLabel(vanilla);m.visitVarInsn(O.ALOAD,0);m.visitVarInsn(O.ILOAD,1);
   m.visitMethodInsn(O.INVOKEVIRTUAL,'co','a','(I)Ljava/lang/String;',false);
   m.visitInsn(O.ARETURN);m.visitMaxs(0,0);m.visitEnd();
@@ -63,7 +64,7 @@ for(var index=0;index<176;index++){
 if(entries.read()!==-1 || attrs===null)throw 'Unexpected base items table';
 entries.close();
 print('Base shield attributes: '+attrs);
-var defs={0:176,3:10,4:19,5:21,6:0,7:147000,8:155000,16:380,17:55000};
+var defs={0:176,3:shield.techLevel,4:19,5:21,6:0,7:shield.minPrice,8:shield.maxPrice,16:shield.capacity,17:shield.rechargeMs};
 var fields=[];
 for(var i=0;i<attrs.length;i+=2){
  var key=attrs[i];
@@ -93,4 +94,3 @@ for(var x=0;x<31;x++)for(var y=0;y<15;y++){
  out.setRGB(offset+x,y,p|0);
 }
 var png=new Bytes();ImageIO.write(out,'png',png);store('data/interface/items.png',swap(png.toByteArray()));
-

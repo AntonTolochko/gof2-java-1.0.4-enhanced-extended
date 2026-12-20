@@ -1,0 +1,39 @@
+{
+  "particleShield": {
+    "name": "Particle Shield",
+    "description": "A particle shield generator that surrounds the ship with a bubble of antimatter.",
+    "capacity": 380,
+    "rechargeMs": 55000,
+    "minPrice": 147000,
+    "maxPrice": 155000,
+    "techLevel": 10
+  },
+  "blueprint": {
+    "price": 60000,
+    "seller": {
+      "name": "Mashon Redal",
+      "race": 2,
+      "stationId": 14,
+      "systemId": 21,
+      "offer": "I've got the plans for a new plasma shield prototype. How I got them is extra."
+    },
+    "ingredients": [
+      { "itemId": 54, "quantity": 1, "label": "Fluxed Matter Shield" },
+      { "itemId": 174, "quantity": 15, "label": "Wueterion Core" },
+      { "itemId": 121, "quantity": 30, "label": "Nanotech" },
+      { "itemId": 122, "quantity": 20, "label": "Energy Cells" },
+      { "itemId": 127, "quantity": 25, "label": "Microchips" }
+    ]
+  },
+  "medals": {
+    "handymanGold": 14,
+    "engineerGold": 14
+  },
+  "shipStock": {
+    "stationId": 41,
+    "shipId": 10
+  },
+  "interface": {
+    "itemCellWidth": 37
+  }
+}

@@ -3,6 +3,8 @@ var Insn=J(A+'tree.InsnNode'), Num=J(A+'tree.IntInsnNode'), Var=J(A+'tree.VarIns
 var F=J('java.io.File'), Files=J('java.nio.file.Files'), Z=J('java.util.zip.ZipFile'), ZO=J('java.util.zip.ZipOutputStream'), ZE=J('java.util.zip.ZipEntry');
 var Bytes=J('java.io.ByteArrayOutputStream'), In=J('java.io.DataInputStream'), Out=J('java.io.DataOutputStream'), BI=J('java.io.ByteArrayInputStream');
 var DI='java/io/DataInputStream', DO='java/io/DataOutputStream';
+var config = readContent(arguments[2]);
+var bp = config.blueprint, sellerConfig = bp.seller;
 var input=new Z(arguments[0]), output=new ZO(Files.newOutputStream(new F(arguments[1]).toPath()));
 function bits(stream){
     var buffer=new Bytes(), block=new (J('byte[]'))(8192), n;
@@ -16,7 +18,7 @@ function recipe(bytes){
         var row=[];for(var i=0,n=stream.readInt();i<n;i++)row.push(stream.readInt());
         if(item===176&&part<2){
             if(row.length)throw 'Already has a recipe';
-            row=part===0?[54,174,121,122,127]:[1,15,30,20,25];
+            row=bp.ingredients.map(function(ingredient) { return part===0 ? ingredient.itemId : ingredient.quantity; });
         }
         writer.writeInt(row.length);for each(var value in row)writer.writeInt(value);
     }
@@ -39,9 +41,12 @@ function code(m,owner,name,desc,kind){m.visitMethodInsn(kind||O.INVOKEVIRTUAL,ow
 function field(m,kind,owner,name,desc){m.visitFieldInsn(kind,owner,name,desc);}
 function newObject(m,name){m.visitTypeInsn(O.NEW,name);op(m,O.DUP);}
 function blueprint(m){code(m,'bl','a','()[Lh;',O.INVOKESTATIC);num(m,13);op(m,O.AALOAD);}
+function pushSellerRace(m){
+    if(sellerConfig.race<=5)op(m,O.ICONST_0+sellerConfig.race);else num(m,sellerConfig.race);
+}
 function seller(node){
     var m=start(node,'particleLounge','([Lca;)[Lca;'), unchanged=new Label(), existing=new Label();
-    code(m,'bl','a','()Lbd;',O.INVOKESTATIC);code(m,'bd','b','()I');num(m,14);m.visitJumpInsn(O.IF_ICMPNE,unchanged);
+    code(m,'bl','a','()Lbd;',O.INVOKESTATIC);code(m,'bd','b','()I');num(m,sellerConfig.stationId);m.visitJumpInsn(O.IF_ICMPNE,unchanged);
 
     load(m,0);m.visitJumpInsn(O.IFNONNULL,existing);
     op(m,O.ICONST_0);m.visitTypeInsn(O.ANEWARRAY,'ca');m.visitVarInsn(O.ASTORE,0);
@@ -55,10 +60,10 @@ function seller(node){
     load(m,0);op(m,O.ARRAYLENGTH);op(m,O.ICONST_1);op(m,O.IADD);m.visitTypeInsn(O.ANEWARRAY,'ca');m.visitVarInsn(O.ASTORE,1);
     load(m,0);op(m,O.ICONST_0);load(m,1);op(m,O.ICONST_1);load(m,0);op(m,O.ARRAYLENGTH);
     code(m,'java/lang/System','arraycopy','(Ljava/lang/Object;ILjava/lang/Object;II)V',O.INVOKESTATIC);
-    newObject(m,'ca');num(m,16);m.visitLdcInsn('Mashon Redal');num(m,14);num(m,21);op(m,O.ICONST_2);op(m,O.ICONST_1);
-    op(m,O.ICONST_M1);num(m,176);m.visitLdcInsn(J('java.lang.Integer').valueOf(60000));
+    newObject(m,'ca');num(m,16);m.visitLdcInsn(sellerConfig.name);num(m,sellerConfig.stationId);num(m,sellerConfig.systemId);pushSellerRace(m);op(m,O.ICONST_1);
+    op(m,O.ICONST_M1);num(m,176);m.visitLdcInsn(J('java.lang.Integer').valueOf(bp.price));
     code(m,'ca','<init>','(ILjava/lang/String;IIIZIII)V',O.INVOKESPECIAL);m.visitVarInsn(O.ASTORE,2);
-    load(m,2);op(m,O.ICONST_1);op(m,O.ICONST_2);code(m,'e','a','(ZI)[B',O.INVOKESTATIC);code(m,'ca','a','([B)V');
+    load(m,2);op(m,O.ICONST_1);pushSellerRace(m);code(m,'e','a','(ZI)[B',O.INVOKESTATIC);code(m,'ca','a','([B)V');
     load(m,2);blueprint(m);field(m,O.GETFIELD,'h','a','Z');code(m,'ca','a','(Z)V');
     load(m,1);op(m,O.ICONST_0);load(m,2);op(m,O.AASTORE);
     code(m,'bl','a','()Lbd;',O.INVOKESTATIC);load(m,1);code(m,'bd','a','([Lca;)V');
@@ -87,7 +92,8 @@ function saveHelpers(node){
     m.visitJumpInsn(O.IFNE,name);op(m,O.POP);op(m,O.ACONST_NULL);m.visitLabel(name);field(m,O.PUTFIELD,'h','a','Ljava/lang/String;');
     m.visitLabel(done);
     load(m,1);field(m,O.GETFIELD,'z','a','[Lh;');num(m,13);load(m,2);op(m,O.AASTORE);
-    for each(var medal in [[13,'a','Z'],[14,'c','I']]){
+    for each(var medal in [[13,'a','Z',config.medals.handymanGold],[14,'c','I',config.medals.engineerGold]]){
+        if(medal[3]<14)continue;
         var keep=new Label();
         load(m,2);field(m,O.GETFIELD,'h',medal[1],medal[2]);m.visitJumpInsn(O.IFGT,keep);
         load(m,1);field(m,O.GETFIELD,'z','a','[I');num(m,medal[0]);op(m,O.IALOAD);op(m,O.ICONST_1);
@@ -104,7 +110,7 @@ function patch(bytes,filename){
         var a=method.instructions.toArray(), list=method.instructions;
         for(var i=0;i<a.length;i++){
             var q=a[i];
-            if(filename==='ba.class'&&method.name==='<clinit>'&&q.operand===13&&a[i-1].getOpcode()===O.ICONST_0&&a[i+1].getOpcode()===O.IASTORE){q.operand=14;count++;}
+            if(filename==='ba.class'&&method.name==='<clinit>'&&q.operand===13&&a[i-1].getOpcode()===O.ICONST_0&&a[i+1].getOpcode()===O.IASTORE){q.operand=[config.medals.handymanGold,config.medals.engineerGold][count++];}
             if(filename==='Main/d.class'&&method.name==='a'&&method.desc==='()V'&&q.owner==='bd'&&q.desc==='()[Lca;'){
                 list.insert(q,new Call(O.INVOKESTATIC,'Main/d','particleLounge','([Lca;)[Lca;',false));count++;
             }
@@ -131,7 +137,7 @@ function patch(bytes,filename){
     if(filename==='co.class'){
         var m=new M(O.ACC_PUBLIC,'blueprintSellerLine','(I)Ljava/lang/String;',null,null), original=new Label();
         node.methods.add(m);m.visitCode();m.visitVarInsn(O.ILOAD,1);num(m,532);m.visitJumpInsn(O.IF_ICMPNE,original);
-        m.visitLdcInsn('I\u0027ve got the plans for a new plasma shield prototype. How I got them is extra.');op(m,O.ARETURN);
+        m.visitLdcInsn(sellerConfig.offer);op(m,O.ARETURN);
         m.visitLabel(original);load(m,0);m.visitVarInsn(O.ILOAD,1);code(m,'co','a','(I)Ljava/lang/String;');op(m,O.ARETURN);end(m);
     }
     var expected={'ab.class':4,'Main/d.class':3,'ba.class':2,'co.class':0};
@@ -144,12 +150,9 @@ try{
         var entry=entries.nextElement(), name=String(entry.getName()), bytes=bits(input.getInputStream(entry));
         if(['ab.class','Main/d.class','ba.class','co.class'].indexOf(name)>=0)bytes=patch(bytes,name);
         if(name==='data/txt/items.bin')bytes=recipe(bytes);
-        output.putNextEntry(new ZE(name));output.write(bytes);output.closeEntry();
+        var packed = new ZE(name);
+        packed.setTime(946684800000);
+        output.putNextEntry(packed);output.write(bytes);output.closeEntry();
     }
 }finally{output.close();input.close();}
-
-
-
-
-
 
