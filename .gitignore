@@ -1,0 +1,8 @@
+*.jar
+*.zip
+*.rms
+**/rms/
+**/RMS/
+property.txt
+midlets.ini
+keyboard-bindings.txt
