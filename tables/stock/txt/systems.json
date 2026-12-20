@@ -1,0 +1,708 @@
+[
+  {
+    "name": "Suteo",
+    "field1": 1,
+    "flag2": 0,
+    "race": 2,
+    "field4": 22,
+    "field5": 55,
+    "field6": 55,
+    "jumpgateStationId": 0,
+    "field8": 4,
+    "coordinates": [
+      18,
+      21,
+      10
+    ],
+    "stationIds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "connectedSystemIds": [
+      2,
+      8
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Pan",
+    "field1": 1,
+    "flag2": 0,
+    "race": 0,
+    "field4": 22,
+    "field5": 81,
+    "field6": 62,
+    "jumpgateStationId": 5,
+    "field8": 2,
+    "coordinates": [
+      21,
+      18,
+      10
+    ],
+    "stationIds": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "connectedSystemIds": [
+      8,
+      18
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Behén",
+    "field1": 1,
+    "flag2": 1,
+    "race": 2,
+    "field4": 24,
+    "field5": 40,
+    "field6": 73,
+    "jumpgateStationId": 30,
+    "field8": 9,
+    "coordinates": [
+      8,
+      11,
+      21
+    ],
+    "stationIds": [
+      30,
+      31,
+      32,
+      33
+    ],
+    "connectedSystemIds": [
+      0,
+      8,
+      9,
+      17
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "V'ikka",
+    "field1": 2,
+    "flag2": 1,
+    "race": 1,
+    "field4": 52,
+    "field5": 61,
+    "field6": 45,
+    "jumpgateStationId": 15,
+    "field8": 5,
+    "coordinates": [
+      19,
+      16,
+      22
+    ],
+    "stationIds": [
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "connectedSystemIds": [
+      5,
+      8,
+      12,
+      14,
+      19
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Eanya",
+    "field1": 0,
+    "flag2": 1,
+    "race": 3,
+    "field4": 15,
+    "field5": 15,
+    "field6": 90,
+    "jumpgateStationId": 20,
+    "field8": 8,
+    "coordinates": [
+      14,
+      0,
+      0
+    ],
+    "stationIds": [
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "connectedSystemIds": [
+      17
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "S'kloptorr",
+    "field1": 1,
+    "flag2": 1,
+    "race": 1,
+    "field4": 64,
+    "field5": 67,
+    "field6": 30,
+    "jumpgateStationId": 25,
+    "field8": 9,
+    "coordinates": [
+      14,
+      10,
+      20
+    ],
+    "stationIds": [
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "connectedSystemIds": [
+      3,
+      12,
+      20
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Wolf-Reiser",
+    "field1": 0,
+    "flag2": 0,
+    "race": 0,
+    "field4": 75,
+    "field5": 20,
+    "field6": 35,
+    "jumpgateStationId": 10,
+    "field8": 0,
+    "coordinates": [
+      4,
+      0,
+      40
+    ],
+    "stationIds": [
+      10
+    ],
+    "connectedSystemIds": [
+      7
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Aquila",
+    "field1": 1,
+    "flag2": 1,
+    "race": 0,
+    "field4": 66,
+    "field5": 15,
+    "field6": 47,
+    "jumpgateStationId": 35,
+    "field8": 7,
+    "coordinates": [
+      3,
+      9,
+      14
+    ],
+    "stationIds": [
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "connectedSystemIds": [
+      6,
+      11
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Buntta",
+    "field1": 2,
+    "flag2": 1,
+    "race": 0,
+    "field4": 37,
+    "field5": 63,
+    "field6": 62,
+    "jumpgateStationId": 40,
+    "field8": 1,
+    "coordinates": [
+      36,
+      0,
+      36
+    ],
+    "stationIds": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "connectedSystemIds": [
+      0,
+      1,
+      2,
+      3,
+      18,
+      19
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Weymire",
+    "field1": 2,
+    "flag2": 1,
+    "race": 2,
+    "field4": 39,
+    "field5": 29,
+    "field6": 63,
+    "jumpgateStationId": 45,
+    "field8": 7,
+    "coordinates": [
+      10,
+      10,
+      10
+    ],
+    "stationIds": [
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "connectedSystemIds": [
+      2,
+      11,
+      17,
+      19
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Y'mirr",
+    "field1": 0,
+    "flag2": 0,
+    "race": 1,
+    "field4": 81,
+    "field5": 63,
+    "field6": 60,
+    "jumpgateStationId": -1,
+    "field8": 6,
+    "coordinates": [
+      0,
+      20,
+      21
+    ],
+    "stationIds": [
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "connectedSystemIds": [],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Union",
+    "field1": 2,
+    "flag2": 1,
+    "race": 0,
+    "field4": 55,
+    "field5": 27,
+    "field6": 59,
+    "jumpgateStationId": 55,
+    "field8": 3,
+    "coordinates": [
+      20,
+      10,
+      11
+    ],
+    "stationIds": [
+      55,
+      56,
+      57
+    ],
+    "connectedSystemIds": [
+      7,
+      9,
+      14,
+      16
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Oom'bak",
+    "field1": 2,
+    "flag2": 1,
+    "race": 1,
+    "field4": 67,
+    "field5": 55,
+    "field6": 41,
+    "jumpgateStationId": 60,
+    "field8": 0,
+    "coordinates": [
+      10,
+      0,
+      31
+    ],
+    "stationIds": [
+      60,
+      61
+    ],
+    "connectedSystemIds": [
+      3,
+      5,
+      13,
+      14
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Vulpes",
+    "field1": 1,
+    "flag2": 1,
+    "race": 0,
+    "field4": 78,
+    "field5": 47,
+    "field6": 55,
+    "jumpgateStationId": 65,
+    "field8": 4,
+    "coordinates": [
+      18,
+      21,
+      10
+    ],
+    "stationIds": [
+      65,
+      66,
+      67,
+      68,
+      69
+    ],
+    "connectedSystemIds": [
+      12,
+      16
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Magnetar",
+    "field1": 3,
+    "flag2": 1,
+    "race": 0,
+    "field4": 57,
+    "field5": 42,
+    "field6": 39,
+    "jumpgateStationId": 70,
+    "field8": 5,
+    "coordinates": [
+      21,
+      18,
+      10
+    ],
+    "stationIds": [
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "connectedSystemIds": [
+      3,
+      11,
+      12,
+      19
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Mido",
+    "field1": 0,
+    "flag2": 1,
+    "race": 3,
+    "field4": 29,
+    "field5": 10,
+    "field6": 90,
+    "jumpgateStationId": -1,
+    "field8": 9,
+    "coordinates": [
+      8,
+      11,
+      21
+    ],
+    "stationIds": [
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "connectedSystemIds": [],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Prospero",
+    "field1": 1,
+    "flag2": 1,
+    "race": 0,
+    "field4": 77,
+    "field5": 32,
+    "field6": 74,
+    "jumpgateStationId": 80,
+    "field8": 3,
+    "coordinates": [
+      22,
+      18,
+      0
+    ],
+    "stationIds": [
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "connectedSystemIds": [
+      11,
+      13
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Nesla",
+    "field1": 1,
+    "flag2": 1,
+    "race": 2,
+    "field4": 26,
+    "field5": 21,
+    "field6": 79,
+    "jumpgateStationId": 85,
+    "field8": 8,
+    "coordinates": [
+      14,
+      0,
+      0
+    ],
+    "stationIds": [
+      85,
+      86,
+      87,
+      88,
+      89
+    ],
+    "connectedSystemIds": [
+      2,
+      4,
+      9
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Pescal Inartu",
+    "field1": 1,
+    "flag2": 1,
+    "race": 0,
+    "field4": 43,
+    "field5": 85,
+    "field6": 81,
+    "jumpgateStationId": 90,
+    "field8": 1,
+    "coordinates": [
+      14,
+      10,
+      20
+    ],
+    "stationIds": [
+      90,
+      91,
+      92,
+      93,
+      94
+    ],
+    "connectedSystemIds": [
+      1,
+      8
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Augmenta",
+    "field1": 3,
+    "flag2": 1,
+    "race": 0,
+    "field4": 44,
+    "field5": 46,
+    "field6": 50,
+    "jumpgateStationId": 95,
+    "field8": 6,
+    "coordinates": [
+      4,
+      0,
+      40
+    ],
+    "stationIds": [
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "connectedSystemIds": [
+      3,
+      8,
+      9,
+      14
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "K'ontrr",
+    "field1": 0,
+    "flag2": 1,
+    "race": 1,
+    "field4": 77,
+    "field5": 79,
+    "field6": 20,
+    "jumpgateStationId": 62,
+    "field8": 1,
+    "coordinates": [
+      14,
+      10,
+      20
+    ],
+    "stationIds": [
+      62,
+      59,
+      58,
+      63,
+      64
+    ],
+    "connectedSystemIds": [
+      5,
+      21
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Ni'mrrod",
+    "field1": 0,
+    "flag2": 0,
+    "race": 1,
+    "field4": 89,
+    "field5": 84,
+    "field6": 10,
+    "jumpgateStationId": 12,
+    "field8": 9,
+    "coordinates": [
+      14,
+      10,
+      20
+    ],
+    "stationIds": [
+      11,
+      12,
+      13,
+      14,
+      34
+    ],
+    "connectedSystemIds": [
+      20
+    ],
+    "field12": [
+      0,
+      1,
+      2
+    ]
+  }
+]

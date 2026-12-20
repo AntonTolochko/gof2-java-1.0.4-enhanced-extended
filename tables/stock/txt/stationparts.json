@@ -1,0 +1,8956 @@
+[
+  {
+    "modelGroupId": 102,
+    "baseModelId": 3344,
+    "parts": [
+      {
+        "modelId": 3344,
+        "x": -5775,
+        "y": 0,
+        "z": 0,
+        "rotationX": 1536,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3344,
+        "x": -2719,
+        "y": 0,
+        "z": 0,
+        "rotationX": -1536,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3344,
+        "x": 0,
+        "y": 0,
+        "z": -6186,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 1536
+      },
+      {
+        "modelId": 3344,
+        "x": 0,
+        "y": 0,
+        "z": -3327,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -1536
+      },
+      {
+        "modelId": 3344,
+        "x": 0,
+        "y": 2677,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3344,
+        "x": 0,
+        "y": 5225,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3344,
+        "x": -3699,
+        "y": 0,
+        "z": -2568,
+        "rotationX": -834,
+        "rotationY": -221,
+        "rotationZ": -773
+      }
+    ]
+  },
+  {
+    "modelGroupId": 102,
+    "baseModelId": 3344,
+    "parts": []
+  },
+  {
+    "modelGroupId": 102,
+    "baseModelId": 3344,
+    "parts": []
+  },
+  {
+    "modelGroupId": 102,
+    "baseModelId": 3344,
+    "parts": []
+  },
+  {
+    "modelGroupId": 102,
+    "baseModelId": 3344,
+    "parts": []
+  },
+  {
+    "modelGroupId": 102,
+    "baseModelId": 3344,
+    "parts": []
+  },
+  {
+    "modelGroupId": 102,
+    "baseModelId": 3344,
+    "parts": []
+  },
+  {
+    "modelGroupId": 102,
+    "baseModelId": 3344,
+    "parts": []
+  },
+  {
+    "modelGroupId": 6,
+    "baseModelId": 3313,
+    "parts": [
+      {
+        "modelId": 3329,
+        "x": 10,
+        "y": 10390,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": 10,
+        "y": -10089,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 9533,
+        "y": -908,
+        "z": -9407,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 9536,
+        "y": -908,
+        "z": 9620,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -9354,
+        "y": -908,
+        "z": 9308,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -9549,
+        "y": -908,
+        "z": -9550,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 68,
+    "baseModelId": 3313,
+    "parts": [
+      {
+        "modelId": 3319,
+        "x": 10,
+        "y": -32079,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": -10,
+        "y": -26967,
+        "z": -28,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": 10,
+        "y": 21152,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 27,
+        "y": -13647,
+        "z": -12,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3318,
+        "x": 10,
+        "y": -19807,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": 10,
+        "y": 6394,
+        "z": -29,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3319,
+        "x": -10,
+        "y": 27312,
+        "z": 29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 10,
+        "y": 15024,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -40808,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": 27,
+        "y": -7519,
+        "z": -12,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": 6,
+        "y": 34966,
+        "z": 45,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -1965,
+        "y": -46052,
+        "z": 1721,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 7508,
+        "y": -22029,
+        "z": 7493,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -7486,
+        "y": -22029,
+        "z": 7493,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -7486,
+        "y": -22115,
+        "z": -7499,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 7514,
+        "y": -22119,
+        "z": -7494,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 84,
+    "baseModelId": 3313,
+    "parts": [
+      {
+        "modelId": 3321,
+        "x": 10,
+        "y": -9989,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": 10,
+        "y": -16232,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3327,
+        "x": 10,
+        "y": 10390,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18540,
+        "y": 187,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 43,
+    "baseModelId": 3313,
+    "parts": [
+      {
+        "modelId": 3321,
+        "x": 27,
+        "y": -22277,
+        "z": -44,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": 10,
+        "y": -9989,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": -10,
+        "y": 10319,
+        "z": -29,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3321,
+        "x": -11,
+        "y": 22607,
+        "z": -29,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3321,
+        "x": 10,
+        "y": 12538,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": -10,
+        "y": -12208,
+        "z": -28,
+        "rotationX": 2047,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3322,
+        "x": 0,
+        "y": 28837,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3322,
+        "x": 17,
+        "y": -28507,
+        "z": -15,
+        "rotationX": 2047,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": 23,
+        "y": -40366,
+        "z": -11,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 23,
+        "y": 40781,
+        "z": -11,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 33,
+    "baseModelId": 3313,
+    "parts": [
+      {
+        "modelId": 3313,
+        "x": 0,
+        "y": 10569,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": -27,
+        "y": -10061,
+        "z": -12,
+        "rotationX": -2047,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 10,
+        "y": 20630,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 78,
+    "baseModelId": 3313,
+    "parts": [
+      {
+        "modelId": 3304,
+        "x": 10,
+        "y": -10089,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 10,
+        "y": 10390,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 77,
+    "baseModelId": 3313,
+    "parts": [
+      {
+        "modelId": 3330,
+        "x": 10,
+        "y": 10390,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": 10,
+        "y": -10088,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 46,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3304,
+        "x": -7356,
+        "y": -10897,
+        "z": 7402,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": 7443,
+        "y": -10897,
+        "z": -7400,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": -7356,
+        "y": -10897,
+        "z": -7402,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": 0,
+        "y": -9682,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": 7443,
+        "y": -10897,
+        "z": 7400,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": -7356,
+        "y": -21137,
+        "z": -7402,
+        "rotationX": 2047,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": 7443,
+        "y": -21137,
+        "z": -7404,
+        "rotationX": 2047,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": -7356,
+        "y": -21136,
+        "z": 7402,
+        "rotationX": 2047,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": 7443,
+        "y": -21136,
+        "z": 7400,
+        "rotationX": 2047,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": 10797,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 80,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3330,
+        "x": 0,
+        "y": -9654,
+        "z": 58,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 48,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3324,
+        "x": -11301,
+        "y": -19893,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3312,
+        "x": -39,
+        "y": -9682,
+        "z": 18,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -11340,
+        "y": -9682,
+        "z": 18,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": -19893,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3301,
+        "x": -29896,
+        "y": -9664,
+        "z": 49,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": -11282,
+        "y": 557,
+        "z": 39,
+        "rotationX": 105,
+        "rotationY": 1024,
+        "rotationZ": -105
+      },
+      {
+        "modelId": 3330,
+        "x": 18,
+        "y": 10797,
+        "z": 39,
+        "rotationX": 1859,
+        "rotationY": -1024,
+        "rotationZ": 1859
+      },
+      {
+        "modelId": 3301,
+        "x": 18562,
+        "y": 571,
+        "z": -42,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 88,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": -55,
+        "y": -9682,
+        "z": 26,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": 10797,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 13053,
+        "y": -9664,
+        "z": 13076,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 0,
+        "y": -19921,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": 26096,
+        "y": -19905,
+        "z": -26129,
+        "rotationX": -2047,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": -13165,
+        "y": -9664,
+        "z": -13024,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": -13106,
+        "y": -9664,
+        "z": 13135,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": 12994,
+        "y": -9664,
+        "z": -13083,
+        "rotationX": 2048,
+        "rotationY": 512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": 26114,
+        "y": -19905,
+        "z": 26218,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3312,
+        "x": 26137,
+        "y": -9693,
+        "z": -26170,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -26248,
+        "y": -9693,
+        "z": 26222,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": -26192,
+        "y": -19904,
+        "z": 26222,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3312,
+        "x": 26141,
+        "y": -9693,
+        "z": 26219,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -26252,
+        "y": -9693,
+        "z": -26166,
+        "rotationX": 2048,
+        "rotationY": -512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": -26211,
+        "y": -19904,
+        "z": -26125,
+        "rotationX": -2047,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3334,
+        "x": 1588,
+        "y": -28759,
+        "z": 1632,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 87,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3311,
+        "x": 9782,
+        "y": 572,
+        "z": -36,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 19186,
+        "y": 62,
+        "z": -45,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": -1595,
+        "y": -10107,
+        "z": -43214,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -638,
+        "y": 1033,
+        "z": -14400,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -638,
+        "y": 1033,
+        "z": -30784,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": 0,
+        "y": -9682,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 19405,
+        "y": 1033,
+        "z": 12296,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 32707,
+        "y": 81,
+        "z": 595,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 46143,
+        "y": -10116,
+        "z": -55,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": 19169,
+        "y": -10177,
+        "z": -60,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 46205,
+        "y": 53,
+        "z": -57,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -1533,
+        "y": 62,
+        "z": -43216,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": 19428,
+        "y": 1033,
+        "z": 33390,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": -1550,
+        "y": 10302,
+        "z": -43232,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 46187,
+        "y": 10293,
+        "z": -73,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 39,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": 9286,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19539,
+        "y": 364,
+        "z": 49,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": -13241,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": 9782,
+        "y": 571,
+        "z": 51,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": -9782,
+        "y": 571,
+        "z": 51,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": 19560,
+        "y": 307,
+        "z": 7719,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 0,
+        "y": -21970,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -19518,
+        "y": 407,
+        "z": 65,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": -19497,
+        "y": 350,
+        "z": 7735,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": -19537,
+        "y": 389,
+        "z": 16421,
+        "rotationX": -1560,
+        "rotationY": -1023,
+        "rotationZ": 1511
+      },
+      {
+        "modelId": 3328,
+        "x": 19520,
+        "y": 346,
+        "z": 16405,
+        "rotationX": -1560,
+        "rotationY": -1023,
+        "rotationZ": 1511
+      },
+      {
+        "modelId": 3327,
+        "x": 0,
+        "y": 16940,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": 0,
+        "y": -7112,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 5,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3314,
+        "x": 37045,
+        "y": 0,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 18504,
+        "y": 571,
+        "z": 5,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": 10797,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": 37045,
+        "y": -9682,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": 0,
+        "y": -9682,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 37045,
+        "y": 10797,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18541,
+        "y": 571,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 56,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3314,
+        "x": 27684,
+        "y": 0,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 13853,
+        "y": 571,
+        "z": 77,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": 27684,
+        "y": -9682,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": 27664,
+        "y": 10824,
+        "z": 0,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": 0,
+        "y": -9682,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": -20,
+        "y": 10824,
+        "z": 0,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3334,
+        "x": -980,
+        "y": 34264,
+        "z": -30,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 959,
+        "y": -33122,
+        "z": -1000,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 28649,
+        "y": -33122,
+        "z": -30,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 26699,
+        "y": 34264,
+        "z": -30,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 81,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3302,
+        "x": -18540,
+        "y": 571,
+        "z": 137,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3308,
+        "x": 0,
+        "y": -9682,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3308,
+        "x": 18,
+        "y": 10824,
+        "z": 18,
+        "rotationX": 748,
+        "rotationY": 1024,
+        "rotationZ": 1299
+      }
+    ]
+  },
+  {
+    "modelGroupId": 98,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3314,
+        "x": -20,
+        "y": 11381,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": 0,
+        "y": 21036,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": 0,
+        "y": -9583,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": 0,
+        "y": -15827,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -668,
+        "y": 14116,
+        "z": -708,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 13223,
+        "y": -2954,
+        "z": 13213,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -13176,
+        "y": -2954,
+        "z": 13127,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -13346,
+        "y": -2954,
+        "z": -13070,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 13284,
+        "y": -2958,
+        "z": -13420,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -829,
+        "y": -39266,
+        "z": -30,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 23,
+    "baseModelId": 3314,
+    "parts": [
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": 10797,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": 0,
+        "y": -9682,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18540,
+        "y": 571,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 24,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3320,
+        "x": -41,
+        "y": 19489,
+        "z": -58,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -16,
+        "y": 28133,
+        "z": -87,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": 0,
+        "y": 5746,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": -20,
+        "y": 15815,
+        "z": 0,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3307,
+        "x": 0,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": -16,
+        "y": 38372,
+        "z": -87,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 4,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3301,
+        "x": -18541,
+        "y": -478,
+        "z": 84,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": 9742,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3306,
+        "x": 0,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": 18587,
+        "y": -468,
+        "z": 42,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 96,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3310,
+        "x": -30257,
+        "y": -483,
+        "z": 52,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 0,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -13873,
+        "y": -483,
+        "z": 52,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -43953,
+        "y": -519,
+        "z": -11167,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3312,
+        "x": -43953,
+        "y": -519,
+        "z": 133,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3332,
+        "x": -43974,
+        "y": 9720,
+        "z": 191,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -55254,
+        "y": -503,
+        "z": -11167,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3332,
+        "x": -43935,
+        "y": -10731,
+        "z": -11148,
+        "rotationX": 2047,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": -55236,
+        "y": -10715,
+        "z": -11148,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3326,
+        "x": 0,
+        "y": 9742,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": -55275,
+        "y": 9736,
+        "z": -11109,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": -43974,
+        "y": 9720,
+        "z": -11109,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": -43935,
+        "y": -10731,
+        "z": 152,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3334,
+        "x": -2612,
+        "y": 16378,
+        "z": -395,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 2270,
+        "y": -19574,
+        "z": 31,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 21,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3310,
+        "x": -13873,
+        "y": -483,
+        "z": 62,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3333,
+        "x": 17625,
+        "y": -3331,
+        "z": -1811,
+        "rotationX": -512,
+        "rotationY": -512,
+        "rotationZ": -1024
+      },
+      {
+        "modelId": 3318,
+        "x": 0,
+        "y": -8167,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 20152,
+        "y": -15350,
+        "z": -13883,
+        "rotationX": -1536,
+        "rotationY": 0,
+        "rotationZ": -1535
+      },
+      {
+        "modelId": 3306,
+        "x": 0,
+        "y": -16881,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 27392,
+        "y": -10230,
+        "z": -8763,
+        "rotationX": -1536,
+        "rotationY": 0,
+        "rotationZ": -1535
+      },
+      {
+        "modelId": 3301,
+        "x": -34966,
+        "y": -484,
+        "z": 49,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": 9742,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 89,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3318,
+        "x": 0,
+        "y": -18408,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -18817,
+        "y": -11281,
+        "z": 181,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": -9735,
+        "y": -10718,
+        "z": 10,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": -18817,
+        "y": -18951,
+        "z": 181,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3318,
+        "x": 19486,
+        "y": -18407,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19486,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19486,
+        "y": -497,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19486,
+        "y": 9742,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": 9751,
+        "y": -10718,
+        "z": 10,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": -18798,
+        "y": -1041,
+        "z": 220,
+        "rotationX": 105,
+        "rotationY": 1024,
+        "rotationZ": -105
+      },
+      {
+        "modelId": 3308,
+        "x": 19448,
+        "y": -27121,
+        "z": 42,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3308,
+        "x": -18817,
+        "y": -27665,
+        "z": 181,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": 18,
+        "y": 9742,
+        "z": 39,
+        "rotationX": 105,
+        "rotationY": 1024,
+        "rotationZ": -105
+      },
+      {
+        "modelId": 3330,
+        "x": 19505,
+        "y": 19981,
+        "z": 39,
+        "rotationX": 105,
+        "rotationY": 1024,
+        "rotationZ": -105
+      },
+      {
+        "modelId": 3308,
+        "x": -38,
+        "y": -27121,
+        "z": 42,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 49,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3330,
+        "x": -11301,
+        "y": -498,
+        "z": 0,
+        "rotationX": 1859,
+        "rotationY": -1024,
+        "rotationZ": 1859
+      },
+      {
+        "modelId": 3312,
+        "x": 11301,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -11301,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3306,
+        "x": 0,
+        "y": -20977,
+        "z": 0,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 11340,
+        "y": -20949,
+        "z": 39,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3306,
+        "x": 18,
+        "y": 9770,
+        "z": 18,
+        "rotationX": -978,
+        "rotationY": 1024,
+        "rotationZ": -1069
+      },
+      {
+        "modelId": 3330,
+        "x": 11358,
+        "y": -498,
+        "z": 20,
+        "rotationX": 105,
+        "rotationY": 1024,
+        "rotationZ": -105
+      },
+      {
+        "modelId": 3324,
+        "x": -11261,
+        "y": -20949,
+        "z": 39,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 31,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3318,
+        "x": 0,
+        "y": -8167,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -19560,
+        "y": -10735,
+        "z": 29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -19560,
+        "y": -496,
+        "z": 29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": -19560,
+        "y": 9743,
+        "z": 29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": -9803,
+        "y": -482,
+        "z": -7,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": 0,
+        "y": 8216,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3306,
+        "x": 0,
+        "y": -16881,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": 0,
+        "y": 15885,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": -38101,
+        "y": -477,
+        "z": 112,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 85,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": -19500,
+        "y": -10877,
+        "z": 42,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": -9764,
+        "y": -10718,
+        "z": 68,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 19557,
+        "y": -10893,
+        "z": 85,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": -21,
+        "y": -25567,
+        "z": 0,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": -18391,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": 9800,
+        "y": -10718,
+        "z": 68,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3320,
+        "x": 19581,
+        "y": -10807,
+        "z": -7541,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": -19500,
+        "y": -10820,
+        "z": 7724,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": 19581,
+        "y": -10807,
+        "z": -13684,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3319,
+        "x": 19581,
+        "y": -10807,
+        "z": -19812,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": -19475,
+        "y": -10791,
+        "z": 14845,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3318,
+        "x": -19476,
+        "y": -10791,
+        "z": -13728,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3320,
+        "x": -20,
+        "y": -31710,
+        "z": 1,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": -19475,
+        "y": -10791,
+        "z": -7584,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": -19476,
+        "y": -10791,
+        "z": -19856,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 19581,
+        "y": -10807,
+        "z": 14888,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 19557,
+        "y": -10836,
+        "z": 7767,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": -19476,
+        "y": -10791,
+        "z": -28585,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3303,
+        "x": -19496,
+        "y": -10790,
+        "z": 22526,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": -19,
+        "y": -39407,
+        "z": -56,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": 0,
+        "y": 7199,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -21,
+        "y": 15913,
+        "z": -1,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 19561,
+        "y": -10806,
+        "z": 22569,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 19581,
+        "y": -10807,
+        "z": -28542,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3334,
+        "x": 2258,
+        "y": -48244,
+        "z": -24,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -2299,
+        "y": 24750,
+        "z": 30,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 57,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3309,
+        "x": 60,
+        "y": -10035,
+        "z": -13746,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -10737,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 18626,
+        "y": -10791,
+        "z": -6189,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3319,
+        "x": 18626,
+        "y": -10791,
+        "z": -45,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -18418,
+        "y": -10791,
+        "z": -13842,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3320,
+        "x": 18647,
+        "y": -10791,
+        "z": 7130,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 18627,
+        "y": -10791,
+        "z": -13842,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3319,
+        "x": -18418,
+        "y": -10791,
+        "z": -6189,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": 31045,
+        "y": 2430,
+        "z": 14666,
+        "rotationX": 1024,
+        "rotationY": -511,
+        "rotationZ": 1024
+      },
+      {
+        "modelId": 3320,
+        "x": -18397,
+        "y": -10791,
+        "z": 7130,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": -18391,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 0,
+        "y": -27121,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 18623,
+        "y": -10877,
+        "z": 14757,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": 60,
+        "y": -10035,
+        "z": 14660,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": 31045,
+        "y": 2430,
+        "z": -13748,
+        "rotationX": 1024,
+        "rotationY": -511,
+        "rotationZ": 1024
+      },
+      {
+        "modelId": 3301,
+        "x": -30699,
+        "y": 2688,
+        "z": 14686,
+        "rotationX": 1023,
+        "rotationY": 511,
+        "rotationZ": -1023
+      },
+      {
+        "modelId": 3301,
+        "x": -30698,
+        "y": 2688,
+        "z": -13727,
+        "rotationX": 1023,
+        "rotationY": 511,
+        "rotationZ": -1023
+      },
+      {
+        "modelId": 3312,
+        "x": -18421,
+        "y": -10877,
+        "z": 14757,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": 0,
+        "y": 9742,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": -18418,
+        "y": -10791,
+        "z": -45,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": 18708,
+        "y": -7064,
+        "z": 21081,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 999,
+        "y": 28001,
+        "z": 819,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -1976,
+        "y": -32364,
+        "z": 1750,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -18634,
+        "y": -7064,
+        "z": 21081,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 83,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3332,
+        "x": -20,
+        "y": -10709,
+        "z": 0,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": 0,
+        "y": 9742,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18582,
+        "y": -483,
+        "z": 57,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": 18587,
+        "y": -468,
+        "z": 29,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 79,
+    "baseModelId": 3315,
+    "parts": [
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": 9742,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 0,
+        "y": -10736,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": -18540,
+        "y": -478,
+        "z": 84,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3334,
+        "x": -8,
+        "y": -15123,
+        "z": 2643,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 2270,
+        "y": -19573,
+        "z": 31,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 11,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3319,
+        "x": -32286,
+        "y": 321,
+        "z": -20059,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": 1536
+      },
+      {
+        "modelId": 3312,
+        "x": -42076,
+        "y": 263,
+        "z": -10297,
+        "rotationX": 1023,
+        "rotationY": 0,
+        "rotationZ": -1536
+      },
+      {
+        "modelId": 3319,
+        "x": -36630,
+        "y": 321,
+        "z": -15714,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": 1536
+      },
+      {
+        "modelId": 3312,
+        "x": -49238,
+        "y": 263,
+        "z": -3136,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": 511
+      },
+      {
+        "modelId": 3312,
+        "x": -26147,
+        "y": 321,
+        "z": -26226,
+        "rotationX": -1024,
+        "rotationY": 0,
+        "rotationZ": -511
+      },
+      {
+        "modelId": 3301,
+        "x": -40349,
+        "y": 13571,
+        "z": 5623,
+        "rotationX": 1425,
+        "rotationY": -341,
+        "rotationZ": 1646
+      },
+      {
+        "modelId": 3301,
+        "x": -33300,
+        "y": -12999,
+        "z": -1425,
+        "rotationX": -1425,
+        "rotationY": -341,
+        "rotationZ": 401
+      },
+      {
+        "modelId": 3301,
+        "x": -33300,
+        "y": 13571,
+        "z": -1425,
+        "rotationX": 1425,
+        "rotationY": -341,
+        "rotationZ": 1646
+      },
+      {
+        "modelId": 3301,
+        "x": -50896,
+        "y": -13044,
+        "z": -19049,
+        "rotationX": -622,
+        "rotationY": 341,
+        "rotationZ": -1646
+      },
+      {
+        "modelId": 3301,
+        "x": -57945,
+        "y": -13044,
+        "z": -12000,
+        "rotationX": -622,
+        "rotationY": 341,
+        "rotationZ": -1646
+      },
+      {
+        "modelId": 3301,
+        "x": -40349,
+        "y": -12999,
+        "z": 5623,
+        "rotationX": -1425,
+        "rotationY": -341,
+        "rotationZ": 401
+      },
+      {
+        "modelId": 3309,
+        "x": -13146,
+        "y": 936,
+        "z": -13088,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": -20,
+        "y": 10746,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 0,
+        "y": -9760,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 13216,
+        "y": 1244,
+        "z": -13073,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3319,
+        "x": 32357,
+        "y": 637,
+        "z": -20044,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -511
+      },
+      {
+        "modelId": 3319,
+        "x": 36701,
+        "y": 637,
+        "z": -15699,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -511
+      },
+      {
+        "modelId": 3312,
+        "x": 26218,
+        "y": 638,
+        "z": -26211,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": 1536
+      },
+      {
+        "modelId": 3301,
+        "x": 33371,
+        "y": 13958,
+        "z": -1411,
+        "rotationX": 1425,
+        "rotationY": 341,
+        "rotationZ": -1646
+      },
+      {
+        "modelId": 3312,
+        "x": 42147,
+        "y": 696,
+        "z": -10283,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": 511
+      },
+      {
+        "modelId": 3312,
+        "x": 49308,
+        "y": 696,
+        "z": -3121,
+        "rotationX": -1023,
+        "rotationY": 0,
+        "rotationZ": -1536
+      },
+      {
+        "modelId": 3301,
+        "x": 33371,
+        "y": -12611,
+        "z": -1411,
+        "rotationX": -1425,
+        "rotationY": 341,
+        "rotationZ": -401
+      },
+      {
+        "modelId": 3301,
+        "x": 40420,
+        "y": 13958,
+        "z": 5637,
+        "rotationX": 1425,
+        "rotationY": 341,
+        "rotationZ": -1646
+      },
+      {
+        "modelId": 3301,
+        "x": 57969,
+        "y": -12740,
+        "z": -11939,
+        "rotationX": -622,
+        "rotationY": -341,
+        "rotationZ": 1646
+      },
+      {
+        "modelId": 3301,
+        "x": 50920,
+        "y": -12740,
+        "z": -18988,
+        "rotationX": -622,
+        "rotationY": -341,
+        "rotationZ": 1646
+      },
+      {
+        "modelId": 3301,
+        "x": 58016,
+        "y": 14003,
+        "z": -11986,
+        "rotationX": 622,
+        "rotationY": -341,
+        "rotationZ": 401
+      },
+      {
+        "modelId": 3301,
+        "x": 50967,
+        "y": 14003,
+        "z": -19035,
+        "rotationX": 622,
+        "rotationY": -341,
+        "rotationZ": 401
+      },
+      {
+        "modelId": 3334,
+        "x": -2290,
+        "y": 19583,
+        "z": 31,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 50950,
+        "y": 395,
+        "z": 4019,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": 53915,
+        "y": -3492,
+        "z": 1156,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": 56301,
+        "y": 348,
+        "z": -1332,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": -53324,
+        "y": 4076,
+        "z": 1233,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -53220,
+        "y": -3492,
+        "z": 1314,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 2277,
+        "y": -18598,
+        "z": 31,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -50732,
+        "y": 348,
+        "z": 3700,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -56083,
+        "y": 395,
+        "z": -1650,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": 40420,
+        "y": -12611,
+        "z": 5637,
+        "rotationX": -1425,
+        "rotationY": 341,
+        "rotationZ": -401
+      },
+      {
+        "modelId": 3335,
+        "x": 53834,
+        "y": 4076,
+        "z": 1259,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": -51005,
+        "y": 13726,
+        "z": -18660,
+        "rotationX": 622,
+        "rotationY": 341,
+        "rotationZ": -401
+      },
+      {
+        "modelId": 3301,
+        "x": -57947,
+        "y": 13726,
+        "z": -11982,
+        "rotationX": 622,
+        "rotationY": 341,
+        "rotationZ": -401
+      }
+    ]
+  },
+  {
+    "modelGroupId": 97,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3311,
+        "x": 9757,
+        "y": 492,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": -9735,
+        "y": 492,
+        "z": 13,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": 17635,
+        "y": -2045,
+        "z": -26,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3323,
+        "x": 17616,
+        "y": -10732,
+        "z": -7,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3308,
+        "x": 0,
+        "y": -9760,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3318,
+        "x": -17613,
+        "y": -2045,
+        "z": 17,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3323,
+        "x": 17595,
+        "y": 5624,
+        "z": -7,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": -2773,
+        "y": 18513,
+        "z": 18,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": 1024
+      },
+      {
+        "modelId": 3323,
+        "x": -17574,
+        "y": 5624,
+        "z": -1,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3323,
+        "x": -17595,
+        "y": -10732,
+        "z": -1,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": 2752,
+        "y": 18513,
+        "z": 39,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -1023
+      },
+      {
+        "modelId": 3334,
+        "x": -17545,
+        "y": -16109,
+        "z": -4480,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -17610,
+        "y": -16109,
+        "z": 4629,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 17566,
+        "y": -16109,
+        "z": 4476,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 17631,
+        "y": -16109,
+        "z": -4638,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 2,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": -13543,
+        "y": 471,
+        "z": 13552,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -13551,
+        "y": 495,
+        "z": 27390,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": -13530,
+        "y": -9698,
+        "z": 13600,
+        "rotationX": 858,
+        "rotationY": 1024,
+        "rotationZ": 1189
+      },
+      {
+        "modelId": 3332,
+        "x": -13543,
+        "y": 10712,
+        "z": 41236,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -13543,
+        "y": 472,
+        "z": 41237,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": 18,
+        "y": -9732,
+        "z": 18,
+        "rotationX": 858,
+        "rotationY": 1024,
+        "rotationZ": 1189
+      },
+      {
+        "modelId": 3311,
+        "x": -6893,
+        "y": 492,
+        "z": 6874,
+        "rotationX": 2048,
+        "rotationY": 512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": -13569,
+        "y": -9697,
+        "z": 41266,
+        "rotationX": 858,
+        "rotationY": 1024,
+        "rotationZ": 1189
+      },
+      {
+        "modelId": 3332,
+        "x": -13543,
+        "y": 10714,
+        "z": 13551,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": 368,
+        "y": 1757,
+        "z": 53096,
+        "rotationX": 2048,
+        "rotationY": -512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": -32084,
+        "y": 491,
+        "z": 41242,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": -32084,
+        "y": 489,
+        "z": 13558,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 100,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": -23558,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": 4,
+        "y": -7232,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": 16863,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": 9208,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": 0,
+        "y": 25576,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": 33247,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3329,
+        "x": -20,
+        "y": -32260,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 4,
+        "y": -15946,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3329,
+        "x": 0,
+        "y": 43487,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 2047
+      }
+    ]
+  },
+  {
+    "modelGroupId": 42,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3328,
+        "x": -20,
+        "y": -9733,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": 16654,
+        "y": -13373,
+        "z": -12,
+        "rotationX": 978,
+        "rotationY": 1024,
+        "rotationZ": 1069
+      },
+      {
+        "modelId": 3309,
+        "x": -16732,
+        "y": 14344,
+        "z": 15,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3328,
+        "x": 0,
+        "y": 10718,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": -33415,
+        "y": 15128,
+        "z": 11,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3327,
+        "x": -33416,
+        "y": 25367,
+        "z": 11,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3327,
+        "x": 33351,
+        "y": -905,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": 33351,
+        "y": -11145,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 1338,
+        "y": 18144,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -1397,
+        "y": -17895,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 34823,
+        "y": -21538,
+        "z": -17,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 72,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3311,
+        "x": 9757,
+        "y": 1763,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3328,
+        "x": 17662,
+        "y": 1224,
+        "z": 10822,
+        "rotationX": -707,
+        "rotationY": 1023,
+        "rotationZ": 1731
+      },
+      {
+        "modelId": 3304,
+        "x": 17662,
+        "y": 1224,
+        "z": 582,
+        "rotationX": -707,
+        "rotationY": 1023,
+        "rotationZ": 1731
+      },
+      {
+        "modelId": 3309,
+        "x": 34332,
+        "y": 1924,
+        "z": -7,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3302,
+        "x": -18540,
+        "y": 1763,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": 51044,
+        "y": 1224,
+        "z": 10801,
+        "rotationX": -707,
+        "rotationY": 1023,
+        "rotationZ": 1731
+      },
+      {
+        "modelId": 3304,
+        "x": 51044,
+        "y": 1224,
+        "z": 561,
+        "rotationX": -707,
+        "rotationY": 1023,
+        "rotationZ": 1731
+      },
+      {
+        "modelId": 3304,
+        "x": 18,
+        "y": -9760,
+        "z": 39,
+        "rotationX": 2048,
+        "rotationY": 1023,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3334,
+        "x": 48,
+        "y": -20154,
+        "z": 1505,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 67,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3310,
+        "x": 13853,
+        "y": 492,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3308,
+        "x": 27698,
+        "y": -9724,
+        "z": 44,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3312,
+        "x": 27685,
+        "y": 473,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": -20,
+        "y": 10718,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3326,
+        "x": 27664,
+        "y": 10713,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3308,
+        "x": -38,
+        "y": -9760,
+        "z": 42,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 36,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3305,
+        "x": 0,
+        "y": -9760,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": -10,
+        "y": 10747,
+        "z": -26,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3334,
+        "x": 10420,
+        "y": 2347,
+        "z": -1078,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 819,
+        "y": 34186,
+        "z": -56,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -10307,
+        "y": 2362,
+        "z": -1209,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 94,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3309,
+        "x": 18462,
+        "y": 492,
+        "z": -94,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3320,
+        "x": 37002,
+        "y": -7195,
+        "z": -191,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 37002,
+        "y": -13323,
+        "z": -191,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 37002,
+        "y": 474,
+        "z": -191,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": 37002,
+        "y": 23001,
+        "z": -191,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": 36982,
+        "y": -22025,
+        "z": -191,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3306,
+        "x": 0,
+        "y": -9760,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 37002,
+        "y": 9203,
+        "z": -191,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": 37002,
+        "y": 15331,
+        "z": -191,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3327,
+        "x": 0,
+        "y": 10718,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 82,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3303,
+        "x": 13354,
+        "y": -9754,
+        "z": 13270,
+        "rotationX": 2048,
+        "rotationY": -1,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 13267,
+        "y": -9763,
+        "z": -13357,
+        "rotationX": 2048,
+        "rotationY": -1,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 13267,
+        "y": 476,
+        "z": -13357,
+        "rotationX": 2048,
+        "rotationY": -1,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": 6631,
+        "y": 500,
+        "z": -6696,
+        "rotationX": 2048,
+        "rotationY": 510,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3331,
+        "x": -20,
+        "y": -9733,
+        "z": 0,
+        "rotationX": 2047,
+        "rotationY": -1,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 6672,
+        "y": 494,
+        "z": 6646,
+        "rotationX": 2048,
+        "rotationY": -513,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 13354,
+        "y": 484,
+        "z": 13270,
+        "rotationX": 2048,
+        "rotationY": -1,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18540,
+        "y": 492,
+        "z": 65,
+        "rotationX": 2048,
+        "rotationY": 1022,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": 13267,
+        "y": 10715,
+        "z": -13356,
+        "rotationX": 2048,
+        "rotationY": -1,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3331,
+        "x": -20,
+        "y": 10718,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 1,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3326,
+        "x": 13354,
+        "y": 10724,
+        "z": 13271,
+        "rotationX": 2048,
+        "rotationY": -1,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -2041,
+        "y": -29709,
+        "z": 351,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -1773,
+        "y": 30962,
+        "z": 73,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -36647,
+        "y": -2634,
+        "z": 80,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 40,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3321,
+        "x": -21,
+        "y": -15805,
+        "z": 59,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3321,
+        "x": -21,
+        "y": -9661,
+        "z": 58,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3326,
+        "x": 0,
+        "y": 16863,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": -20,
+        "y": 6722,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -111,
+        "y": 483,
+        "z": -13846,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -90,
+        "y": 464,
+        "z": -27771,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": -111,
+        "y": 6708,
+        "z": -27712,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3321,
+        "x": -111,
+        "y": 12852,
+        "z": -27713,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3326,
+        "x": -111,
+        "y": -15890,
+        "z": -27770,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3321,
+        "x": -111,
+        "y": -9674,
+        "z": -27712,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": -22,
+        "y": -22049,
+        "z": 59,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": -90,
+        "y": 23021,
+        "z": -27713,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3334,
+        "x": 210,
+        "y": -21113,
+        "z": -25583,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 874,
+        "y": 46460,
+        "z": -27683,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -2612,
+        "y": 23499,
+        "z": -395,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -10307,
+        "y": 2362,
+        "z": -1209,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 6051,
+        "y": 8204,
+        "z": -30268,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 10420,
+        "y": 2347,
+        "z": -1078,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 3,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3330,
+        "x": 0,
+        "y": -9732,
+        "z": 57,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": 0,
+        "y": 10718,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18541,
+        "y": 492,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": 18562,
+        "y": 492,
+        "z": -22,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 44,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3333,
+        "x": -13832,
+        "y": -9841,
+        "z": -49,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3333,
+        "x": -30416,
+        "y": -22819,
+        "z": 0,
+        "rotationX": -417,
+        "rotationY": 751,
+        "rotationZ": 445
+      },
+      {
+        "modelId": 3318,
+        "x": -49437,
+        "y": -1908,
+        "z": -4706,
+        "rotationX": -1990,
+        "rotationY": 208,
+        "rotationZ": 1869
+      },
+      {
+        "modelId": 3333,
+        "x": -13832,
+        "y": -19980,
+        "z": -49,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -19999,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3333,
+        "x": -33038,
+        "y": -12920,
+        "z": 0,
+        "rotationX": -417,
+        "rotationY": 751,
+        "rotationZ": 445
+      },
+      {
+        "modelId": 3304,
+        "x": 0,
+        "y": -30239,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -45631,
+        "y": -16270,
+        "z": -4706,
+        "rotationX": -1990,
+        "rotationY": 208,
+        "rotationZ": 1869
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -9760,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -43009,
+        "y": -26169,
+        "z": -4706,
+        "rotationX": -1990,
+        "rotationY": 208,
+        "rotationZ": 1869
+      },
+      {
+        "modelId": 3320,
+        "x": -47863,
+        "y": -7847,
+        "z": -4706,
+        "rotationX": -1990,
+        "rotationY": 208,
+        "rotationZ": 1869
+      },
+      {
+        "modelId": 3304,
+        "x": -40410,
+        "y": -36030,
+        "z": -4680,
+        "rotationX": -1990,
+        "rotationY": 208,
+        "rotationZ": 1869
+      },
+      {
+        "modelId": 3329,
+        "x": -51401,
+        "y": 5505,
+        "z": -4706,
+        "rotationX": -1990,
+        "rotationY": 208,
+        "rotationZ": 1869
+      },
+      {
+        "modelId": 3329,
+        "x": 0,
+        "y": 10718,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -8904,
+        "y": 1718,
+        "z": 5662,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -10307,
+        "y": 2362,
+        "z": -1209,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 10420,
+        "y": 2347,
+        "z": -1078,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 1471,
+        "y": -40632,
+        "z": 940,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -10,
+        "y": 21711,
+        "z": 2,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 93,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3316,
+        "x": -37023,
+        "y": 0,
+        "z": 0,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": -37002,
+        "y": 10718,
+        "z": -58,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3309,
+        "x": -18540,
+        "y": 492,
+        "z": 13,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 13304,
+        "y": 476,
+        "z": -13320,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 13316,
+        "y": -9754,
+        "z": 13307,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3331,
+        "x": -20,
+        "y": -9733,
+        "z": 0,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 6650,
+        "y": 500,
+        "z": -6677,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 13304,
+        "y": -9763,
+        "z": -13320,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": -43673,
+        "y": 499,
+        "z": 6676,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": -43678,
+        "y": 494,
+        "z": -6665,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 6654,
+        "y": 494,
+        "z": 6664,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": 13316,
+        "y": 10724,
+        "z": 13308,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -50340,
+        "y": 484,
+        "z": -13308,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3326,
+        "x": 13304,
+        "y": 10715,
+        "z": -13319,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 13316,
+        "y": 484,
+        "z": 13307,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3331,
+        "x": -20,
+        "y": 10718,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": -50340,
+        "y": -9755,
+        "z": -13308,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -50328,
+        "y": 475,
+        "z": 13319,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3326,
+        "x": -50328,
+        "y": 10715,
+        "z": 13318,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": -50328,
+        "y": -9763,
+        "z": 13319,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3326,
+        "x": -50340,
+        "y": 10724,
+        "z": -13309,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": -37002,
+        "y": -9733,
+        "z": 0,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -1903,
+        "y": 31152,
+        "z": -115,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -35128,
+        "y": 31122,
+        "z": 288,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 71,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3316,
+        "x": 37044,
+        "y": -5,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 18562,
+        "y": 492,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": 10718,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -9760,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 18562,
+        "y": 10731,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": 18562,
+        "y": -9747,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 37045,
+        "y": -20005,
+        "z": -8,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 37044,
+        "y": -9765,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 37045,
+        "y": 10712,
+        "z": -8,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": 37044,
+        "y": 20952,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18551,
+        "y": 516,
+        "z": 42,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": 0,
+        "y": 20957,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 0,
+        "y": -19999,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 69,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3318,
+        "x": 0,
+        "y": -13334,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": 9208,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -46300,
+        "y": 741,
+        "z": 158,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -29916,
+        "y": 741,
+        "z": 158,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -13532,
+        "y": 741,
+        "z": 158,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -60203,
+        "y": -9606,
+        "z": -1,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -46300,
+        "y": -9110,
+        "z": 158,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3325,
+        "x": -60203,
+        "y": 10871,
+        "z": -1,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": -7175,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": -25207,
+        "y": -9110,
+        "z": 125,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": 0,
+        "y": 15336,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -60203,
+        "y": 632,
+        "z": -1,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": 0,
+        "y": -22021,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3325,
+        "x": -60224,
+        "y": -19818,
+        "z": -1,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": -78338,
+        "y": -9588,
+        "z": 136,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": 0,
+        "y": 21480,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": 18562,
+        "y": 492,
+        "z": 136,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3328,
+        "x": 17,
+        "y": 29150,
+        "z": 15,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3333,
+        "x": -74035,
+        "y": 651,
+        "z": -686,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": -54647,
+        "y": -28107,
+        "z": -78,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -60160,
+        "y": -28107,
+        "z": -5590,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -60296,
+        "y": -28107,
+        "z": 5570,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -65808,
+        "y": -28107,
+        "z": 57,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 8,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3309,
+        "x": 13094,
+        "y": 488,
+        "z": -13074,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": -13094,
+        "y": 492,
+        "z": 13126,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 13141,
+        "y": 492,
+        "z": 13100,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": -26101,
+        "y": -9676,
+        "z": -26156,
+        "rotationX": -2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3327,
+        "x": 0,
+        "y": 10718,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3327,
+        "x": 0,
+        "y": -9732,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 26189,
+        "y": 464,
+        "z": -26209,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": -25949,
+        "y": 10710,
+        "z": 25968,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": -13059,
+        "y": 492,
+        "z": -13088,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": 26162,
+        "y": -9681,
+        "z": -26116,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": -26208,
+        "y": 10708,
+        "z": -26142,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -26194,
+        "y": 468,
+        "z": -26182,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": 25969,
+        "y": 10722,
+        "z": 25948,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 25968,
+        "y": 482,
+        "z": 25948,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": 26148,
+        "y": 10704,
+        "z": -26223,
+        "rotationX": 2048,
+        "rotationY": -512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": 25940,
+        "y": -9687,
+        "z": 26034,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3332,
+        "x": -25977,
+        "y": -9699,
+        "z": 26014,
+        "rotationX": 2047,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -25949,
+        "y": 470,
+        "z": 25969,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 1878,
+        "y": -14308,
+        "z": 7271,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -1879,
+        "y": -14308,
+        "z": -6184,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 10326,
+        "y": 10407,
+        "z": -10827,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -15863,
+        "y": 10411,
+        "z": 15372,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -6243,
+        "y": -14308,
+        "z": 1937,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 6317,
+        "y": -14308,
+        "z": -2791,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 74,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -22047,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": 18562,
+        "y": 492,
+        "z": 179,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 11301,
+        "y": -22064,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": -13318,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 0,
+        "y": -7174,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -11301,
+        "y": -22031,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 11301,
+        "y": -32303,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 0,
+        "y": -32287,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -11305,
+        "y": -32229,
+        "z": 29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 11301,
+        "y": -22064,
+        "z": 11300,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -4,
+        "y": -32245,
+        "z": 11330,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": -18540,
+        "y": 492,
+        "z": 179,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -22047,
+        "z": 11301,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -11305,
+        "y": -32229,
+        "z": 11330,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 11296,
+        "y": -32261,
+        "z": 11330,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -11301,
+        "y": -22031,
+        "z": 11301,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": 0,
+        "y": 10718,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -13327,
+        "y": -37473,
+        "z": 13065,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 13574,
+        "y": -41099,
+        "z": 11361,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -13,
+        "y": -35979,
+        "z": 13928,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -2658,
+        "y": 17354,
+        "z": -410,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 95,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3305,
+        "x": 0,
+        "y": -9760,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": -11733,
+        "y": -17063,
+        "z": 6404,
+        "rotationX": 0,
+        "rotationY": -682,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": 31,
+        "y": -17064,
+        "z": -13937,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": -8,
+        "y": -22659,
+        "z": -30642,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 11766,
+        "y": -17064,
+        "z": 6422,
+        "rotationX": 0,
+        "rotationY": 682,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": -26130,
+        "y": -12391,
+        "z": 14763,
+        "rotationX": 2047,
+        "rotationY": 682,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": -26180,
+        "y": -22658,
+        "z": 14792,
+        "rotationX": 0,
+        "rotationY": -682,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": 26203,
+        "y": -12392,
+        "z": 14711,
+        "rotationX": 2047,
+        "rotationY": -682,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": -8,
+        "y": -12391,
+        "z": -30584,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3305,
+        "x": 26253,
+        "y": -22660,
+        "z": 14740,
+        "rotationX": 0,
+        "rotationY": 682,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": -10,
+        "y": 10747,
+        "z": -26,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 25,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3316,
+        "x": -29,
+        "y": 0,
+        "z": -32088,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": 0,
+        "y": 10718,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 1,
+        "y": -24791,
+        "z": -15957,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": 0,
+        "y": -9732,
+        "z": 57,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": 1,
+        "y": -12456,
+        "z": -15957,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": 0,
+        "y": 13442,
+        "z": -16015,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": -29,
+        "y": -9732,
+        "z": -32146,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": 18562,
+        "y": 492,
+        "z": -22,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18540,
+        "y": 492,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18591,
+        "y": 492,
+        "z": -32066,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": 18511,
+        "y": 491,
+        "z": -32102,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": 0,
+        "y": 25777,
+        "z": -16015,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": -29,
+        "y": 10719,
+        "z": -32088,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 73,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": 10687,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 11300,
+        "y": 10671,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 22601,
+        "y": 10655,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 22597,
+        "y": 457,
+        "z": 29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3331,
+        "x": -11339,
+        "y": 20943,
+        "z": 42,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 11300,
+        "y": 431,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -11300,
+        "y": 10703,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3331,
+        "x": -38,
+        "y": 20926,
+        "z": 42,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": -11305,
+        "y": 505,
+        "z": 29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": 0,
+        "y": -9760,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3331,
+        "x": 11262,
+        "y": 20910,
+        "z": 42,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": 22563,
+        "y": 20894,
+        "z": 42,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": -22622,
+        "y": 20958,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -22601,
+        "y": 10719,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -22601,
+        "y": 479,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -1326,
+        "y": 41443,
+        "z": -1448,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -23854,
+        "y": 41443,
+        "z": -1448,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -24624,
+        "y": -4764,
+        "z": 1735,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 24875,
+        "y": -8380,
+        "z": 60,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -11314,
+        "y": -3228,
+        "z": 2672,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 21319,
+        "y": 41443,
+        "z": -1448,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 9,
+    "baseModelId": 3316,
+    "parts": [
+      {
+        "modelId": 3303,
+        "x": 17956,
+        "y": -20194,
+        "z": -19050,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3309,
+        "x": 18006,
+        "y": -9931,
+        "z": -561,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 17985,
+        "y": -9954,
+        "z": 17936,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 17977,
+        "y": -9955,
+        "z": -19108,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 27528,
+        "y": -9938,
+        "z": -9547,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": 0,
+        "y": -9661,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": 0,
+        "y": 10647,
+        "z": 58,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3309,
+        "x": 18504,
+        "y": 493,
+        "z": 5,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3327,
+        "x": 0,
+        "y": -15877,
+        "z": 57,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 17948,
+        "y": -20195,
+        "z": 17994,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 37087,
+        "y": -20188,
+        "z": -8,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 37066,
+        "y": 318,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 37086,
+        "y": 10558,
+        "z": 49,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18540,
+        "y": 492,
+        "z": 49,
+        "rotationX": 2048,
+        "rotationY": 1022,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3327,
+        "x": 0,
+        "y": 16863,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 27561,
+        "y": -9924,
+        "z": 9556,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 37087,
+        "y": -9948,
+        "z": -7,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 39356,
+        "y": 19396,
+        "z": 17,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 41,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3310,
+        "x": 46811,
+        "y": 2,
+        "z": -32959,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 46818,
+        "y": -20,
+        "z": -19112,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -9497,
+        "y": 2,
+        "z": -9565,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 45,
+        "y": -10252,
+        "z": -65907,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -19045,
+        "y": 8,
+        "z": -32947,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 46818,
+        "y": -10261,
+        "z": -46797,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 27708,
+        "y": -10252,
+        "z": -65898,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 27720,
+        "y": -18,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -19052,
+        "y": -16,
+        "z": -19109,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 46818,
+        "y": -10260,
+        "z": -19112,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -10,
+        "y": 10253,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 27720,
+        "y": -10258,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 45,
+        "y": -12,
+        "z": -65907,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": 13889,
+        "y": 0,
+        "z": 13,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": 13876,
+        "y": 6,
+        "z": -65884,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": 37267,
+        "y": 3,
+        "z": -9573,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -19052,
+        "y": -14,
+        "z": -46794,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": 37263,
+        "y": -2,
+        "z": -56342,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 6,
+        "y": -10246,
+        "z": -23,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -19052,
+        "y": -10254,
+        "z": -46794,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 27708,
+        "y": -12,
+        "z": -65898,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -9501,
+        "y": 9,
+        "z": -56333,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 46818,
+        "y": -21,
+        "z": -46797,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -19052,
+        "y": -10255,
+        "z": -19109,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": 29975,
+        "y": -19095,
+        "z": 31,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -21338,
+        "y": -19092,
+        "z": -19141,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -2232,
+        "y": -19090,
+        "z": -65938,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 49096,
+        "y": -19098,
+        "z": -46766,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 50,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3311,
+        "x": 9793,
+        "y": 0,
+        "z": -64,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 19197,
+        "y": -508,
+        "z": -73,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": 46215,
+        "y": -10730,
+        "z": -59,
+        "rotationX": 748,
+        "rotationY": 1024,
+        "rotationZ": 1299
+      },
+      {
+        "modelId": 3332,
+        "x": 19197,
+        "y": -10721,
+        "z": -47,
+        "rotationX": 748,
+        "rotationY": 1024,
+        "rotationZ": 1299
+      },
+      {
+        "modelId": 3301,
+        "x": 19438,
+        "y": 462,
+        "z": 33361,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -9220,
+        "y": 462,
+        "z": -9886,
+        "rotationX": 2048,
+        "rotationY": -512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -20805,
+        "y": 462,
+        "z": -21471,
+        "rotationX": 2048,
+        "rotationY": -512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": 10,
+        "y": -10254,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 19415,
+        "y": 462,
+        "z": 12268,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 32717,
+        "y": -489,
+        "z": 566,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 46215,
+        "y": -518,
+        "z": -85,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 18373,
+        "y": 9719,
+        "z": -88,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 46198,
+        "y": 9721,
+        "z": -101,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": -30214,
+        "y": -10678,
+        "z": -29581,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3312,
+        "x": -30228,
+        "y": -508,
+        "z": -29628,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 38,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": 10,
+        "y": -8148,
+        "z": 33,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 3,
+        "y": -8125,
+        "z": -13812,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": 19068,
+        "y": -38842,
+        "z": -46724,
+        "rotationX": 1271,
+        "rotationY": -1024,
+        "rotationZ": -776
+      },
+      {
+        "modelId": 3310,
+        "x": 9556,
+        "y": -18368,
+        "z": -37224,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": -3,
+        "y": -18361,
+        "z": 48,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 10,
+        "y": -18389,
+        "z": -27651,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19108,
+        "y": -28631,
+        "z": -46763,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": -9,
+        "y": -28602,
+        "z": -27636,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3312,
+        "x": 10,
+        "y": -8150,
+        "z": -27651,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19108,
+        "y": -18391,
+        "z": -46763,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": 19068,
+        "y": -8152,
+        "z": -46745,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3328,
+        "x": -27,
+        "y": 2089,
+        "z": -27608,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3302,
+        "x": -18576,
+        "y": 0,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": -10,
+        "y": 10225,
+        "z": 29,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 22,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": 19544,
+        "y": -599,
+        "z": -70,
+        "rotationX": 1268,
+        "rotationY": -1023,
+        "rotationZ": -1803
+      },
+      {
+        "modelId": 3311,
+        "x": 9793,
+        "y": 0,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": 19583,
+        "y": -617,
+        "z": -10310,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3331,
+        "x": 10,
+        "y": 10225,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3330,
+        "x": 19561,
+        "y": -618,
+        "z": 10141,
+        "rotationX": 1023,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": -8,
+        "y": -10225,
+        "z": -10,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 76,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3330,
+        "x": 199,
+        "y": -10225,
+        "z": -243,
+        "rotationX": -2047,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": -13,
+        "y": 10225,
+        "z": -27,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 66,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3310,
+        "x": -13867,
+        "y": 0,
+        "z": 459,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": 13889,
+        "y": 0,
+        "z": 459,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": -27707,
+        "y": -10183,
+        "z": 533,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3312,
+        "x": -27720,
+        "y": -13,
+        "z": 485,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3303,
+        "x": -10,
+        "y": 16397,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 27736,
+        "y": -18,
+        "z": 491,
+        "rotationX": 179,
+        "rotationY": -1023,
+        "rotationZ": 234
+      },
+      {
+        "modelId": 3310,
+        "x": -116,
+        "y": -9,
+        "z": -13882,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": 27783,
+        "y": -10188,
+        "z": 477,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -16398,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": -37,
+        "y": -10204,
+        "z": -27426,
+        "rotationX": 1271,
+        "rotationY": -1024,
+        "rotationZ": -776
+      },
+      {
+        "modelId": 3319,
+        "x": 10,
+        "y": 8715,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3321,
+        "x": 10,
+        "y": -10154,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 6,
+        "y": -34,
+        "z": -27402,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": 421,
+        "y": -13049,
+        "z": -44460,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": -40075,
+        "y": -13028,
+        "z": 12253,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3301,
+        "x": 39504,
+        "y": -13033,
+        "z": 12846,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3334,
+        "x": -2288,
+        "y": 25235,
+        "z": 3,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 2272,
+        "y": -25987,
+        "z": 2,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 10,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": -10,
+        "y": -8148,
+        "z": -34,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -3,
+        "y": -8125,
+        "z": 13812,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -10,
+        "y": -8150,
+        "z": 27651,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -9560,
+        "y": -7983,
+        "z": -9581,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": 3,
+        "y": -18361,
+        "z": -48,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -19098,
+        "y": -8007,
+        "z": -19132,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -19121,
+        "y": -18232,
+        "z": -33693,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": 12,
+        "y": -18362,
+        "z": 27594,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3328,
+        "x": -19059,
+        "y": -28457,
+        "z": -19093,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -19098,
+        "y": -18246,
+        "z": -19132,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": -19080,
+        "y": 2232,
+        "z": -19093,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3328,
+        "x": 10,
+        "y": 10225,
+        "z": -29,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3328,
+        "x": 27,
+        "y": 2089,
+        "z": 27608,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3302,
+        "x": 18576,
+        "y": 0,
+        "z": -13,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -19099,
+        "y": -18252,
+        "z": -46817,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3328,
+        "x": -19106,
+        "y": -8012,
+        "z": -46816,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3328,
+        "x": -19057,
+        "y": -28463,
+        "z": -46834,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": -18816,
+        "y": -19898,
+        "z": -27636,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": -18816,
+        "y": -19974,
+        "z": -38909,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3334,
+        "x": -20019,
+        "y": 10252,
+        "z": -19916,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 34,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3317,
+        "x": 39057,
+        "y": -5,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3317,
+        "x": 19550,
+        "y": 9,
+        "z": -19537,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 19560,
+        "y": -10244,
+        "z": -19567,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19529,
+        "y": -18,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": 19521,
+        "y": 4,
+        "z": -9750,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 19529,
+        "y": 10221,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": 29286,
+        "y": -4,
+        "z": 13,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 9824,
+        "y": -4,
+        "z": 13,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": 39068,
+        "y": -10258,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 19529,
+        "y": -10257,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -10253,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 92,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3311,
+        "x": 6960,
+        "y": 0,
+        "z": 6903,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -9219,
+        "y": 462,
+        "z": -9886,
+        "rotationX": 2048,
+        "rotationY": -512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -20805,
+        "y": 462,
+        "z": -21471,
+        "rotationX": 2048,
+        "rotationY": -512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 22724,
+        "y": -489,
+        "z": 23559,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -30228,
+        "y": -509,
+        "z": -29628,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 13598,
+        "y": -508,
+        "z": 13507,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -39873,
+        "y": 462,
+        "z": -20216,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -30228,
+        "y": -10748,
+        "z": -29628,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -10253,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 23208,
+        "y": 462,
+        "z": 4067,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3327,
+        "x": -30228,
+        "y": 9730,
+        "z": -29628,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": -54772,
+        "y": 462,
+        "z": -5284,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 13598,
+        "y": -10748,
+        "z": 13507,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": 38107,
+        "y": 462,
+        "z": -10863,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 32672,
+        "y": -518,
+        "z": 32621,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3327,
+        "x": 32711,
+        "y": 9721,
+        "z": 32603,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 32711,
+        "y": -10758,
+        "z": 32603,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 15876,
+        "y": -19586,
+        "z": 13538,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -27950,
+        "y": -19586,
+        "z": -29597,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 34981,
+        "y": -19595,
+        "z": 32634,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 90,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3317,
+        "x": 19564,
+        "y": 0,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3317,
+        "x": 19586,
+        "y": 0,
+        "z": -19573,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3317,
+        "x": 21,
+        "y": 0,
+        "z": -19573,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 9793,
+        "y": 0,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 9793,
+        "y": 0,
+        "z": -19551,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 19575,
+        "y": -10226,
+        "z": -19603,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 19557,
+        "y": -5,
+        "z": -9786,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": -7,
+        "y": -5,
+        "z": -9786,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 19575,
+        "y": 10226,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 10,
+        "y": 10226,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 19597,
+        "y": -10226,
+        "z": -29,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 11,
+        "y": -10226,
+        "z": -19603,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 32,
+        "y": -10226,
+        "z": -29,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": 31,
+        "y": 10226,
+        "z": -19603,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 19596,
+        "y": 10226,
+        "z": -19603,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 45,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3317,
+        "x": 0,
+        "y": -10238,
+        "z": -33971,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3310,
+        "x": 8457,
+        "y": 797,
+        "z": -25495,
+        "rotationX": 2047,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": 8457,
+        "y": -11036,
+        "z": -8475,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": 16958,
+        "y": 14,
+        "z": -16998,
+        "rotationX": 2047,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": 10,
+        "y": -20464,
+        "z": -33943,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3304,
+        "x": 16958,
+        "y": -10253,
+        "z": -16972,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -8527,
+        "y": 797,
+        "z": -25468,
+        "rotationX": 2047,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": 10,
+        "y": 10225,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -8527,
+        "y": -11036,
+        "z": -8502,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": -27,
+        "y": -10253,
+        "z": 13,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": -17012,
+        "y": 14,
+        "z": -16998,
+        "rotationX": 2047,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": -17012,
+        "y": -10253,
+        "z": -16972,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": -27,
+        "y": 14,
+        "z": -33985,
+        "rotationX": 2047,
+        "rotationY": -512,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 70,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3311,
+        "x": -9771,
+        "y": 0,
+        "z": -64,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 9793,
+        "y": 0,
+        "z": -64,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": 19528,
+        "y": -508,
+        "z": -62,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3312,
+        "x": -19528,
+        "y": -508,
+        "z": -62,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3332,
+        "x": -19515,
+        "y": -10678,
+        "z": -14,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3306,
+        "x": 9,
+        "y": -10253,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": 19547,
+        "y": -10721,
+        "z": -44,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": -19528,
+        "y": 9730,
+        "z": -63,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3322,
+        "x": 0,
+        "y": 10239,
+        "z": 0,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": 19508,
+        "y": 9730,
+        "z": -4,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 37,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3318,
+        "x": 10,
+        "y": -13827,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 10,
+        "y": -30196,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19567,
+        "y": -22698,
+        "z": 56,
+        "rotationX": -1536,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": -9859,
+        "y": 88,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": -1024,
+        "rotationZ": -1536
+      },
+      {
+        "modelId": 3311,
+        "x": 9705,
+        "y": 88,
+        "z": -29,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": -768
+      },
+      {
+        "modelId": 3320,
+        "x": 10,
+        "y": -7683,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": -9754,
+        "y": -22522,
+        "z": 38,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 9810,
+        "y": -22522,
+        "z": 38,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": -256
+      },
+      {
+        "modelId": 3312,
+        "x": 10,
+        "y": -22541,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -38925,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": -10,
+        "y": 10253,
+        "z": -28,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -19616,
+        "y": -87,
+        "z": -46,
+        "rotationX": 511,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -19490,
+        "y": -22682,
+        "z": 13,
+        "rotationX": -1536,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": -19616,
+        "y": 7153,
+        "z": 7193,
+        "rotationX": 511,
+        "rotationY": 0,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3305,
+        "x": 19567,
+        "y": -15457,
+        "z": 7296,
+        "rotationX": -1536,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": -19490,
+        "y": -15441,
+        "z": 7253,
+        "rotationX": -1536,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3305,
+        "x": 19441,
+        "y": 7168,
+        "z": 7236,
+        "rotationX": 511,
+        "rotationY": 0,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3312,
+        "x": 19441,
+        "y": -71,
+        "z": -3,
+        "rotationX": 511,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 20406,
+        "y": 23721,
+        "z": 23832,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -18651,
+        "y": 23706,
+        "z": 23789,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -20449,
+        "y": 1153,
+        "z": 23806,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 20403,
+        "y": 1138,
+        "z": 23849,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 32,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": -19528,
+        "y": -13,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -10253,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3323,
+        "x": -19540,
+        "y": -10214,
+        "z": 20,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": -9771,
+        "y": 0,
+        "z": 13,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3324,
+        "x": -19528,
+        "y": 10226,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 2288,
+        "y": -19090,
+        "z": 2,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 86,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": 0,
+        "y": -29,
+        "z": -19528,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3323,
+        "x": -11,
+        "y": -10230,
+        "z": -19508,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": -7,
+        "y": -5,
+        "z": -9786,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3302,
+        "x": -18576,
+        "y": 0,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3324,
+        "x": 0,
+        "y": 10210,
+        "z": -19529,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -10253,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 7,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3310,
+        "x": 8457,
+        "y": -11036,
+        "z": -8475,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -8527,
+        "y": -11036,
+        "z": -8502,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": 10,
+        "y": 10225,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": -27,
+        "y": -10253,
+        "z": 13,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": -16956,
+        "y": -13,
+        "z": -16998,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": -17012,
+        "y": -10253,
+        "z": -16972,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": 16996,
+        "y": -13,
+        "z": -17014,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3304,
+        "x": 16958,
+        "y": -10253,
+        "z": -16972,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": 15472,
+        "y": 20256,
+        "z": -15810,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -15549,
+        "y": 20303,
+        "z": -15649,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 99,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3310,
+        "x": -13867,
+        "y": 23,
+        "z": -77,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": 10,
+        "y": -10226,
+        "z": 29,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3312,
+        "x": -27710,
+        "y": -13,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3301,
+        "x": -27700,
+        "y": 4,
+        "z": -18584,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": -27710,
+        "y": 10226,
+        "z": -29,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3331,
+        "x": -27735,
+        "y": -10183,
+        "z": 0,
+        "rotationX": 2047,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": -27700,
+        "y": 4,
+        "z": 18518,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3332,
+        "x": -10,
+        "y": 10226,
+        "z": 28,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": -29618,
+        "y": -30768,
+        "z": 173,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -27658,
+        "y": -2515,
+        "z": -29363,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 1897,
+        "y": -30810,
+        "z": -173,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 75,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3309,
+        "x": -11599,
+        "y": 10697,
+        "z": -12987,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": -13867,
+        "y": 0,
+        "z": -44,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": -24770,
+        "y": 444,
+        "z": -26059,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3319,
+        "x": -1502,
+        "y": 8710,
+        "z": -25942,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": -14560,
+        "y": 0,
+        "z": -12808,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3303,
+        "x": -1519,
+        "y": -10258,
+        "z": -25957,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3312,
+        "x": -1502,
+        "y": -18,
+        "z": -25942,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": -14255,
+        "y": 16090,
+        "z": -13527,
+        "rotationX": 2048,
+        "rotationY": 512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -1502,
+        "y": 16365,
+        "z": -25942,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -27387,
+        "y": 16364,
+        "z": -36,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": -27387,
+        "y": 8711,
+        "z": -36,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3329,
+        "x": -27405,
+        "y": 26604,
+        "z": -52,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -27387,
+        "y": -18,
+        "z": -36,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 27,
+        "y": 10225,
+        "z": -12,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -24753,
+        "y": 10684,
+        "z": -26043,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -27405,
+        "y": -10257,
+        "z": -52,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3329,
+        "x": -1519,
+        "y": 26605,
+        "z": -25958,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -10254,
+        "z": -28,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 91,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3303,
+        "x": -36850,
+        "y": -22557,
+        "z": -36528,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": 28,
+        "y": -7668,
+        "z": -12,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3318,
+        "x": 10,
+        "y": -13828,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": 10,
+        "y": -22542,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": -36826,
+        "y": -7684,
+        "z": -36529,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -36785,
+        "y": -18,
+        "z": 32,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": -18305,
+        "y": 0,
+        "z": -22,
+        "rotationX": 2048,
+        "rotationY": -1023,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3309,
+        "x": -36746,
+        "y": 0,
+        "z": -18068,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3318,
+        "x": -36850,
+        "y": -13844,
+        "z": -36528,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3318,
+        "x": -36809,
+        "y": -13790,
+        "z": 33,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": -36785,
+        "y": -19934,
+        "z": 31,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3320,
+        "x": -36790,
+        "y": -7646,
+        "z": 61,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3303,
+        "x": -36804,
+        "y": -40936,
+        "z": 3,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -36826,
+        "y": -30,
+        "z": -36529,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": -36809,
+        "y": 10221,
+        "z": 33,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3319,
+        "x": -36781,
+        "y": -32207,
+        "z": 2,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": -13,
+        "y": 10225,
+        "z": -27,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3326,
+        "x": -36850,
+        "y": 10209,
+        "z": -36527,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3318,
+        "x": -36804,
+        "y": -26078,
+        "z": 3,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3334,
+        "x": -38936,
+        "y": 16856,
+        "z": 1601,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": 2280,
+        "y": -31379,
+        "z": 3,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3334,
+        "x": -35217,
+        "y": -31395,
+        "z": -38116,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 58,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3304,
+        "x": 19106,
+        "y": -10263,
+        "z": -19141,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3329,
+        "x": -19467,
+        "y": 10226,
+        "z": 60161,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": -9725,
+        "y": 495,
+        "z": -30,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": 10,
+        "y": 10225,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 8891,
+        "y": 957,
+        "z": 8544,
+        "rotationX": 2048,
+        "rotationY": -512,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3310,
+        "x": 10023,
+        "y": 5,
+        "z": -9135,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3332,
+        "x": 28,
+        "y": -10226,
+        "z": -9,
+        "rotationX": 2047,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -19461,
+        "y": 957,
+        "z": 46695,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3310,
+        "x": -19461,
+        "y": 957,
+        "z": 30311,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3301,
+        "x": 23822,
+        "y": 957,
+        "z": 23443,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3304,
+        "x": -19508,
+        "y": -9759,
+        "z": 5,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": -19508,
+        "y": 480,
+        "z": 5,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3310,
+        "x": -19461,
+        "y": 957,
+        "z": 13927,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3329,
+        "x": 19106,
+        "y": 10216,
+        "z": -19142,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3312,
+        "x": 19106,
+        "y": -23,
+        "z": -19141,
+        "rotationX": -2048,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3332,
+        "x": -19481,
+        "y": -10183,
+        "z": 60159,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3312,
+        "x": -19505,
+        "y": -13,
+        "z": 60203,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3335,
+        "x": 0,
+        "y": 21415,
+        "z": -26,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": -19478,
+        "y": 21391,
+        "z": 60164,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3335,
+        "x": 19095,
+        "y": 21488,
+        "z": -19139,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      }
+    ]
+  },
+  {
+    "modelGroupId": 1,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3317,
+        "x": 19586,
+        "y": 0,
+        "z": -19573,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3317,
+        "x": 21,
+        "y": 0,
+        "z": -19573,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3317,
+        "x": 19564,
+        "y": 0,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": 19742,
+        "y": -10225,
+        "z": -19817,
+        "rotationX": 0,
+        "rotationY": -511,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3311,
+        "x": 9793,
+        "y": 0,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 9793,
+        "y": 0,
+        "z": -19551,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": 19574,
+        "y": 10225,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": -511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": 19557,
+        "y": -5,
+        "z": -9786,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3311,
+        "x": -7,
+        "y": -5,
+        "z": -9786,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": -13,
+        "y": 10225,
+        "z": -27,
+        "rotationX": 2048,
+        "rotationY": 511,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": 154,
+        "y": -10225,
+        "z": -19817,
+        "rotationX": 0,
+        "rotationY": 512,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3330,
+        "x": 31,
+        "y": 10225,
+        "z": -19602,
+        "rotationX": 0,
+        "rotationY": 511,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": 19764,
+        "y": -10225,
+        "z": -243,
+        "rotationX": -2047,
+        "rotationY": -256,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": 199,
+        "y": -10225,
+        "z": -243,
+        "rotationX": -2047,
+        "rotationY": 512,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3330,
+        "x": 19596,
+        "y": 10225,
+        "z": -19602,
+        "rotationX": 0,
+        "rotationY": -512,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 47,
+    "baseModelId": 3317,
+    "parts": [
+      {
+        "modelId": 3312,
+        "x": 32848,
+        "y": -13933,
+        "z": -59,
+        "rotationX": 357,
+        "rotationY": 1023,
+        "rotationZ": -1381
+      },
+      {
+        "modelId": 3311,
+        "x": 26060,
+        "y": -7402,
+        "z": -7,
+        "rotationX": 1023,
+        "rotationY": 512,
+        "rotationZ": -1023
+      },
+      {
+        "modelId": 3312,
+        "x": 19544,
+        "y": -599,
+        "z": -70,
+        "rotationX": 1268,
+        "rotationY": -1023,
+        "rotationZ": -1803
+      },
+      {
+        "modelId": 3311,
+        "x": 26332,
+        "y": 5910,
+        "z": 12,
+        "rotationX": 1023,
+        "rotationY": -512,
+        "rotationZ": 1023
+      },
+      {
+        "modelId": 3330,
+        "x": 32779,
+        "y": -13977,
+        "z": 10110,
+        "rotationX": 1023,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3311,
+        "x": 9793,
+        "y": 0,
+        "z": -22,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3331,
+        "x": -8,
+        "y": -10225,
+        "z": -10,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 2048
+      },
+      {
+        "modelId": 3330,
+        "x": 32829,
+        "y": -13973,
+        "z": -10299,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3330,
+        "x": 19561,
+        "y": -618,
+        "z": 10141,
+        "rotationX": 1023,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3302,
+        "x": -18576,
+        "y": 0,
+        "z": 13,
+        "rotationX": 2048,
+        "rotationY": 1024,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3330,
+        "x": 19583,
+        "y": -617,
+        "z": -10310,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3312,
+        "x": 32848,
+        "y": 12785,
+        "z": -59,
+        "rotationX": 357,
+        "rotationY": 1023,
+        "rotationZ": -1381
+      },
+      {
+        "modelId": 3331,
+        "x": 10,
+        "y": 10225,
+        "z": -28,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": 2047
+      },
+      {
+        "modelId": 3330,
+        "x": 32829,
+        "y": 12746,
+        "z": -10299,
+        "rotationX": 1024,
+        "rotationY": 0,
+        "rotationZ": -2047
+      },
+      {
+        "modelId": 3330,
+        "x": 32779,
+        "y": 12742,
+        "z": 10110,
+        "rotationX": 1023,
+        "rotationY": 0,
+        "rotationZ": 0
+      }
+    ]
+  },
+  {
+    "modelGroupId": 101,
+    "baseModelId": 3341,
+    "parts": [
+      {
+        "modelId": 3339,
+        "x": 0,
+        "y": -24888,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3338,
+        "x": 9617,
+        "y": -743,
+        "z": 9617,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3342,
+        "x": 0,
+        "y": -5459,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3340,
+        "x": 0,
+        "y": -13411,
+        "z": 0,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3338,
+        "x": -9617,
+        "y": -743,
+        "z": -9617,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3338,
+        "x": -9617,
+        "y": -743,
+        "z": 9617,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3338,
+        "x": 9617,
+        "y": -743,
+        "z": -9617,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3343,
+        "x": -10361,
+        "y": 16461,
+        "z": -11524,
+        "rotationX": 0,
+        "rotationY": 0,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3343,
+        "x": 10361,
+        "y": 16461,
+        "z": 11525,
+        "rotationX": 2048,
+        "rotationY": 0,
+        "rotationZ": -2048
+      },
+      {
+        "modelId": 3343,
+        "x": 11524,
+        "y": 16461,
+        "z": -10361,
+        "rotationX": 0,
+        "rotationY": -1024,
+        "rotationZ": 0
+      },
+      {
+        "modelId": 3343,
+        "x": -11525,
+        "y": 16461,
+        "z": 10361,
+        "rotationX": 0,
+        "rotationY": 1024,
+        "rotationZ": 0
+      }
+    ]
+  }
+]

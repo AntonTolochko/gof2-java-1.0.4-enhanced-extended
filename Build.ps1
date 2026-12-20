@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][string]$BaseJar,
     [Parameter(Mandatory)][string]$OutputJar,
     [string]$Jjs = 'jjs.exe',
-    [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json')
+    [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json'),
+    [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -34,14 +35,18 @@ function Set-JarEntry([string]$Jar, [string]$Name, [string]$File) {
     finally { $archive.Dispose() }
 }
 
-Invoke-JarPatch 'validate-content' @($base, $content)
+if (!(Test-Path -LiteralPath $TableDirectory -PathType Container)) { throw 'Stock table directory not found.' }
+$tables = (Resolve-Path -LiteralPath $TableDirectory).Path
 $temp = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ('gof2-java-' + [Guid]::NewGuid().ToString('N')))).FullName
 try {
     $foundation = Join-Path $temp 'foundation.jar'
     $class = Join-Path $temp 'replacement.class'
-    Copy-Item -LiteralPath $base -Destination $foundation
+    $tableTool = Join-Path $PSScriptRoot 'tools/tables.js'
+    & $Jjs '-J-Duser.timezone=UTC' $tableTool -- repack $base $tables $foundation
+    if ($LASTEXITCODE -ne 0) { throw 'Stock table repack failed.' }
+    Invoke-JarPatch 'validate-content' @($foundation, $content)
 
-    Invoke-JarPatch 'patch-ship-stock' @($base, $class, $content)
+    Invoke-JarPatch 'patch-ship-stock' @($foundation, $class, $content)
     Set-JarEntry $foundation 'be.class' $class
 
     $fog = Join-Path $temp 'fog.bin'
@@ -82,3 +87,4 @@ finally {
         Remove-Item -LiteralPath $temp -Recurse -Force
     }
 }
+

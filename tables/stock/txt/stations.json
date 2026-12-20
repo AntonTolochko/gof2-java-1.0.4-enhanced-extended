@@ -1,0 +1,702 @@
+[
+  {
+    "name": "Nehébru",
+    "id": 0,
+    "systemId": 0,
+    "techLevel": 8,
+    "field4": 0
+  },
+  {
+    "name": "Mahasa",
+    "id": 1,
+    "systemId": 0,
+    "techLevel": 7,
+    "field4": 15
+  },
+  {
+    "name": "Anesa",
+    "id": 2,
+    "systemId": 0,
+    "techLevel": 10,
+    "field4": 11
+  },
+  {
+    "name": "Géhlon",
+    "id": 3,
+    "systemId": 0,
+    "techLevel": 9,
+    "field4": 19
+  },
+  {
+    "name": "Posého",
+    "id": 4,
+    "systemId": 0,
+    "techLevel": 10,
+    "field4": 8
+  },
+  {
+    "name": "Decimus",
+    "id": 5,
+    "systemId": 1,
+    "techLevel": 9,
+    "field4": 3
+  },
+  {
+    "name": "Emisto",
+    "id": 6,
+    "systemId": 1,
+    "techLevel": 9,
+    "field4": 10
+  },
+  {
+    "name": "Binon",
+    "id": 7,
+    "systemId": 1,
+    "techLevel": 10,
+    "field4": 14
+  },
+  {
+    "name": "Taygete",
+    "id": 8,
+    "systemId": 1,
+    "techLevel": 9,
+    "field4": 13
+  },
+  {
+    "name": "Coppolite",
+    "id": 9,
+    "systemId": 1,
+    "techLevel": 8,
+    "field4": 17
+  },
+  {
+    "name": "Thynome",
+    "id": 10,
+    "systemId": 6,
+    "techLevel": 10,
+    "field4": 9
+  },
+  {
+    "name": "S'porrk",
+    "id": 11,
+    "systemId": 21,
+    "techLevel": 3,
+    "field4": 16
+  },
+  {
+    "name": "Ukka N'ima",
+    "id": 12,
+    "systemId": 21,
+    "techLevel": 2,
+    "field4": 7
+  },
+  {
+    "name": "Ekrr U'rra",
+    "id": 13,
+    "systemId": 21,
+    "techLevel": 1,
+    "field4": 12
+  },
+  {
+    "name": "K'ane",
+    "id": 14,
+    "systemId": 21,
+    "techLevel": 3,
+    "field4": 2
+  },
+  {
+    "name": "T'rry T'rry",
+    "id": 15,
+    "systemId": 3,
+    "techLevel": 3,
+    "field4": 17
+  },
+  {
+    "name": "N'arrki",
+    "id": 16,
+    "systemId": 3,
+    "techLevel": 9,
+    "field4": 4
+  },
+  {
+    "name": "Me'tokka",
+    "id": 17,
+    "systemId": 3,
+    "techLevel": 7,
+    "field4": 18
+  },
+  {
+    "name": "P'errka",
+    "id": 18,
+    "systemId": 3,
+    "techLevel": 4,
+    "field4": 5
+  },
+  {
+    "name": "Ma'rrkka",
+    "id": 19,
+    "systemId": 3,
+    "techLevel": 4,
+    "field4": 6
+  },
+  {
+    "name": "Kallsta Omba",
+    "id": 20,
+    "systemId": 4,
+    "techLevel": 5,
+    "field4": 11
+  },
+  {
+    "name": "Euclades",
+    "id": 21,
+    "systemId": 4,
+    "techLevel": 1,
+    "field4": 14
+  },
+  {
+    "name": "Dekato",
+    "id": 22,
+    "systemId": 4,
+    "techLevel": 9,
+    "field4": 3
+  },
+  {
+    "name": "Psa Tori",
+    "id": 23,
+    "systemId": 4,
+    "techLevel": 8,
+    "field4": 5
+  },
+  {
+    "name": "Sao Noma",
+    "id": 24,
+    "systemId": 4,
+    "techLevel": 8,
+    "field4": 7
+  },
+  {
+    "name": "S'inokk",
+    "id": 25,
+    "systemId": 5,
+    "techLevel": 5,
+    "field4": 0
+  },
+  {
+    "name": "F'err",
+    "id": 26,
+    "systemId": 5,
+    "techLevel": 10,
+    "field4": 17
+  },
+  {
+    "name": "B'akka",
+    "id": 27,
+    "systemId": 5,
+    "techLevel": 4,
+    "field4": 4
+  },
+  {
+    "name": "B'errokk",
+    "id": 28,
+    "systemId": 5,
+    "techLevel": 9,
+    "field4": 10
+  },
+  {
+    "name": "Ga'kkrr",
+    "id": 29,
+    "systemId": 5,
+    "techLevel": 6,
+    "field4": 18
+  },
+  {
+    "name": "Néhma",
+    "id": 30,
+    "systemId": 2,
+    "techLevel": 6,
+    "field4": 1
+  },
+  {
+    "name": "Neso Aehma",
+    "id": 31,
+    "systemId": 2,
+    "techLevel": 4,
+    "field4": 8
+  },
+  {
+    "name": "Duhnu",
+    "id": 32,
+    "systemId": 2,
+    "techLevel": 6,
+    "field4": 13
+  },
+  {
+    "name": "Néh Suhnu",
+    "id": 33,
+    "systemId": 2,
+    "techLevel": 4,
+    "field4": 9
+  },
+  {
+    "name": "Narsaxa",
+    "id": 34,
+    "systemId": 21,
+    "techLevel": 3,
+    "field4": 1
+  },
+  {
+    "name": "Io Ombak",
+    "id": 35,
+    "systemId": 7,
+    "techLevel": 8,
+    "field4": 6
+  },
+  {
+    "name": "Dendra Ekta",
+    "id": 36,
+    "systemId": 7,
+    "techLevel": 3,
+    "field4": 16
+  },
+  {
+    "name": "Carme",
+    "id": 37,
+    "systemId": 7,
+    "techLevel": 10,
+    "field4": 11
+  },
+  {
+    "name": "Nepis",
+    "id": 38,
+    "systemId": 7,
+    "techLevel": 7,
+    "field4": 9
+  },
+  {
+    "name": "Tsoj Delev",
+    "id": 39,
+    "systemId": 7,
+    "techLevel": 7,
+    "field4": 18
+  },
+  {
+    "name": "Valadon",
+    "id": 40,
+    "systemId": 8,
+    "techLevel": 3,
+    "field4": 16
+  },
+  {
+    "name": "Ko-on",
+    "id": 41,
+    "systemId": 8,
+    "techLevel": 5,
+    "field4": 2
+  },
+  {
+    "name": "Epigome",
+    "id": 42,
+    "systemId": 8,
+    "techLevel": 8,
+    "field4": 13
+  },
+  {
+    "name": "Arpalys",
+    "id": 43,
+    "systemId": 8,
+    "techLevel": 4,
+    "field4": 19
+  },
+  {
+    "name": "Isonoma",
+    "id": 44,
+    "systemId": 8,
+    "techLevel": 9,
+    "field4": 10
+  },
+  {
+    "name": "Éhna",
+    "id": 45,
+    "systemId": 9,
+    "techLevel": 3,
+    "field4": 3
+  },
+  {
+    "name": "Himo",
+    "id": 46,
+    "systemId": 9,
+    "techLevel": 6,
+    "field4": 12
+  },
+  {
+    "name": "Bosméh",
+    "id": 47,
+    "systemId": 9,
+    "techLevel": 7,
+    "field4": 17
+  },
+  {
+    "name": "Sahi",
+    "id": 48,
+    "systemId": 9,
+    "techLevel": 8,
+    "field4": 0
+  },
+  {
+    "name": "Siaméh",
+    "id": 49,
+    "systemId": 9,
+    "techLevel": 1,
+    "field4": 14
+  },
+  {
+    "name": "P'arrenkk",
+    "id": 50,
+    "systemId": 10,
+    "techLevel": 10,
+    "field4": 1
+  },
+  {
+    "name": "Rr'ostam",
+    "id": 51,
+    "systemId": 10,
+    "techLevel": 10,
+    "field4": 15
+  },
+  {
+    "name": "G'ukkion",
+    "id": 52,
+    "systemId": 10,
+    "techLevel": 10,
+    "field4": 5
+  },
+  {
+    "name": "Ba'rrtu",
+    "id": 53,
+    "systemId": 10,
+    "techLevel": 9,
+    "field4": 7
+  },
+  {
+    "name": "K'mirkk",
+    "id": 54,
+    "systemId": 10,
+    "techLevel": 10,
+    "field4": 8
+  },
+  {
+    "name": "Kappa",
+    "id": 55,
+    "systemId": 11,
+    "techLevel": 5,
+    "field4": 4
+  },
+  {
+    "name": "Suttnar",
+    "id": 56,
+    "systemId": 11,
+    "techLevel": 2,
+    "field4": 15
+  },
+  {
+    "name": "Tornard",
+    "id": 57,
+    "systemId": 11,
+    "techLevel": 2,
+    "field4": 6
+  },
+  {
+    "name": "B'akrram",
+    "id": 58,
+    "systemId": 20,
+    "techLevel": 10,
+    "field4": 1
+  },
+  {
+    "name": "E'kkide",
+    "id": 59,
+    "systemId": 20,
+    "techLevel": 3,
+    "field4": 11
+  },
+  {
+    "name": "Kkit S'ukk",
+    "id": 60,
+    "systemId": 12,
+    "techLevel": 6,
+    "field4": 6
+  },
+  {
+    "name": "L'ikirr",
+    "id": 61,
+    "systemId": 12,
+    "techLevel": 6,
+    "field4": 18
+  },
+  {
+    "name": "Makke S'ik",
+    "id": 62,
+    "systemId": 20,
+    "techLevel": 9,
+    "field4": 14
+  },
+  {
+    "name": "A'rk Oomk",
+    "id": 63,
+    "systemId": 20,
+    "techLevel": 6,
+    "field4": 3
+  },
+  {
+    "name": "Bak W'ok",
+    "id": 64,
+    "systemId": 20,
+    "techLevel": 8,
+    "field4": 12
+  },
+  {
+    "name": "Lopat",
+    "id": 65,
+    "systemId": 13,
+    "techLevel": 7,
+    "field4": 2
+  },
+  {
+    "name": "Inari Onu",
+    "id": 66,
+    "systemId": 13,
+    "techLevel": 9,
+    "field4": 8
+  },
+  {
+    "name": "Orcon",
+    "id": 67,
+    "systemId": 13,
+    "techLevel": 4,
+    "field4": 10
+  },
+  {
+    "name": "Sorox",
+    "id": 68,
+    "systemId": 13,
+    "techLevel": 5,
+    "field4": 17
+  },
+  {
+    "name": "Oni",
+    "id": 69,
+    "systemId": 13,
+    "techLevel": 6,
+    "field4": 19
+  },
+  {
+    "name": "Dis",
+    "id": 70,
+    "systemId": 14,
+    "techLevel": 7,
+    "field4": 13
+  },
+  {
+    "name": "Unotok",
+    "id": 71,
+    "systemId": 14,
+    "techLevel": 2,
+    "field4": 7
+  },
+  {
+    "name": "Zepar",
+    "id": 72,
+    "systemId": 14,
+    "techLevel": 4,
+    "field4": 5
+  },
+  {
+    "name": "Lon Nion",
+    "id": 73,
+    "systemId": 14,
+    "techLevel": 4,
+    "field4": 9
+  },
+  {
+    "name": "Kanado",
+    "id": 74,
+    "systemId": 14,
+    "techLevel": 1,
+    "field4": 16
+  },
+  {
+    "name": "Deuter IV",
+    "id": 75,
+    "systemId": 15,
+    "techLevel": 3,
+    "field4": 4
+  },
+  {
+    "name": "Yrdal Gedal",
+    "id": 76,
+    "systemId": 15,
+    "techLevel": 3,
+    "field4": 10
+  },
+  {
+    "name": "Heinsten",
+    "id": 77,
+    "systemId": 15,
+    "techLevel": 2,
+    "field4": 18
+  },
+  {
+    "name": "Var Hastra",
+    "id": 78,
+    "systemId": 15,
+    "techLevel": 2,
+    "field4": 0
+  },
+  {
+    "name": "Kernstal",
+    "id": 79,
+    "systemId": 15,
+    "techLevel": 3,
+    "field4": 11
+  },
+  {
+    "name": "Kumppa",
+    "id": 80,
+    "systemId": 16,
+    "techLevel": 1,
+    "field4": 6
+  },
+  {
+    "name": "Teres",
+    "id": 81,
+    "systemId": 16,
+    "techLevel": 4,
+    "field4": 19
+  },
+  {
+    "name": "Plural Z",
+    "id": 82,
+    "systemId": 16,
+    "techLevel": 8,
+    "field4": 12
+  },
+  {
+    "name": "Marktesh",
+    "id": 83,
+    "systemId": 16,
+    "techLevel": 7,
+    "field4": 15
+  },
+  {
+    "name": "Urda Arcturius",
+    "id": 84,
+    "systemId": 16,
+    "techLevel": 7,
+    "field4": 2
+  },
+  {
+    "name": "Genoh",
+    "id": 85,
+    "systemId": 17,
+    "techLevel": 10,
+    "field4": 13
+  },
+  {
+    "name": "Hamina",
+    "id": 86,
+    "systemId": 17,
+    "techLevel": 8,
+    "field4": 9
+  },
+  {
+    "name": "Geséhn",
+    "id": 87,
+    "systemId": 17,
+    "techLevel": 3,
+    "field4": 8
+  },
+  {
+    "name": "Aoéh",
+    "id": 88,
+    "systemId": 17,
+    "techLevel": 2,
+    "field4": 7
+  },
+  {
+    "name": "Ahma Ésoh",
+    "id": 89,
+    "systemId": 17,
+    "techLevel": 5,
+    "field4": 16
+  },
+  {
+    "name": "Festus",
+    "id": 90,
+    "systemId": 18,
+    "techLevel": 7,
+    "field4": 1
+  },
+  {
+    "name": "Dima",
+    "id": 91,
+    "systemId": 18,
+    "techLevel": 4,
+    "field4": 4
+  },
+  {
+    "name": "Fejar",
+    "id": 92,
+    "systemId": 18,
+    "techLevel": 2,
+    "field4": 14
+  },
+  {
+    "name": "Maissa",
+    "id": 93,
+    "systemId": 18,
+    "techLevel": 2,
+    "field4": 17
+  },
+  {
+    "name": "Sobotnik",
+    "id": 94,
+    "systemId": 18,
+    "techLevel": 5,
+    "field4": 5
+  },
+  {
+    "name": "Gome C",
+    "id": 95,
+    "systemId": 19,
+    "techLevel": 1,
+    "field4": 3
+  },
+  {
+    "name": "Kalun Amir",
+    "id": 96,
+    "systemId": 19,
+    "techLevel": 8,
+    "field4": 8
+  },
+  {
+    "name": "Nyrand",
+    "id": 97,
+    "systemId": 19,
+    "techLevel": 6,
+    "field4": 14
+  },
+  {
+    "name": "Alioth",
+    "id": 98,
+    "systemId": 19,
+    "techLevel": 6,
+    "field4": 12
+  },
+  {
+    "name": "Damarque I",
+    "id": 99,
+    "systemId": 19,
+    "techLevel": 5,
+    "field4": 6
+  }
+]

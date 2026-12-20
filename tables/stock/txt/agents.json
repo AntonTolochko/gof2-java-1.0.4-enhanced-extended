@@ -1,0 +1,291 @@
+[
+  {
+    "name": "Geryan Zhamoum",
+    "id": 0,
+    "stationId": 3,
+    "systemId": 0,
+    "race": 2,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 11,
+    "price": 5200,
+    "portrait": [
+      2,
+      3,
+      2,
+      0,
+      2
+    ]
+  },
+  {
+    "name": "Tulant Kheont",
+    "id": 1,
+    "stationId": 8,
+    "systemId": 2,
+    "race": 2,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 15,
+    "price": 3400,
+    "portrait": [
+      2,
+      2,
+      2,
+      2,
+      4
+    ]
+  },
+  {
+    "name": "Leskar",
+    "id": 2,
+    "stationId": 20,
+    "systemId": 4,
+    "race": 3,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 25,
+    "price": 1800,
+    "portrait": [
+      2,
+      4,
+      0,
+      4,
+      4
+    ]
+  },
+  {
+    "name": "Per Magnusson",
+    "id": 3,
+    "stationId": 10,
+    "systemId": 6,
+    "race": 0,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 27,
+    "price": 4500,
+    "portrait": [
+      0,
+      6,
+      7,
+      7,
+      8
+    ]
+  },
+  {
+    "name": "Pete \"Big P\" Bizon",
+    "id": 4,
+    "stationId": 43,
+    "systemId": 8,
+    "race": 0,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 33,
+    "price": 800,
+    "portrait": [
+      0,
+      4,
+      8,
+      6,
+      9
+    ]
+  },
+  {
+    "name": "Obb Porff",
+    "id": 5,
+    "stationId": 54,
+    "systemId": 10,
+    "race": 1,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 37,
+    "price": 2000,
+    "portrait": [
+      1,
+      2,
+      0,
+      0,
+      9
+    ]
+  },
+  {
+    "name": "Mykkba Numkk",
+    "id": 6,
+    "stationId": 61,
+    "systemId": 12,
+    "race": 4,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 46,
+    "price": 4000,
+    "portrait": [
+      4,
+      0,
+      0,
+      2,
+      2
+    ]
+  },
+  {
+    "name": "Fabio Neroni",
+    "id": 7,
+    "stationId": 72,
+    "systemId": 14,
+    "race": 0,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 54,
+    "price": 13000,
+    "portrait": [
+      0,
+      8,
+      7,
+      1,
+      4
+    ]
+  },
+  {
+    "name": "Tennox Ykkt",
+    "id": 8,
+    "stationId": 84,
+    "systemId": 16,
+    "race": 1,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 59,
+    "price": 16000,
+    "portrait": [
+      1,
+      3,
+      0,
+      4,
+      7
+    ]
+  },
+  {
+    "name": "Alan P. Tahoe",
+    "id": 9,
+    "stationId": 90,
+    "systemId": 18,
+    "race": 0,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 67,
+    "price": 8300,
+    "portrait": [
+      0,
+      1,
+      8,
+      5,
+      7
+    ]
+  },
+  {
+    "name": "Dr. Muktin Kobus",
+    "id": 10,
+    "stationId": 59,
+    "systemId": 20,
+    "race": 0,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 96,
+    "price": 9000,
+    "portrait": [
+      0,
+      10,
+      10,
+      1,
+      10
+    ]
+  },
+  {
+    "name": "Gunant Breh",
+    "id": 11,
+    "stationId": 78,
+    "systemId": 15,
+    "race": 2,
+    "maleFlag": 1,
+    "coordinatesSystemId": -1,
+    "blueprintItemId": 90,
+    "price": 25000,
+    "portrait": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "Ylook Pykku",
+    "id": 12,
+    "stationId": 18,
+    "systemId": 3,
+    "race": 1,
+    "maleFlag": 1,
+    "coordinatesSystemId": 0,
+    "blueprintItemId": -1,
+    "price": 10000,
+    "portrait": [
+      1,
+      3,
+      3,
+      5,
+      4
+    ]
+  },
+  {
+    "name": "Dyloon Jakoon",
+    "id": 13,
+    "stationId": 26,
+    "systemId": 5,
+    "race": 6,
+    "maleFlag": 1,
+    "coordinatesSystemId": 1,
+    "blueprintItemId": -1,
+    "price": 10000,
+    "portrait": [
+      6,
+      0,
+      0,
+      4,
+      0
+    ]
+  },
+  {
+    "name": "Cyphron",
+    "id": 14,
+    "stationId": 65,
+    "systemId": 13,
+    "race": 5,
+    "maleFlag": 1,
+    "coordinatesSystemId": 10,
+    "blueprintItemId": -1,
+    "price": 10000,
+    "portrait": [
+      0,
+      5,
+      6,
+      4,
+      3,
+      2
+    ]
+  },
+  {
+    "name": "In'shkkt Typpt",
+    "id": 15,
+    "stationId": 88,
+    "systemId": 17,
+    "race": 1,
+    "maleFlag": 1,
+    "coordinatesSystemId": 21,
+    "blueprintItemId": -1,
+    "price": 10000,
+    "portrait": [
+      1,
+      2,
+      1,
+      0,
+      6
+    ]
+  }
+]

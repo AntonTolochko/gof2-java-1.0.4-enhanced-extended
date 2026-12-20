@@ -1,30 +1,35 @@
 # Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
 
-Модификация для **Mascot Capsule V3**. Чертёж Particle Shield продаёт Mashon Redal на K’ane в системе Ni’mrrod. После покупки он остаётся в баре. Золотые медали Handyman и Engineer требуют 14 полученных и 14 завершённых разных чертежей соответственно. В ангаре и Info иконки отрисовываются в ячейках 37 × 15.
+A mod for the **Mascot Capsule V3** build. Mashon Redal sells the Particle Shield blueprint on K’ane in the Ni’mrrod system and stays in the Space Lounge after the sale. The gold Handyman and Engineer medals require 14 owned and 14 distinct completed blueprints respectively. The Hangar and Info screens use 37 × 15 item cells.
 
-Готовый игровой JAR, необязательный сейв и необязательная раскладка KEmulator доступны отдельными архивами в [Releases](../../releases). Настройки и сейв для сборки не нужны.
+The playable JAR, optional save and optional keyboard preset are separate downloads in [Releases](../../releases). The build uses no save or emulator settings.
 
-## Сборка
+## Build
 
-Входной файл — [исходный GoF2 V3 1.0.4 из DeepOpen](https://github.com/BaalNetbek/DeepOpen/blob/main/Recaf/GoF2/V3_1.0.4/GoF2_V3_1.0.4.jar). Сценарий проверяет SHA-256 `CA819F67A135A321CDC60B35D4F0474B3DBCD28AB5C0329327FE0D008563E4C4`. Используйте PowerShell и Java 8 с Nashorn (`jjs.exe`).
+Start with the [original GoF2 V3 1.0.4 JAR from DeepOpen](https://github.com/BaalNetbek/DeepOpen/blob/main/Recaf/GoF2/V3_1.0.4/GoF2_V3_1.0.4.jar). The script checks its SHA-256 against `CA819F67A135A321CDC60B35D4F0474B3DBCD28AB5C0329327FE0D008563E4C4`. Use PowerShell and Java 8 with Nashorn (`jjs.exe`).
 
     .\Build.ps1 -BaseJar 'C:\path\to\GoF2_V3_1.0.4.jar' -OutputJar 'dist\Galaxy_On_Fire_2_Extended.jar' -Jjs 'C:\path\to\Java8\bin\jjs.exe'
 
-При одинаковых входных файлах и версии Java повторные сборки дают одинаковый SHA-256. Сценарий применяет патчи к классам и ресурсам во временной папке. Для проверки откройте результат в отдельной копии KEmulator.
+Repeated builds with the same inputs and Java version produce the same SHA-256. The script patches classes and resources in a temporary directory. To test the result, open it in a separate KEmulator installation.
 
-## Редактирование контента
+## Stock game tables
 
-Правьте [content.json](content.json) и собирайте JAR заново. Другой файл можно передать параметром `-ContentFile`. Сборка проверяет диапазоны значений, уникальность компонентов и принадлежность станции системе.
+[tables/stock](tables/stock) contains all 21 external data tables from the original Mascot V3 JAR. [Table tools and format guide](tables/README.md) shows how to export, verify and rebuild the tables. The normal build reads those JSON files before applying the mod patches. Use `-TableDirectory` to build with an alternate copy.
 
-| Поле | Что можно менять |
+## Edit content
+
+Edit [content.json](content.json) and rebuild. Pass `-ContentFile` to use a different JSON file. The build checks ranges, unique ingredient IDs and the seller’s station/system pairing.
+
+| Field | Editable data |
 | --- | --- |
-| `particleShield` | Название, описание, ёмкость, время зарядки в мс, диапазон цен и технологический уровень. |
-| `blueprint` | Цена чертежа, имя, раса и расположение продавца, реплика, ID и количество компонентов. `label` — подпись для редактирования. В игре используется имя предмета из его записи. |
-| `medals` | Золотые пороги Handyman и Engineer, от 7 до 14. |
-| `shipStock` | Какая существующая модель корабля гарантированно продаётся на выбранной существующей станции. |
-| `interface` | Нечётная ширина ячейки иконок от 31 до 41 пикселя. |
-| `assets/` | Спрайт Particle Shield размером 31 × 15 и текстура фоновой карты 512 × 512. |
+| `particleShield` | Name, description, capacity, recharge time in milliseconds, price range and tech level. |
+| `blueprint` | Price, seller name, race and location, offer text, ingredient IDs and quantities. Ingredient labels are editor notes. The game uses each item’s in-game name. |
+| `medals` | Gold requirements for Handyman and Engineer, from 7 to 14. |
+| `shipStock` | An existing ship guaranteed to appear at a selected existing station. |
+| `interface` | An odd item cell width from 31 to 41 pixels. |
+| `assets/` | The 31 × 15 Particle Shield sprite and 512 × 512 map background. |
 
-ID Particle Shield (176), ID продавца (16) и пять позиций рецепта фиксированы для совместимости сейвов. При смене состава рецепта используйте сохранение, в котором производство по этому чертежу ещё не начато. Новый корабль, система, станция или миссия требуют отдельной поддержки в патчах, таблицах игры и, при необходимости, формате сохранения. Сейчас `shipStock` работает с уже существующими кораблями и станциями.
+Particle Shield ID 176, seller ID 16 and the five recipe positions are fixed for save compatibility. When changing the recipe, use a save where that production has yet to start. Adding a new ship, system, station or mission requires extending the patches and game data tables, and may require a save format change. The stock configuration currently references existing ships and stations.
 
-[English README](README.en.md)
+[Русская документация](README.ru.md)
+

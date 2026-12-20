@@ -1,0 +1,10028 @@
+[
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 0
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 90
+      },
+      {
+        "id": 7,
+        "value": 2000
+      },
+      {
+        "id": 8,
+        "value": 2419
+      },
+      {
+        "id": 9,
+        "value": 3
+      },
+      {
+        "id": 11,
+        "value": 400
+      },
+      {
+        "id": 12,
+        "value": 2000
+      },
+      {
+        "id": 13,
+        "value": 12
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 0
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 1
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 70
+      },
+      {
+        "id": 7,
+        "value": 6230
+      },
+      {
+        "id": 8,
+        "value": 7709
+      },
+      {
+        "id": 9,
+        "value": 5
+      },
+      {
+        "id": 11,
+        "value": 400
+      },
+      {
+        "id": 12,
+        "value": 2000
+      },
+      {
+        "id": 13,
+        "value": 13
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 1
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 2
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 8510
+      },
+      {
+        "id": 8,
+        "value": 10685
+      },
+      {
+        "id": 9,
+        "value": 7
+      },
+      {
+        "id": 11,
+        "value": 380
+      },
+      {
+        "id": 12,
+        "value": 2000
+      },
+      {
+        "id": 13,
+        "value": 16
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 2
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 3
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 7000
+      },
+      {
+        "id": 8,
+        "value": 8717
+      },
+      {
+        "id": 9,
+        "value": 7
+      },
+      {
+        "id": 11,
+        "value": 500
+      },
+      {
+        "id": 12,
+        "value": 2000
+      },
+      {
+        "id": 13,
+        "value": 16
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 3
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 4
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 13000
+      },
+      {
+        "id": 8,
+        "value": 16392
+      },
+      {
+        "id": 9,
+        "value": 10
+      },
+      {
+        "id": 11,
+        "value": 600
+      },
+      {
+        "id": 12,
+        "value": 2000
+      },
+      {
+        "id": 13,
+        "value": 17
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 4
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 5
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 8800
+      },
+      {
+        "id": 8,
+        "value": 10615
+      },
+      {
+        "id": 9,
+        "value": 8
+      },
+      {
+        "id": 11,
+        "value": 900
+      },
+      {
+        "id": 12,
+        "value": 2200
+      },
+      {
+        "id": 13,
+        "value": 17
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 5
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 6
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 9500
+      },
+      {
+        "id": 8,
+        "value": 9747
+      },
+      {
+        "id": 9,
+        "value": 9
+      },
+      {
+        "id": 11,
+        "value": 850
+      },
+      {
+        "id": 12,
+        "value": 2200
+      },
+      {
+        "id": 13,
+        "value": 18
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 6
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 7
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 11000
+      },
+      {
+        "id": 8,
+        "value": 12912
+      },
+      {
+        "id": 9,
+        "value": 10
+      },
+      {
+        "id": 11,
+        "value": 800
+      },
+      {
+        "id": 12,
+        "value": 2200
+      },
+      {
+        "id": 13,
+        "value": 19
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 7
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 8
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 13000
+      },
+      {
+        "id": 8,
+        "value": 13217
+      },
+      {
+        "id": 9,
+        "value": 12
+      },
+      {
+        "id": 11,
+        "value": 900
+      },
+      {
+        "id": 12,
+        "value": 2200
+      },
+      {
+        "id": 13,
+        "value": 20
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 8
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 9
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 20590
+      },
+      {
+        "id": 8,
+        "value": 22199
+      },
+      {
+        "id": 9,
+        "value": 27
+      },
+      {
+        "id": 11,
+        "value": 1200
+      },
+      {
+        "id": 12,
+        "value": 2400
+      },
+      {
+        "id": 13,
+        "value": 20
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 9
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 10
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 8
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 22360
+      },
+      {
+        "id": 8,
+        "value": 22693
+      },
+      {
+        "id": 9,
+        "value": 34
+      },
+      {
+        "id": 11,
+        "value": 1400
+      },
+      {
+        "id": 12,
+        "value": 2600
+      },
+      {
+        "id": 13,
+        "value": 20
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 52
+      }
+    ],
+    "itemId": 10
+  },
+  {
+    "ingredientIds": [
+      9,
+      155,
+      120,
+      126,
+      122,
+      129
+    ],
+    "ingredientQuantities": [
+      1,
+      10,
+      14,
+      10,
+      5,
+      5
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 11
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 0
+      },
+      {
+        "id": 3,
+        "value": 9
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 10
+      },
+      {
+        "id": 7,
+        "value": 34950
+      },
+      {
+        "id": 8,
+        "value": 44215
+      },
+      {
+        "id": 9,
+        "value": 45
+      },
+      {
+        "id": 11,
+        "value": 1500
+      },
+      {
+        "id": 12,
+        "value": 2600
+      },
+      {
+        "id": 13,
+        "value": 20
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 11
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 12
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 10580
+      },
+      {
+        "id": 8,
+        "value": 12872
+      },
+      {
+        "id": 9,
+        "value": 11
+      },
+      {
+        "id": 11,
+        "value": 600
+      },
+      {
+        "id": 12,
+        "value": 1500
+      },
+      {
+        "id": 13,
+        "value": 14
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 12
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 13
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 14500
+      },
+      {
+        "id": 8,
+        "value": 18294
+      },
+      {
+        "id": 9,
+        "value": 12
+      },
+      {
+        "id": 11,
+        "value": 530
+      },
+      {
+        "id": 12,
+        "value": 1500
+      },
+      {
+        "id": 13,
+        "value": 14
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 13
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 14
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 18900
+      },
+      {
+        "id": 8,
+        "value": 23918
+      },
+      {
+        "id": 9,
+        "value": 10
+      },
+      {
+        "id": 11,
+        "value": 430
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 17
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 14
+  },
+  {
+    "ingredientIds": [
+      12,
+      130,
+      129,
+      122,
+      166,
+      125
+    ],
+    "ingredientQuantities": [
+      1,
+      14,
+      9,
+      8,
+      1,
+      9
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 15
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 22675
+      },
+      {
+        "id": 8,
+        "value": 25699
+      },
+      {
+        "id": 9,
+        "value": 10
+      },
+      {
+        "id": 11,
+        "value": 330
+      },
+      {
+        "id": 12,
+        "value": 1500
+      },
+      {
+        "id": 13,
+        "value": 16
+      },
+      {
+        "id": 35,
+        "value": 1
+      }
+    ],
+    "itemId": 15
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 16
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 20000
+      },
+      {
+        "id": 8,
+        "value": 23151
+      },
+      {
+        "id": 9,
+        "value": 0
+      },
+      {
+        "id": 10,
+        "value": 3
+      },
+      {
+        "id": 11,
+        "value": 350
+      },
+      {
+        "id": 12,
+        "value": 1200
+      },
+      {
+        "id": 13,
+        "value": 17
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 16
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 17
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 28000
+      },
+      {
+        "id": 8,
+        "value": 30002
+      },
+      {
+        "id": 9,
+        "value": 0
+      },
+      {
+        "id": 10,
+        "value": 5
+      },
+      {
+        "id": 11,
+        "value": 450
+      },
+      {
+        "id": 12,
+        "value": 2000
+      },
+      {
+        "id": 13,
+        "value": 15
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 17
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 18
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 34120
+      },
+      {
+        "id": 8,
+        "value": 34932
+      },
+      {
+        "id": 9,
+        "value": 0
+      },
+      {
+        "id": 10,
+        "value": 8
+      },
+      {
+        "id": 11,
+        "value": 450
+      },
+      {
+        "id": 12,
+        "value": 2000
+      },
+      {
+        "id": 13,
+        "value": 17
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 18
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 19
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 38020
+      },
+      {
+        "id": 8,
+        "value": 50242
+      },
+      {
+        "id": 9,
+        "value": 15
+      },
+      {
+        "id": 11,
+        "value": 300
+      },
+      {
+        "id": 12,
+        "value": 1400
+      },
+      {
+        "id": 13,
+        "value": 17
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 19
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 20
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 8
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 42560
+      },
+      {
+        "id": 8,
+        "value": 50212
+      },
+      {
+        "id": 9,
+        "value": 13
+      },
+      {
+        "id": 11,
+        "value": 250
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 18
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 20
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 21
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 1
+      },
+      {
+        "id": 3,
+        "value": 9
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 10
+      },
+      {
+        "id": 7,
+        "value": 46510
+      },
+      {
+        "id": 8,
+        "value": 47222
+      },
+      {
+        "id": 9,
+        "value": 14
+      },
+      {
+        "id": 11,
+        "value": 220
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 19
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 53
+      }
+    ],
+    "itemId": 21
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 22
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 2
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 70
+      },
+      {
+        "id": 7,
+        "value": 2200
+      },
+      {
+        "id": 8,
+        "value": 2304
+      },
+      {
+        "id": 9,
+        "value": 2
+      },
+      {
+        "id": 11,
+        "value": 400
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 12
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 54
+      }
+    ],
+    "itemId": 22
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 23
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 2
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 4000
+      },
+      {
+        "id": 8,
+        "value": 4005
+      },
+      {
+        "id": 9,
+        "value": 4
+      },
+      {
+        "id": 11,
+        "value": 350
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 11
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 54
+      }
+    ],
+    "itemId": 23
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 24
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 2
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 8000
+      },
+      {
+        "id": 8,
+        "value": 10418
+      },
+      {
+        "id": 9,
+        "value": 6
+      },
+      {
+        "id": 11,
+        "value": 300
+      },
+      {
+        "id": 12,
+        "value": 1200
+      },
+      {
+        "id": 13,
+        "value": 12
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 54
+      }
+    ],
+    "itemId": 24
+  },
+  {
+    "ingredientIds": [
+      125,
+      121,
+      122,
+      120,
+      127
+    ],
+    "ingredientQuantities": [
+      5,
+      8,
+      11,
+      8,
+      15
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 25
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 2
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 12000
+      },
+      {
+        "id": 8,
+        "value": 15651
+      },
+      {
+        "id": 9,
+        "value": 8
+      },
+      {
+        "id": 11,
+        "value": 400
+      },
+      {
+        "id": 12,
+        "value": 1400
+      },
+      {
+        "id": 13,
+        "value": 15
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 25
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 26
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 2
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 9700
+      },
+      {
+        "id": 8,
+        "value": 11603
+      },
+      {
+        "id": 9,
+        "value": 5
+      },
+      {
+        "id": 11,
+        "value": 200
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 12
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 54
+      }
+    ],
+    "itemId": 26
+  },
+  {
+    "ingredientIds": [
+      154,
+      122,
+      125,
+      127,
+      130
+    ],
+    "ingredientQuantities": [
+      35,
+      21,
+      16,
+      20,
+      27
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 27
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 2
+      },
+      {
+        "id": 3,
+        "value": 8
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 30000
+      },
+      {
+        "id": 8,
+        "value": 36930
+      },
+      {
+        "id": 9,
+        "value": 6
+      },
+      {
+        "id": 11,
+        "value": 140
+      },
+      {
+        "id": 12,
+        "value": 900
+      },
+      {
+        "id": 13,
+        "value": 15
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 27
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 28
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 3
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 2
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 8000
+      },
+      {
+        "id": 8,
+        "value": 8368
+      },
+      {
+        "id": 9,
+        "value": 3
+      },
+      {
+        "id": 11,
+        "value": 300
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 12
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 54
+      }
+    ],
+    "itemId": 28
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 29
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 3
+      },
+      {
+        "id": 3,
+        "value": 8
+      },
+      {
+        "id": 4,
+        "value": 2
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 25
+      },
+      {
+        "id": 7,
+        "value": 14000
+      },
+      {
+        "id": 8,
+        "value": 17383
+      },
+      {
+        "id": 9,
+        "value": 4
+      },
+      {
+        "id": 11,
+        "value": 170
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 13
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 54
+      }
+    ],
+    "itemId": 29
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 30
+      },
+      {
+        "id": 1,
+        "value": 0
+      },
+      {
+        "id": 2,
+        "value": 3
+      },
+      {
+        "id": 3,
+        "value": 9
+      },
+      {
+        "id": 4,
+        "value": 2
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 25
+      },
+      {
+        "id": 7,
+        "value": 21000
+      },
+      {
+        "id": 8,
+        "value": 22371
+      },
+      {
+        "id": 9,
+        "value": 3
+      },
+      {
+        "id": 11,
+        "value": 80
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 14
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 54
+      }
+    ],
+    "itemId": 30
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 31
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 4
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 15
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 80
+      },
+      {
+        "id": 7,
+        "value": 20
+      },
+      {
+        "id": 8,
+        "value": 22
+      },
+      {
+        "id": 9,
+        "value": 60
+      },
+      {
+        "id": 11,
+        "value": 1200
+      },
+      {
+        "id": 12,
+        "value": 1200
+      },
+      {
+        "id": 13,
+        "value": 12
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 34
+      }
+    ],
+    "itemId": 31
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 32
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 4
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 15
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 30
+      },
+      {
+        "id": 8,
+        "value": 38
+      },
+      {
+        "id": 9,
+        "value": 70
+      },
+      {
+        "id": 11,
+        "value": 900
+      },
+      {
+        "id": 12,
+        "value": 1200
+      },
+      {
+        "id": 13,
+        "value": 14
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 34
+      }
+    ],
+    "itemId": 32
+  },
+  {
+    "ingredientIds": [
+      118,
+      122,
+      120
+    ],
+    "ingredientQuantities": [
+      3,
+      1,
+      2
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 33
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 4
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 15
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 50
+      },
+      {
+        "id": 8,
+        "value": 63
+      },
+      {
+        "id": 9,
+        "value": 72
+      },
+      {
+        "id": 10,
+        "value": 34
+      },
+      {
+        "id": 11,
+        "value": 2000
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 16
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 33
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 34
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 4
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 15
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 50
+      },
+      {
+        "id": 8,
+        "value": 61
+      },
+      {
+        "id": 9,
+        "value": 10
+      },
+      {
+        "id": 10,
+        "value": 45
+      },
+      {
+        "id": 11,
+        "value": 1000
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 18
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 34
+      }
+    ],
+    "itemId": 34
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 35
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 4
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 15
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 65
+      },
+      {
+        "id": 8,
+        "value": 81
+      },
+      {
+        "id": 9,
+        "value": 30
+      },
+      {
+        "id": 10,
+        "value": 60
+      },
+      {
+        "id": 11,
+        "value": 1000
+      },
+      {
+        "id": 12,
+        "value": 1000
+      },
+      {
+        "id": 13,
+        "value": 20
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 34
+      }
+    ],
+    "itemId": 35
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 36
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 5
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 18
+      },
+      {
+        "id": 6,
+        "value": 80
+      },
+      {
+        "id": 7,
+        "value": 90
+      },
+      {
+        "id": 8,
+        "value": 98
+      },
+      {
+        "id": 9,
+        "value": 70
+      },
+      {
+        "id": 11,
+        "value": 3000
+      },
+      {
+        "id": 12,
+        "value": 3000
+      },
+      {
+        "id": 13,
+        "value": 8
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 34
+      }
+    ],
+    "itemId": 36
+  },
+  {
+    "ingredientIds": [
+      128,
+      129,
+      127,
+      125
+    ],
+    "ingredientQuantities": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 37
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 5
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 18
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 130
+      },
+      {
+        "id": 8,
+        "value": 163
+      },
+      {
+        "id": 9,
+        "value": 100
+      },
+      {
+        "id": 10,
+        "value": 50
+      },
+      {
+        "id": 11,
+        "value": 4000
+      },
+      {
+        "id": 12,
+        "value": 4000
+      },
+      {
+        "id": 13,
+        "value": 18
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 37
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 38
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 5
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 18
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 170
+      },
+      {
+        "id": 8,
+        "value": 172
+      },
+      {
+        "id": 9,
+        "value": 140
+      },
+      {
+        "id": 11,
+        "value": 4000
+      },
+      {
+        "id": 12,
+        "value": 4000
+      },
+      {
+        "id": 13,
+        "value": 10
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 34
+      }
+    ],
+    "itemId": 38
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 39
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 5
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 18
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 90
+      },
+      {
+        "id": 8,
+        "value": 99
+      },
+      {
+        "id": 9,
+        "value": 0
+      },
+      {
+        "id": 10,
+        "value": 100
+      },
+      {
+        "id": 11,
+        "value": 5000
+      },
+      {
+        "id": 12,
+        "value": 5000
+      },
+      {
+        "id": 13,
+        "value": 15
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 34
+      }
+    ],
+    "itemId": 39
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 40
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 5
+      },
+      {
+        "id": 3,
+        "value": 8
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 18
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 250
+      },
+      {
+        "id": 8,
+        "value": 269
+      },
+      {
+        "id": 9,
+        "value": 120
+      },
+      {
+        "id": 10,
+        "value": 100
+      },
+      {
+        "id": 11,
+        "value": 5000
+      },
+      {
+        "id": 12,
+        "value": 5000
+      },
+      {
+        "id": 13,
+        "value": 17
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 34
+      }
+    ],
+    "itemId": 40
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 41
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 6
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 65
+      },
+      {
+        "id": 8,
+        "value": 70
+      },
+      {
+        "id": 9,
+        "value": 2
+      },
+      {
+        "id": 10,
+        "value": 80
+      },
+      {
+        "id": 11,
+        "value": 6000
+      },
+      {
+        "id": 12,
+        "value": 6000
+      },
+      {
+        "id": 13,
+        "value": 7
+      },
+      {
+        "id": 14,
+        "value": 22000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 41
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 42
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 6
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 180
+      },
+      {
+        "id": 8,
+        "value": 190
+      },
+      {
+        "id": 9,
+        "value": 2
+      },
+      {
+        "id": 10,
+        "value": 150
+      },
+      {
+        "id": 11,
+        "value": 6500
+      },
+      {
+        "id": 12,
+        "value": 6500
+      },
+      {
+        "id": 13,
+        "value": 8
+      },
+      {
+        "id": 14,
+        "value": 30000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 42
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 43
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 6
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 330
+      },
+      {
+        "id": 8,
+        "value": 360
+      },
+      {
+        "id": 9,
+        "value": 4
+      },
+      {
+        "id": 10,
+        "value": 300
+      },
+      {
+        "id": 11,
+        "value": 5200
+      },
+      {
+        "id": 12,
+        "value": 5200
+      },
+      {
+        "id": 13,
+        "value": 10
+      },
+      {
+        "id": 14,
+        "value": 37000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 43
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 44
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 7
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 11
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 500
+      },
+      {
+        "id": 8,
+        "value": 622
+      },
+      {
+        "id": 9,
+        "value": 200
+      },
+      {
+        "id": 11,
+        "value": 6000
+      },
+      {
+        "id": 12,
+        "value": 6000
+      },
+      {
+        "id": 13,
+        "value": 6
+      },
+      {
+        "id": 14,
+        "value": 20000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 44
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 45
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 7
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 11
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 1200
+      },
+      {
+        "id": 8,
+        "value": 1557
+      },
+      {
+        "id": 9,
+        "value": 560
+      },
+      {
+        "id": 11,
+        "value": 6500
+      },
+      {
+        "id": 12,
+        "value": 6500
+      },
+      {
+        "id": 13,
+        "value": 7
+      },
+      {
+        "id": 14,
+        "value": 30000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 45
+  },
+  {
+    "ingredientIds": [
+      124,
+      114,
+      128,
+      127,
+      125,
+      118
+    ],
+    "ingredientQuantities": [
+      40,
+      20,
+      7,
+      5,
+      5,
+      10
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 46
+      },
+      {
+        "id": 1,
+        "value": 1
+      },
+      {
+        "id": 2,
+        "value": 7
+      },
+      {
+        "id": 3,
+        "value": 9
+      },
+      {
+        "id": 4,
+        "value": 11
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 3000
+      },
+      {
+        "id": 8,
+        "value": 3795
+      },
+      {
+        "id": 9,
+        "value": 950
+      },
+      {
+        "id": 11,
+        "value": 7000
+      },
+      {
+        "id": 12,
+        "value": 7000
+      },
+      {
+        "id": 13,
+        "value": 9
+      },
+      {
+        "id": 14,
+        "value": 40000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 46
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 47
+      },
+      {
+        "id": 1,
+        "value": 2
+      },
+      {
+        "id": 2,
+        "value": 8
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 0
+      },
+      {
+        "id": 5,
+        "value": 13
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 20000
+      },
+      {
+        "id": 8,
+        "value": 21687
+      },
+      {
+        "id": 9,
+        "value": 6
+      },
+      {
+        "id": 11,
+        "value": 300
+      },
+      {
+        "id": 12,
+        "value": 2000
+      },
+      {
+        "id": 13,
+        "value": 16
+      },
+      {
+        "id": 15,
+        "value": 40
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 0
+      }
+    ],
+    "itemId": 47
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 48
+      },
+      {
+        "id": 1,
+        "value": 2
+      },
+      {
+        "id": 2,
+        "value": 8
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 0
+      },
+      {
+        "id": 5,
+        "value": 13
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 68000
+      },
+      {
+        "id": 8,
+        "value": 76448
+      },
+      {
+        "id": 9,
+        "value": 10
+      },
+      {
+        "id": 11,
+        "value": 180
+      },
+      {
+        "id": 12,
+        "value": 2500
+      },
+      {
+        "id": 13,
+        "value": 22
+      },
+      {
+        "id": 15,
+        "value": 60
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 0
+      }
+    ],
+    "itemId": 48
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 49
+      },
+      {
+        "id": 1,
+        "value": 2
+      },
+      {
+        "id": 2,
+        "value": 8
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 0
+      },
+      {
+        "id": 5,
+        "value": 13
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 140000
+      },
+      {
+        "id": 8,
+        "value": 176824
+      },
+      {
+        "id": 9,
+        "value": 12
+      },
+      {
+        "id": 11,
+        "value": 100
+      },
+      {
+        "id": 12,
+        "value": 3000
+      },
+      {
+        "id": 13,
+        "value": 22
+      },
+      {
+        "id": 15,
+        "value": 100
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 0
+      }
+    ],
+    "itemId": 49
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 50
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 9
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 80
+      },
+      {
+        "id": 7,
+        "value": 1500
+      },
+      {
+        "id": 8,
+        "value": 1828
+      },
+      {
+        "id": 16,
+        "value": 50
+      },
+      {
+        "id": 17,
+        "value": 20000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 2
+      }
+    ],
+    "itemId": 50
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 51
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 9
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 4600
+      },
+      {
+        "id": 8,
+        "value": 5327
+      },
+      {
+        "id": 16,
+        "value": 80
+      },
+      {
+        "id": 17,
+        "value": 46000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 2
+      }
+    ],
+    "itemId": 51
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 52
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 9
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 12300
+      },
+      {
+        "id": 8,
+        "value": 12453
+      },
+      {
+        "id": 16,
+        "value": 120
+      },
+      {
+        "id": 17,
+        "value": 58000
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 2
+      }
+    ],
+    "itemId": 52
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 53
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 9
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 35800
+      },
+      {
+        "id": 8,
+        "value": 43903
+      },
+      {
+        "id": 16,
+        "value": 150
+      },
+      {
+        "id": 17,
+        "value": 45000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 2
+      }
+    ],
+    "itemId": 53
+  },
+  {
+    "ingredientIds": [
+      163,
+      118,
+      125,
+      121,
+      127
+    ],
+    "ingredientQuantities": [
+      80,
+      75,
+      20,
+      65,
+      80
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 54
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 9
+      },
+      {
+        "id": 3,
+        "value": 10
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 5
+      },
+      {
+        "id": 7,
+        "value": 88000
+      },
+      {
+        "id": 8,
+        "value": 105236
+      },
+      {
+        "id": 16,
+        "value": 220
+      },
+      {
+        "id": 17,
+        "value": 60000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 54
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 55
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 10
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 80
+      },
+      {
+        "id": 7,
+        "value": 900
+      },
+      {
+        "id": 8,
+        "value": 913
+      },
+      {
+        "id": 18,
+        "value": 40
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 4
+      }
+    ],
+    "itemId": 55
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 56
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 10
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 3800
+      },
+      {
+        "id": 8,
+        "value": 4576
+      },
+      {
+        "id": 18,
+        "value": 80
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 4
+      }
+    ],
+    "itemId": 56
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 57
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 10
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 16400
+      },
+      {
+        "id": 8,
+        "value": 17031
+      },
+      {
+        "id": 18,
+        "value": 110
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 4
+      }
+    ],
+    "itemId": 57
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 58
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 10
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 43000
+      },
+      {
+        "id": 8,
+        "value": 53894
+      },
+      {
+        "id": 18,
+        "value": 160
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 4
+      }
+    ],
+    "itemId": 58
+  },
+  {
+    "ingredientIds": [
+      157,
+      168,
+      156,
+      125,
+      120
+    ],
+    "ingredientQuantities": [
+      40,
+      15,
+      35,
+      40,
+      30
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 59
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 10
+      },
+      {
+        "id": 3,
+        "value": 10
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 10
+      },
+      {
+        "id": 7,
+        "value": 107000
+      },
+      {
+        "id": 8,
+        "value": 109364
+      },
+      {
+        "id": 18,
+        "value": 250
+      },
+      {
+        "id": 35,
+        "value": 1
+      }
+    ],
+    "itemId": 59
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 60
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 11
+      },
+      {
+        "id": 3,
+        "value": 11
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 0
+      },
+      {
+        "id": 7,
+        "value": 0
+      },
+      {
+        "id": 8,
+        "value": 0
+      },
+      {
+        "id": 19,
+        "value": 20
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 60
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 61
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 11
+      },
+      {
+        "id": 3,
+        "value": 11
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 0
+      },
+      {
+        "id": 7,
+        "value": 0
+      },
+      {
+        "id": 8,
+        "value": 0
+      },
+      {
+        "id": 19,
+        "value": 40
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 61
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 62
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 11
+      },
+      {
+        "id": 3,
+        "value": 11
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 0
+      },
+      {
+        "id": 7,
+        "value": 0
+      },
+      {
+        "id": 8,
+        "value": 0
+      },
+      {
+        "id": 19,
+        "value": 60
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 62
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 63
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 12
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 80
+      },
+      {
+        "id": 7,
+        "value": 2100
+      },
+      {
+        "id": 8,
+        "value": 2448
+      },
+      {
+        "id": 20,
+        "value": 15
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 6
+      }
+    ],
+    "itemId": 63
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 64
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 12
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 4700
+      },
+      {
+        "id": 8,
+        "value": 4935
+      },
+      {
+        "id": 20,
+        "value": 25
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 6
+      }
+    ],
+    "itemId": 64
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 65
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 12
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 13000
+      },
+      {
+        "id": 8,
+        "value": 17040
+      },
+      {
+        "id": 20,
+        "value": 40
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 6
+      }
+    ],
+    "itemId": 65
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 66
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 12
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 24800
+      },
+      {
+        "id": 8,
+        "value": 28563
+      },
+      {
+        "id": 20,
+        "value": 75
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 6
+      }
+    ],
+    "itemId": 66
+  },
+  {
+    "ingredientIds": [
+      118,
+      122,
+      125,
+      130
+    ],
+    "ingredientQuantities": [
+      45,
+      17,
+      50,
+      60
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 67
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 12
+      },
+      {
+        "id": 3,
+        "value": 9
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 55900
+      },
+      {
+        "id": 8,
+        "value": 74302
+      },
+      {
+        "id": 20,
+        "value": 100
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 67
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 68
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 13
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 7
+      },
+      {
+        "id": 5,
+        "value": 0
+      },
+      {
+        "id": 6,
+        "value": 80
+      },
+      {
+        "id": 7,
+        "value": 8400
+      },
+      {
+        "id": 8,
+        "value": 11067
+      },
+      {
+        "id": 21,
+        "value": 0
+      },
+      {
+        "id": 22,
+        "value": 4000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 8
+      }
+    ],
+    "itemId": 68
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 69
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 13
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 7
+      },
+      {
+        "id": 5,
+        "value": 0
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 24500
+      },
+      {
+        "id": 8,
+        "value": 30592
+      },
+      {
+        "id": 21,
+        "value": 0
+      },
+      {
+        "id": 22,
+        "value": 3000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 8
+      }
+    ],
+    "itemId": 69
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 70
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 13
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 7
+      },
+      {
+        "id": 5,
+        "value": 0
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 52700
+      },
+      {
+        "id": 8,
+        "value": 61948
+      },
+      {
+        "id": 21,
+        "value": 1
+      },
+      {
+        "id": 22,
+        "value": 2000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 8
+      }
+    ],
+    "itemId": 70
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 71
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 14
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 2800
+      },
+      {
+        "id": 8,
+        "value": 3519
+      },
+      {
+        "id": 23,
+        "value": 60
+      },
+      {
+        "id": 24,
+        "value": 8000
+      },
+      {
+        "id": 25,
+        "value": 3000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 71
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 72
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 14
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 5400
+      },
+      {
+        "id": 8,
+        "value": 7170
+      },
+      {
+        "id": 23,
+        "value": 80
+      },
+      {
+        "id": 24,
+        "value": 10000
+      },
+      {
+        "id": 25,
+        "value": 4400
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 72
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 73
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 14
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 14300
+      },
+      {
+        "id": 8,
+        "value": 16549
+      },
+      {
+        "id": 23,
+        "value": 160
+      },
+      {
+        "id": 24,
+        "value": 12000
+      },
+      {
+        "id": 25,
+        "value": 5600
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 73
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 74
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 14
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 38700
+      },
+      {
+        "id": 8,
+        "value": 42656
+      },
+      {
+        "id": 23,
+        "value": 200
+      },
+      {
+        "id": 24,
+        "value": 16000
+      },
+      {
+        "id": 25,
+        "value": 6000
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 74
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 75
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 15
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 6
+      },
+      {
+        "id": 6,
+        "value": 80
+      },
+      {
+        "id": 7,
+        "value": 4500
+      },
+      {
+        "id": 8,
+        "value": 4721
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 75
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 76
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 16
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 10
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 80
+      },
+      {
+        "id": 7,
+        "value": 1200
+      },
+      {
+        "id": 8,
+        "value": 1501
+      },
+      {
+        "id": 26,
+        "value": 20
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 76
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 77
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 16
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 10
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 2800
+      },
+      {
+        "id": 8,
+        "value": 2909
+      },
+      {
+        "id": 26,
+        "value": 40
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 77
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 78
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 16
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 10
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 4700
+      },
+      {
+        "id": 8,
+        "value": 5735
+      },
+      {
+        "id": 26,
+        "value": 70
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 78
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 79
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 16
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 10
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 6900
+      },
+      {
+        "id": 8,
+        "value": 7059
+      },
+      {
+        "id": 26,
+        "value": 100
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 79
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 80
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 16
+      },
+      {
+        "id": 3,
+        "value": 8
+      },
+      {
+        "id": 4,
+        "value": 10
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 10
+      },
+      {
+        "id": 7,
+        "value": 8800
+      },
+      {
+        "id": 8,
+        "value": 10356
+      },
+      {
+        "id": 26,
+        "value": 130
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 13
+      }
+    ],
+    "itemId": 80
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 81
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 17
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 12
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 2300
+      },
+      {
+        "id": 8,
+        "value": 2420
+      },
+      {
+        "id": 27,
+        "value": 4000
+      },
+      {
+        "id": 28,
+        "value": 0
+      },
+      {
+        "id": 29,
+        "value": 0
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 81
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 82
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 17
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 12
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 7900
+      },
+      {
+        "id": 8,
+        "value": 8166
+      },
+      {
+        "id": 27,
+        "value": 3000
+      },
+      {
+        "id": 28,
+        "value": 0
+      },
+      {
+        "id": 29,
+        "value": 1
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 82
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 83
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 17
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 12
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 33500
+      },
+      {
+        "id": 8,
+        "value": 33732
+      },
+      {
+        "id": 27,
+        "value": 1800
+      },
+      {
+        "id": 28,
+        "value": 0
+      },
+      {
+        "id": 29,
+        "value": 1
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 83
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 84
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 17
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 12
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 87600
+      },
+      {
+        "id": 8,
+        "value": 98628
+      },
+      {
+        "id": 27,
+        "value": 1800
+      },
+      {
+        "id": 28,
+        "value": 1
+      },
+      {
+        "id": 29,
+        "value": 1
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 11
+      }
+    ],
+    "itemId": 84
+  },
+  {
+    "ingredientIds": [
+      164,
+      158,
+      160,
+      163,
+      118,
+      125,
+      127,
+      129
+    ],
+    "ingredientQuantities": [
+      50,
+      10,
+      10,
+      10,
+      40,
+      70,
+      75,
+      40
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 85
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 18
+      },
+      {
+        "id": 3,
+        "value": 10
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 0
+      },
+      {
+        "id": 7,
+        "value": 270300
+      },
+      {
+        "id": 8,
+        "value": 326817
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 85
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 86
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 19
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 70
+      },
+      {
+        "id": 7,
+        "value": 3700
+      },
+      {
+        "id": 8,
+        "value": 3890
+      },
+      {
+        "id": 30,
+        "value": 30
+      },
+      {
+        "id": 31,
+        "value": 60
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 8
+      }
+    ],
+    "itemId": 86
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 87
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 19
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 15600
+      },
+      {
+        "id": 8,
+        "value": 19443
+      },
+      {
+        "id": 30,
+        "value": 50
+      },
+      {
+        "id": 31,
+        "value": 50
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 8
+      }
+    ],
+    "itemId": 87
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 88
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 19
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 31400
+      },
+      {
+        "id": 8,
+        "value": 41782
+      },
+      {
+        "id": 30,
+        "value": 80
+      },
+      {
+        "id": 31,
+        "value": 30
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 8
+      }
+    ],
+    "itemId": 88
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 89
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 19
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 65400
+      },
+      {
+        "id": 8,
+        "value": 75908
+      },
+      {
+        "id": 30,
+        "value": 60
+      },
+      {
+        "id": 31,
+        "value": 80
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 8
+      }
+    ],
+    "itemId": 89
+  },
+  {
+    "ingredientIds": [
+      121,
+      125,
+      130,
+      166,
+      155
+    ],
+    "ingredientQuantities": [
+      90,
+      80,
+      90,
+      10,
+      40
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 90
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 19
+      },
+      {
+        "id": 3,
+        "value": 10
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 5
+      },
+      {
+        "id": 7,
+        "value": 168000
+      },
+      {
+        "id": 8,
+        "value": 198593
+      },
+      {
+        "id": 30,
+        "value": 100
+      },
+      {
+        "id": 31,
+        "value": 100
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 90
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 91
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 20
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 70
+      },
+      {
+        "id": 7,
+        "value": 2600
+      },
+      {
+        "id": 8,
+        "value": 3252
+      },
+      {
+        "id": 32,
+        "value": 3
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 14
+      }
+    ],
+    "itemId": 91
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 92
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 20
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 5900
+      },
+      {
+        "id": 8,
+        "value": 6237
+      },
+      {
+        "id": 32,
+        "value": 5
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 14
+      }
+    ],
+    "itemId": 92
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 93
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 20
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 12800
+      },
+      {
+        "id": 8,
+        "value": 14516
+      },
+      {
+        "id": 32,
+        "value": 10
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 14
+      }
+    ],
+    "itemId": 93
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 94
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 21
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 18
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 24700
+      },
+      {
+        "id": 8,
+        "value": 30105
+      },
+      {
+        "id": 33,
+        "value": 15000
+      },
+      {
+        "id": 34,
+        "value": 18000
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 14
+      }
+    ],
+    "itemId": 94
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 95
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 21
+      },
+      {
+        "id": 3,
+        "value": 6
+      },
+      {
+        "id": 4,
+        "value": 18
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 38000
+      },
+      {
+        "id": 8,
+        "value": 41953
+      },
+      {
+        "id": 33,
+        "value": 28000
+      },
+      {
+        "id": 34,
+        "value": 32000
+      },
+      {
+        "id": 35,
+        "value": 1
+      },
+      {
+        "id": 36,
+        "value": 14
+      }
+    ],
+    "itemId": 95
+  },
+  {
+    "ingredientIds": [
+      126,
+      119,
+      130,
+      129,
+      127,
+      124
+    ],
+    "ingredientQuantities": [
+      40,
+      15,
+      20,
+      40,
+      10,
+      40
+    ],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 96
+      },
+      {
+        "id": 1,
+        "value": 3
+      },
+      {
+        "id": 2,
+        "value": 21
+      },
+      {
+        "id": 3,
+        "value": 10
+      },
+      {
+        "id": 4,
+        "value": 18
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 10
+      },
+      {
+        "id": 7,
+        "value": 59800
+      },
+      {
+        "id": 8,
+        "value": 71699
+      },
+      {
+        "id": 33,
+        "value": 46000
+      },
+      {
+        "id": 34,
+        "value": 40000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 96
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 97
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 10
+      },
+      {
+        "id": 8,
+        "value": 40
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 97
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 98
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 0
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 50
+      },
+      {
+        "id": 8,
+        "value": 180
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 98
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 99
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 70
+      },
+      {
+        "id": 7,
+        "value": 5
+      },
+      {
+        "id": 8,
+        "value": 7
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 99
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 100
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 10
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 10
+      },
+      {
+        "id": 7,
+        "value": 750
+      },
+      {
+        "id": 8,
+        "value": 3000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 100
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 101
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 10
+      },
+      {
+        "id": 7,
+        "value": 2400
+      },
+      {
+        "id": 8,
+        "value": 6000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 101
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 102
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 11
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 1800
+      },
+      {
+        "id": 8,
+        "value": 7000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 102
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 103
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 20
+      },
+      {
+        "id": 8,
+        "value": 400
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 103
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 104
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 7
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 450
+      },
+      {
+        "id": 8,
+        "value": 2500
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 104
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 105
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 8
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 30
+      },
+      {
+        "id": 8,
+        "value": 160
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 105
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 106
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 3
+      },
+      {
+        "id": 8,
+        "value": 10
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 106
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 107
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 1
+      },
+      {
+        "id": 5,
+        "value": 6
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 4100
+      },
+      {
+        "id": 8,
+        "value": 7000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 107
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 108
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 18
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 7
+      },
+      {
+        "id": 7,
+        "value": 19000
+      },
+      {
+        "id": 8,
+        "value": 30000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 108
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 109
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 5
+      },
+      {
+        "id": 7,
+        "value": 9000
+      },
+      {
+        "id": 8,
+        "value": 12000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 109
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 110
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 2
+      },
+      {
+        "id": 7,
+        "value": 10
+      },
+      {
+        "id": 8,
+        "value": 10000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 110
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 111
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 13
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 5
+      },
+      {
+        "id": 8,
+        "value": 50
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 111
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 112
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 7
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 25
+      },
+      {
+        "id": 7,
+        "value": 5
+      },
+      {
+        "id": 8,
+        "value": 100
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 112
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 113
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 8
+      },
+      {
+        "id": 4,
+        "value": 6
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 25
+      },
+      {
+        "id": 7,
+        "value": 5000
+      },
+      {
+        "id": 8,
+        "value": 12000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 113
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 114
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 15
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 150
+      },
+      {
+        "id": 8,
+        "value": 200
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 114
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 115
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 19
+      },
+      {
+        "id": 6,
+        "value": 0
+      },
+      {
+        "id": 7,
+        "value": 0
+      },
+      {
+        "id": 8,
+        "value": 0
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 115
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 116
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 19
+      },
+      {
+        "id": 6,
+        "value": 0
+      },
+      {
+        "id": 7,
+        "value": 0
+      },
+      {
+        "id": 8,
+        "value": 0
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 116
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 117
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 19
+      },
+      {
+        "id": 6,
+        "value": 0
+      },
+      {
+        "id": 7,
+        "value": 0
+      },
+      {
+        "id": 8,
+        "value": 0
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 117
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 118
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 5
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 50
+      },
+      {
+        "id": 8,
+        "value": 90
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 118
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 119
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 65
+      },
+      {
+        "id": 7,
+        "value": 30
+      },
+      {
+        "id": 8,
+        "value": 100
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 119
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 120
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 15
+      },
+      {
+        "id": 8,
+        "value": 90
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 120
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 121
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 0
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 150
+      },
+      {
+        "id": 8,
+        "value": 400
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 121
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 122
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 2
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 60
+      },
+      {
+        "id": 7,
+        "value": 80
+      },
+      {
+        "id": 8,
+        "value": 150
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 122
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 123
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 3
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 4
+      },
+      {
+        "id": 8,
+        "value": 16
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 123
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 124
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 7
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 90
+      },
+      {
+        "id": 8,
+        "value": 220
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 124
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 125
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 4
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 70
+      },
+      {
+        "id": 7,
+        "value": 60
+      },
+      {
+        "id": 8,
+        "value": 160
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 125
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 126
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 13
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 180
+      },
+      {
+        "id": 8,
+        "value": 200
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 126
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 127
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 17
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 15
+      },
+      {
+        "id": 8,
+        "value": 38
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 127
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 128
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 5
+      },
+      {
+        "id": 4,
+        "value": 17
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 75
+      },
+      {
+        "id": 8,
+        "value": 230
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 128
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 129
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 7
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 50
+      },
+      {
+        "id": 7,
+        "value": 50
+      },
+      {
+        "id": 8,
+        "value": 180
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 129
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 130
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 2
+      },
+      {
+        "id": 4,
+        "value": 1
+      },
+      {
+        "id": 5,
+        "value": 6
+      },
+      {
+        "id": 6,
+        "value": 70
+      },
+      {
+        "id": 7,
+        "value": 56
+      },
+      {
+        "id": 8,
+        "value": 77
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 130
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 131
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 10
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 19
+      },
+      {
+        "id": 6,
+        "value": 0
+      },
+      {
+        "id": 7,
+        "value": 199
+      },
+      {
+        "id": 8,
+        "value": 199
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 131
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 132
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 0
+      },
+      {
+        "id": 5,
+        "value": 6
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 139
+      },
+      {
+        "id": 8,
+        "value": 195
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 132
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 133
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 1
+      },
+      {
+        "id": 5,
+        "value": 6
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 489
+      },
+      {
+        "id": 8,
+        "value": 636
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 133
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 134
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 2
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 789
+      },
+      {
+        "id": 8,
+        "value": 1624
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 134
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 135
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 3
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 237
+      },
+      {
+        "id": 8,
+        "value": 322
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 135
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 136
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 211
+      },
+      {
+        "id": 8,
+        "value": 388
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 136
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 137
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 5
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 245
+      },
+      {
+        "id": 8,
+        "value": 480
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 137
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 138
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 6
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 99
+      },
+      {
+        "id": 8,
+        "value": 202
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 138
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 139
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 7
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 320
+      },
+      {
+        "id": 8,
+        "value": 648
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 139
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 140
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 8
+      },
+      {
+        "id": 5,
+        "value": 6
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 259
+      },
+      {
+        "id": 8,
+        "value": 314
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 140
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 141
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 873
+      },
+      {
+        "id": 8,
+        "value": 1679
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 141
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 142
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 10
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 89
+      },
+      {
+        "id": 8,
+        "value": 205
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 142
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 143
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 11
+      },
+      {
+        "id": 5,
+        "value": 18
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 105
+      },
+      {
+        "id": 8,
+        "value": 178
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 143
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 144
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 12
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 113
+      },
+      {
+        "id": 8,
+        "value": 208
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 144
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 145
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 13
+      },
+      {
+        "id": 5,
+        "value": 0
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 398
+      },
+      {
+        "id": 8,
+        "value": 537
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 145
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 146
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 264
+      },
+      {
+        "id": 8,
+        "value": 487
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 146
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 147
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 15
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 453
+      },
+      {
+        "id": 8,
+        "value": 668
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 147
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 148
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 16
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 262
+      },
+      {
+        "id": 8,
+        "value": 374
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 148
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 149
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 17
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 258
+      },
+      {
+        "id": 8,
+        "value": 337
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 149
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 150
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 18
+      },
+      {
+        "id": 5,
+        "value": 6
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 692
+      },
+      {
+        "id": 8,
+        "value": 1319
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 150
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 151
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 1025
+      },
+      {
+        "id": 8,
+        "value": 1759
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 151
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 152
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 20
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 578
+      },
+      {
+        "id": 8,
+        "value": 931
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 152
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 153
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 22
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 510
+      },
+      {
+        "id": 8,
+        "value": 835
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 153
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 154
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 20
+      },
+      {
+        "id": 7,
+        "value": 80
+      },
+      {
+        "id": 8,
+        "value": 100
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 154
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 155
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 30
+      },
+      {
+        "id": 7,
+        "value": 40
+      },
+      {
+        "id": 8,
+        "value": 90
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 155
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 156
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 0
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 10
+      },
+      {
+        "id": 8,
+        "value": 40
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 156
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 157
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 7
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 50
+      },
+      {
+        "id": 8,
+        "value": 75
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 157
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 158
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 40
+      },
+      {
+        "id": 8,
+        "value": 65
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 158
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 159
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 18
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 43
+      },
+      {
+        "id": 8,
+        "value": 75
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 159
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 160
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 13
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 35
+      },
+      {
+        "id": 8,
+        "value": 60
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 160
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 161
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 44
+      },
+      {
+        "id": 8,
+        "value": 80
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 161
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 162
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 38
+      },
+      {
+        "id": 8,
+        "value": 74
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 162
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 163
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 5
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 46
+      },
+      {
+        "id": 8,
+        "value": 69
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 51
+      }
+    ],
+    "itemId": 163
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 164
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 23
+      },
+      {
+        "id": 3,
+        "value": 1
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 19
+      },
+      {
+        "id": 6,
+        "value": 40
+      },
+      {
+        "id": 7,
+        "value": 400
+      },
+      {
+        "id": 8,
+        "value": 200
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 164
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 165
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 9
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 240
+      },
+      {
+        "id": 8,
+        "value": 900
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 165
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 166
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 21
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 120
+      },
+      {
+        "id": 8,
+        "value": 810
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 166
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 167
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 0
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 30
+      },
+      {
+        "id": 8,
+        "value": 360
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 167
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 168
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 7
+      },
+      {
+        "id": 5,
+        "value": 1
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 150
+      },
+      {
+        "id": 8,
+        "value": 675
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 168
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 169
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 4
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 120
+      },
+      {
+        "id": 8,
+        "value": 585
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 169
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 170
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 18
+      },
+      {
+        "id": 5,
+        "value": 15
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 129
+      },
+      {
+        "id": 8,
+        "value": 675
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 170
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 171
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 13
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 105
+      },
+      {
+        "id": 8,
+        "value": 540
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 171
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 172
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 132
+      },
+      {
+        "id": 8,
+        "value": 720
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 172
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 173
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 14
+      },
+      {
+        "id": 5,
+        "value": 21
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 114
+      },
+      {
+        "id": 8,
+        "value": 666
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 173
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 174
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 5
+      },
+      {
+        "id": 5,
+        "value": 4
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 138
+      },
+      {
+        "id": 8,
+        "value": 621
+      },
+      {
+        "id": 35,
+        "value": 0
+      },
+      {
+        "id": 36,
+        "value": 50
+      }
+    ],
+    "itemId": 174
+  },
+  {
+    "ingredientIds": [],
+    "ingredientQuantities": [],
+    "attributes": [
+      {
+        "id": 0,
+        "value": 175
+      },
+      {
+        "id": 1,
+        "value": 4
+      },
+      {
+        "id": 2,
+        "value": 24
+      },
+      {
+        "id": 3,
+        "value": 3
+      },
+      {
+        "id": 4,
+        "value": 19
+      },
+      {
+        "id": 5,
+        "value": 19
+      },
+      {
+        "id": 6,
+        "value": 15
+      },
+      {
+        "id": 7,
+        "value": 5000
+      },
+      {
+        "id": 8,
+        "value": 5000
+      },
+      {
+        "id": 35,
+        "value": 0
+      }
+    ],
+    "itemId": 175
+  }
+]
