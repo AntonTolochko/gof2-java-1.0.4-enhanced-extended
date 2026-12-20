@@ -18,6 +18,8 @@ Repeated builds with the same inputs and Java version produce the same SHA-256. 
 
 ## Edit content
 
+Use [content.json](content.json) for mod settings and [tables/stock](tables/stock) for the original game tables. The [assets](assets) directory holds the two graphics supplied by this mod. The build reads the remaining graphics and models from the original JAR.
+
 Edit [content.json](content.json) and rebuild. Pass `-ContentFile` to use a different JSON file. The build checks ranges, unique ingredient IDs and the seller’s station/system pairing.
 
 | Field | Editable data |
