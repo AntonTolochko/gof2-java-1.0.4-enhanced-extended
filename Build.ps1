@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][string]$OutputJar,
     [string]$Jjs = 'jjs.exe',
     [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json'),
-    [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock')
+    [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock'),
+    [string]$AssetDirectory = (Join-Path $PSScriptRoot 'assets/stock')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -40,18 +41,22 @@ $tables = (Resolve-Path -LiteralPath $TableDirectory).Path
 $temp = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ('gof2-java-' + [Guid]::NewGuid().ToString('N')))).FullName
 try {
     $foundation = Join-Path $temp 'foundation.jar'
+    $withAssets = Join-Path $temp 'assets.jar'
+    $replacedAssets = & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Repack -BaseJar $base -AssetDirectory $AssetDirectory -OutputJar $withAssets
     $class = Join-Path $temp 'replacement.class'
     $tableTool = Join-Path $PSScriptRoot 'tools/tables.js'
-    & $Jjs '-J-Duser.timezone=UTC' $tableTool -- repack $base $tables $foundation
+    & $Jjs '-J-Duser.timezone=UTC' $tableTool -- repack $withAssets $tables $foundation
     if ($LASTEXITCODE -ne 0) { throw 'Stock table repack failed.' }
     Invoke-JarPatch 'validate-content' @($foundation, $content)
 
     Invoke-JarPatch 'patch-ship-stock' @($foundation, $class, $content)
     Set-JarEntry $foundation 'be.class' $class
 
-    $fog = Join-Path $temp 'fog.bin'
-    Invoke-JarPatch 'pack-fog' @((Join-Path $PSScriptRoot 'assets/fog-512.png'), $fog)
-    Set-JarEntry $foundation 'data/interface/fog.png' $fog
+    if ($replacedAssets -cnotcontains 'data/interface/fog.png') {
+        $fog = Join-Path $temp 'fog.bin'
+        Invoke-JarPatch 'pack-fog' @((Join-Path $PSScriptRoot 'assets/fog-512.png'), $fog)
+        Set-JarEntry $foundation 'data/interface/fog.png' $fog
+    }
 
     $overlay = Join-Path $temp 'overlay'
     Invoke-JarPatch 'patch-particle' @($foundation, $overlay, $content)

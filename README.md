@@ -18,7 +18,7 @@ Repeated builds with the same inputs and Java version produce the same SHA-256. 
 
 ## Edit content
 
-Use [content.json](content.json) for mod settings and [tables/stock](tables/stock) for the original game tables. The [assets](assets) directory holds the two graphics supplied by this mod. The build reads the remaining graphics and models from the original JAR.
+Use [content.json](content.json) for mod settings, [tables/stock](tables/stock) for the original game tables and [assets/stock](assets/stock) for the original images, audio and Mascot V3 models and animations. Replace assets at their existing paths and rebuild. See the [asset guide](assets/README.md) for export, verification and the spritesheets the build extends.
 
 Edit [content.json](content.json) and rebuild. Pass `-ContentFile` to use a different JSON file. The build checks ranges, unique ingredient IDs and the seller’s station/system pairing.
 
@@ -29,7 +29,8 @@ Edit [content.json](content.json) and rebuild. Pass `-ContentFile` to use a diff
 | `medals` | Gold requirements for Handyman and Engineer, from 7 to 14. |
 | `shipStock` | An existing ship guaranteed to appear at a selected existing station. |
 | `interface` | An odd item cell width from 31 to 41 pixels. |
-| `assets/` | The 31 × 15 Particle Shield sprite and 512 × 512 map background. |
+| `assets/` | The 31 × 15 Particle Shield sprite and the mod’s default 512 × 512 map background. |
+| `assets/stock/` | Original images, sounds, textures, models and animations. Use `-AssetDirectory` for an alternate copy. |
 
 Particle Shield ID 176, seller ID 16 and the five recipe positions are fixed for save compatibility. When changing the recipe, use a save where that production has yet to start. Adding a new ship, system, station or mission requires extending the patches and game data tables, and may require a save format change. The stock configuration currently references existing ships and stations.
 
