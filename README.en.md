@@ -4,6 +4,8 @@ Patch sources for the local Galaxy on Fire 2 1.0.4 Mascot V3 build for KEmulator
 
 The Hangar and Info screens use 37 × 15 cells with 31 × 15 sprites. Optional save and keyboard bindings are available as separate release downloads.
 
+[DeepOpen](https://github.com/BaalNetbek/DeepOpen) is the upstream decompilation and deobfuscation reference for the Java ME game. This release was built by applying the patches in this repository to the 1.0.4 JAR. The build below uses that JAR directly.
+
 ## Build
 
 Run the following command in PowerShell with a Java 8 installation that includes Nashorn (`jjs.exe`).
