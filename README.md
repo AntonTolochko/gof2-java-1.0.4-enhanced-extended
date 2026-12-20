@@ -2,6 +2,8 @@
 
 A mod for the **Mascot Capsule V3** build. Mashon Redal sells the Particle Shield blueprint on K’ane in the Ni’mrrod system and stays in the Space Lounge after the sale. The gold Handyman and Engineer medals require 14 owned and 14 distinct completed blueprints respectively. The Hangar and Info screens use 37 × 15 item cells.
 
+The mod removes 28 medals that mostly rewarded grinding, trivial actions or redundant milestones. The nine remaining medals are **Veteran, Void Terror, Space Tourist, Explorer, Geologist, Adv. Geologist, Handyman, Engineer and Barkeeper**. Earn gold in all nine to unlock VoidX at Thynome and Keith's golden portrait.
+
 The playable JAR, optional save and optional keyboard preset are separate downloads in [Releases](../../releases). The build uses no save or emulator settings.
 
 ## Build

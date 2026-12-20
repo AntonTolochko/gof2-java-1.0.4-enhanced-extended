@@ -79,9 +79,11 @@ try {
     Set-JarEntry $foundation 'Main/b.class' $class
 
     $wide = Join-Path $temp 'wide.jar'
+    $blueprints = Join-Path $temp 'blueprints.jar'
     $built = Join-Path $temp 'release.jar'
     Invoke-JarPatch 'widen-icons' @($foundation, $wide, $content)
-    Invoke-JarPatch 'particle-blueprint' @($wide, $built, $content)
+    Invoke-JarPatch 'particle-blueprint' @($wide, $blueprints, $content)
+    Invoke-JarPatch 'trim-medals' @($blueprints, $built)
 
     $parent = Split-Path -Parent $output
     if (!(Test-Path -LiteralPath $parent -PathType Container)) { New-Item -ItemType Directory -Path $parent | Out-Null }

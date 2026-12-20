@@ -1,5 +1,7 @@
 # Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
 
+В моде убраны 28 медалей за гринд, тривиальные действия и дублирующие цели. Остались девять: **Veteran, Void Terror, Space Tourist, Explorer, Geologist, Adv. Geologist, Handyman, Engineer и Barkeeper**. Золото по всем девяти открывает VoidX на Thynome и золотой портрет Кита.
+
 Модификация для **Mascot Capsule V3**. Чертёж Particle Shield продаёт Mashon Redal на K’ane в системе Ni’mrrod. После покупки он остаётся в баре. Золотые медали Handyman и Engineer требуют 14 полученных и 14 завершённых разных чертежей соответственно. В ангаре и Info иконки отрисовываются в ячейках 37 × 15.
 
 Готовый игровой JAR, необязательный сейв и необязательная раскладка KEmulator доступны отдельными архивами в [Releases](../../releases). Настройки и сейв для сборки не нужны.
