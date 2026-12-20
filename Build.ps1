@@ -52,6 +52,9 @@ try {
     Invoke-JarPatch 'patch-ship-stock' @($foundation, $class, $content)
     Set-JarEntry $foundation 'be.class' $class
 
+    Invoke-JarPatch 'remove-phantom-discount' @($foundation, $class)
+    Set-JarEntry $foundation 'ch.class' $class
+
     if ($replacedAssets -cnotcontains 'data/interface/fog.png') {
         $fog = Join-Path $temp 'fog.bin'
         Invoke-JarPatch 'pack-fog' @((Join-Path $PSScriptRoot 'assets/fog-512.png'), $fog)

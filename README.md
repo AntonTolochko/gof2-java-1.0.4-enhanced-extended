@@ -4,6 +4,8 @@ A mod for the **Mascot Capsule V3** build. Mashon Redal sells the Particle Shiel
 
 The mod removes 28 medals that mostly rewarded grinding, trivial actions or redundant milestones. The nine remaining medals are **Veteran, Void Terror, Space Tourist, Explorer, Geologist, Adv. Geologist, Handyman, Engineer and Barkeeper**. Earn gold in all nine to unlock VoidX at Thynome and Keith's golden portrait.
 
+Phantom is stocked at Ko-on and uses standard ship pricing regardless of medals.
+
 The playable JAR, optional save and optional keyboard preset are separate downloads in [Releases](../../releases). The build uses no save or emulator settings.
 
 ## Build
