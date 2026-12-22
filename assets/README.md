@@ -1,5 +1,7 @@
 # Stock Mascot V3 assets
 
+**Equipment icon guide** · [English](../docs/icons/README.md) · [Русский](../docs/icons/README.ru.md)
+
 `stock/` mirrors the paths in the original JAR for 613 assets across `data/interface`, `data/sound`, `data/textures` and `data/v3d`. All 293 PNGs open in standard editors. BMP, WAV, MIDI and native Mascot V3 model and animation files retain their original bytes.
 
 Replace a file at its existing path with the same format, keeping the dimensions and layout expected by the game. The build reads this tree before the mod patches, packs PNGs in the format expected by their original loaders and overlays changed assets. To build from a separate copy of the complete tree, pass `-AssetDirectory` to `Build.ps1`. External data tables are in [tables/stock](../tables/stock).

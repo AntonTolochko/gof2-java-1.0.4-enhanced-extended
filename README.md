@@ -46,6 +46,8 @@ Use this section to find the file to edit when making your own build. After edit
 | Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
 | The mod’s Particle Shield icon or default map background | [assets/particle-shield.png](assets/particle-shield.png) or [assets/fog-512.png](assets/fog-512.png) | |
 
+The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
+
 The stock guides cover export, verification and repacking. They document the 21 external data tables and 613 stock assets read by the build.
 
 Particle Shield ID 176, seller ID 16 and the five recipe slots are fixed for save compatibility. When changing the recipe, use a save where that production has yet to start. Adding a ship, system, station or mission requires extending the build patches and may require a save format change.
