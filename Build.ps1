@@ -1,100 +1,123 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][string]$BaseJar,
-    [Parameter(Mandatory)][string]$OutputJar,
-    [string]$Jjs = 'jjs.exe',
-    [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json'),
+    [string]$JavaHome = $env:JAVA_HOME,
+    [string]$SdkDirectory = $env:GOF2_J2ME_SDK,
+    [string]$OutputJar = (Join-Path $PSScriptRoot 'dist/GOF2-1.0.4-stock.jar'),
     [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock'),
     [string]$AssetDirectory = (Join-Path $PSScriptRoot 'assets/stock')
 )
 
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$base = (Resolve-Path -LiteralPath $BaseJar).Path
-$content = (Resolve-Path -LiteralPath $ContentFile).Path
-$output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputJar)
-if ($base -eq $output) { throw 'Choose an output path distinct from the input JAR.' }
-$expected = 'CA819F67A135A321CDC60B35D4F0474B3DBCD28AB5C0329327FE0D008563E4C4'
-$hash = (Get-FileHash -LiteralPath $base).Hash
-if ($hash -ne $expected) { throw "Expected the original Mascot V3 1.0.4 JAR ($expected). Got $hash." }
-
-function Invoke-JarPatch([string]$Name, [string[]]$Arguments) {
-    $helpers = Join-Path $PSScriptRoot 'patches/content.js'
-    $script = Join-Path $PSScriptRoot "patches/$Name.js"
-    & $Jjs '-J-Duser.timezone=UTC' $helpers $script -- @Arguments
-    if ($LASTEXITCODE -ne 0) { throw "Patch failed: $Name" }
+if (!$JavaHome) {
+    $cmd = Get-Command javac.exe -ErrorAction SilentlyContinue
+    if ($cmd) { $JavaHome = Split-Path -Parent (Split-Path -Parent $cmd.Source) }
 }
-
-function Set-JarEntry([string]$Jar, [string]$Name, [string]$File) {
-    $archive = [IO.Compression.ZipFile]::Open($Jar, [IO.Compression.ZipArchiveMode]::Update)
-    try {
-        $entry = $archive.GetEntry($Name)
-        if ($entry) { $entry.Delete() }
-        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $File, $Name)
-    }
-    finally { $archive.Dispose() }
-}
-
-if (!(Test-Path -LiteralPath $TableDirectory -PathType Container)) { throw 'Stock table directory not found.' }
+if (!$JavaHome) { throw 'Set -JavaHome to a full JDK 8 installation.' }
+if (!$SdkDirectory) { $SdkDirectory = Join-Path $HOME 'Downloads/DeepOpen-main/code/build' }
+$javac = (Resolve-Path -LiteralPath (Join-Path $JavaHome 'bin/javac.exe')).Path
+$jjs = (Resolve-Path -LiteralPath (Join-Path $JavaHome 'bin/jjs.exe')).Path
+$sdk = (Resolve-Path -LiteralPath $SdkDirectory).Path
+$preverify = (Resolve-Path -LiteralPath (Join-Path $sdk 'tools/preverify.exe')).Path
 $tables = (Resolve-Path -LiteralPath $TableDirectory).Path
-$temp = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ('gof2-java-' + [Guid]::NewGuid().ToString('N')))).FullName
+$assets = (Resolve-Path -LiteralPath $AssetDirectory).Path
+$output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputJar)
+if ([IO.Path]::GetExtension($output) -ine '.jar') { throw 'The output must be a .jar file.' }
+
+# Only API stubs are on the boot class path. No game classes are on either path.
+$api = 'cldc11.jar', 'midp21.jar', 'jsr135.jar', 'mascotv3.jar', 'nokiaui.jar'
+$libs = foreach ($name in $api) { (Resolve-Path -LiteralPath (Join-Path $sdk "libs/$name")).Path }
+$boot = $libs -join ';'
+$work = Join-Path ([IO.Path]::GetTempPath()) ('gof2-src-' + [Guid]::NewGuid().ToString('N'))
+[void][IO.Directory]::CreateDirectory($work)
+$classes = Join-Path $work 'classes'
+$verified = Join-Path $work 'verified'
+$empty = Join-Path $work 'empty'
+$files = Join-Path $work 'sources.txt'
+$assetJar = Join-Path $work 'assets.jar'
+$dataJar = Join-Path $work 'data.jar'
+$binary = Join-Path $work 'game.jar'
+
+function Write-GameEntry([IO.Compression.ZipArchive]$Archive, [string]$Name, [byte[]]$Bytes) {
+    $entry = $Archive.CreateEntry($Name)
+    $entry.LastWriteTime = [DateTimeOffset]::new(2000,1,1,0,0,0,[TimeSpan]::Zero)
+    $stream = $entry.Open()
+    try { $stream.Write($Bytes, 0, $Bytes.Length) }
+    finally { $stream.Dispose() }
+}
+
+function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
+    $manifest = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'MANIFEST.MF'))
+    $manifest = ($manifest.TrimEnd() -replace '\r?\n', "`r`n") + "`r`n`r`n"
+    $archive = [IO.Compression.ZipFile]::Open($Destination, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        Write-GameEntry $archive 'META-INF/MANIFEST.MF' ([Text.Encoding]::UTF8.GetBytes($manifest))
+        $prefix = $ClassRoot.Length + 1
+        [string[]]$names = @(Get-ChildItem -LiteralPath $ClassRoot -Recurse -File -Filter '*.class' | ForEach-Object {
+            $_.FullName.Substring($prefix).Replace('\','/')
+        })
+        [Array]::Sort($names, [StringComparer]::Ordinal)
+        if ($names -cnotcontains 'Main/GOF2MIDlet.class') { throw 'Missing MIDlet entry point.' }
+        foreach ($name in $names) {
+            Write-GameEntry $archive $name ([IO.File]::ReadAllBytes((Join-Path $ClassRoot $name)))
+        }
+        $resources = [IO.Compression.ZipFile]::OpenRead($Data)
+        try {
+            if ($resources.Entries.Count -ne 634) { throw 'Incomplete resource archive.' }
+            foreach ($entry in $resources.Entries) {
+                if (!$entry.FullName.StartsWith('data/')) { throw "Unexpected resource: $($entry.FullName)" }
+                $inputStream = $entry.Open()
+                $buffer = [IO.MemoryStream]::new()
+                try {
+                    $inputStream.CopyTo($buffer)
+                    Write-GameEntry $archive $entry.FullName $buffer.ToArray()
+                } finally {
+                    $buffer.Dispose()
+                    $inputStream.Dispose()
+                }
+            }
+        } finally { $resources.Dispose() }
+        Write-Host "Packed $($names.Count) verified classes and 634 resources."
+    } finally { $archive.Dispose() }
+}
+
 try {
-    $foundation = Join-Path $temp 'foundation.jar'
-    $withAssets = Join-Path $temp 'assets.jar'
-    $replacedAssets = & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Repack -BaseJar $base -AssetDirectory $AssetDirectory -OutputJar $withAssets
-    $class = Join-Path $temp 'replacement.class'
-    $tableTool = Join-Path $PSScriptRoot 'tools/tables.js'
-    & $Jjs '-J-Duser.timezone=UTC' $tableTool -- repack $withAssets $tables $foundation
-    if ($LASTEXITCODE -ne 0) { throw 'Stock table repack failed.' }
-    Invoke-JarPatch 'validate-content' @($foundation, $content)
+    foreach ($path in $classes, $verified, $empty) { [void][IO.Directory]::CreateDirectory($path) }
+    $source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'src')).Path
+    [string[]]$sources = @(Get-ChildItem -LiteralPath $source -Recurse -Filter '*.java' -File | ForEach-Object {
+        $_.FullName.Substring($source.Length + 1).Replace('\','/')
+    })
+    [Array]::Sort($sources, [StringComparer]::Ordinal)
+    [IO.File]::WriteAllLines($files, $sources, [Text.Encoding]::ASCII)
+    Push-Location -LiteralPath $source
+    try {
+        & $javac -proc:none -source 1.3 -target 1.1 -g:none -encoding UTF-8 -Xlint:-options -bootclasspath $boot -classpath $empty -d $classes "@$files"
+        if ($LASTEXITCODE) { throw 'Java ME compilation failed.' }
+    } finally { Pop-Location }
 
-    Invoke-JarPatch 'patch-ship-stock' @($foundation, $class, $content)
-    Set-JarEntry $foundation 'be.class' $class
+    # Use relative paths for the legacy preverifier, including on non-ASCII Windows profiles.
+    foreach ($lib in $libs) { Copy-Item -LiteralPath $lib -Destination $work }
+    Push-Location -LiteralPath $work
+    try {
+        & $preverify -classpath (($api -join ';') + ';classes') -nofinalize -nonative -d verified classes
+        if ($LASTEXITCODE) { throw 'CLDC 1.1 preverification failed.' }
+    } finally { Pop-Location }
+    $rawCount = @(Get-ChildItem -LiteralPath $classes -Recurse -File -Filter '*.class').Count
+    $finalCount = @(Get-ChildItem -LiteralPath $verified -Recurse -File -Filter '*.class').Count
+    if ($rawCount -ne $finalCount) { throw "Preverification lost classes ($rawCount vs $finalCount)." }
 
-    Invoke-JarPatch 'remove-phantom-discount' @($foundation, $class)
-    Set-JarEntry $foundation 'ch.class' $class
-
-    if ($replacedAssets -cnotcontains 'data/interface/fog.png') {
-        $fog = Join-Path $temp 'fog.bin'
-        Invoke-JarPatch 'pack-fog' @((Join-Path $PSScriptRoot 'assets/fog-512.png'), $fog)
-        Set-JarEntry $foundation 'data/interface/fog.png' $fog
-    }
-
-    $overlay = Join-Path $temp 'overlay'
-    Invoke-JarPatch 'patch-particle' @($foundation, $overlay, $content)
-    foreach ($file in (Get-ChildItem -LiteralPath $overlay -Recurse -File | Sort-Object FullName)) {
-        $name = $file.FullName.Substring($overlay.Length + 1).Replace('\', '/')
-        Set-JarEntry $foundation $name $file.FullName
-    }
-
-    Invoke-JarPatch 'patch-particle-info' @($foundation, $class, $content)
-    Set-JarEntry $foundation 'Main/b.class' $class
-
-    $atlas = Join-Path $temp 'items.png'
-    Invoke-JarPatch 'install-approved-icon' @($foundation, $atlas, (Join-Path $PSScriptRoot 'assets/particle-shield.png'))
-    Set-JarEntry $foundation 'data/interface/items.png' $atlas
-
-    Invoke-JarPatch 'patch-hangar-sort' @($foundation, $class)
-    Set-JarEntry $foundation 'Main/h.class' $class
-
-    Invoke-JarPatch 'patch-recovery-info' @($foundation, $class)
-    Set-JarEntry $foundation 'Main/b.class' $class
-
-    $wide = Join-Path $temp 'wide.jar'
-    $blueprints = Join-Path $temp 'blueprints.jar'
-    $built = Join-Path $temp 'release.jar'
-    Invoke-JarPatch 'widen-icons' @($foundation, $wide, $content)
-    Invoke-JarPatch 'particle-blueprint' @($wide, $blueprints, $content)
-    Invoke-JarPatch 'trim-medals' @($blueprints, $built)
-
-    $parent = Split-Path -Parent $output
-    if (!(Test-Path -LiteralPath $parent -PathType Container)) { New-Item -ItemType Directory -Path $parent | Out-Null }
-    Copy-Item -LiteralPath $built -Destination $output
-}
-finally {
-    if ((Resolve-Path -LiteralPath $temp).Path -eq $temp) {
-        Remove-Item -LiteralPath $temp -Recurse -Force
+    & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Create -AssetDirectory $assets -OutputJar $assetJar
+    & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar
+    if ($LASTEXITCODE) { throw 'Table encoding failed.' }
+    New-GameJar $dataJar $verified $binary
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($output))
+    Copy-Item -LiteralPath $binary -Destination $output
+    Write-Host "Built $output"
+    Write-Host "SHA-256 $((Get-FileHash -LiteralPath $output).Hash)"
+} finally {
+    if ((Split-Path -Leaf $work) -match '^gof2-src-[0-9a-f]{32}$' -and [IO.Directory]::Exists($work)) {
+        Remove-Item -LiteralPath $work -Recurse -Force
     }
 }
-

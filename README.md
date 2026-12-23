@@ -1,53 +1,26 @@
-# Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
+# Galaxy on Fire 2 Java ME 1.0.4 · Mascot V3
 
 **Languages** · English · [Русский](README.ru.md)
 
-A mod for the **Mascot Capsule V3** build of Galaxy on Fire 2 Java ME. For packaged builds, the optional save and the optional KEmulator keyboard preset, see [Releases](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
+This revision builds the stock MIDlet from 125 reconstructed Java files, a MIDlet manifest, 613 editable assets and 21 JSON tables. The compiler has an empty application classpath. Neither an original game JAR nor a decompiler is needed.
 
-## Gameplay changes
+## Build from a clean checkout
 
-### Particle Shield and blueprint
+On Windows use PowerShell 7, a full JDK 8 with Nashorn and the Java ME SDK files under [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Only `tools/preverify.exe` and five API libraries under `libs/` are used (`cldc11`, `midp21`, `jsr135`, `mascotv3`, `nokiaui`). The SDK is a build dependency and is not included in the game.
 
-- Mashon Redal sells the Particle Shield blueprint for 60,000 credits on K’ane in the Ni’mrrod system. He stays in the Space Lounge after the sale.
-- The shield has 380 capacity and a recharge time of 55,000 ms. The recipe and shield stats are defined in [content.json](content.json).
+```powershell
+$env:JAVA_HOME = 'C:\path\to\jdk8'
+$env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
+./Build.ps1
+```
 
-### Ships and pricing
+Open `dist/GOF2-1.0.4-stock.jar` in KEmulator. Keep a separate RMS folder for tests. The MIDlet name and vendor match the original, so the emulator can see existing saves if you reuse a profile.
 
-- Phantom is always stocked at Ko-on. It uses standard ship pricing regardless of medals.
-- Ship prices and trade-in values in the Hangar use the base price with a discount equal to the station’s tech level as a percentage. Phantom’s base price is 332,200 credits, giving a price of 315,590 at tech level 5 on Ko-on.
+## Source layout
 
-### Medals and rewards
+- [src/AE](src/AE) contains the engine, Mascot V3 rendering, math, input and sound.
+- [src/GoF2](src/GoF2) contains the game state, items, combat, campaign and save format.
+- [src/Main](src/Main) contains the MIDlet, screens, Hangar and bar.
+- [Stock assets](assets/stock/data/) and [tables](tables/stock/) contain game resources. [Equipment icon guide](docs/icons/README.md) explains the pixel art. Material for the enhanced edition is not applied in this revision.
 
-- The mod removes 28 medals that rewarded grinding, trivial actions or redundant milestones. The nine remaining medals are **Veteran, Void Terror, Space Tourist, Explorer, Geologist, Adv. Geologist, Handyman, Engineer and Barkeeper**.
-- Gold Handyman requires owning all 14 blueprints. Gold Engineer requires completing all 14 distinct blueprints.
-- Gold in all nine medals unlocks VoidX for purchase at Thynome and Keith’s golden portrait.
-
-### Interface
-
-- The Hangar and Info screens use 37 × 15 item cells. The Hangar groups items by type when buying and selling.
-- Info shows shield recharge time and recovery rate, plus hull and armor repair rates for repair bots. The map uses a 512 × 512 background by default.
-
-## Build
-
-Use PowerShell, Java 8 with Nashorn (`jjs.exe`) and the [original GoF2 V3 1.0.4 JAR from DeepOpen](https://github.com/BaalNetbek/DeepOpen/blob/main/Recaf/GoF2/V3_1.0.4/GoF2_V3_1.0.4.jar). The build checks the input’s SHA-256 against `CA819F67A135A321CDC60B35D4F0474B3DBCD28AB5C0329327FE0D008563E4C4`.
-
-    .\Build.ps1 -BaseJar 'C:\path\to\GoF2_V3_1.0.4.jar' -OutputJar 'dist\Galaxy_On_Fire_2_Extended.jar' -Jjs 'C:\path\to\Java8\bin\jjs.exe'
-
-Repeated builds with the same inputs and Java version produce the same SHA-256. Test the output in a separate KEmulator installation. Saves and emulator settings are optional downloads for playing.
-
-## Customize the build
-
-Use this section to find the file to edit when making your own build. After editing, rerun [Build.ps1](Build.ps1).
-
-| To change | Edit | Alternate input |
-| --- | --- | --- |
-| Particle Shield stats, blueprint and seller, gold requirements for Handyman and Engineer, guaranteed ship stock or item cell width | [content.json](content.json) | `-ContentFile` |
-| Existing ships, items, stations, systems, agents and game text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
-| Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
-| The mod’s Particle Shield icon or default map background | [assets/particle-shield.png](assets/particle-shield.png) or [assets/fog-512.png](assets/fog-512.png) | |
-
-The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
-
-The stock guides cover export, verification and repacking. They document the 21 external data tables and 613 stock assets read by the build.
-
-Particle Shield ID 176, seller ID 16 and the five recipe slots are fixed for save compatibility. When changing the recipe, use a save where that production has yet to start. Adding a ship, system, station or mission requires extending the build patches and may require a save format change.
+The Java was reconstructed from the supplied V3 1.0.4 binaries and [DeepOpen](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) names using Vineflower 1.11.2. Class names, compiler optimizations and the ZIP container differ from the original. Some local names still reflect decompilation. The build targets CLDC 1.1 and MIDP 2.0. It compiles Java 1.3 to class format 1.1, preverifies the classes, serializes the resources and writes a new JAR with fixed entry timestamps. Rebuilds can be compared using the same JDK and PowerShell version.

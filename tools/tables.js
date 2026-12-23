@@ -57,6 +57,36 @@ var formats = {
 };
 var fixedCounts = {agents: 16, items: 176, ships: 37, stations: 100, systems: 22};
 
+// When building without a stock JAR, keep the same record positions and save layout.
+var groupIds = {
+    shipparts: [
+        1,2,4,5,6,7,8,3,12,13,17,22,27,28,26,29,30,31,21,25,23,24,37,19,18,20,32,33,35,36,34,15,10,11,16,9,14
+    ],
+    stationparts: [
+        102,102,102,102,102,102,102,102,6,68,84,43,33,78,77,46,80,48,88,87,39,5,56,81,98,23,24,4,96,21,
+        89,49,31,85,57,83,79,11,97,2,100,42,72,67,36,94,82,40,3,44,93,71,69,8,74,95,25,73,9,41,50,38,
+        22,76,66,10,34,92,90,45,70,37,32,86,7,99,75,91,58,1,47,101
+    ]
+};
+var recipeSlots = {11:6, 15:6, 25:5, 27:5, 33:3, 37:4, 46:6, 54:5, 59:5, 67:4, 85:8, 90:5, 96:6};
+var dictionaries = [
+    'bobolan_0', 'bobolan_1', 'cyborg_0', 'grey_0', 'multipod_0', 'multipod_1',
+    'nivelian_0', 'nivelian_1', 'terran_0_m', 'terran_0_w', 'terran_1', 'vossk_0', 'vossk_1'
+];
+
+function createTableEntries() {
+    var entries = {};
+    function add(key) {
+        entries['txt/' + key + '.json'] = {
+            entry: new ZipEntry('data/txt/' + key + '.bin'), key: key, names: /^names_/.test(key)
+        };
+    }
+    Object.keys(formats).forEach(add);
+    dictionaries.forEach(function(suffix) { add('names_' + suffix); });
+    entries['lang/ru/ru.json'] = {entry: new ZipEntry('data/lang/ru/ru.lang'), key: 'ru', text: true};
+    return entries;
+}
+
 function readValue(stream, schema) {
     if (typeof schema === 'string') return stream[types[schema][0]]();
     if (Array.isArray(schema)) {
@@ -139,7 +169,7 @@ function decode(zip, descriptor) {
         return rows;
     } finally { stream.close(); }
 }
-function itemRecord(row, stock, itemId, location) {
+function itemRecord(row, slots, itemId, location) {
     if (row.itemId !== itemId) throw location + ' must keep its original itemId';
     if (!Array.isArray(row.attributes) || row.attributes.length < 9) throw location + ' needs its core attributes';
     var flat = [];
@@ -154,7 +184,7 @@ function itemRecord(row, stock, itemId, location) {
     });
     if (flat[1] !== itemId) throw location + ' must keep the original ID in attribute 0';
     if (!Array.isArray(row.ingredientIds) || !Array.isArray(row.ingredientQuantities) ||
-            row.ingredientIds.length !== stock.ingredientIds.length ||
+            row.ingredientIds.length !== slots ||
             row.ingredientIds.length !== row.ingredientQuantities.length) {
         throw location + ' must keep the original recipe slot count for save compatibility';
     }
@@ -171,8 +201,12 @@ function itemRecord(row, stock, itemId, location) {
 function encode(descriptor, rows, stock, location) {
     if (!Array.isArray(rows)) throw location + ' must contain an array';
     var key = descriptor.key;
-    if (!descriptor.names && rows.length !== stock.length) {
-        throw location + ' must keep ' + stock.length + ' records in their original order';
+    var count = fixedCounts[key];
+    if (stock) count = stock.length;
+    else if (descriptor.text) count = 1198;
+    else if (groupIds[key]) count = groupIds[key].length;
+    if (!descriptor.names && rows.length !== count) {
+        throw location + ' must keep ' + count + ' records in their original order';
     }
     if (descriptor.names && rows.length === 0) throw location + ' must contain at least one name';
 
@@ -181,14 +215,19 @@ function encode(descriptor, rows, stock, location) {
     try {
         if (descriptor.names) writeValue(writer, optionalLengthList('int', 'text'), rows, location);
         else for (var i = 0; i < rows.length; i++) {
-            var row = rows[i], original = stock[i], at = location + '[' + i + ']';
+            var row = rows[i], original = stock && stock[i], at = location + '[' + i + ']';
             if (!descriptor.text) {
                 if (!row || typeof row !== 'object') throw at + ' must be a record';
-                if ('id' in original && row.id !== original.id) throw at + ' must keep its original ID';
-                if ('modelGroupId' in original && row.modelGroupId !== original.modelGroupId) {
+                if (key === 'agents' || key === 'ships' || key === 'stations') {
+                    if (row.id !== (original ? original.id : i)) throw at + ' must keep its original ID';
+                }
+                if (groupIds[key] && row.modelGroupId !== (original ? original.modelGroupId : groupIds[key][i])) {
                     throw at + ' must keep its original modelGroupId';
                 }
-                if (key === 'items') row = itemRecord(row, original, i, at);
+                if (key === 'items') {
+                    var slots = original ? original.ingredientIds.length : (recipeSlots[i] || 0);
+                    row = itemRecord(row, slots, i, at);
+                }
             }
             writeValue(writer, schema, row, at);
         }
@@ -199,16 +238,17 @@ function encode(descriptor, rows, stock, location) {
 function checkRows(tables) {
     for each (var table in tables) {
         var count = fixedCounts[table.descriptor.key];
-        if (count && table.stock.length !== count) throw 'Unexpected stock record count for ' + table.path;
+        if (count && table.stock && table.stock.length !== count) throw 'Unexpected stock record count for ' + table.path;
     }
 }
 function buildOverlay(zip, tableDir, command) {
-    var descriptors = tableEntries(zip);
+    var create = command === 'create';
+    var descriptors = create ? createTableEntries() : tableEntries(zip);
     var rebuilt = {};
     var tables = [];
     Object.keys(descriptors).sort().forEach(function(path) {
         var descriptor = descriptors[path];
-        var stock = decode(zip, descriptor);
+        var stock = create ? null : decode(zip, descriptor);
         var file = tableDir.resolve(path);
         if (command === 'export') {
             Files.createDirectories(file.getParent());
@@ -217,8 +257,7 @@ function buildOverlay(zip, tableDir, command) {
         } else {
             var rows = JSON.parse(String(new JavaString(Files.readAllBytes(file), UTF8)));
             var bytes = encode(descriptor, rows, stock, path);
-            var original = readBytes(zip, descriptor.entry);
-            if (command === 'verify' && !Arrays.equals(original, bytes)) throw 'Round-trip differs: ' + path;
+            if (command === 'verify' && !Arrays.equals(readBytes(zip, descriptor.entry), bytes)) throw 'Round-trip differs: ' + path;
             rebuilt[String(descriptor.entry.getName())] = bytes;
         }
         tables.push({path: path, descriptor: descriptor, stock: stock});
@@ -228,15 +267,28 @@ function buildOverlay(zip, tableDir, command) {
     print(command + ': ' + tables.length + ' stock table files');
     return rebuilt;
 }
-function repack(zip, inputPath, overlay, outputPath) {
+function writeEntry(out, name, bytes) {
+    var target = new ZipEntry(name);
+    target.setTime(946684800000);
+    out.putNextEntry(target);
+    out.write(bytes);
+    out.closeEntry();
+}
+function repack(zip, inputPath, overlay, outputPath, create) {
     if (inputPath.equals(outputPath) || (Files.exists(outputPath) && Files.isSameFile(inputPath, outputPath))) {
         throw 'Use an output JAR distinct from the original';
     }
     var entries = zip.entries();
-    var changed = false;
+    var changed = create;
+    if (create && zip.size() !== 613) throw 'Expected an archive of 613 stock assets';
     while (entries.hasMoreElements()) {
         var entry = entries.nextElement(), name = String(entry.getName());
-        if (overlay[name] && !Arrays.equals(overlay[name], readBytes(zip, entry))) { changed = true; break; }
+        if (create) {
+            if (!/^data\/(interface|sound|textures|v3d)\//.test(name)) throw 'Unexpected asset path: ' + name;
+        } else if (overlay[name] && !Arrays.equals(overlay[name], readBytes(zip, entry))) {
+            changed = true;
+            break;
+        }
     }
     if (!changed) {
         Files.copy(inputPath, outputPath, J('java.nio.file.StandardCopyOption').REPLACE_EXISTING);
@@ -249,24 +301,25 @@ function repack(zip, inputPath, overlay, outputPath) {
         while (entries.hasMoreElements()) {
             var original = entries.nextElement();
             var name = String(original.getName());
-            var target = new ZipEntry(name);
-            target.setTime(946684800000);
-            out.putNextEntry(target);
-            out.write(overlay[name] || readBytes(zip, original));
-            out.closeEntry();
+            writeEntry(out, name, overlay[name] || readBytes(zip, original));
         }
+        if (create) Object.keys(overlay).sort().forEach(function(path) {
+            writeEntry(out, path, overlay[path]);
+        });
     } finally { out.close(); }
 }
 
 var command = String(arguments[0]);
-if (['export', 'verify', 'repack'].indexOf(command) < 0 || arguments.length !== (command === 'repack' ? 4 : 3)) {
-    throw 'Usage: jjs tools/tables.js -- export|verify|repack Base.jar TableDirectory [Output.jar]';
+var writesJar = command === 'repack' || command === 'create';
+if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || arguments.length !== (writesJar ? 4 : 3)) {
+    throw 'Usage: jjs tools/tables.js -- export|verify|repack Base.jar TableDirectory [Output.jar]\n' +
+          '       jjs tools/tables.js -- create Assets.jar TableDirectory Output.jar';
 }
 var input = Paths.get(arguments[1]).toAbsolutePath().normalize();
 var tableDir = Paths.get(arguments[2]).toAbsolutePath().normalize();
 var zip = new Zip(input.toFile());
 try {
     var overlay = buildOverlay(zip, tableDir, command);
-    if (command === 'repack') repack(zip, input, overlay, Paths.get(arguments[3]).toAbsolutePath().normalize());
+    if (writesJar) repack(zip, input, overlay, Paths.get(arguments[3]).toAbsolutePath().normalize(), command === 'create');
 } finally { zip.close(); }
 

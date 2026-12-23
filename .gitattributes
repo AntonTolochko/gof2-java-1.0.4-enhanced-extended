@@ -1,1 +1,6 @@
 assets/stock/** binary
+*.java text eol=lf
+*.ps1 text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+MANIFEST.MF text eol=lf

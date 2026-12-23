@@ -1,14 +1,14 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('Export', 'Verify', 'Repack')][string]$Mode,
-    [Parameter(Mandatory)][string]$BaseJar,
+    [Parameter(Mandatory)][ValidateSet('Export', 'Verify', 'Repack', 'Create')][string]$Mode,
+    [string]$BaseJar,
     [string]$AssetDirectory = (Join-Path $PSScriptRoot '../assets/stock'),
     [string]$OutputJar
 )
 
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$base = (Resolve-Path -LiteralPath $BaseJar).Path
 $root = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($AssetDirectory)
 $pngSignature = '89-50-4E-47-0D-0A-1A-0A'
 
@@ -32,6 +32,61 @@ function Swap-ImageEdges([byte[]]$Bytes) {
     }
 }
 
+function New-StockArchive([string]$Directory, [string]$Destination) {
+    # These are read directly by MIDP. The game unpacks the other interface PNGs.
+    $plain = @('data/interface/font_g.png', 'data/interface/font_r.png',
+               'data/interface/font_void.png', 'data/interface/font_w.png', 'data/interface/icon.png')
+    $prefix = (Get-Item -LiteralPath $Directory).FullName.TrimEnd('/','\') + [IO.Path]::DirectorySeparatorChar
+    [string[]]$names = foreach ($file in Get-ChildItem -LiteralPath (Join-Path $prefix 'data') -Recurse -File) {
+        $name = $file.FullName.Substring($prefix.Length).Replace('\', '/')
+        if ($name -cmatch '^data/(interface/.+\.png|sound/.+\.(mid|wav)|textures/.+\.bmp|v3d/.+\.(mbac|mtra))$') {
+            if ($file.FullName -eq $Destination) { throw 'Output JAR would overwrite a source asset.' }
+            $name
+        }
+    }
+    if ($names.Count -ne 613) { throw "Expected 613 Mascot V3 assets, found $($names.Count) under $Directory." }
+    foreach ($name in $plain) {
+        if ($names -cnotcontains $name) { throw "Missing plain PNG: $name" }
+    }
+    [Array]::Sort($names, [StringComparer]::Ordinal)
+    $timestamp = [DateTimeOffset]::new(2000, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
+    $packed = 0
+    $buffer = [IO.MemoryStream]::new()
+    try {
+        $archive = [IO.Compression.ZipArchive]::new($buffer, [IO.Compression.ZipArchiveMode]::Create, $true)
+        try {
+            foreach ($name in $names) {
+                $bytes = [IO.File]::ReadAllBytes((Join-Path $prefix $name))
+                if ($name.EndsWith('.png', [StringComparison]::Ordinal)) {
+                    if (!(Test-Png $bytes)) { throw "Expected an unpacked PNG: $name" }
+                    if ($plain -cnotcontains $name) {
+                        Swap-ImageEdges $bytes
+                        $packed++
+                    }
+                }
+                $entry = $archive.CreateEntry($name)
+                $entry.LastWriteTime = $timestamp
+                $stream = $entry.Open()
+                try { $stream.Write($bytes, 0, $bytes.Length) }
+                finally { $stream.Dispose() }
+            }
+        }
+        finally { $archive.Dispose() }
+        [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Destination))
+        [IO.File]::WriteAllBytes($Destination, $buffer.ToArray())
+    }
+    finally { $buffer.Dispose() }
+    Write-Host "Create: $($names.Count) stock assets ($packed packed PNGs)."
+}
+
+if ($Mode -eq 'Create') {
+    if ($BaseJar -or !$OutputJar) { throw 'Create requires -OutputJar and no -BaseJar.' }
+    $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputJar)
+    New-StockArchive $root $output
+    return
+}
+if (!$BaseJar) { throw "$Mode requires -BaseJar." }
+$base = (Resolve-Path -LiteralPath $BaseJar).Path
 $changes = [ordered]@{}
 $count = 0
 $encodedPngs = 0

@@ -1,0 +1,380 @@
+package GoF2;
+
+import AE.GlobalStatus;
+import AE.Math.AEMath;
+import AE.PaintCanvas.ImageFactory;
+
+public final class Generator {
+   private final int[] GENERATOR_CAMPAIGN_STATIONS = new int[]{10, 22, 27, 29, 30, 48, 55, 56, 76, 79, 91, 98};
+   private final int[] GENERATOR_TYPE_PROBS = new int[]{5, 20, 2, 5, 100};
+
+   public static Ship[] getShipBuyList(Station var0) {
+      if (var0.getSystemIndex() == 15 && Status.getCurrentCampaignMission() < 16) {
+         return null;
+      } else {
+         Ship[] var1 = null;
+         int var2 = Status.getSystem().getRace();
+         boolean var7 = var0.getId() == 10 && Achievements.gotAllGoldMedals();
+         int var8;
+         if ((var8 = var2 != 1 && !var7 ? GlobalStatus.random.nextInt(6) : 1) == 0) {
+            return null;
+         } else {
+            var1 = new Ship[var8];
+
+            for (int var3 = 0; var3 < var1.length; var3++) {
+               int var4 = 0;
+               boolean var5 = false;
+
+               while (!var5) {
+                  var4 = var7 ? 8 : Globals.getRandomEnemyFighter(var2);
+                  var5 = true;
+
+                  for (int var6 = 0; var6 < var1.length; var6++) {
+                     if (var1[var6] != null && var1[var6].getIndex() == var4) {
+                        var5 = false;
+                        break;
+                     }
+                  }
+               }
+
+               var1[var3] = Globals.getShips()[var4].cloneBase();
+               var1[var3].setRace(Status.getSystem().getRace());
+               var1[var3].adjustPrice();
+            }
+
+            return var1;
+         }
+      }
+   }
+
+   public final int[] getLootList() {
+      Item[] var1 = Globals.getItems();
+      int var2;
+      if ((var2 = GlobalStatus.random.nextInt(3)) == 0) {
+         return null;
+      } else {
+         int[] var9 = new int[var2 << 1];
+         Item[] var3 = Globals.getItems();
+         int var4 = 0;
+
+         for (int var5 = 0; var5 < var9.length; var5 += 2) {
+            boolean var6 = false;
+            int var7 = 0;
+
+            for (int var8 = 0; var8 < 100 && !var6; var8++) {
+               var7 = GlobalStatus.random.nextInt(var1.length);
+               var4 = var3[var7].getType();
+               if (var3[var7].getBluePrintComponentsIds() == null
+                  && GlobalStatus.random.nextInt(100) < this.GENERATOR_TYPE_PROBS[var4]
+                  && GlobalStatus.random.nextInt(100) < var1[var7].getOccurance()
+                  && var3[var7].getSinglePrice() > 0
+                  && var7 != 175
+                  && var7 != 164
+                  && (var4 == 4 || var3[var7].getTecLevel() <= 7)) {
+                  var6 = true;
+               }
+            }
+
+            if (!var6) {
+               var7 = 154 + GlobalStatus.random.nextInt(10);
+               var4 = 4;
+            }
+
+            var9[var5] = var7;
+            if (var4 == 4) {
+               var9[var5 + 1] = 1 + GlobalStatus.random.nextInt(9);
+            } else {
+               var9[var5 + 1] = 1;
+            }
+         }
+
+         return var9;
+      }
+   }
+
+   private int generateStationIndex(SolarSystem[] var1, int var2) {
+      int var3 = 0;
+      boolean var4 = false;
+
+      while (!var4) {
+         if (GlobalStatus.random.nextInt(100) < 20) {
+            var3 = var2;
+         } else if (GlobalStatus.random.nextInt(100) < 40) {
+            int[] var5;
+            var3 = (var5 = var1[Status.getSystem().getId()].getStations())[GlobalStatus.random.nextInt(var5.length)];
+         } else {
+            var3 = GlobalStatus.random.nextInt(100);
+         }
+
+         if (Status.getSystem().getId() == 15) {
+            var3 = Status.getSystem().getStations()[GlobalStatus.random.nextInt(Status.getSystem().getStations().length)];
+         }
+
+         var4 = true;
+
+         for (int var7 = 0; var7 < this.GENERATOR_CAMPAIGN_STATIONS.length; var7++) {
+            if (var3 == this.GENERATOR_CAMPAIGN_STATIONS[var7]) {
+               var4 = false;
+               break;
+            }
+         }
+
+         int var8 = 0;
+
+         for (int var6 = 0; var6 < var1.length; var6++) {
+            if (var1[var6].stationIsInSystem(var3)) {
+               var8 = var6;
+               break;
+            }
+         }
+
+         if (!Status.getVisibleSystems()[var8]) {
+            var4 = false;
+         }
+
+         if (var1[var8].getNeighbourSystems() == null && var8 != Status.getSystem().getId()) {
+            var4 = false;
+         }
+      }
+
+      return var3;
+   }
+
+   public final Agent[] createAgents(Station var1) {
+      Agent[] var2 = Status.getSpecialAgents();
+      int var3 = 0;
+      boolean var4 = Status.getCurrentCampaignMission() > 16;
+
+      for (int var5 = 0; var5 < var2.length; var5++) {
+         if (var2[var5].getStationId() == var1.getId() && var4) {
+            var3++;
+         }
+      }
+
+      Agent[] var11 = new Agent[AEMath.min(5, var3 + 3 + GlobalStatus.random.nextInt(2))];
+      int var14 = 0;
+
+      for (int var6 = 0; var6 < var2.length; var6++) {
+         if (var2[var6].getStationId() == var1.getId() && var4) {
+            var11[var14++] = var2[var6];
+         }
+      }
+
+      boolean hasWingmanOffer = false;
+
+      for (int var9 = var14; var9 < var11.length; var9++) {
+         int var15 = 0;
+         int var16 = Status.getSystem().getRace();
+         if (GlobalStatus.random.nextInt(100) < 20) {
+            var16 = GlobalStatus.random.nextInt(8);
+         }
+
+         boolean validOffer = false;
+         int var8 = -1;
+
+         while (!validOffer) {
+            var8 = GlobalStatus.random.nextInt(7);
+            if ((var16 != 1 || var8 != 6) && var8 != 4 && var8 != 3) {
+               validOffer = true;
+            }
+         }
+
+         if (GlobalStatus.random.nextInt(100) < 33 || (var8 == 5 || var8 == 6) && Status.getCurrentCampaignMission() < 16) {
+            var8 = 0;
+         }
+
+         boolean male = var8 != 6 && var16 == 0 ? GlobalStatus.random.nextInt(100) < 60 : true;
+         Agent var12;
+         (var12 = new Agent(-1, Globals.getRandomName(var16, male), var1.getId(), Status.getSystem().getId(), var16, male, -1, -1, -1)).setOffer(var8);
+         var12.setImageParts(ImageFactory.createChar(male, var16));
+         if (var12.getType() == 6) {
+            String[] var26 = new String[var15 = GlobalStatus.random.nextInt(3)];
+
+            for (int var30 = 0; var30 < var15; var30++) {
+               var26[var30] = Globals.getRandomName(var12.getRace(), true);
+            }
+
+            var12.wingman1Name = null;
+            var12.wingman2Name = null;
+            var12.wingmanFriendsCount = 0;
+            if (var26.length > 0 && var26[0] != null) {
+               var12.wingman1Name = var26[0];
+               var12.wingmanFriendsCount++;
+            }
+
+            if (var26.length > 1 && var26[1] != null) {
+               var12.wingman2Name = var26[1];
+               var12.wingmanFriendsCount++;
+            }
+
+            var12.setCosts((var15 + 1) * (700 + GlobalStatus.random.nextInt(1300)));
+         } else if (var12.getType() == 2) {
+            Item[] var17 = Globals.getItems();
+            int itemId = 0;
+
+            do {
+               while ((itemId = GlobalStatus.random.nextInt(var17.length)) == 175) {
+               }
+            } while (itemId == 164 || itemId == 131 || var17[itemId].getBluePrintComponentsIds() != null || var17[itemId].getSinglePrice() == 0);
+
+            Item var28 = var17[itemId];
+            int var18 = 5 + GlobalStatus.random.nextInt(15);
+            if (var28.getType() == 3 || var28.getType() == 0 || var28.getType() == 2) {
+               var18 = 1;
+            }
+
+            var8 = var18 * (int)((40 + GlobalStatus.random.nextInt(120)) / 100.0F * Globals.getItems()[itemId].getSinglePrice());
+            var12.setSellItemData(itemId, var18, var8);
+         }
+
+         var11[var9] = var12;
+         if (var11[var9].getType() == 6) {
+            if (hasWingmanOffer) {
+               var11[var9].setOffer(1);
+            }
+
+            hasWingmanOffer = true;
+         } else if (var11[var9].getType() == 0) {
+            var11[var9].setMission(this.createFreelanceMission(var11[var9]));
+         }
+      }
+
+      Standing var10 = Status.getStanding();
+      int[] var13 = new int[]{2, 3, 0, 1};
+
+      for (int var20 = 0; var20 < var13.length; var20++) {
+         int var21 = var13[var20];
+         if (var10.isEnemy(var21)) {
+            for (int var27 = 0; var27 < var11.length; var27++) {
+               if (var11[var27].isGenericAgent_() && var11[var27].getType() != 7) {
+                  var11[var27] = null;
+                  var11[var27] = new Agent(-1, Globals.getRandomName(var21, true), var1.getId(), Status.getSystem().getId(), var21, true, -1, -1, -1);
+                  var11[var27].setOffer(7);
+                  var11[var27].setImageParts(ImageFactory.createChar(true, var21));
+                  break;
+               }
+            }
+         }
+      }
+
+      return var11;
+   }
+
+   public final Mission createFreelanceMission(Agent var1) {
+      new FileRead();
+      SolarSystem[] var2 = FileRead.loadSystemsBinary();
+      int var3 = this.generateStationIndex(var2, var1.getStationId());
+      if (Status.getSystem().getId() == 15) {
+         var3 = Status.getSystem().getStations()[0] + GlobalStatus.random.nextInt(4);
+      }
+
+      boolean validType = false;
+      int var5 = 0;
+
+      while (!validType) {
+         if ((var5 = GlobalStatus.random.nextInt(13)) != 8) {
+            validType = true;
+         }
+      }
+
+      if (Status.getCurrentCampaignMission() < 16) {
+         switch (GlobalStatus.random.nextInt(5)) {
+            case 0:
+               var5 = 11;
+               break;
+            case 1:
+               var5 = 0;
+               break;
+            case 2:
+               var5 = 7;
+               break;
+            case 3:
+               var5 = 4;
+               break;
+            case 4:
+               var5 = 12;
+         }
+      }
+
+      if (var5 == 12) {
+         var3 = var1.getStationId();
+      }
+
+      if (var1.getType() == 5) {
+         var5 = 8;
+         var3 = var1.getStationId();
+      }
+
+      if (var5 == 11 || var5 == 0) {
+         while (var3 == Status.getStation().getId()) {
+            var3 = this.generateStationIndex(var2, var1.getStationId());
+         }
+      }
+
+      int var4 = var1.getRace();
+      String var6 = var1.fullName;
+      int var7 = 0;
+      int var8 = 0;
+      int var9 = 0;
+      if (Status.getCurrentCampaignMission() < 16) {
+         var7 = 1 + GlobalStatus.random.nextInt(2);
+      } else {
+         var7 = 1 + GlobalStatus.random.nextInt(9);
+      }
+
+      if (var5 == 8) {
+         Item[] var10 = Globals.getItems();
+         int var11 = 0;
+
+         do {
+            var11 = 97 + GlobalStatus.random.nextInt(var10.length - 97);
+         } while (var10[var11].getSinglePrice() == 0 || var11 == 175 || var11 == 164 || var11 == 131);
+
+         var9 = var11;
+         var8 = 5 + GlobalStatus.random.nextInt(15);
+         var7 = var10[var11].getTecLevel();
+      } else if (var5 == 3 || var5 == 5) {
+         var8 = 2 + (int)(8.0F * (var7 / 10.0F));
+         var9 = var5 == 3 ? 116 : 117;
+      } else if (var5 == 0) {
+         var8 = 5 + (int)(95.0F * (var7 / 10.0F));
+         var9 = GlobalStatus.random.nextInt(7);
+      } else if (var5 == 11) {
+         var8 = 2 + (int)(18.0F * (var7 / 10.0F));
+      } else if (var5 == 2) {
+         var8 = 2 + (int)GlobalStatus.random.nextInt(4);
+      }
+
+      int var19 = AEMath.min(10, var7);
+      float var20 = 1.0F + Galaxy.distance(var2[Status.getStation().getSystemIndex()], var2[Galaxy.getStation(var3).getSystemIndex()]) / 1200.0F;
+      float var22;
+      float var23 = (var22 = 1500 + (int)(var19 / 10.0F * 5500.0F)) * var20 + Status.getLevel() * 200;
+      if (var5 == 7) {
+         var23 *= 0.7F;
+      } else if (var5 == 9) {
+         var23 *= 1.2F;
+      } else if (var5 == 8) {
+         var23 = var23 / 2.0F + var8 * Globals.getItems()[var9].getMaxPrice() * 3;
+      } else if (var5 == 11) {
+         var23 = (var22 = var23 * 0.6F) + var8 * (var22 / 5.0F);
+      } else if (var5 == 5 || var5 == 3) {
+         var23 *= 2.0F;
+      }
+
+      int var13 = (int)var23 % 50;
+      var22 = (var23 + var13) % 50.0F == 0.0F ? var23 + var13 : var23 - var13;
+      Mission var12 = new Mission(var5, var6, var1.getImageParts(), var4, (int)var22, var3, var19);
+      int var15 = (int)(var22 / 10.0F + GlobalStatus.random.nextInt((int)var22 / 10));
+      if (var5 == 8) {
+         var15 = (int)(var15 * 0.5F);
+      } else if (var5 == 6) {
+         var12.setTargetName(Globals.getRandomName(0, true));
+      }
+
+      int var14 = var15 % 50;
+      var3 = (var15 + var14) % 50 == 0 ? var15 + var14 : var15 - var14;
+      var12.setBonus(var3);
+      var12.setCommodity(var9, var8);
+      return var12;
+   }
+}
