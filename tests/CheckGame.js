@@ -208,6 +208,18 @@ function checkRecipeProgress(handler, read, write) {
     });
     restore(loaded);
     expect(Arrays.equals(bytes, write.invoke(handler)), 'Partial production changed on repeat save');
+    // The early Enhanced format ends after the shield, before the 12-byte RCP1 block.
+    var end = bytes.length - 12;
+    expect(bytes[end] === 82 && bytes[end + 1] === 67 && bytes[end + 2] === 80 && bytes[end + 3] === 49,
+           'Missing RCP1 extension at the expected offset');
+    var early = read.invoke(handler, Arrays.copyOf(bytes, end));
+    var earlyShield = early.blueprints[13];
+    expect(earlyShield.unlocked && earlyShield.getRemainingAmount(174) === 6 &&
+           earlyShield.productionStationId === station && early.credits === loaded.credits,
+           'Pre-RCP1 shield progress or balance changed');
+    expect(early.blueprints[9].getRemainingAmount(171) === 3 && early.blueprints[12].getRemainingAmount(168) === 5,
+           'Missing RCP1 counters should start at their full recipe quantities');
+    print('PASS: early Enhanced record with shield and without RCP1');
     print('PASS: partial Rhoda Blackhole, Shadow Ninja and Particle Shield production survived reload');
 }
 

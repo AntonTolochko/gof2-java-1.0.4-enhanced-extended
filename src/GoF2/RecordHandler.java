@@ -10,6 +10,22 @@ import javax.microedition.rms.RecordStore;
 import javax.microedition.rms.RecordStoreException;
 
 public final class RecordHandler {
+   // V3 serializes these blocks positionally, without a count. Keep their sizes
+   // independent of the runtime catalog, or every subsequent field moves.
+   private static final int LEGACY_STATIONS = 100;
+   private static final int LEGACY_SYSTEMS = 22;
+   private static final int LEGACY_DRINKS = 22;
+   private static final int LEGACY_ORES = 11;
+   private static final int LEGACY_AGENTS = 16;
+   private static final int LEGACY_ITEMS = 176;
+   private static final int LEGACY_BLUEPRINTS = 13;
+   private static final int RECENT_STATIONS = 3;
+
+   // Enhanced appends the shield plan, then RCP1 and two recipe counters.
+   private static final int SHIELD_MIN_BYTES = 35; // 5 slots, credits, unlocked, count, station ID and empty UTF name.
+   private static final int RECIPE_PROGRESS = 0x52435031; // RCP1
+   private static final int RECIPE_PROGRESS_BYTES = 12;
+
    private RecordStore recordStore = null;
    private Mission mission;
    private Agent agent;
@@ -90,9 +106,7 @@ public final class RecordHandler {
       GameRecord var3 = new GameRecord();
 
       try {
-         for (int var4 = 0; var4 < var3.visitedStations.length; var4++) {
-            var3.visitedStations[var4] = var2.readBoolean();
-         }
+         readFlags(var2, var3.visitedStations, LEGACY_STATIONS);
 
          var3.credits = var2.readInt();
          var3.rating = var2.readInt();
@@ -115,28 +129,19 @@ public final class RecordHandler {
          var3.lastVisitedNonVoidOrbit = var2.readInt();
          var3.wormHoleTick = var2.readInt();
 
-         for (int var17 = 0; var17 < Status.minedOreTypes.length; var17++) {
-            var3.minedOreTypes[var17] = var2.readBoolean();
-         }
-
-         for (int var18 = 0; var18 < Status.minedCoreTypes.length; var18++) {
-            var3.minedCoreTypes[var18] = var2.readBoolean();
-         }
+         readFlags(var2, var3.minedOreTypes, LEGACY_ORES);
+         readFlags(var2, var3.minedCoreTypes, LEGACY_ORES);
 
          var3.missionGoodsCarried = var2.readInt();
          var3.minedOre = var2.readInt();
          var3.minedCores = var2.readInt();
          var3.boughtBooze = var2.readInt();
 
-         for (int var19 = 0; var19 < Status.drinkTypesPossesed.length; var19++) {
-            var3.drinkTypesPossesed[var19] = var2.readBoolean();
-         }
+         readFlags(var2, var3.drinkTypesPossesed, LEGACY_DRINKS);
 
          var3.destroyedJunk = var2.readInt();
 
-         for (int var20 = 0; var20 < Status.systemsVisited.length; var20++) {
-            var3.systemsVisited[var20] = var2.readBoolean();
-         }
+         readFlags(var2, var3.systemsVisited, LEGACY_SYSTEMS);
 
          var3.passengersCarried = var2.readInt();
          var3.invisibleTime = var2.readLong();
@@ -161,7 +166,6 @@ public final class RecordHandler {
          var3.egoShip = Globals.getShips()[var2.readInt()].cloneBase();
          var3.egoShip.setRace(var2.readInt());
          var21 = var2.readInt();
-         Station var5 = null;
          if (var21 > 0) {
             Item[] equipment = new Item[var21];
 
@@ -179,86 +183,16 @@ public final class RecordHandler {
             var3.egoShip.replaceEquipment(equipment);
          }
 
-         int var33 = var2.readInt();
-         Object var35 = null;
-         if (var33 > 0) {
-            var35 = new Item[var33];
-
-            for (int var49 = 0; var49 < var33; var49++) {
-               var21 = var2.readInt();
-               int var28 = var2.readInt();
-               int var9 = var2.readInt();
-               boolean var10 = var2.readBoolean();
-               ((Object[])var35)[var49] = Globals.getItems()[var21].getCopyInAmmount(var28, Globals.getItems()[var21].getMaxPrice());
-               ((Item)((Object[])var35)[var49]).setPrice(var9);
-               ((Item)((Object[])var35)[var49]).setUnsaleable(var10);
-            }
-
-            var3.egoShip.refreshCargoSpaceUnsafe((Item[])var35);
+         Item[] cargo = readItems(var2);
+         if (cargo != null) {
+            var3.egoShip.refreshCargoSpaceUnsafe(cargo);
          }
 
-         Station[] var50 = new Station[3];
-
-         for (int var25 = 0; var25 < var50.length + 1; var25++) {
-            var5 = null;
-            short var51;
-            if ((var51 = var2.readShort()) == -1) {
-               var5 = null;
-            } else {
-               var5 = Galaxy.getStation(var51);
-               var33 = var2.readInt();
-               Object var60 = null;
-               if (var33 > 0) {
-                  var60 = new Item[var33];
-
-                  for (int var37 = 0; var37 < var33; var37++) {
-                     int itemId = var2.readInt();
-                     int var11 = var2.readInt();
-                     int var12 = var2.readInt();
-                     boolean var13 = var2.readBoolean();
-                     ((Object[])var60)[var37] = Globals.getItems()[itemId].getCopyInAmmount(var11, Globals.getItems()[itemId].getMaxPrice());
-                     ((Item)((Object[])var60)[var37]).setPrice(var12);
-                     ((Item)((Object[])var60)[var37]).setUnsaleable(var13);
-                  }
-
-                  var5.setShopItems((Item[])var60);
-               }
-
-               int var38 = var2.readInt();
-               Object var53 = null;
-               if (var38 > 0) {
-                  Ship[] var54 = new Ship[var38];
-
-                  for (int var65 = 0; var65 < var38; var65++) {
-                     int var69 = var2.readInt();
-                     var54[var65] = Globals.getShips()[var69].cloneBase();
-                     var54[var65].setRace(var2.readInt());
-                  }
-
-                  var5.setShopShips(var54);
-               }
-
-               int var66 = var2.readInt();
-               Object var70 = null;
-               if (var66 > 0) {
-                  var70 = new Agent[var66];
-
-                  for (int var73 = 0; var73 < var66; var73++) {
-                     ((Object[])var70)[var73] = this.readAgent(var2);
-                  }
-
-                  var5.setBarAgents((Agent[])var70);
-               }
-            }
-
-            if (var25 == var50.length) {
-               var3.currentStation = var5;
-            } else {
-               var50[var25] = var5;
-            }
+         var3.lastVisitedStations = new Station[RECENT_STATIONS];
+         for (int i = 0; i < RECENT_STATIONS; i++) {
+            var3.lastVisitedStations[i] = readStation(var2);
          }
-
-         var3.lastVisitedStations = var50;
+         var3.currentStation = readStation(var2);
          int[] var26 = Status.getStanding().getStanding();
 
          for (int var31 = 0; var31 < var26.length; var31++) {
@@ -269,14 +203,12 @@ public final class RecordHandler {
          var2.readInt();
          var3.standing = new Standing();
          var3.standing.setStanding(var26);
-         BluePrint[] var32 = new BluePrint[Status.getBluePrints().length];
-
-         for (int var55 = 0; var55 < LEGACY_BLUEPRINTS; var55++) {
-            var32[var55] = new BluePrint(Status.getBluePrints()[var55].getIndex());
-            readBlueprint(var2, var32[var55]);
+         BluePrint[] plans = Status.getBluePrints();
+         var3.blueprints = new BluePrint[plans.length];
+         for (int i = 0; i < LEGACY_BLUEPRINTS; i++) {
+            var3.blueprints[i] = new BluePrint(plans[i].getIndex());
+            readBlueprint(var2, var3.blueprints[i]);
          }
-
-         var3.blueprints = var32;
          int var56;
          if ((var56 = var2.readInt()) <= 0) {
             var3.waitingGoods = null;
@@ -302,13 +234,10 @@ public final class RecordHandler {
          if ((var64 = var2.readInt()) <= 0) {
             var3.wingmenNames = null;
          } else {
-            var35 = new String[var64];
-
-            for (int var58 = 0; var58 < var64; var58++) {
-               ((Object[])var35)[var58] = var2.readUTF();
+            var3.wingmenNames = new String[var64];
+            for (int i = 0; i < var64; i++) {
+               var3.wingmenNames[i] = var2.readUTF();
             }
-
-            var3.wingmenNames = (String[])var35;
             var3.wingmanRace = var2.readInt();
             var3.wingmenTimeRemaining = var2.readInt();
             var56 = var2.readInt();
@@ -320,40 +249,16 @@ public final class RecordHandler {
          }
 
          var3.passengerCount = var2.readInt();
-         var3.visibleSystems = new boolean[Status.visibleSystems.length];
+         var3.visibleSystems = new boolean[ModConfig.SYSTEM_COUNT];
+         readFlags(var2, var3.visibleSystems, LEGACY_SYSTEMS);
+         readPriceHistory(var2, var3);
 
-         for (int var43 = 0; var43 < Status.visibleSystems.length; var43++) {
-            var3.visibleSystems[var43] = var2.readBoolean();
+         var3.specialAgents = new Agent[ModConfig.AGENT_COUNT];
+         for (int i = 0; i < LEGACY_AGENTS; i++) {
+            var3.specialAgents[i] = readAgent(var2);
          }
-
-         var3.highestItemPrices = new int[Status.highestItemPrices.length];
-
-         for (int var44 = 0; var44 < LEGACY_ITEMS; var44++) {
-            var3.highestItemPrices[var44] = var2.readInt();
-         }
-
-         var3.lowestItemPrices = new int[Status.lowestItemPrices.length];
-
-         for (int var45 = 0; var45 < LEGACY_ITEMS; var45++) {
-            var3.lowestItemPrices[var45] = var2.readInt();
-         }
-
-         var3.highestItemPriceSystems = new byte[Status.highestItemPriceSystems.length];
-
-         for (int var46 = 0; var46 < LEGACY_ITEMS; var46++) {
-            var3.highestItemPriceSystems[var46] = var2.readByte();
-         }
-
-         var3.lowestItemPriceSystems = new byte[Status.lowestItemPriceSystems.length];
-
-         for (int var47 = 0; var47 < LEGACY_ITEMS; var47++) {
-            var3.lowestItemPriceSystems[var47] = var2.readByte();
-         }
-
-         var3.specialAgents = new Agent[Status.getSpecialAgents().length];
-
-         for (int var48 = 0; var48 < var3.specialAgents.length; var48++) {
-            var3.specialAgents[var48] = this.readAgent(var2);
+         for (int i = LEGACY_AGENTS; i < var3.specialAgents.length; i++) {
+            var3.specialAgents[i] = Status.getSpecialAgents()[i];
          }
 
          var3.shopHelpShown = var2.readBoolean();
@@ -390,7 +295,7 @@ public final class RecordHandler {
          } catch (Exception var14) {
          }
 
-         readParticleBlueprint(var2, var3);
+         readEnhancedProgress(var2, var3);
          var2.close();
          var16.close();
       } catch (Exception var15) {
@@ -487,11 +392,7 @@ public final class RecordHandler {
       try {
          var1 = new ByteArrayOutputStream();
          var2 = new DataOutputStream(var1);
-         boolean[] var3 = Galaxy.getVisitedStations();
-
-         for (int var4 = 0; var4 < var3.length; var4++) {
-            var2.writeBoolean(var3[var4]);
-         }
+         writeFlags(var2, Galaxy.getVisitedStations(), LEGACY_STATIONS);
 
          var2.writeInt(Status.getCredits());
          var2.writeInt(Status.getRating());
@@ -514,28 +415,19 @@ public final class RecordHandler {
          var2.writeInt(Status.lastVisitedNonVoidOrbit);
          var2.writeInt(Status.wormHoleTick);
 
-         for (int var15 = 0; var15 < Status.minedOreTypes.length; var15++) {
-            var2.writeBoolean(Status.minedOreTypes[var15]);
-         }
-
-         for (int var16 = 0; var16 < Status.minedCoreTypes.length; var16++) {
-            var2.writeBoolean(Status.minedCoreTypes[var16]);
-         }
+         writeFlags(var2, Status.minedOreTypes, LEGACY_ORES);
+         writeFlags(var2, Status.minedCoreTypes, LEGACY_ORES);
 
          var2.writeInt(Status.missionGoodsCarried);
          var2.writeInt(Status.minedOre);
          var2.writeInt(Status.minedCores);
          var2.writeInt(Status.boughtBooze);
 
-         for (int var17 = 0; var17 < Status.drinkTypesPossesed.length; var17++) {
-            var2.writeBoolean(Status.drinkTypesPossesed[var17]);
-         }
+         writeFlags(var2, Status.drinkTypesPossesed, LEGACY_DRINKS);
 
          var2.writeInt(Status.destroyedJunk);
 
-         for (int var18 = 0; var18 < Status.systemsVisited.length; var18++) {
-            var2.writeBoolean(Status.systemsVisited[var18]);
-         }
+         writeFlags(var2, Status.systemsVisited, LEGACY_SYSTEMS);
 
          var2.writeInt(Status.passengersCarried);
          var2.writeLong(Status.invisibleTime);
@@ -576,71 +468,12 @@ public final class RecordHandler {
             }
          }
 
-         Item[] var21;
-         if ((var21 = Status.getShip().getCargo()) == null) {
-            var2.writeInt(0);
-         } else {
-            var2.writeInt(var21.length);
-
-            for (int var12 = 0; var12 < var21.length; var12++) {
-               var2.writeInt(var21[var12].getIndex());
-               var2.writeInt(var21[var12].getAmount());
-               var2.writeInt(var21[var12].getSinglePrice());
-               var2.writeBoolean(var21[var12].setUnsaleable());
-            }
+         writeItems(var2, Status.getShip().getCargo());
+         Station[] recent = Status.getLastVisitedStations();
+         for (int i = 0; i < RECENT_STATIONS; i++) {
+            writeStation(var2, recent[i]);
          }
-
-         for (int var13 = 0; var13 < Status.getLastVisitedStations().length + 1; var13++) {
-            Object var5 = null;
-            if (var13 == Status.getLastVisitedStations().length) {
-               var5 = Status.getStation();
-            } else {
-               var5 = Status.getLastVisitedStations()[var13];
-            }
-
-            if (var5 == null) {
-               var2.writeShort(-1);
-            } else {
-               var2.writeShort(((Station)var5).getId());
-               Item[] var22;
-               if ((var22 = ((Station)var5).getShopItems()) == null) {
-                  var2.writeInt(0);
-               } else {
-                  var2.writeInt(var22.length);
-
-                  for (int var6 = 0; var6 < var22.length; var6++) {
-                     var2.writeInt(var22[var6].getIndex());
-                     var2.writeInt(var22[var6].getAmount());
-                     var2.writeInt(var22[var6].getSinglePrice());
-                     var2.writeBoolean(var22[var6].setUnsaleable());
-                  }
-               }
-
-               Ship[] var39;
-               if ((var39 = ((Station)var5).getShopShips()) == null) {
-                  var2.writeInt(0);
-               } else {
-                  var2.writeInt(var39.length);
-
-                  for (int var23 = 0; var23 < var39.length; var23++) {
-                     var2.writeInt(var39[var23].getIndex());
-                     var2.writeInt(var39[var23].getRace());
-                  }
-               }
-
-               Agent[] var24;
-               if ((var24 = ((Station)var5).getBarAgents()) == null) {
-                  var2.writeInt(0);
-               } else {
-                  var2.writeInt(var24.length);
-
-                  for (int var7 = 0; var7 < var24.length; var7++) {
-                     var5 = var24[var7];
-                     this.writeAgent(var2, (Agent)var5);
-                  }
-               }
-            }
-         }
+         writeStation(var2, Status.getStation());
 
          int[] var14 = Status.getStanding().getStanding();
 
@@ -650,10 +483,9 @@ public final class RecordHandler {
 
          var2.writeInt(1);
          var2.writeInt(1);
-         BluePrint[] var38 = Status.getBluePrints();
-
-         for (int var40 = 0; var40 < LEGACY_BLUEPRINTS; var40++) {
-            writeBlueprint(var2, var38[var40]);
+         BluePrint[] plans = Status.getBluePrints();
+         for (int i = 0; i < LEGACY_BLUEPRINTS; i++) {
+            writeBlueprint(var2, plans[i]);
          }
 
          ProducedGood[] var41;
@@ -708,30 +540,11 @@ public final class RecordHandler {
 
          var2.writeInt(Status.passengerCount);
 
-         for (int var29 = 0; var29 < Status.visibleSystems.length; var29++) {
-            var2.writeBoolean(Status.visibleSystems[var29]);
-         }
-
-         for (int var30 = 0; var30 < LEGACY_ITEMS; var30++) {
-            var2.writeInt(Status.highestItemPrices[var30]);
-         }
-
-         for (int var31 = 0; var31 < LEGACY_ITEMS; var31++) {
-            var2.writeInt(Status.lowestItemPrices[var31]);
-         }
-
-         for (int var32 = 0; var32 < LEGACY_ITEMS; var32++) {
-            var2.writeByte(Status.highestItemPriceSystems[var32]);
-         }
-
-         for (int var33 = 0; var33 < LEGACY_ITEMS; var33++) {
-            var2.writeByte(Status.lowestItemPriceSystems[var33]);
-         }
-
-         Agent[] var34 = Status.getSpecialAgents();
-
-         for (int var45 = 0; var45 < var34.length; var45++) {
-            this.writeAgent(var2, var34[var45]);
+         writeFlags(var2, Status.visibleSystems, LEGACY_SYSTEMS);
+         writePriceHistory(var2);
+         Agent[] agents = Status.getSpecialAgents();
+         for (int i = 0; i < LEGACY_AGENTS; i++) {
+            writeAgent(var2, agents[i]);
          }
 
          var2.writeBoolean(GlobalStatus.shopHelpShown);
@@ -763,7 +576,7 @@ public final class RecordHandler {
          var2.writeLong(Status.loadingTime);
          var2.writeBoolean(GlobalStatus.jumpDriveHelpShown);
          var2.writeBoolean(GlobalStatus.cloakHelpShown);
-         writeParticleBlueprint(var2);
+         writeEnhancedProgress(var2, plans);
          var2.close();
          var1.close();
       } catch (Exception var8) {
@@ -772,6 +585,132 @@ public final class RecordHandler {
 
       return var1.toByteArray();
    }
+
+   private static void readFlags(DataInputStream in, boolean[] flags, int count) throws IOException {
+      for (int i = 0; i < count; i++) {
+         flags[i] = in.readBoolean();
+      }
+   }
+
+   private static void writeFlags(DataOutputStream out, boolean[] flags, int count) throws IOException {
+      for (int i = 0; i < count; i++) {
+         out.writeBoolean(flags[i]);
+      }
+   }
+
+   // Cargo and station stock have the same layout. Equipment slots use a
+   // separate encoding with -1 for an empty slot and no price field.
+   private static Item[] readItems(DataInputStream in) throws IOException {
+      int count = in.readInt();
+      if (count <= 0) {
+         return null;
+      }
+
+      Item[] items = new Item[count];
+      for (int i = 0; i < count; i++) {
+         Item model = Globals.getItems()[in.readInt()];
+         int amount = in.readInt();
+         int price = in.readInt();
+         Item item = model.getCopyInAmmount(amount, price);
+         item.setUnsaleable(in.readBoolean());
+         items[i] = item;
+      }
+      return items;
+   }
+
+   private static void writeItems(DataOutputStream out, Item[] items) throws IOException {
+      int count = items == null ? 0 : items.length;
+      out.writeInt(count);
+      for (int i = 0; i < count; i++) {
+         out.writeInt(items[i].getIndex());
+         out.writeInt(items[i].getAmount());
+         out.writeInt(items[i].getSinglePrice());
+         out.writeBoolean(items[i].setUnsaleable());
+      }
+   }
+
+   private Station readStation(DataInputStream in) throws IOException {
+      int stationId = in.readShort();
+      if (stationId == -1) {
+         return null;
+      }
+      Station station = Galaxy.getStation(stationId);
+      Item[] stock = readItems(in);
+      if (stock != null) {
+         station.setShopItems(stock);
+      }
+
+      int shipCount = in.readInt();
+      if (shipCount > 0) {
+         Ship[] ships = new Ship[shipCount];
+         for (int i = 0; i < shipCount; i++) {
+            ships[i] = Globals.getShips()[in.readInt()].cloneBase();
+            ships[i].setRace(in.readInt());
+         }
+         station.setShopShips(ships);
+      }
+
+      int agentCount = in.readInt();
+      if (agentCount > 0) {
+         Agent[] agents = new Agent[agentCount];
+         for (int i = 0; i < agentCount; i++) {
+            agents[i] = readAgent(in);
+         }
+         station.setBarAgents(agents);
+      }
+      return station;
+   }
+
+   private void writeStation(DataOutputStream out, Station station) throws IOException {
+      if (station == null) {
+         out.writeShort(-1);
+         return;
+      }
+      out.writeShort(station.getId());
+      writeItems(out, station.getShopItems());
+
+      Ship[] ships = station.getShopShips();
+      int shipCount = ships == null ? 0 : ships.length;
+      out.writeInt(shipCount);
+      for (int i = 0; i < shipCount; i++) {
+         out.writeInt(ships[i].getIndex());
+         out.writeInt(ships[i].getRace());
+      }
+
+      Agent[] agents = station.getBarAgents();
+      int agentCount = agents == null ? 0 : agents.length;
+      out.writeInt(agentCount);
+      for (int i = 0; i < agentCount; i++) {
+         writeAgent(out, agents[i]);
+      }
+   }
+
+   private static void readPriceHistory(DataInputStream in, GameRecord record) throws IOException {
+      record.highestItemPrices = new int[ModConfig.ITEM_COUNT];
+      record.lowestItemPrices = new int[ModConfig.ITEM_COUNT];
+      record.highestItemPriceSystems = new byte[ModConfig.ITEM_COUNT];
+      record.lowestItemPriceSystems = new byte[ModConfig.ITEM_COUNT];
+      for (int i = 0; i < LEGACY_ITEMS; i++) {
+         record.highestItemPrices[i] = in.readInt();
+      }
+      for (int i = 0; i < LEGACY_ITEMS; i++) {
+         record.lowestItemPrices[i] = in.readInt();
+      }
+      in.readFully(record.highestItemPriceSystems, 0, LEGACY_ITEMS);
+      in.readFully(record.lowestItemPriceSystems, 0, LEGACY_ITEMS);
+   }
+
+   private static void writePriceHistory(DataOutputStream out) throws IOException {
+      for (int i = 0; i < LEGACY_ITEMS; i++) {
+         out.writeInt(Status.highestItemPrices[i]);
+      }
+      for (int i = 0; i < LEGACY_ITEMS; i++) {
+         out.writeInt(Status.lowestItemPrices[i]);
+      }
+      out.write(Status.highestItemPriceSystems, 0, LEGACY_ITEMS);
+      out.write(Status.lowestItemPriceSystems, 0, LEGACY_ITEMS);
+   }
+
 
    private void writeAgent(DataOutputStream var1, Agent var2) throws IOException {
       var1.writeInt(var2.getCosts());
@@ -1055,11 +994,7 @@ public final class RecordHandler {
       return var2;
    }
 
-   // These limits belong to the RMS format, even when the in-memory tables grow.
-   private static final int LEGACY_ITEMS = 176;
-   private static final int LEGACY_BLUEPRINTS = 13;
-   private static final int RECIPE_PROGRESS = 0x52435031; // RCP1
-
+   // The slot count in V3 can differ from the current in-game recipe.
    private static int stockRecipeWireSlots(BluePrint recipe) {
       switch (recipe.getIndex()) {
          case 90: return 5; // Gunant's Drill lost a slot.
@@ -1097,8 +1032,7 @@ public final class RecordHandler {
       out.writeUTF(recipe.productionStationName == null ? "" : recipe.productionStationName);
    }
 
-   private static void writeParticleBlueprint(DataOutputStream out) throws IOException {
-      BluePrint[] plans = Status.getBluePrints();
+   private static void writeEnhancedProgress(DataOutputStream out, BluePrint[] plans) throws IOException {
       writeBlueprint(out, plans[LEGACY_BLUEPRINTS]);
       out.writeInt(RECIPE_PROGRESS);
       out.writeInt(plans[9].missingComponentsTons[4]);
@@ -1111,28 +1045,37 @@ public final class RecordHandler {
       }
    }
 
-   private static void readParticleBlueprint(DataInputStream in, GameRecord record) throws IOException {
+   private static void readEnhancedProgress(DataInputStream in, GameRecord record) throws IOException {
       BluePrint[] plans = record.blueprints;
-      BluePrint shield = new BluePrint(176);
-      // A five-slot blueprint uses at least 35 bytes, including an empty station name.
-      if (in.available() >= 35) {
+      BluePrint shield = new BluePrint(ModConfig.SHIELD_ID);
+      if (in.available() >= SHIELD_MIN_BYTES) {
          readBlueprint(in, shield);
       }
       plans[LEGACY_BLUEPRINTS] = shield;
 
-      if (in.available() >= 12 && in.readInt() == RECIPE_PROGRESS) {
-         plans[9].missingComponentsTons[4] = in.readInt();
-         plans[12].missingComponentsTons[6] = in.readInt();
+      // Stock saves end before the shield. Early mod saves end before RCP1.
+      if (in.available() >= RECIPE_PROGRESS_BYTES && in.readInt() == RECIPE_PROGRESS) {
+         plans[9].missingComponentsTons[4] = in.readInt();  // Rhoda Blackhole
+         plans[12].missingComponentsTons[6] = in.readInt(); // Shadow Ninja
       } else {
-         // Old slots changed material. Preserve completed slots and credited uranium.
-         replaceOutstandingSlot(plans[7], 0);
-         replaceOutstandingSlot(plans[8], 0);
-         replaceOutstandingSlot(plans[8], 2);
-         replaceOutstandingSlot(plans[8], 3);
-         int[] tyol = plans[8].missingComponentsTons;
-         tyol[1] = Math.max(0, tyol[1] - 5);
+         migrateStockRecipes(plans);
       }
+      reconcileRecipeAmounts(shield, plans[10]);
+      checkBlueprintMedals(record.achievements, shield);
+   }
 
+   private static void migrateStockRecipes(BluePrint[] plans) {
+      // Preserve completed slots and credited uranium when materials change.
+      BluePrint fluxed = plans[7];
+      BluePrint tyol = plans[8];
+      replaceOutstandingSlot(fluxed, 0);
+      replaceOutstandingSlot(tyol, 0);
+      replaceOutstandingSlot(tyol, 2);
+      replaceOutstandingSlot(tyol, 3);
+      tyol.missingComponentsTons[1] = Math.max(0, tyol.missingComponentsTons[1] - 5);
+   }
+
+   private static void reconcileRecipeAmounts(BluePrint shield, BluePrint drive) {
       // Earlier builds required 15 Wueterion cores. Follow the configured position.
       int[] ingredients = shield.getIngredientList();
       for (int i = 0; i < ingredients.length; i++) {
@@ -1140,18 +1083,20 @@ public final class RecordHandler {
             shield.missingComponentsTons[i] = Math.min(shield.missingComponentsTons[i], shield.getTotalAmount(174));
          }
       }
-      int[] khador = plans[10].missingComponentsTons;
-      int[] required = Globals.getItems()[plans[10].getIndex()].getBlueprintComponentsQuantities();
+      int[] khador = drive.missingComponentsTons;
+      int[] required = Globals.getItems()[drive.getIndex()].getBlueprintComponentsQuantities();
       for (int slot = 0; slot < 4; slot++) {
          khador[slot] = Math.min(khador[slot], required[slot]);
       }
+   }
 
+   private static void checkBlueprintMedals(int[] medals, BluePrint shield) {
       // Recheck old gold medals when the configured threshold includes the new plan.
-      if (Achievements.VALUES[13][0] > LEGACY_BLUEPRINTS && !shield.unlocked && record.achievements[13] == 1) {
-         record.achievements[13] = 2;
+      if (Achievements.VALUES[13][0] > LEGACY_BLUEPRINTS && !shield.unlocked && medals[13] == 1) {
+         medals[13] = 2;
       }
-      if (Achievements.VALUES[14][0] > LEGACY_BLUEPRINTS && shield.timesProduced <= 0 && record.achievements[14] == 1) {
-         record.achievements[14] = 2;
+      if (Achievements.VALUES[14][0] > LEGACY_BLUEPRINTS && shield.timesProduced <= 0 && medals[14] == 1) {
+         medals[14] = 2;
       }
    }
 }

@@ -34,7 +34,7 @@ public final class GameRecord {
    public int boughtBooze;
    public boolean[] drinkTypesPossesed = new boolean[22];
    public int destroyedJunk;
-   public boolean[] systemsVisited = new boolean[22];
+   public boolean[] systemsVisited = new boolean[ModConfig.SYSTEM_COUNT];
    public int passengersCarried;
    public long invisibleTime;
    public int bombsUsed;
@@ -95,7 +95,7 @@ public final class GameRecord {
    public String stationName;
 
    public GameRecord() {
-      this.visitedStations = new boolean[100];
+      this.visitedStations = new boolean[ModConfig.STATION_COUNT];
    }
 
    public final String toString() {
