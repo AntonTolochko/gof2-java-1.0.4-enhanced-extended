@@ -20,9 +20,9 @@ Coordinates start at **(0, 0) in the top left**. X increases rightwards and Y do
 | [Rhoda Vortex](../../assets/rhoda-vortex.png) | 37 × 15 | 6–30 | 0–14 | 25 × 15 |
 | [Particle Shield](../../assets/particle-shield.png) | 31 × 15 | 0–30 | 1–13 | 31 × 13 |
 
-The stock atlas is a single row of **31 × 15** cells. For zero-based index `i`, read `atlas[31*i + x, y]`. The [renderer patch](../../patches/widen-icons.js) widens the Hangar and Info cells to **37 × 15** at the default setting. It centers the stock sprite with a three-pixel inset. Add 3 to stock X when comparing with a 37-wide PNG. Keep Y unchanged. Use native coordinates for comparisons between two 31-wide sprites.
+The stock atlas is a single row of **31 × 15** cells. For zero-based index `i`, read `atlas[31*i + x, y]`. The [renderer](../../src/AE/PaintCanvas/ImageFactory.java) widens the Hangar and Info cells to **37 × 15** at the default setting. It centers the stock sprite with a three-pixel inset. Add 3 to stock X when comparing with a 37-wide PNG. Keep Y unchanged. Use native coordinates for comparisons between two 31-wide sprites.
 
-The [shield installer](../../patches/install-approved-icon.js) reads a 31 × 15 PNG into slot 176. The other four PNGs are approved artwork. Adding them to `assets/` alone does not register game items. Preserve their full width when integrating them. A centered 31-pixel crop would cut the right edge off Polytron and Octopus.
+The [shield installer](../../tools/EnhancedData.js) reads a 31 × 15 PNG into slot 176. The other four PNGs are approved artwork. Adding them to `assets/` alone does not register game items. Preserve their full width when integrating them. A centered 31-pixel crop would cut the right edge off Polytron and Octopus.
 
 ## How to compare a design
 
