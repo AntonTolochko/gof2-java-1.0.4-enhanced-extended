@@ -17,8 +17,8 @@ public final class Achievements {
          {150, 100, 30},
          {100, 50, 25},
          {22, 10, 5},
-         {13, 6, 3},
-         {13, 6, 3},
+         {ModConfig.HANDYMAN_GOLD, 6, 3},
+         {ModConfig.ENGINEER_GOLD, 6, 3},
          {20, 10, 5},
          {50, 25, 5},
          {100, 50, 10},
@@ -53,6 +53,7 @@ public final class Achievements {
    private static boolean ALL_GOLD_MEDALS;
    private static int goldMedalsCount;
    private static int unlockedMedalsCount;
+   public static final int[] retainedMedalIds = new int[]{0, 2, 3, 11, 12, 13, 14, 30};
 
    public static void checkForNewMedal(PlayerEgo var0) {
       int var1 = 0;
@@ -88,43 +89,52 @@ public final class Achievements {
                boolean var8 = false;
                switch (var12) {
                   case 1:
-                     var8 = var0.getHullDamageRate() <= VALUES[var12][var14];
+                  case 4:
+                  case 5:
+                  case 6:
+                  case 7:
+                  case 8:
+                  case 9:
+                  case 10:
+                  case 15:
+                  case 16:
+                  case 17:
+                  case 18:
+                  case 19:
+                  case 20:
+                  case 21:
+                  case 22:
+                  case 23:
+                  case 24:
+                  case 25:
+                  case 26:
+                  case 27:
+                  case 28:
+                  case 29:
+                  case 31:
+                  case 32:
+                  case 33:
+                  case 34:
+                  case 35:
+                  case 36:
+                  default:
                      break;
                   case 2:
                   case 3:
-                  case 9:
                   case 12:
                      boolean[] var15 = var12 == 2
                         ? Status.minedOreTypes
                         : (var12 == 3 ? Status.minedCoreTypes : (var12 == 9 ? Status.drinkTypesPossesed : Status.systemsVisited));
                      int var11 = 0;
-                     int var18 = 0;
+                     int var17 = 0;
 
-                     for (; var18 < var15.length; var18++) {
-                        if (var15[var18]) {
+                     for (; var17 < var15.length; var17++) {
+                        if (var15[var17]) {
                            var11++;
                         }
                      }
 
                      var8 = var11 >= VALUES[var12][var14];
-                     break;
-                  case 4:
-                     var8 = Status.getKills() >= VALUES[var12][var14];
-                     break;
-                  case 5:
-                     var8 = Status.missionGoodsCarried > VALUES[var12][var14];
-                     break;
-                  case 6:
-                     var8 = Status.minedOre > VALUES[var12][var14];
-                     break;
-                  case 7:
-                     var8 = Status.minedCores > VALUES[var12][var14];
-                     break;
-                  case 8:
-                     var8 = Status.boughtBooze > VALUES[var12][var14];
-                     break;
-                  case 10:
-                     var8 = Status.destroyedJunk > VALUES[var12][var14];
                      break;
                   case 11:
                      var8 = Status.getStationsVisited() >= VALUES[var12][var14];
@@ -132,9 +142,9 @@ public final class Achievements {
                   case 13:
                      int var10 = 0;
 
-                     for (int var17 = 0; var17 < Status.blueprints.length; var17++) {
+                     for (int var16 = 0; var16 < Status.blueprints.length; var16++) {
                         BluePrint var5;
-                        if ((var5 = Status.blueprints[var17]).unlocked) {
+                        if ((var5 = Status.blueprints[var16]).unlocked) {
                            var10++;
                         }
                      }
@@ -144,86 +154,16 @@ public final class Achievements {
                   case 14:
                      int var9 = 0;
 
-                     for (int var16 = 0; var16 < Status.blueprints.length; var16++) {
-                        if (Status.blueprints[var16].timesProduced > 0) {
+                     for (int var6 = 0; var6 < Status.blueprints.length; var6++) {
+                        if (Status.blueprints[var6].timesProduced > 0) {
                            var9++;
                         }
                      }
 
                      var8 = var9 >= VALUES[var12][var14];
                      break;
-                  case 15:
-                     var8 = Status.getPlayingTime() > VALUES[var12][var14] * 3600000;
-                     break;
-                  case 16:
-                     var8 = Status.getMissionCount() > VALUES[var12][var14];
-                     break;
-                  case 17:
-                     var8 = Status.getJumpgateUsed() >= VALUES[var12][var14];
-                     break;
-                  case 18:
-                     var8 = Status.passengersCarried > VALUES[var12][var14];
-                     break;
-                  case 19:
-                     var8 = Status.invisibleTime / 60000L >= VALUES[var12][var14];
-                     break;
-                  case 20:
-                     var8 = Status.bombsUsed > VALUES[var12][var14];
-                     break;
-                  case 21:
-                     var8 = Status.alienJunkSalvaged > VALUES[var12][var14];
-                     break;
-                  case 22:
-                     var8 = !isArmed;
-                     break;
-                  case 23:
-                     var8 = weaponsEquipped >= VALUES[var12][var14];
-                     break;
-                  case 24:
-                     var8 = Status.getCargoSalvaged() >= VALUES[var12][var14];
-                     break;
-                  case 25:
-                     var8 = maxCredits >= VALUES[var12][var14];
-                     break;
-                  case 26:
-                     var8 = Status.barInteractions > VALUES[var12][var14];
-                     break;
-                  case 27:
-                     var8 = Status.commandedWingmen > VALUES[var12][var14];
-                     break;
-                  case 28:
-                     var8 = Status.getStanding().atWar();
-                     break;
-                  case 29:
-                     var8 = Status.asteroidsDestroyed > VALUES[var12][var14];
-                     break;
                   case 30:
                      var8 = Status.gameWon();
-                     break;
-                  case 31:
-                     var8 = Status.maxFreeCargo > VALUES[var12][var14];
-                     break;
-                  case 32:
-                     var8 = Status.missionsRejected > VALUES[var12][var14];
-                     break;
-                  case 33:
-                     var8 = Status.askedToRepeate > VALUES[var12][var14];
-                     break;
-                  case 34:
-                     var8 = Status.acceptedNotAskingDifficulty > VALUES[var12][var14];
-                     break;
-                  case 35:
-                     var8 = Status.acceptedNotAskingLocation > VALUES[var12][var14];
-                     break;
-                  case 36:
-                     var8 = true;
-
-                     for (int var6 = 0; var6 < medals.length - 1; var6++) {
-                        if (medals[var6] == 0) {
-                           var8 = false;
-                           break;
-                        }
-                     }
                }
 
                if (var8) {
@@ -239,20 +179,21 @@ public final class Achievements {
    }
 
    private static void countMedals() {
+      int[] var0 = retainedMedalLevels();
       unlockedMedalsCount = 0;
       goldMedalsCount = 0;
 
-      for (int var0 = 0; var0 < medals.length; var0++) {
-         if (medals[var0] == 1) {
+      for (int var1 = 0; var1 < var0.length; var1++) {
+         if (var0[var1] == 1) {
             unlockedMedalsCount++;
             goldMedalsCount++;
-         } else if (medals[var0] != 0) {
+         } else if (var0[var1] != 0) {
             unlockedMedalsCount++;
          }
       }
 
-      ALL_MEDALS = unlockedMedalsCount == medals.length;
-      ALL_GOLD_MEDALS = goldMedalsCount == medals.length;
+      ALL_MEDALS = unlockedMedalsCount == var0.length;
+      ALL_GOLD_MEDALS = goldMedalsCount == var0.length;
    }
 
    public static boolean gotAllMedals() {
@@ -287,6 +228,7 @@ public final class Achievements {
 
    public static void setMedals(int[] var0) {
       medals = var0;
+      countMedals();
    }
 
    public static void init() {
@@ -307,11 +249,6 @@ public final class Achievements {
       }
 
       countMedals();
-      if (unlockedMedalsCount == medals.length - 1) {
-         newMedals[medals.length - 1] = 1;
-         medals[medals.length - 1] = 1;
-         countMedals();
-      }
    }
 
    public static void resetNewMedals() {
@@ -323,5 +260,9 @@ public final class Achievements {
       pirateKillStreak = 0;
       weaponsEquipped = 0;
       isArmed = false;
+   }
+
+   public static int[] retainedMedalLevels() {
+      return new int[]{medals[0], medals[2], medals[3], medals[11], medals[12], medals[13], medals[14], medals[30]};
    }
 }

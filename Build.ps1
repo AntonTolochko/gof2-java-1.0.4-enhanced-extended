@@ -2,7 +2,10 @@
 param(
     [string]$JavaHome = $env:JAVA_HOME,
     [string]$SdkDirectory = $env:GOF2_J2ME_SDK,
-    [string]$OutputJar = (Join-Path $PSScriptRoot 'dist/GOF2-1.0.4-stock.jar'),
+    [ValidateSet('Stock','Enhanced')][string]$Variant = 'Enhanced',
+    [string]$OutputJar,
+    [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json'),
+    [string]$StockSource,
     [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock'),
     [string]$AssetDirectory = (Join-Path $PSScriptRoot 'assets/stock')
 )
@@ -21,8 +24,13 @@ $javac = (Resolve-Path -LiteralPath (Join-Path $JavaHome 'bin/javac.exe')).Path
 $jjs = (Resolve-Path -LiteralPath (Join-Path $JavaHome 'bin/jjs.exe')).Path
 $sdk = (Resolve-Path -LiteralPath $SdkDirectory).Path
 $preverify = (Resolve-Path -LiteralPath (Join-Path $sdk 'tools/preverify.exe')).Path
+# DeepOpen's Windows launcher delegates to the second executable in this folder.
+if (!(Test-Path -LiteralPath (Join-Path $sdk 'tools/preverify2.exe') -PathType Leaf)) {
+    throw 'Missing tools/preverify2.exe. Keep both Windows preverifier files together.'
+}
 $tables = (Resolve-Path -LiteralPath $TableDirectory).Path
 $assets = (Resolve-Path -LiteralPath $AssetDirectory).Path
+if (!$OutputJar) { $OutputJar = Join-Path $PSScriptRoot ("dist/GOF2-1.0.4-" + $Variant.ToLowerInvariant() + ".jar") }
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputJar)
 if ([IO.Path]::GetExtension($output) -ine '.jar') { throw 'The output must be a .jar file.' }
 
@@ -85,7 +93,38 @@ function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
 
 try {
     foreach ($path in $classes, $verified, $empty) { [void][IO.Directory]::CreateDirectory($path) }
+    & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Create -AssetDirectory $assets -OutputJar $assetJar
+    & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar
+    if ($LASTEXITCODE) { throw 'Table encoding failed.' }
+
     $source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'src')).Path
+    $generated = @()
+    if ($Variant -eq 'Enhanced') {
+        $config = (Resolve-Path -LiteralPath $ContentFile).Path
+        $code = Join-Path $work 'ModConfig.java'
+        $enhanced = Join-Path $work 'enhanced.jar'
+        $validate = Join-Path $PSScriptRoot 'tools/content.js'
+        $pack = Join-Path $PSScriptRoot 'tools/EnhancedData.js'
+        $art = Join-Path $PSScriptRoot 'assets'
+        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code
+        if ($LASTEXITCODE) { throw 'Enhanced data generation failed.' }
+        $generated = @($code)
+        $dataJar = $enhanced
+    } elseif ($StockSource) {
+        $source = (Resolve-Path -LiteralPath $StockSource).Path
+    } else {
+        # The clean snapshot is an ancestor on this branch. Read only its Java files.
+        # This leaves edits in the enhanced worktree untouched and never fetches a game JAR.
+        $base = '696aac30a6c171221c1dfc1f1acd1716dfc7f191'
+        $sourcesZip = Join-Path $work 'stock-src.zip'
+        if (!(Get-Command git -ErrorAction SilentlyContinue) -or !(Test-Path -LiteralPath (Join-Path $PSScriptRoot '.git'))) {
+            throw 'Stock needs the full Git history or -StockSource pointing to the clean src folder.'
+        }
+        & git -C $PSScriptRoot archive --format=zip -o $sourcesZip $base -- src
+        if ($LASTEXITCODE) { throw 'Stock needs the full Git history or -StockSource pointing to the clean src folder.' }
+        [IO.Compression.ZipFile]::ExtractToDirectory($sourcesZip, $work)
+        $source = Join-Path $work 'src'
+    }
     [string[]]$sources = @(Get-ChildItem -LiteralPath $source -Recurse -Filter '*.java' -File | ForEach-Object {
         $_.FullName.Substring($source.Length + 1).Replace('\','/')
     })
@@ -93,7 +132,7 @@ try {
     [IO.File]::WriteAllLines($files, $sources, [Text.Encoding]::ASCII)
     Push-Location -LiteralPath $source
     try {
-        & $javac -proc:none -source 1.3 -target 1.1 -g:none -encoding UTF-8 -Xlint:-options -bootclasspath $boot -classpath $empty -d $classes "@$files"
+        & $javac -proc:none -source 1.3 -target 1.1 -g:none -encoding UTF-8 -Xlint:-options -bootclasspath $boot -classpath $empty -d $classes "@$files" @generated
         if ($LASTEXITCODE) { throw 'Java ME compilation failed.' }
     } finally { Pop-Location }
 
@@ -108,9 +147,6 @@ try {
     $finalCount = @(Get-ChildItem -LiteralPath $verified -Recurse -File -Filter '*.class').Count
     if ($rawCount -ne $finalCount) { throw "Preverification lost classes ($rawCount vs $finalCount)." }
 
-    & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Create -AssetDirectory $assets -OutputJar $assetJar
-    & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar
-    if ($LASTEXITCODE) { throw 'Table encoding failed.' }
     New-GameJar $dataJar $verified $binary
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($output))
     Copy-Item -LiteralPath $binary -Destination $output

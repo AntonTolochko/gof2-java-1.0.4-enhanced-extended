@@ -171,54 +171,55 @@ public class HangarList extends TabbedWindow_ {
    }
 
    public final void initShopTab(Item[] var1) {
-      this.stationItems = var1;
-      if (var1 != null) {
+      Item[] var6 = displayOrder(var1);
+      this.stationItems = var6;
+      if (var6 != null) {
          this.stationItemTypeCounts = new int[5];
 
-         for (int var2 = 0; var2 < var1.length; var2++) {
-            this.stationItemTypeCounts[var1[var2].getType()]++;
+         for (int var2 = 0; var2 < var6.length; var2++) {
+            this.stationItemTypeCounts[var6[var2].getType()]++;
          }
 
-         int var6 = 0;
+         int var7 = 0;
 
          for (int var3 = 0; var3 < this.stationItemTypeCounts.length; var3++) {
             if (this.stationItemTypeCounts[var3] > 0) {
-               var6++;
+               var7++;
             }
          }
 
-         Ship[] var8;
-         if ((var8 = Status.getStation().getShopShips()) != null) {
-            var6 += 1 + var8.length;
+         Ship[] var9;
+         if ((var9 = Status.getStation().getShopShips()) != null) {
+            var7 += 1 + var9.length;
          }
 
-         ListItem[] var7 = new ListItem[var1.length + var6];
+         ListItem[] var8 = new ListItem[var6.length + var7];
          int var4 = 0;
-         if (var8 != null) {
+         if (var9 != null) {
             var4++;
-            var7[0] = new ListItem(GlobalStatus.gameText.getText(68), -1);
+            var8[0] = new ListItem(GlobalStatus.gameText.getText(68), -1);
 
-            for (int var5 = 0; var5 < var8.length; var5++) {
-               var7[var4++] = new ListItem(var8[var5]);
+            for (int var5 = 0; var5 < var9.length; var5++) {
+               var8[var4++] = new ListItem(var9[var5]);
             }
          }
 
-         for (int var11 = 0; var11 < 5; var11++) {
-            int var9;
-            if ((var9 = this.stationItemTypeCounts[var11]) > 0) {
-               var7[var4++] = new ListItem(
-                  GlobalStatus.gameText.getText(var11 == 0 ? 123 : (var11 == 1 ? 124 : (var11 == 2 ? 125 : (var11 == 3 ? 127 : 128)))), var11
+         for (int var12 = 0; var12 < 5; var12++) {
+            int var10;
+            if ((var10 = this.stationItemTypeCounts[var12]) > 0) {
+               var8[var4++] = new ListItem(
+                  GlobalStatus.gameText.getText(var12 == 0 ? 123 : (var12 == 1 ? 124 : (var12 == 2 ? 125 : (var12 == 3 ? 127 : 128)))), var12
                );
 
-               for (int var10 = 0; var10 < var1.length; var10++) {
-                  if (var1[var10].getType() == var11) {
-                     var7[var4++] = new ListItem(var1[var10]);
+               for (int var11 = 0; var11 < var6.length; var11++) {
+                  if (var6[var11].getType() == var12) {
+                     var8[var4++] = new ListItem(var6[var11]);
                   }
                }
             }
          }
 
-         super.setEntries(1, var7);
+         super.setEntries(1, var8);
          this.shipLoad = Status.getShip().getCurrentLoad();
          this.displayedEntriesCount = this.perTabEntries[1].length;
          this.listsLengths[1] = this.displayedEntriesCount;
@@ -276,7 +277,7 @@ public class HangarList extends TabbedWindow_ {
                var13[var15++] = new ListItem(var7[var9]);
             }
          } else {
-            Item[] var8 = Status.getShip().getCargo();
+            Item[] var8 = displayOrder(Status.getShip().getCargo());
 
             for (int var10 = 0; var10 < var8.length; var10++) {
                if (var8[var10].getType() == var3) {
@@ -699,7 +700,7 @@ public class HangarList extends TabbedWindow_ {
                               Status.getShip().removeCargo(var31.getIndex(), var31.getAmount());
                               this.initShipTab(Status.getShip());
                               String var36 = Status.replaceTokens(
-                                 new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.getText(569 + var31.getIndex()), "#N"
+                                 new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var31.getIndex()), "#N"
                               );
                               this.popup.setAsWarning(var36);
                               this.popupOpen = true;
@@ -773,7 +774,7 @@ public class HangarList extends TabbedWindow_ {
                      boolean var13 = var8.getType() == 1;
                      if (var1.isSellButton()) {
                         String var4 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(88)), GlobalStatus.gameText.getText(569 + var8.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(88)), GlobalStatus.gameText.particleItemName(569 + var8.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var4);
                         Item var5 = var8.makeItem(var13 ? var8.getAmount() : 1);
@@ -784,7 +785,7 @@ public class HangarList extends TabbedWindow_ {
                         this.setCurrentTab(0);
                      } else if (var1.isMoveToCargoButton()) {
                         String var18 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(86)), GlobalStatus.gameText.getText(569 + var8.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(86)), GlobalStatus.gameText.particleItemName(569 + var8.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var18);
                         Item var27 = var8.makeItem(var13 ? var8.getAmount() : 1);
@@ -811,7 +812,7 @@ public class HangarList extends TabbedWindow_ {
                      if (var14.isMedal__()) {
                         boolean var19 = var1.item.getType() == 1;
                         String var28 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.getText(569 + var1.item.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var1.item.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var28);
                         Item var6 = var1.item.makeItem(var19 ? var1.item.getAmount() : 1);
@@ -823,7 +824,7 @@ public class HangarList extends TabbedWindow_ {
                      } else {
                         boolean var20 = var14.item.getType() == 1;
                         String var29 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.getText(569 + var1.item.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var1.item.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var29);
                         Item var34 = var14.item.makeItem(var20 ? var14.item.getAmount() : 1);
@@ -849,7 +850,7 @@ public class HangarList extends TabbedWindow_ {
                      if (this.bluePrint.getProductionStationId() != Status.getStation().getId()) {
                         String var22 = Status.replaceTokens(
                            Status.replaceTokens(
-                              new String(GlobalStatus.gameText.getText(89)), GlobalStatus.gameText.getText(569 + this.bluePrint.getIndex()), "#N"
+                              new String(GlobalStatus.gameText.getText(89)), GlobalStatus.gameText.particleItemName(569 + this.bluePrint.getIndex()), "#N"
                            ),
                            this.bluePrint.getProductionStationName(),
                            "#S"
@@ -859,7 +860,7 @@ public class HangarList extends TabbedWindow_ {
                         this.setCurrentTab(2);
                      } else {
                         String var23 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(90)), GlobalStatus.gameText.getText(569 + this.bluePrint.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(90)), GlobalStatus.gameText.particleItemName(569 + this.bluePrint.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var23);
                         Item var30 = Globals.getItems()[this.bluePrint.getIndex()].makeItem(this.bluePrint.getTonsPerProduction2());
@@ -968,65 +969,67 @@ public class HangarList extends TabbedWindow_ {
    }
 
    protected final void drawTabs() {
-      if (this.perTabEntries.length < 3) {
-         super.drawTabs();
-      } else {
-         if (this.showTabs) {
-            if (this.selectedTab > 2) {
-               return;
-            }
+      if (!this.drawRefineryTabs()) {
+         if (this.perTabEntries.length < 3) {
+            super.drawTabs();
+         } else {
+            if (this.showTabs) {
+               if (this.selectedTab > 2) {
+                  return;
+               }
 
-            GlobalStatus.graphics.setColor(0);
-            GlobalStatus.graphics.drawLine(this.posX + this.width / 3, this.posY + 14, this.posX + this.width / 3, this.posY + 14 + 14);
-            GlobalStatus.graphics
-               .drawLine(this.posX + this.width - this.width / 3 - 1, this.posY + 14, this.posX + this.width - this.width / 3 - 1, this.posY + 14 + 14);
-            GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
-            GlobalStatus.graphics.drawLine(this.posX + this.width / 3 - 1, this.posY + 14, this.posX + this.width / 3 - 1, this.posY + 14 + 14);
-            GlobalStatus.graphics.drawLine(this.posX + this.width / 3 + 1, this.posY + 14, this.posX + this.width / 3 + 1, this.posY + 14 + 14);
-            GlobalStatus.graphics
-               .drawLine(this.posX + this.width - this.width / 3 - 2, this.posY + 14, this.posX + this.width - this.width / 3 - 2, this.posY + 14 + 14);
-            GlobalStatus.graphics
-               .drawLine(this.posX + this.width - this.width / 3, this.posY + 14, this.posX + this.width - this.width / 3, this.posY + 14 + 14);
-            switch (this.selectedTab) {
-               case 0:
-                  GlobalStatus.graphics.drawLine(this.posX + this.width / 3 - 1, this.posY + 14 + 14, this.posX + this.width - 3, this.posY + 14 + 14);
-                  break;
-               case 1:
-                  GlobalStatus.graphics.drawLine(this.posX + 3, this.posY + 14 + 14, this.posX + this.width / 3 + 1, this.posY + 14 + 14);
-                  GlobalStatus.graphics
-                     .drawLine(this.posX + this.width - this.width / 3 - 2, this.posY + 14 + 14, this.posX + this.width - 3, this.posY + 14 + 14);
-                  break;
-               case 2:
-                  GlobalStatus.graphics.drawLine(this.posX + 3, this.posY + 14 + 14, this.posX + this.width - this.width / 3, this.posY + 14 + 14);
-            }
-
-            if (this.selectedTab != 0) {
                GlobalStatus.graphics.setColor(0);
-               GlobalStatus.graphics.fillRect(this.posX + 3, this.posY + 14 + 1, this.width / 3 - 4, this.posY + 14 - 2);
-               GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-               GlobalStatus.graphics.fillRect(this.posX + 4, this.posY + 14 + 2, this.width / 3 - 6, this.posY + 14 - 3);
-            }
+               GlobalStatus.graphics.drawLine(this.posX + this.width / 3, this.posY + 14, this.posX + this.width / 3, this.posY + 14 + 14);
+               GlobalStatus.graphics
+                  .drawLine(this.posX + this.width - this.width / 3 - 1, this.posY + 14, this.posX + this.width - this.width / 3 - 1, this.posY + 14 + 14);
+               GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
+               GlobalStatus.graphics.drawLine(this.posX + this.width / 3 - 1, this.posY + 14, this.posX + this.width / 3 - 1, this.posY + 14 + 14);
+               GlobalStatus.graphics.drawLine(this.posX + this.width / 3 + 1, this.posY + 14, this.posX + this.width / 3 + 1, this.posY + 14 + 14);
+               GlobalStatus.graphics
+                  .drawLine(this.posX + this.width - this.width / 3 - 2, this.posY + 14, this.posX + this.width - this.width / 3 - 2, this.posY + 14 + 14);
+               GlobalStatus.graphics
+                  .drawLine(this.posX + this.width - this.width / 3, this.posY + 14, this.posX + this.width - this.width / 3, this.posY + 14 + 14);
+               switch (this.selectedTab) {
+                  case 0:
+                     GlobalStatus.graphics.drawLine(this.posX + this.width / 3 - 1, this.posY + 14 + 14, this.posX + this.width - 3, this.posY + 14 + 14);
+                     break;
+                  case 1:
+                     GlobalStatus.graphics.drawLine(this.posX + 3, this.posY + 14 + 14, this.posX + this.width / 3 + 1, this.posY + 14 + 14);
+                     GlobalStatus.graphics
+                        .drawLine(this.posX + this.width - this.width / 3 - 2, this.posY + 14 + 14, this.posX + this.width - 3, this.posY + 14 + 14);
+                     break;
+                  case 2:
+                     GlobalStatus.graphics.drawLine(this.posX + 3, this.posY + 14 + 14, this.posX + this.width - this.width / 3, this.posY + 14 + 14);
+               }
 
-            if (this.selectedTab != 1) {
-               GlobalStatus.graphics.setColor(0);
-               GlobalStatus.graphics.fillRect(this.posX + this.width / 3 + 2, this.posY + 14 + 1, this.width / 3 - 2, this.posY + 14 - 2);
-               GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-               GlobalStatus.graphics.fillRect(this.posX + this.width / 3 + 3, this.posY + 14 + 2, this.width / 3 - 4, this.posY + 14 - 3);
-            }
+               if (this.selectedTab != 0) {
+                  GlobalStatus.graphics.setColor(0);
+                  GlobalStatus.graphics.fillRect(this.posX + 3, this.posY + 14 + 1, this.width / 3 - 4, this.posY + 14 - 2);
+                  GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
+                  GlobalStatus.graphics.fillRect(this.posX + 4, this.posY + 14 + 2, this.width / 3 - 6, this.posY + 14 - 3);
+               }
 
-            if (this.selectedTab != 2) {
-               GlobalStatus.graphics.setColor(0);
-               GlobalStatus.graphics.fillRect(this.posX + this.width - this.width / 3 + 1, this.posY + 14 + 1, this.width / 3 - 3, this.posY + 14 - 2);
-               GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-               GlobalStatus.graphics.fillRect(this.posX + this.width - this.width / 3 + 2, this.posY + 14 + 2, this.width / 3 - 5, this.posY + 14 - 3);
-            }
+               if (this.selectedTab != 1) {
+                  GlobalStatus.graphics.setColor(0);
+                  GlobalStatus.graphics.fillRect(this.posX + this.width / 3 + 2, this.posY + 14 + 1, this.width / 3 - 2, this.posY + 14 - 2);
+                  GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
+                  GlobalStatus.graphics.fillRect(this.posX + this.width / 3 + 3, this.posY + 14 + 2, this.width / 3 - 4, this.posY + 14 - 3);
+               }
 
-            Layout.drawMenuPanelCorner(this.posX + 2, this.posY + 14, this.selectedTab == 0);
-            Layout.drawMenuPanelCorner(this.posX + this.width / 3 + 1, this.posY + 14, this.selectedTab == 1);
-            Layout.drawMenuPanelCorner(this.posX + this.width - this.width / 3, this.posY + 14, this.selectedTab == 2);
-            Font.drawString(this.tabNames[0], this.posX + this.width / 6, this.posY + 14 + 1, this.selectedTab == 0 ? 2 : 1, 24);
-            Font.drawString(this.tabNames[1], this.posX + this.width / 2, this.posY + 14 + 1, this.selectedTab == 1 ? 2 : 1, 24);
-            Font.drawString(this.tabNames[2], this.posX + this.width - this.width / 6, this.posY + 14 + 1, this.selectedTab == 2 ? 2 : 1, 24);
+               if (this.selectedTab != 2) {
+                  GlobalStatus.graphics.setColor(0);
+                  GlobalStatus.graphics.fillRect(this.posX + this.width - this.width / 3 + 1, this.posY + 14 + 1, this.width / 3 - 3, this.posY + 14 - 2);
+                  GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
+                  GlobalStatus.graphics.fillRect(this.posX + this.width - this.width / 3 + 2, this.posY + 14 + 2, this.width / 3 - 5, this.posY + 14 - 3);
+               }
+
+               Layout.drawMenuPanelCorner(this.posX + 2, this.posY + 14, this.selectedTab == 0);
+               Layout.drawMenuPanelCorner(this.posX + this.width / 3 + 1, this.posY + 14, this.selectedTab == 1);
+               Layout.drawMenuPanelCorner(this.posX + this.width - this.width / 3, this.posY + 14, this.selectedTab == 2);
+               Font.drawString(this.tabNames[0], this.posX + this.width / 6, this.posY + 14 + 1, this.selectedTab == 0 ? 2 : 1, 24);
+               Font.drawString(this.tabNames[1], this.posX + this.width / 2, this.posY + 14 + 1, this.selectedTab == 1 ? 2 : 1, 24);
+               Font.drawString(this.tabNames[2], this.posX + this.width - this.width / 6, this.posY + 14 + 1, this.selectedTab == 2 ? 2 : 1, 24);
+            }
          }
       }
    }
@@ -1098,132 +1101,236 @@ public class HangarList extends TabbedWindow_ {
    }
 
    protected void drawItem(Object var1, int var2) {
-      ListItem var9 = (ListItem)var1;
-      String var10000;
-      int var10001;
-      int var10002;
-      int var10003;
-      if (this.selectedTab != 0 && this.selectedTab != 3) {
-         if (this.selectedTab != 1 && this.selectedTab != 4) {
-            if (this.selectedTab != 2) {
-               return;
-            }
-
-            if (var9.isHeader()) {
-               var10000 = var9.label;
-               var10001 = this.innerLeftMargin + 3;
-               var10002 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5;
-               var10003 = 0;
-            } else {
-               if (!var9.isBluePrint() && !var9.isPendingProduct()) {
+      if (!this.drawRefineryRow(var1, var2)) {
+         ListItem var9 = (ListItem)var1;
+         String var10000;
+         int var10001;
+         int var10002;
+         int var10003;
+         if (this.selectedTab != 0 && this.selectedTab != 3) {
+            if (this.selectedTab != 1 && this.selectedTab != 4) {
+               if (this.selectedTab != 2) {
                   return;
                }
 
-               ImageFactory.drawItem(
-                  var9.getIndex(),
-                  Globals.getItems()[var9.getIndex()].getType(),
-                  this.items,
-                  this.itemTypes,
-                  this.innerLeftMargin + 1,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                  6
-               );
-               if (var2 == this.selectedEntry) {
-                  GlobalStatus.graphics
-                     .drawImage(
-                        this.itemTypesSel,
-                        this.innerLeftMargin + 1,
-                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                        6
-                     );
-               }
+               if (var9.isHeader()) {
+                  var10000 = var9.label;
+                  var10001 = this.innerLeftMargin + 3;
+                  var10002 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5;
+                  var10003 = 0;
+               } else {
+                  if (!var9.isBluePrint() && !var9.isPendingProduct()) {
+                     return;
+                  }
 
-               if (var9.isBluePrint()) {
-                  boolean var11 = false;
-                  Item[] var12 = Status.getShip().getCargo();
-                  int[] var5 = var9.bluePrint.getIngredientList();
-                  int[] var6 = var9.bluePrint.missingComponentsTons;
-                  if (var12 != null) {
-                     for (int var7 = 0; var7 < var5.length && !var11; var7++) {
-                        if (var6[var7] > 0) {
-                           for (int var8 = 0; var8 < var12.length; var8++) {
-                              if (var12[var8].getIndex() == var5[var7]) {
-                                 var11 = true;
-                                 break;
+                  ImageFactory.drawWideItem(
+                     var9.getIndex(),
+                     Globals.getItems()[var9.getIndex()].getType(),
+                     this.items,
+                     this.itemTypes,
+                     this.innerLeftMargin + 1,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
+                     6
+                  );
+                  if (var2 == this.selectedEntry) {
+                     GlobalStatus.graphics
+                        .drawImage(
+                           this.itemTypesSel,
+                           this.innerLeftMargin + 1,
+                           this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
+                           6
+                        );
+                  }
+
+                  if (var9.isBluePrint()) {
+                     boolean var11 = false;
+                     Item[] var12 = Status.getShip().getCargo();
+                     int[] var5 = var9.bluePrint.getIngredientList();
+                     int[] var6 = var9.bluePrint.missingComponentsTons;
+                     if (var12 != null) {
+                        for (int var7 = 0; var7 < var5.length && !var11; var7++) {
+                           if (var6[var7] > 0) {
+                              for (int var8 = 0; var8 < var12.length; var8++) {
+                                 if (var12[var8].getIndex() == var5[var7]) {
+                                    var11 = true;
+                                    break;
+                                 }
                               }
                            }
                         }
                      }
+
+                     Layout.drawStringWidthLimited(
+                        (var9.bluePrint.getTonsPerProduction2() > 1 ? var9.bluePrint.getTonsPerProduction() + "x " : "") + Globals.getItemName(var9.getIndex()),
+                        this.innerLeftMargin + GoF2.ModConfig.CELL_WIDTH + 6,
+                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
+                        this.width - this.innerLeftMargin - GoF2.ModConfig.CELL_WIDTH - 20 - 9 - this.listRightPadding + 2,
+                        this.selectedEntry == var2 ? 2 : 0
+                     );
+                     if (!var11 || var11 && Layout.quickClockHigh_()) {
+                        Font.drawString(
+                           (int)(var9.bluePrint.getCompletionRate() * 100.0F) + "%",
+                           this.posX + this.width - 6 - this.listRightPadding,
+                           this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
+                           this.selectedEntry == var2 ? 2 : 1,
+                           18
+                        );
+                     }
+
+                     if (!var9.bluePrint.isStarted()) {
+                        Font.drawString(
+                           GlobalStatus.gameText.getText(133) + " " + var9.bluePrint.getProductionStationName(),
+                           this.innerLeftMargin + GoF2.ModConfig.CELL_WIDTH + 6,
+                           this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 9,
+                           this.selectedEntry == var2 ? 2 : 1
+                        );
+                     }
+
+                     return;
                   }
 
-                  Layout.drawStringWidthLimited(
-                     (var9.bluePrint.getTonsPerProduction2() > 1 ? var9.bluePrint.getTonsPerProduction() + "x " : "") + Globals.getItemName(var9.getIndex()),
-                     this.innerLeftMargin + ImageFactory.itemFrameWidth + 6,
+                  Font.drawString(
+                     (var9.producedGood.producedQuantity > 1 ? var9.producedGood.producedQuantity + "x " : "") + Globals.getItemName(var9.getIndex()),
+                     this.innerLeftMargin + GoF2.ModConfig.CELL_WIDTH + 6,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
-                     this.width - this.innerLeftMargin - ImageFactory.itemFrameWidth - 20 - 9 - this.listRightPadding + 2,
                      this.selectedEntry == var2 ? 2 : 0
                   );
-                  if (!var11 || var11 && Layout.quickClockHigh_()) {
+                  var10000 = GlobalStatus.gameText.getText(133) + " " + var9.producedGood.stationName;
+                  var10001 = this.innerLeftMargin + GoF2.ModConfig.CELL_WIDTH + 6;
+                  var10002 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 9;
+                  var10003 = this.selectedEntry == var2 ? 2 : 1;
+               }
+            } else {
+               if (!var9.isHeader()) {
+                  if (var9.isNonFancyHeader()) {
                      Font.drawString(
-                        (int)(var9.bluePrint.getCompletionRate() * 100.0F) + "%",
-                        this.posX + this.width - 6 - this.listRightPadding,
-                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
-                        this.selectedEntry == var2 ? 2 : 1,
-                        18
-                     );
-                  }
-
-                  if (!var9.bluePrint.isStarted()) {
-                     Font.drawString(
-                        GlobalStatus.gameText.getText(133) + " " + var9.bluePrint.getProductionStationName(),
-                        this.innerLeftMargin + ImageFactory.itemFrameWidth + 6,
-                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 9,
+                        var9.label,
+                        this.innerLeftMargin + 3,
+                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5,
                         this.selectedEntry == var2 ? 2 : 1
                      );
+                     return;
+                  }
+
+                  if (var9.isShip()) {
+                     ImageFactory.drawShip(
+                        var9.ship.getIndex(),
+                        var9.ship.getRace(),
+                        this.ships,
+                        this.shipsColor,
+                        this.innerLeftMargin + 3 + 20,
+                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
+                        6
+                     );
+                     Font.drawString(
+                        GlobalStatus.gameText.getText(532 + var9.ship.getIndex()),
+                        this.innerLeftMargin + 20 + ImageFactory.itemFrameWidth + 6,
+                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
+                        this.selectedEntry == var2 ? 2 : 0
+                     );
+                     Font.drawString(
+                        Layout.formatCredits(var9.ship.getPrice()) + " (" + Layout.formatCredits(var9.ship.getPrice() - Status.getShip().getPrice()) + ")",
+                        this.innerLeftMargin + 20 + ImageFactory.itemFrameWidth + 6,
+                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8,
+                        this.selectedEntry == var2 ? 2 : 1,
+                        0
+                     );
+                     return;
+                  }
+
+                  String var10 = this.selectedTab == 1 ? var9.item.getStationAmount() + "" : var9.item.getAmount() + "";
+                  String var4 = this.selectedTab == 1
+                     ? var9.item.getAmount() + ""
+                     : this.bluePrint.getCurrentAmount(var9.item.getIndex())
+                        + var9.item.getBlueprintAmount()
+                        + "/"
+                        + this.bluePrint.getTotalAmount(var9.item.getIndex());
+                  ImageFactory.drawWideItem(
+                     var9.item.getIndex(),
+                     var9.item.getType(),
+                     this.items,
+                     this.itemTypes,
+                     this.innerLeftMargin + 3 + 20,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
+                     6
+                  );
+                  if (var2 == this.selectedEntry) {
+                     GlobalStatus.graphics
+                        .drawImage(
+                           this.itemTypesSel,
+                           this.innerLeftMargin + 3 + 20,
+                           this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
+                           6
+                        );
+                  }
+
+                  Font.drawString(
+                     var10, this.innerLeftMargin + 20, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1, this.selectedEntry == var2 ? 2 : 1, 18
+                  );
+                  Layout.drawStringWidthLimited(
+                     Globals.getItemName(var9.getIndex()),
+                     this.innerLeftMargin + 20 + GoF2.ModConfig.CELL_WIDTH + 6,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
+                     this.width - this.innerLeftMargin - GoF2.ModConfig.CELL_WIDTH - 40 - 9 - this.listRightPadding + 2 - (this.selectedTab == 4 ? 10 : 0),
+                     this.selectedEntry == var2 ? 2 : 0
+                  );
+                  Font.drawString(
+                     Layout.formatCredits(var9.item.getSinglePrice()),
+                     this.innerLeftMargin + 20 + GoF2.ModConfig.CELL_WIDTH + 6,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8,
+                     this.selectedEntry == var2 ? 2 : 1,
+                     0
+                  );
+                  Font.drawString(
+                     var4,
+                     this.posX + this.width - 6 - this.listRightPadding,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
+                     this.selectedEntry == var2 ? 2 : 1,
+                     18
+                  );
+                  if (this.trading_ && !this.popupOpen && var2 == this.selectedEntry && Layout.quickClockHigh_()) {
+                     Font.drawString("<", this.innerLeftMargin + 20, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8, 2, 18);
+                     Font.drawString(
+                        ">", this.posX + this.width - 6 - this.listRightPadding, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8, 2, 18
+                     );
                   }
 
                   return;
                }
 
-               Font.drawString(
-                  (var9.producedGood.producedQuantity > 1 ? var9.producedGood.producedQuantity + "x " : "") + Globals.getItemName(var9.getIndex()),
-                  this.innerLeftMargin + ImageFactory.itemFrameWidth + 6,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
-                  this.selectedEntry == var2 ? 2 : 0
-               );
-               var10000 = GlobalStatus.gameText.getText(133) + " " + var9.producedGood.stationName;
-               var10001 = this.innerLeftMargin + ImageFactory.itemFrameWidth + 6;
-               var10002 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 9;
-               var10003 = this.selectedEntry == var2 ? 2 : 1;
+               var10000 = var9.label + (var9.showCountItemType >= 0 ? " (" + this.stationItemTypeCounts[var9.showCountItemType] + ")" : "");
+               var10001 = this.innerLeftMargin + 3;
+               var10002 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5;
+               var10003 = 0;
             }
          } else {
-            if (!var9.isHeader()) {
-               if (var9.isNonFancyHeader()) {
-                  Font.drawString(
-                     var9.label, this.innerLeftMargin + 3, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5, this.selectedEntry == var2 ? 2 : 1
-                  );
-                  return;
-               }
+            if (var9.isNonFancyHeader()) {
+               Font.drawString(
+                  var9.label, this.innerLeftMargin + 3, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5, this.selectedEntry == var2 ? 2 : 1
+               );
+               return;
+            }
 
+            if (!var9.isHeader()) {
                if (var9.isShip()) {
                   ImageFactory.drawShip(
                      var9.ship.getIndex(),
                      var9.ship.getRace(),
                      this.ships,
                      this.shipsColor,
-                     this.innerLeftMargin + 3 + 20,
+                     this.innerLeftMargin + 1,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
                      6
                   );
                   Font.drawString(
                      GlobalStatus.gameText.getText(532 + var9.ship.getIndex()),
-                     this.innerLeftMargin + 20 + ImageFactory.itemFrameWidth + 6,
+                     this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
                      this.selectedEntry == var2 ? 2 : 0
                   );
                   Font.drawString(
-                     Layout.formatCredits(var9.ship.getPrice()) + " (" + Layout.formatCredits(var9.ship.getPrice() - Status.getShip().getPrice()) + ")",
-                     this.innerLeftMargin + 20 + ImageFactory.itemFrameWidth + 6,
+                     Layout.formatCredits(var9.ship.getPrice()),
+                     this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8,
                      this.selectedEntry == var2 ? 2 : 1,
                      0
@@ -1231,173 +1338,74 @@ public class HangarList extends TabbedWindow_ {
                   return;
                }
 
-               String var10 = this.selectedTab == 1 ? var9.item.getStationAmount() + "" : var9.item.getAmount() + "";
-               String var4 = this.selectedTab == 1
-                  ? var9.item.getAmount() + ""
-                  : this.bluePrint.getCurrentAmount(var9.item.getIndex())
-                     + var9.item.getBlueprintAmount()
-                     + "/"
-                     + this.bluePrint.getTotalAmount(var9.item.getIndex());
-               ImageFactory.drawItem(
-                  var9.item.getIndex(),
-                  var9.item.getType(),
-                  this.items,
-                  this.itemTypes,
-                  this.innerLeftMargin + 3 + 20,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                  6
-               );
-               if (var2 == this.selectedEntry) {
-                  GlobalStatus.graphics
-                     .drawImage(
-                        this.itemTypesSel,
-                        this.innerLeftMargin + 3 + 20,
-                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                        6
-                     );
+               if (var9.isItem()) {
+                  ImageFactory.drawWideItem(
+                     var9.item.getIndex(),
+                     var9.item.getType(),
+                     this.items,
+                     this.itemTypes,
+                     this.innerLeftMargin + 1,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
+                     6
+                  );
+                  if (var2 == this.selectedEntry) {
+                     GlobalStatus.graphics
+                        .drawImage(
+                           this.itemTypesSel,
+                           this.innerLeftMargin + 1,
+                           this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
+                           6
+                        );
+                  }
+
+                  String var3 = Globals.getItemName(var9.item.getIndex());
+                  if (var9.item.getType() == 1) {
+                     var3 = var3 + " (" + var9.item.getAmount() + ")";
+                  }
+
+                  Layout.drawStringWidthLimited(
+                     var3,
+                     this.innerLeftMargin + GoF2.ModConfig.CELL_WIDTH + 5,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
+                     this.width - this.innerLeftMargin - GoF2.ModConfig.CELL_WIDTH - 9 - this.listRightPadding + 2,
+                     this.selectedEntry == var2 ? 2 : 0
+                  );
+                  Font.drawString(
+                     Layout.formatCredits(var9.item.getSinglePrice()),
+                     this.innerLeftMargin + GoF2.ModConfig.CELL_WIDTH + 5,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8,
+                     this.selectedEntry == var2 ? 2 : 1,
+                     0
+                  );
+                  return;
                }
 
-               Font.drawString(
-                  var10, this.innerLeftMargin + 20, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1, this.selectedEntry == var2 ? 2 : 1, 18
-               );
-               Layout.drawStringWidthLimited(
-                  Globals.getItemName(var9.getIndex()),
-                  this.innerLeftMargin + 20 + ImageFactory.itemFrameWidth + 6,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
-                  this.width - this.innerLeftMargin - ImageFactory.itemFrameWidth - 40 - 9 - this.listRightPadding + 2 - (this.selectedTab == 4 ? 10 : 0),
-                  this.selectedEntry == var2 ? 2 : 0
-               );
-               Font.drawString(
-                  Layout.formatCredits(var9.item.getSinglePrice()),
-                  this.innerLeftMargin + 20 + ImageFactory.itemFrameWidth + 6,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8,
-                  this.selectedEntry == var2 ? 2 : 1,
-                  0
-               );
-               Font.drawString(
-                  var4,
-                  this.posX + this.width - 6 - this.listRightPadding,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
-                  this.selectedEntry == var2 ? 2 : 1,
-                  18
-               );
-               if (this.trading_ && !this.popupOpen && var2 == this.selectedEntry && Layout.quickClockHigh_()) {
-                  Font.drawString("<", this.innerLeftMargin + 20, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8, 2, 18);
+               if (var9.isMedal__()) {
                   Font.drawString(
-                     ">", this.posX + this.width - 6 - this.listRightPadding, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8, 2, 18
+                     GlobalStatus.gameText.getText(69),
+                     this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 3,
+                     this.selectedEntry == var2 ? 2 : 1
                   );
+                  return;
                }
 
                return;
             }
 
-            var10000 = var9.label + (var9.showCountItemType >= 0 ? " (" + this.stationItemTypeCounts[var9.showCountItemType] + ")" : "");
-            var10001 = this.innerLeftMargin + 3;
+            var10000 = var9.label
+               + (
+                  var9.showCountItemType >= 0
+                     ? " (" + Status.getShip().getUsedSlots(var9.showCountItemType) + "/" + Status.getShip().getSlots(var9.showCountItemType) + ")"
+                     : ""
+               );
+            var10001 = this.innerLeftMargin + 5;
             var10002 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5;
             var10003 = 0;
          }
-      } else {
-         if (var9.isNonFancyHeader()) {
-            Font.drawString(
-               var9.label, this.innerLeftMargin + 3, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5, this.selectedEntry == var2 ? 2 : 1
-            );
-            return;
-         }
 
-         if (!var9.isHeader()) {
-            if (var9.isShip()) {
-               ImageFactory.drawShip(
-                  var9.ship.getIndex(),
-                  var9.ship.getRace(),
-                  this.ships,
-                  this.shipsColor,
-                  this.innerLeftMargin + 1,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                  6
-               );
-               Font.drawString(
-                  GlobalStatus.gameText.getText(532 + var9.ship.getIndex()),
-                  this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
-                  this.selectedEntry == var2 ? 2 : 0
-               );
-               Font.drawString(
-                  Layout.formatCredits(var9.ship.getPrice()),
-                  this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8,
-                  this.selectedEntry == var2 ? 2 : 1,
-                  0
-               );
-               return;
-            }
-
-            if (var9.isItem()) {
-               ImageFactory.drawItem(
-                  var9.item.getIndex(),
-                  var9.item.getType(),
-                  this.items,
-                  this.itemTypes,
-                  this.innerLeftMargin + 1,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                  6
-               );
-               if (var2 == this.selectedEntry) {
-                  GlobalStatus.graphics
-                     .drawImage(
-                        this.itemTypesSel,
-                        this.innerLeftMargin + 1,
-                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                        6
-                     );
-               }
-
-               String var3 = Globals.getItemName(var9.item.getIndex());
-               if (var9.item.getType() == 1) {
-                  var3 = var3 + " (" + var9.item.getAmount() + ")";
-               }
-
-               Layout.drawStringWidthLimited(
-                  var3,
-                  this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
-                  this.width - this.innerLeftMargin - ImageFactory.itemFrameWidth - 9 - this.listRightPadding + 2,
-                  this.selectedEntry == var2 ? 2 : 0
-               );
-               Font.drawString(
-                  Layout.formatCredits(var9.item.getSinglePrice()),
-                  this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1 + 8,
-                  this.selectedEntry == var2 ? 2 : 1,
-                  0
-               );
-               return;
-            }
-
-            if (var9.isMedal__()) {
-               Font.drawString(
-                  GlobalStatus.gameText.getText(69),
-                  this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
-                  this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 3,
-                  this.selectedEntry == var2 ? 2 : 1
-               );
-               return;
-            }
-
-            return;
-         }
-
-         var10000 = var9.label
-            + (
-               var9.showCountItemType >= 0
-                  ? " (" + Status.getShip().getUsedSlots(var9.showCountItemType) + "/" + Status.getShip().getSlots(var9.showCountItemType) + ")"
-                  : ""
-            );
-         var10001 = this.innerLeftMargin + 5;
-         var10002 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 5;
-         var10003 = 0;
+         Font.drawString(var10000, var10001, var10002, var10003);
       }
-
-      Font.drawString(var10000, var10001, var10002, var10003);
    }
 
    public final int getRowHeight() {
@@ -1406,5 +1414,104 @@ public class HangarList extends TabbedWindow_ {
 
    public final int getTabHeight() {
       return Font.getFontSpacingY() + 4;
+   }
+
+   private static Item[] displayOrder(Item[] var0) {
+      if (var0 != null && var0.length >= 2) {
+         Item[] var1 = new Item[var0.length];
+         System.arraycopy(var0, 0, var1, 0, var0.length);
+
+         for (int var2 = 1; var2 < var1.length; var2++) {
+            Item var3 = var1[var2];
+
+            int var4;
+            for (var4 = var2; var4 != 0; var4--) {
+               Item var5 = var1[var4 - 1];
+               if (itemSortKey(var5) <= itemSortKey(var3)) {
+                  break;
+               }
+
+               var1[var4] = var5;
+            }
+
+            var1[var4] = var3;
+         }
+
+         return var1;
+      } else {
+         return var0;
+      }
+   }
+
+   private static int itemSortKey(Item var0) {
+      return (var0.getType() << 24) + (var0.getSort() << 16) + var0.getIndex();
+   }
+
+   private boolean drawRefineryTabs() {
+      if (this.tabNames.length == 6 && (this.selectedTab <= 2 || this.selectedTab == 5)) {
+         if (this.selectedTab == 5) {
+            this.tabHeight = 17;
+         }
+
+         int var1 = this.width / 4;
+         int var2 = this.posY + 14;
+         int var3 = this.posX + 2 + var1 * 0;
+         int var4 = this.selectedTab == 0 ? 2 : 1;
+         GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
+         GlobalStatus.graphics.fillRect(var3, var2, var1 - 1, 14);
+         Layout.drawMenuPanelCorner(var3, var2, var4 == 2);
+         int var5 = var3 + var1 / 2;
+         Font.drawString(this.tabNames[0], var5, var2 + 1, var4, 24);
+         var3 = this.posX + 2 + var1 * 1;
+         var4 = this.selectedTab == 1 ? 2 : 1;
+         GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
+         GlobalStatus.graphics.fillRect(var3, var2, var1 - 1, 14);
+         Layout.drawMenuPanelCorner(var3, var2, var4 == 2);
+         var5 = var3 + var1 / 2;
+         Font.drawString(this.tabNames[1], var5, var2 + 1, var4, 24);
+         var3 = this.posX + 2 + var1 * 2;
+         var4 = this.selectedTab == 5 ? 2 : 1;
+         GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
+         GlobalStatus.graphics.fillRect(var3, var2, var1 - 1, 14);
+         Layout.drawMenuPanelCorner(var3, var2, var4 == 2);
+         var5 = var3 + var1 / 2;
+         Font.drawString(this.tabNames[5], var5, var2 + 1, var4, 24);
+         var3 = this.posX + 2 + var1 * 3;
+         var4 = this.selectedTab == 2 ? 2 : 1;
+         GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
+         GlobalStatus.graphics.fillRect(var3, var2, var1 - 1, 14);
+         Layout.drawMenuPanelCorner(var3, var2, var4 == 2);
+         var5 = var3 + var1 / 2;
+         Font.drawString(this.tabNames[2], var5, var2 + 1, var4, 24);
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   private boolean drawRefineryRow(Object var1, int var2) {
+      if (this.selectedTab == 5 && this.tabNames.length == 6) {
+         ListItem var3 = (ListItem)var1;
+         Item var4 = var3.item;
+         int var5 = this.innerLeftMargin + 3;
+         int var6 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight;
+         String var10000;
+         if (var4 != null) {
+            ImageFactory.drawWideItem(var4.getIndex(), var4.getType(), this.items, this.itemTypes, var5, var6 + this.rowHeight / 2 + 1, 6);
+            if (this.selectedEntry == var2) {
+               GlobalStatus.graphics.drawImage(this.itemTypesSel, var5, var6 + this.rowHeight / 2 + 1, 6);
+            }
+
+            var5 += GoF2.ModConfig.CELL_WIDTH + 5;
+            var10000 = Globals.getItemName(var4.getIndex()) + "  " + var4.getAmount() + "t";
+         } else {
+            var10000 = var3.label;
+         }
+
+         Font.drawString(var10000, var5, var6 + 5, this.selectedEntry != var2 ? 1 : 2);
+         return true;
+      } else {
+         return false;
+      }
    }
 }

@@ -4,12 +4,26 @@
     "description": "A particle shield generator that surrounds the ship with a bubble of antimatter.",
     "capacity": 380,
     "rechargeMs": 55000,
-    "minPrice": 147000,
-    "maxPrice": 155000,
+    "minPrice": 294000,
+    "maxPrice": 310000,
     "techLevel": 10
   },
   "blueprint": {
-    "price": 60000,
+    "price": 160000,
+    "stockPrices": {
+      "11": 30000,
+      "15": 10000,
+      "25": 5000,
+      "27": 15000,
+      "33": 2000,
+      "37": 3000,
+      "46": 6000,
+      "54": 60000,
+      "59": 80000,
+      "67": 40000,
+      "90": 130000,
+      "96": 50000
+    },
     "seller": {
       "name": "Mashon Redal",
       "race": 2,
@@ -19,7 +33,7 @@
     },
     "ingredients": [
       { "itemId": 54, "quantity": 1, "label": "Fluxed Matter Shield" },
-      { "itemId": 174, "quantity": 15, "label": "Wueterion Core" },
+      { "itemId": 174, "quantity": 10, "label": "Pure Wueterion" },
       { "itemId": 121, "quantity": 30, "label": "Nanotech" },
       { "itemId": 122, "quantity": 20, "label": "Energy Cells" },
       { "itemId": 127, "quantity": 25, "label": "Microchips" }
@@ -32,6 +46,17 @@
   "shipStock": {
     "stationId": 41,
     "shipId": 10
+  },
+  "mining": {
+    "corePriceMultiplier": 5,
+    "coreYieldByDrill": {
+      "90": 3
+    }
+  },
+  "cloaks": {
+    "94": { "durationMs": 20000, "cooldownMs": 13500 },
+    "95": { "durationMs": 10000, "cooldownMs": 5000 },
+    "96": { "durationMs": 40000, "cooldownMs": 10500, "maxPrice": 91699 }
   },
   "interface": {
     "itemCellWidth": 37

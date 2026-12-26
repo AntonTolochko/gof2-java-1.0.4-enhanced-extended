@@ -102,7 +102,7 @@ public final class SpaceLounge {
 
    public final void init() {
       boolean var1 = false;
-      this.agents = Status.getStation().getBarAgents();
+      this.agents = particleLounge(Status.getStation().getBarAgents());
       if (this.agents != null) {
          this.clientsFaces = new Image[this.agents.length][];
       }
@@ -461,7 +461,7 @@ public final class SpaceLounge {
                                  var4 = Status.replaceTokens(
                                     Status.replaceTokens(
                                        GlobalStatus.gameText.getText(503),
-                                       GlobalStatus.gameText.getText(569 + Globals.getItems()[var5.getSellBlueprintIndex()].getIndex()),
+                                       GlobalStatus.gameText.particleItemName(569 + Globals.getItems()[var5.getSellBlueprintIndex()].getIndex()),
                                        "#P"
                                     ),
                                     Layout.formatCredits(var5.getSellItemPrice()),
@@ -481,7 +481,7 @@ public final class SpaceLounge {
                                  var4 = Status.replaceTokens(
                                     Status.replaceTokens(
                                        Status.replaceTokens(GlobalStatus.gameText.getText(502), "" + var5.getSellItemQuantity(), "#Q"),
-                                       GlobalStatus.gameText.getText(569 + var5.getSellItemIndex()),
+                                       GlobalStatus.gameText.particleItemName(569 + var5.getSellItemIndex()),
                                        "#P"
                                     ),
                                     Layout.formatCredits(var5.getSellItemPrice()),
@@ -771,7 +771,7 @@ public final class SpaceLounge {
                Status.barInteractions++;
                if (var1.getType() == 4) {
                   var10 = GlobalStatus.gameText.getText(505 + GlobalStatus.random.nextInt(2));
-                  var10 = var10 + " " + GlobalStatus.gameText.getText(516 + var1.getMessageId());
+                  var10 = var10 + " " + GlobalStatus.gameText.blueprintSellerLine(516 + var1.getMessageId());
                   var10 = var10 + " " + GlobalStatus.gameText.getText(508);
                   new FileRead();
                   SolarSystem[] var22 = FileRead.loadSystemsBinary();
@@ -780,11 +780,11 @@ public final class SpaceLounge {
                   );
                } else {
                   var10 = GlobalStatus.gameText.getText(505 + GlobalStatus.random.nextInt(2));
-                  var10 = var10 + " " + GlobalStatus.gameText.getText(516 + var1.getMessageId());
+                  var10 = var10 + " " + GlobalStatus.gameText.blueprintSellerLine(516 + var1.getMessageId());
                   var10 = Status.replaceTokens(
                      Status.replaceTokens(
                         var10 + " " + GlobalStatus.gameText.getText(507),
-                        GlobalStatus.gameText.getText(569 + Globals.getItems()[var1.getSellBlueprintIndex()].getIndex()),
+                        GlobalStatus.gameText.particleItemName(569 + Globals.getItems()[var1.getSellBlueprintIndex()].getIndex()),
                         "#N"
                      ),
                      Layout.formatCredits(var1.getSellItemPrice()),
@@ -886,7 +886,7 @@ public final class SpaceLounge {
                         Status.replaceTokens(
                            var5 + "\n" + GlobalStatus.gameText.getText(412 + GlobalStatus.random.nextInt(2)), "" + var1.getSellItemQuantity(), "#Q"
                         ),
-                        GlobalStatus.gameText.getText(569 + var1.getSellItemIndex()),
+                        GlobalStatus.gameText.particleItemName(569 + var1.getSellItemIndex()),
                         "#P"
                      ),
                      Layout.formatCredits(var1.getSellItemPrice()),
@@ -908,7 +908,7 @@ public final class SpaceLounge {
                         Status.replaceTokens(
                            var5 + GlobalStatus.gameText.getText(416 + GlobalStatus.random.nextInt(2)), "" + var1.getMission().getCommodityAmount_(), "#Q"
                         ),
-                        GlobalStatus.gameText.getText(569 + var1.getMission().getCommodityIndex()),
+                        GlobalStatus.gameText.particleItemName(569 + var1.getMission().getCommodityIndex()),
                         "#P"
                      ),
                      Layout.formatCredits(var1.getMission().getReward()),
@@ -975,5 +975,30 @@ public final class SpaceLounge {
 
    public final void setHangarUpdate(boolean var1) {
       this.hangarUpdate = false;
+   }
+
+   private static Agent[] particleLounge(Agent[] var0) {
+      if (Status.getStation().getId() == GoF2.ModConfig.SELLER_STATION) {
+         if (var0 == null) {
+            var0 = new Agent[0];
+         }
+
+         if (var0.length != 0 && var0[0].getMessageId() == 16) {
+            var0[0].setOfferAccepted(Status.getBluePrints()[13].unlocked);
+            return var0;
+         } else {
+            Agent[] var1 = new Agent[var0.length + 1];
+            System.arraycopy(var0, 0, var1, 1, var0.length);
+            Agent var2 = new Agent(16, GoF2.ModConfig.SELLER_NAME, GoF2.ModConfig.SELLER_STATION,
+                  GoF2.ModConfig.SELLER_SYSTEM, GoF2.ModConfig.SELLER_RACE, true, -1, 176, GoF2.ModConfig.SHIELD_PLAN_PRICE);
+            var2.setImageParts(ImageFactory.createChar(true, GoF2.ModConfig.SELLER_RACE));
+            var2.setOfferAccepted(Status.getBluePrints()[13].unlocked);
+            var1[0] = var2;
+            Status.getStation().setBarAgents(var1);
+            return var1;
+         }
+      } else {
+         return var0;
+      }
    }
 }

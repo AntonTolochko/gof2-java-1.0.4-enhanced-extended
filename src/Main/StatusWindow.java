@@ -18,7 +18,7 @@ public final class StatusWindow extends HangarList {
       Image var6 = AEFile.loadImage("/data/interface/medals.png", true);
       this.sprite = new Sprite(var6, 31, 15);
       this.setRowHeight(17);
-      int[] var7 = Achievements.getMedals();
+      int[] var7 = Achievements.retainedMedalLevels();
       int var8 = 0;
       if (var7 != null) {
          for (int var3 = 0; var3 < var7.length; var3++) {
@@ -30,13 +30,13 @@ public final class StatusWindow extends HangarList {
          ListItem[] var9 = new ListItem[var7.length];
 
          for (int var4 = 0; var4 < var7.length; var4++) {
-            var9[var4] = new ListItem(var4, var7[var4]);
+            var9[var4] = new ListItem(Achievements.retainedMedalIds[var4], var7[var4]);
          }
 
          super.setEntries(1, var9);
       }
 
-      this.unused_2_ = GlobalStatus.gameText.getText(63) + ": " + var8 + "/" + Achievements.VALUES.length;
+      this.unused_2_ = GlobalStatus.gameText.getText(63) + ": " + var8 + "/" + Achievements.retainedMedalIds.length;
    }
 
    public final void draw() {

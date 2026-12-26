@@ -270,27 +270,27 @@ public final class ListItemWindow {
       this.ships = var4;
       this.shipsColor = var5;
       String var9 = "";
-      String var18 = "";
+      String var19 = "";
       if (!var1.isItem() && !var1.isBluePrint() && !var1.isPendingProduct()) {
          if (var1.isShip()) {
-            String var10 = var9 + GlobalStatus.gameText.getText(60);
-            String var19 = var18 + var1.ship.getBaseHP();
-            String var11 = var10 + "\n" + GlobalStatus.gameText.getText(61);
-            String var20 = var19 + "\n" + var1.ship.getBaseLoad();
-            String var12 = var11 + "\n" + GlobalStatus.gameText.getText(123);
-            String var21 = var20 + "\n" + var1.ship.getSlots(0);
-            String var13 = var12 + "\n" + GlobalStatus.gameText.getText(124);
-            String var22 = var21 + "\n" + var1.ship.getSlots(1);
-            String var14 = var13 + "\n" + GlobalStatus.gameText.getText(125);
-            String var23 = var22 + "\n" + var1.ship.getSlots(2);
-            String var15 = var14 + "\n" + GlobalStatus.gameText.getText(127);
-            String var24 = var23 + "\n" + var1.ship.getSlots(3);
-            String var16 = var15 + "\n" + GlobalStatus.gameText.getText(59);
-            String var25 = var24 + "\n" + (int)(var1.ship.getHandling() * 100.0F);
-            String var17 = var16 + "\n" + GlobalStatus.gameText.getText(36);
-            String var26 = var25 + "\n" + Layout.formatCredits(var1.getPrice());
-            this.textBox.setText(var17);
-            this.highlightedText.setText(var26);
+            String var11 = var9 + GlobalStatus.gameText.getText(60);
+            String var21 = var19 + var1.ship.getBaseHP();
+            String var12 = var11 + "\n" + GlobalStatus.gameText.getText(61);
+            String var22 = var21 + "\n" + var1.ship.getBaseLoad();
+            String var13 = var12 + "\n" + GlobalStatus.gameText.getText(123);
+            String var23 = var22 + "\n" + var1.ship.getSlots(0);
+            String var14 = var13 + "\n" + GlobalStatus.gameText.getText(124);
+            String var24 = var23 + "\n" + var1.ship.getSlots(1);
+            String var15 = var14 + "\n" + GlobalStatus.gameText.getText(125);
+            String var25 = var24 + "\n" + var1.ship.getSlots(2);
+            String var16 = var15 + "\n" + GlobalStatus.gameText.getText(127);
+            String var26 = var25 + "\n" + var1.ship.getSlots(3);
+            String var17 = var16 + "\n" + GlobalStatus.gameText.getText(59);
+            String var27 = var26 + "\n" + (int)(var1.ship.getHandling() * 100.0F);
+            String var18 = var17 + "\n" + GlobalStatus.gameText.getText(36);
+            String var28 = var27 + "\n" + Layout.formatCredits(var1.getPrice());
+            this.textBox.setText(var18);
+            this.highlightedText.setText(var28);
             this.yaw = 1900.0F;
             this.pitch = 0.0F;
             this.speedPitchDown = 0.0F;
@@ -299,69 +299,71 @@ public final class ListItemWindow {
             this.speedYawCW = 0.0F;
          }
       } else {
-         Item var27 = var1.isItem()
+         Item var29 = var1.isItem()
             ? var1.item
             : (var1.isBluePrint() ? Globals.getItems()[var1.bluePrint.getIndex()] : Globals.getItems()[var1.producedGood.index]);
 
-         for (int var28 = 0; var28 < 37; var28++) {
+         for (int var30 = 0; var30 < 37; var30++) {
             boolean hidden = false;
 
             for (int var8 = 0; var8 < this.LISTITEMWINDOW_HIDDEN_ATTRIBUTES.length; var8++) {
-               if (this.LISTITEMWINDOW_HIDDEN_ATTRIBUTES[var8] == var28) {
+               if (this.LISTITEMWINDOW_HIDDEN_ATTRIBUTES[var8] == var30) {
                   hidden = true;
                   break;
                }
             }
 
-            int var35;
-            if (!hidden && (var35 = var27.getAttribute(var28)) != -979797979) {
+            int var37;
+            if (!hidden && (var37 = var29.getAttribute(var30)) != -979797979 && (var30 != 17 || var29.getSort() != 9)) {
                if (!var9.equals("")) {
                   var9 = var9 + "\n";
-                  var18 = var18 + "\n";
+                  var19 = var19 + "\n";
                }
 
-               var9 = var9 + GlobalStatus.gameText.getText(GameText.LISTITEMWINDOW_KEY_TEXT_IDS[var28]);
-               if (var28 == 29 || var28 == 28) {
-                  var18 = var18 + GlobalStatus.gameText.getText(var35 == 0 ? 39 : 38);
-               } else if (var28 == 21) {
-                  var18 = var18 + GlobalStatus.gameText.getText(var35 == 0 ? 39 : 38);
-               } else if (var28 == 2) {
-                  var18 = var18 + GlobalStatus.gameText.getText(var35 + 98);
+               var9 = var9 + equipmentStatLabel(GlobalStatus.gameText, GameText.LISTITEMWINDOW_KEY_TEXT_IDS[var30], var29, var30);
+               if (var30 == 29 || var30 == 28) {
+                  var19 = var19 + GlobalStatus.gameText.getText(var37 == 0 ? 39 : 38);
+               } else if (var30 == 21) {
+                  var19 = var19 + GlobalStatus.gameText.getText(var37 == 0 ? 39 : 38);
+               } else if (var30 == 2) {
+                  var19 = var19 + GlobalStatus.gameText.getText(var37 + 98);
                } else {
-                  label135: {
+                  label137: {
                      int var10000;
-                     if (var28 == 13) {
-                        var10000 = var35 * 250;
+                     if (var30 == 13) {
+                        var10000 = var37 * 250;
                      } else {
-                        if (var28 != 12) {
-                           break label135;
+                        if (var30 != 12) {
+                           break label137;
                         }
 
-                        int var36 = (int)(var35 / 3600.0F * (var27.getAttribute(13) * 250));
-                        int remainder = var36 % 100;
-                        var10000 = (var36 + remainder) % 100 == 0 ? var36 + remainder : var36 - remainder;
+                        int var38 = (int)(var37 / 3600.0F * (var29.getAttribute(13) * 250));
+                        int remainder = var38 % 100;
+                        var10000 = (var38 + remainder) % 100 == 0 ? var38 + remainder : var38 - remainder;
                      }
 
-                     var35 = var10000;
+                     var37 = var10000;
                   }
 
-                  var18 = var18 + var35;
-                  if (this._LISTITEMWINDOW_UNITS[var28] != null) {
-                     var18 = var18 + this._LISTITEMWINDOW_UNITS[var28];
+                  var19 = appendEquipmentValue(new StringBuffer().append(var19), var37, var30).toString();
+                  if (this._LISTITEMWINDOW_UNITS[var30] != null) {
+                     var19 = var19 + this._LISTITEMWINDOW_UNITS[var30];
                   }
                }
             }
          }
 
+         String var10 = recoveryRows(var29, false, var9);
+         String var20 = recoveryRows(var29, true, var19);
          if (!var1.isBluePrint() && !var1.isPendingProduct() && var6) {
-            var9 = var9 + "\n" + GlobalStatus.gameText.getText(36);
-            var18 = var18 + "\n" + Layout.formatCredits(var27.getSinglePrice());
+            var10 = var10 + "\n" + GlobalStatus.gameText.getText(36);
+            var20 = var20 + "\n" + Layout.formatCredits(var29.getSinglePrice());
          }
 
          if (var1.isItem()) {
             new FileRead();
-            Object var29 = null;
-            SolarSystem[] var33 = FileRead.loadSystemsBinary();
+            Object var31 = null;
+            SolarSystem[] var35 = FileRead.loadSystemsBinary();
             if (Status.lowestItemPrices[var1.getIndex()] > 0) {
                if (Status.lowestItemPriceSystems[var1.getIndex()] == Status.getSystem().getId()) {
                   this.lowPriceSysRow = GlobalStatus.gameText.getText(95);
@@ -370,7 +372,7 @@ public final class ListItemWindow {
                }
 
                this.lowPriceSysRow = Status.replaceTokens(this.lowPriceSysRow, Status.lowestItemPrices[var1.getIndex()] + "", "#C");
-               this.lowPriceSysRow = Status.replaceTokens(this.lowPriceSysRow, var33[Status.lowestItemPriceSystems[var1.getIndex()]].getName(), "#S");
+               this.lowPriceSysRow = Status.replaceTokens(this.lowPriceSysRow, var35[Status.lowestItemPriceSystems[var1.getIndex()]].getName(), "#S");
             } else {
                this.lowPriceSysRow = null;
             }
@@ -383,34 +385,34 @@ public final class ListItemWindow {
                }
 
                this.highPriceSysRow = Status.replaceTokens(this.highPriceSysRow, Status.highestItemPrices[var1.getIndex()] + "", "#C");
-               this.highPriceSysRow = Status.replaceTokens(this.highPriceSysRow, var33[Status.highestItemPriceSystems[var1.getIndex()]].getName(), "#S");
+               this.highPriceSysRow = Status.replaceTokens(this.highPriceSysRow, var35[Status.highestItemPriceSystems[var1.getIndex()]].getName(), "#S");
             } else {
                this.highPriceSysRow = null;
             }
 
-            String var37 = GlobalStatus.gameText.getText(this.descriptions[var1.getIndex()]);
-            var9 = var9 + "\n\n" + var37;
+            String var39 = itemDescription(GlobalStatus.gameText, this.descriptions, var1.getIndex());
+            var10 = var10 + "\n\n" + var39;
             if (this.lowPriceSysRow != null) {
-               var9 = var9 + "\n\n" + this.lowPriceSysRow;
+               var10 = var10 + "\n\n" + this.lowPriceSysRow;
             }
 
             if (this.highPriceSysRow != null) {
-               var9 = var9 + "\n\n" + this.highPriceSysRow;
+               var10 = var10 + "\n\n" + this.highPriceSysRow;
             }
          } else if (var1.isBluePrint() || var1.isPendingProduct()) {
-            String var30 = GlobalStatus.gameText.getText(this.descriptions[var1.getIndex()]);
-            var9 = var9 + "\n\n" + var30;
+            String var32 = itemDescription(GlobalStatus.gameText, this.descriptions, var1.getIndex());
+            var10 = var10 + "\n\n" + var32;
          }
 
-         this.textBox.setText(var9);
-         this.highlightedText.setText(var18);
-         int var31 = this.textBox.getTextHeight_() - this.highlightedText.getTextHeight_();
+         this.textBox.setText(var10);
+         this.highlightedText.setText(var20);
+         int var33 = this.textBox.getTextHeight_() - this.highlightedText.getTextHeight_();
 
-         for (int var34 = 0; var34 < var31; var34++) {
-            var18 = var18 + "\n";
+         for (int var36 = 0; var36 < var33; var36++) {
+            var20 = var20 + "\n";
          }
 
-         this.highlightedText.setText(var18);
+         this.highlightedText.setText(var20);
       }
    }
 
@@ -441,7 +443,7 @@ public final class ListItemWindow {
          }
       } else {
          Item var1;
-         ImageFactory.drawItem(
+         ImageFactory.drawWideItem(
             (var1 = this.contextItem.isItem()
                   ? this.contextItem.item
                   : (
@@ -457,7 +459,7 @@ public final class ListItemWindow {
             27,
             6
          );
-         Font.drawString(GlobalStatus.gameText.getText(569 + var1.getIndex()), 5 + ImageFactory.itemFrameWidth + 5, 18, 1);
+         Font.drawString(GlobalStatus.gameText.particleItemName(569 + var1.getIndex()), 5 + GoF2.ModConfig.CELL_WIDTH + 5, 18, 1);
       }
 
       this.textBox.draw();
@@ -539,5 +541,79 @@ public final class ListItemWindow {
       }
 
       Layout.drawNonFullScreenWindow(GlobalStatus.gameText.getText(212), false);
+   }
+
+   private static String itemDescription(GameText var0, short[] var1, int var2) {
+      if (var2 == 176) {
+         return GoF2.ModConfig.SHIELD_DESCRIPTION;
+      } else {
+         return var2 >= 165 && var2 <= 174
+            ? "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+            : var0.getText(var1[var2]);
+      }
+   }
+
+   private static String recoveryRows(Item var0, boolean var1, String var2) {
+      int var3 = var0.getSort();
+      int var4;
+      int var5;
+      if (var3 == 9) {
+         var4 = var0.getAttribute(17);
+         if (var4 <= 0) {
+            return var2;
+         }
+
+         var5 = var0.getAttribute(16);
+         if (var5 <= 0) {
+            return var2;
+         }
+      } else if (var3 == 15) {
+         var4 = 0;
+         var5 = 0;
+      } else {
+         if (var3 != 19) {
+            return var2;
+         }
+
+         var4 = Item.coreYield(var0);
+         var5 = 0;
+      }
+
+      StringBuffer var10000 = new StringBuffer().append(var2);
+      if (var2.length() != 0) {
+         var10000 = var10000.append("\n");
+      }
+
+      if (var3 == 9) {
+         if (!var1) {
+            return var10000.append("Recharge time\nLoading speed").toString();
+         } else {
+            var10000 = var10000.append(var4).append(" ms\n");
+            int var6 = (var5 * 100000 + var4 / 2) / var4;
+            StringBuffer var9 = var10000.append(var6 / 100).append(".");
+            int var7 = var6 % 100;
+            if (var7 < 10) {
+               var9 = var9.append("0");
+            }
+
+            return var9.append(var7).append(" /s").toString();
+         }
+      } else if (var3 == 19) {
+         return !var1 ? var10000.append("Core Yield").toString() : var10000.append(var4).toString();
+      } else {
+         return !var1 ? var10000.append("Hull repair\nArmor repair").toString() : var10000.append("1.67 /s\n1.00 /s").toString();
+      }
+   }
+
+   private static String equipmentStatLabel(GameText var0, int var1, Item var2, int var3) {
+      return var3 != 11 && var3 != 24 && (var3 != 34 || var2.getSort() != 21) ? var0.getText(var1) : "Recharge time";
+   }
+
+   private static StringBuffer appendEquipmentValue(StringBuffer var0, int var1, int var2) {
+      if (var1 > 0 && (var2 == 20 || var2 == 23 || var2 == 26)) {
+         var0.append("+");
+      }
+
+      return var0.append(var1);
    }
 }

@@ -1,0 +1,29 @@
+{
+  "recipes": {
+    "54": [[174, 5], [118, 75], [125, 20], [121, 65], [127, 80]],
+    "59": [[166, 5], [168, 10], [167, 5], [121, 40], [120, 30]],
+    "67": [[118, 45], [122, 17], [125, 50], [130, 60], [171, 3]],
+    "85": [[175, 5], [169, 1], [171, 1], [174, 1], null, null, null, null],
+    "90": [[121, 90], [125, 80], [130, 90], [166, 10]],
+    "96": [[126, 40], [119, 15], [130, 20], [129, 40], [127, 10], [124, 40], [168, 5]]
+  },
+  "strings": {
+    "382": "I'm a yes-man, that's for sure. This Grey named Khador talked me into gathering 5 units of Void Essence. I can mine it from the cores of class A asteroids in the Void world. I've got to find a wormhole again.",
+    "734": "Pure Gold",
+    "735": "Pure Titanium",
+    "736": "Pure Iron",
+    "737": "Pure Uranium",
+    "738": "Pure Hacekaite",
+    "739": "Pure Brunitium",
+    "740": "Pure Wolperite",
+    "741": "Pure Uberite",
+    "742": "Pure Nagelate",
+    "743": "Pure Wueterion",
+    "1098": "Mr. Maxwell, after examining the remains of Void ships, I believe that their wormholes depend on a substance I call Void Essence.",
+    "1099": "Void Essence? Where do I find it?",
+    "1100": "The records of your last mission point to the Void world. Mine the cores of class A asteroids there and bring me at least 5 units of Void Essence.",
+    "1102": "I am working on a new spaceship drive that should take you instantly to any location. Much safer than the old hyperdrive! I call it the Khador Drive. I need the Void Essence to finish it.",
+    "1103": "Another hope for a decent drive. I'd better get Khador that Void Essence. Back into the wormhole, with Brent's early-warning system to find it.",
+    "1104": "Mr. Maxwell! You are back, and you've brought the Void Essence! Here, take a copy of my blueprint for the Khador Drive. I've already put the essence toward production. Follow the blueprint and you can build a drive of your own. It may even take you to the home world of the Voids."
+  }
+}

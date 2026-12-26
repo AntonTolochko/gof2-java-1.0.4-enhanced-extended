@@ -271,23 +271,9 @@ public final class RecordHandler {
          var3.standing.setStanding(var26);
          BluePrint[] var32 = new BluePrint[Status.getBluePrints().length];
 
-         for (int var55 = 0; var55 < var32.length; var55++) {
+         for (int var55 = 0; var55 < LEGACY_BLUEPRINTS; var55++) {
             var32[var55] = new BluePrint(Status.getBluePrints()[var55].getIndex());
-            BluePrint var62 = var32[var55];
-
-            for (int var39 = 0; var39 < var62.missingComponentsTons.length; var39++) {
-               var62.missingComponentsTons[var39] = var2.readInt();
-            }
-
-            var62.investedCredits = var2.readInt();
-            var62.unlocked = var2.readBoolean();
-            var62.timesProduced = var2.readInt();
-            var62.productionStationId = var2.readInt();
-            if ((var35 = var2.readUTF()).equals("")) {
-               var35 = null;
-            }
-
-            var62.productionStationName = (String)var35;
+            readBlueprint(var2, var32[var55]);
          }
 
          var3.blueprints = var32;
@@ -342,25 +328,25 @@ public final class RecordHandler {
 
          var3.highestItemPrices = new int[Status.highestItemPrices.length];
 
-         for (int var44 = 0; var44 < Status.highestItemPrices.length; var44++) {
+         for (int var44 = 0; var44 < LEGACY_ITEMS; var44++) {
             var3.highestItemPrices[var44] = var2.readInt();
          }
 
          var3.lowestItemPrices = new int[Status.lowestItemPrices.length];
 
-         for (int var45 = 0; var45 < Status.lowestItemPrices.length; var45++) {
+         for (int var45 = 0; var45 < LEGACY_ITEMS; var45++) {
             var3.lowestItemPrices[var45] = var2.readInt();
          }
 
          var3.highestItemPriceSystems = new byte[Status.highestItemPriceSystems.length];
 
-         for (int var46 = 0; var46 < Status.highestItemPriceSystems.length; var46++) {
+         for (int var46 = 0; var46 < LEGACY_ITEMS; var46++) {
             var3.highestItemPriceSystems[var46] = var2.readByte();
          }
 
          var3.lowestItemPriceSystems = new byte[Status.lowestItemPriceSystems.length];
 
-         for (int var47 = 0; var47 < Status.lowestItemPriceSystems.length; var47++) {
+         for (int var47 = 0; var47 < LEGACY_ITEMS; var47++) {
             var3.lowestItemPriceSystems[var47] = var2.readByte();
          }
 
@@ -404,6 +390,7 @@ public final class RecordHandler {
          } catch (Exception var14) {
          }
 
+         readParticleBlueprint(var2, var3);
          var2.close();
          var16.close();
       } catch (Exception var15) {
@@ -665,22 +652,8 @@ public final class RecordHandler {
          var2.writeInt(1);
          BluePrint[] var38 = Status.getBluePrints();
 
-         for (int var40 = 0; var40 < var38.length; var40++) {
-            BluePrint var25 = var38[var40];
-
-            for (int var42 = 0; var42 < var25.missingComponentsTons.length; var42++) {
-               var2.writeInt(var25.missingComponentsTons[var42]);
-            }
-
-            var2.writeInt(var25.investedCredits);
-            var2.writeBoolean(var25.unlocked);
-            var2.writeInt(var25.timesProduced);
-            var2.writeInt(var25.productionStationId);
-            if (var25.productionStationName == null) {
-               var2.writeUTF("");
-            } else {
-               var2.writeUTF(var25.productionStationName);
-            }
+         for (int var40 = 0; var40 < LEGACY_BLUEPRINTS; var40++) {
+            writeBlueprint(var2, var38[var40]);
          }
 
          ProducedGood[] var41;
@@ -739,19 +712,19 @@ public final class RecordHandler {
             var2.writeBoolean(Status.visibleSystems[var29]);
          }
 
-         for (int var30 = 0; var30 < Status.highestItemPrices.length; var30++) {
+         for (int var30 = 0; var30 < LEGACY_ITEMS; var30++) {
             var2.writeInt(Status.highestItemPrices[var30]);
          }
 
-         for (int var31 = 0; var31 < Status.lowestItemPrices.length; var31++) {
+         for (int var31 = 0; var31 < LEGACY_ITEMS; var31++) {
             var2.writeInt(Status.lowestItemPrices[var31]);
          }
 
-         for (int var32 = 0; var32 < Status.highestItemPriceSystems.length; var32++) {
+         for (int var32 = 0; var32 < LEGACY_ITEMS; var32++) {
             var2.writeByte(Status.highestItemPriceSystems[var32]);
          }
 
-         for (int var33 = 0; var33 < Status.lowestItemPriceSystems.length; var33++) {
+         for (int var33 = 0; var33 < LEGACY_ITEMS; var33++) {
             var2.writeByte(Status.lowestItemPriceSystems[var33]);
          }
 
@@ -790,6 +763,7 @@ public final class RecordHandler {
          var2.writeLong(Status.loadingTime);
          var2.writeBoolean(GlobalStatus.jumpDriveHelpShown);
          var2.writeBoolean(GlobalStatus.cloakHelpShown);
+         writeParticleBlueprint(var2);
          var2.close();
          var1.close();
       } catch (Exception var8) {
@@ -1079,5 +1053,105 @@ public final class RecordHandler {
       }
 
       return var2;
+   }
+
+   // These limits belong to the RMS format, even when the in-memory tables grow.
+   private static final int LEGACY_ITEMS = 176;
+   private static final int LEGACY_BLUEPRINTS = 13;
+   private static final int RECIPE_PROGRESS = 0x52435031; // RCP1
+
+   private static int stockRecipeWireSlots(BluePrint recipe) {
+      switch (recipe.getIndex()) {
+         case 90: return 5; // Gunant's Drill lost a slot.
+         case 67: return 4; // Rhoda Blackhole gained a slot.
+         case 96: return 6; // Shadow Ninja gained a slot.
+         default: return recipe.missingComponentsTons.length;
+      }
+   }
+
+   private static void readBlueprint(DataInputStream in, BluePrint recipe) throws IOException {
+      int slots = stockRecipeWireSlots(recipe);
+      for (int i = 0; i < slots; i++) {
+         int remaining = in.readInt();
+         if (i < recipe.missingComponentsTons.length) {
+            recipe.missingComponentsTons[i] = remaining;
+         }
+      }
+      recipe.investedCredits = in.readInt();
+      recipe.unlocked = in.readBoolean();
+      recipe.timesProduced = in.readInt();
+      recipe.productionStationId = in.readInt();
+      String name = in.readUTF();
+      recipe.productionStationName = name.length() == 0 ? null : name;
+   }
+
+   private static void writeBlueprint(DataOutputStream out, BluePrint recipe) throws IOException {
+      int slots = stockRecipeWireSlots(recipe);
+      for (int i = 0; i < slots; i++) {
+         out.writeInt(i < recipe.missingComponentsTons.length ? recipe.missingComponentsTons[i] : 0);
+      }
+      out.writeInt(recipe.investedCredits);
+      out.writeBoolean(recipe.unlocked);
+      out.writeInt(recipe.timesProduced);
+      out.writeInt(recipe.productionStationId);
+      out.writeUTF(recipe.productionStationName == null ? "" : recipe.productionStationName);
+   }
+
+   private static void writeParticleBlueprint(DataOutputStream out) throws IOException {
+      BluePrint[] plans = Status.getBluePrints();
+      writeBlueprint(out, plans[LEGACY_BLUEPRINTS]);
+      out.writeInt(RECIPE_PROGRESS);
+      out.writeInt(plans[9].missingComponentsTons[4]);
+      out.writeInt(plans[12].missingComponentsTons[6]);
+   }
+
+   private static void replaceOutstandingSlot(BluePrint plan, int slot) {
+      if (plan.missingComponentsTons[slot] > 0) {
+         plan.missingComponentsTons[slot] = Globals.getItems()[plan.getIndex()].getBlueprintComponentsQuantities()[slot];
+      }
+   }
+
+   private static void readParticleBlueprint(DataInputStream in, GameRecord record) throws IOException {
+      BluePrint[] plans = record.blueprints;
+      BluePrint shield = new BluePrint(176);
+      // A five-slot blueprint uses at least 35 bytes, including an empty station name.
+      if (in.available() >= 35) {
+         readBlueprint(in, shield);
+      }
+      plans[LEGACY_BLUEPRINTS] = shield;
+
+      if (in.available() >= 12 && in.readInt() == RECIPE_PROGRESS) {
+         plans[9].missingComponentsTons[4] = in.readInt();
+         plans[12].missingComponentsTons[6] = in.readInt();
+      } else {
+         // Old slots changed material. Preserve completed slots and credited uranium.
+         replaceOutstandingSlot(plans[7], 0);
+         replaceOutstandingSlot(plans[8], 0);
+         replaceOutstandingSlot(plans[8], 2);
+         replaceOutstandingSlot(plans[8], 3);
+         int[] tyol = plans[8].missingComponentsTons;
+         tyol[1] = Math.max(0, tyol[1] - 5);
+      }
+
+      // Earlier builds required 15 Wueterion cores. Follow the configured position.
+      int[] ingredients = shield.getIngredientList();
+      for (int i = 0; i < ingredients.length; i++) {
+         if (ingredients[i] == 174 && shield.getTotalAmount(174) < 15) {
+            shield.missingComponentsTons[i] = Math.min(shield.missingComponentsTons[i], shield.getTotalAmount(174));
+         }
+      }
+      int[] khador = plans[10].missingComponentsTons;
+      int[] required = Globals.getItems()[plans[10].getIndex()].getBlueprintComponentsQuantities();
+      for (int slot = 0; slot < 4; slot++) {
+         khador[slot] = Math.min(khador[slot], required[slot]);
+      }
+
+      // Recheck old gold medals when the configured threshold includes the new plan.
+      if (Achievements.VALUES[13][0] > LEGACY_BLUEPRINTS && !shield.unlocked && record.achievements[13] == 1) {
+         record.achievements[13] = 2;
+      }
+      if (Achievements.VALUES[14][0] > LEGACY_BLUEPRINTS && shield.timesProduced <= 0 && record.achievements[14] == 1) {
+         record.achievements[14] = 2;
+      }
    }
 }

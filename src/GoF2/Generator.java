@@ -8,7 +8,7 @@ public final class Generator {
    private final int[] GENERATOR_CAMPAIGN_STATIONS = new int[]{10, 22, 27, 29, 30, 48, 55, 56, 76, 79, 91, 98};
    private final int[] GENERATOR_TYPE_PROBS = new int[]{5, 20, 2, 5, 100};
 
-   public static Ship[] getShipBuyList(Station var0) {
+   private static Ship[] originalShipStock(Station var0) {
       if (var0.getSystemIndex() == 15 && Status.getCurrentCampaignMission() < 16) {
          return null;
       } else {
@@ -376,5 +376,37 @@ public final class Generator {
       var12.setBonus(var3);
       var12.setCommodity(var9, var8);
       return var12;
+   }
+
+   public static Ship[] getShipBuyList(Station var0) {
+      return appendKoonPhantom(originalShipStock(var0), var0);
+   }
+
+   private static Ship[] appendKoonPhantom(Ship[] var0, Station var1) {
+      if (var1.getId() == ModConfig.STOCK_STATION) {
+         int var2 = 0;
+         if (var0 != null) {
+            var2 = var0.length;
+
+            for (int var3 = 0; var3 < var2; var3++) {
+               if (var0[var3].getIndex() == ModConfig.STOCK_SHIP) {
+                  return var0;
+               }
+            }
+         }
+
+         Ship[] var5 = new Ship[var2 + 1];
+         if (var0 != null) {
+            System.arraycopy(var0, 0, var5, 0, var2);
+         }
+
+         Ship var4 = Globals.getShips()[ModConfig.STOCK_SHIP].cloneBase();
+         var4.setRace(Status.getSystem().getRace());
+         var4.adjustPrice();
+         var5[var2] = var4;
+         return var5;
+      } else {
+         return var0;
+      }
    }
 }

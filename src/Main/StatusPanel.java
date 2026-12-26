@@ -169,7 +169,7 @@ public final class StatusPanel {
 
                for (int var5 = 0; var5 < Status.blueprints.length; var5++) {
                   if (!Status.blueprints[var5].unlocked) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.getText(569 + Status.blueprints[var5].getIndex());
+                     var2 = var2 + "\n- " + GlobalStatus.gameText.particleItemName(569 + Status.blueprints[var5].getIndex());
                   }
                }
             } else if (var3.itemId == 14 && var3.medalTier == 2) {
@@ -177,7 +177,7 @@ public final class StatusPanel {
 
                for (int var4 = 0; var4 < Status.blueprints.length; var4++) {
                   if (Status.blueprints[var4].timesProduced == 0) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.getText(569 + Status.blueprints[var4].getIndex());
+                     var2 = var2 + "\n- " + GlobalStatus.gameText.particleItemName(569 + Status.blueprints[var4].getIndex());
                   }
                }
             }

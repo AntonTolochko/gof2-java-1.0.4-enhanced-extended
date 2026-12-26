@@ -136,7 +136,7 @@ public final class Ship {
    }
 
    public final int getPrice() {
-      return this.id == 10 && Achievements.gotAllMedals() ? 50000 : this.price;
+      return this.price;
    }
 
    public final float getHandling() {

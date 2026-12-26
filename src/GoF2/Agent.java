@@ -179,6 +179,10 @@ public final class Agent {
    }
 
    public final int getSellItemPrice() {
+      // A saved blueprint offer can still carry the price from an older build.
+      if (this.getType() == 3) {
+         return ModConfig.blueprintPrice(this.getSellBlueprintIndex(), this.sellingPrice);
+      }
       return this.sellingPrice;
    }
 

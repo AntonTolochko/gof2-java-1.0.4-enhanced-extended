@@ -78,6 +78,11 @@ public final class Mission {
    }
 
    public final void setCommodity(int var1, int var2) {
+      if (this.getType() == 8 && var1 == 164 && var2 == 50) {
+         var1 = 175;
+         var2 = 5;
+      }
+
       this.commodityId = var1;
       this.commodityAmmout = var2;
    }

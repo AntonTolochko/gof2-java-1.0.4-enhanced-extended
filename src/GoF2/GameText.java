@@ -241,4 +241,12 @@ public final class GameText {
       items = new String[162];
       medals = new String[48];
    }
+
+   public String particleItemName(int var1) {
+      return var1 == 745 ? ModConfig.SHIELD_NAME : this.getText(var1);
+   }
+
+   public String blueprintSellerLine(int var1) {
+      return var1 == 532 ? ModConfig.SELLER_OFFER : this.getText(var1);
+   }
 }

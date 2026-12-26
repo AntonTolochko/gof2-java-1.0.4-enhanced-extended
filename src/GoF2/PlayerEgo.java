@@ -200,6 +200,7 @@ public final class PlayerEgo {
       if (this.cloakOn) {
          this.player.hidden = false;
          this.cloakOn = false;
+         this.cloakTime = 0;
       } else if (this.cloakTime < 0) {
          this.player.hidden = true;
          this.cloakOn = true;
@@ -1035,38 +1036,28 @@ public final class PlayerEgo {
    }
 
    public final void endMining() {
-      int var1 = ((PlayerAsteroid)this.lockedAsteroid).oreItemId;
-      int var2 = ((PlayerAsteroid)this.lockedAsteroid).oreItemId - 154 + 165;
-      int var3;
-      int var4 = AEMath.min(var3 = Status.getShip().getFreeCargo(), this.miningGame.getMiningProgressRounded());
-      if (var3 > 0) {
-         Object var5 = null;
-         boolean canStoreCore = var3 >= 1;
-         if (this.miningGame.gotCore() && canStoreCore) {
-            var5 = Globals.getItems()[var2].makeItem(1);
-            Status.getShip().addCargo((Item)var5);
-            this.hud.catchCargo(var2, 1, false, false, false, false);
-            Status.minedCores++;
-            Status.minedCoreTypes[var2 - 165] = true;
-            int remainingSpace = Status.getShip().getFreeCargo();
-            if (remainingSpace < var4) {
-               var4 = remainingSpace;
-            }
-         }
-
-         if (var4 > 0) {
-            var5 = Globals.getItems()[var1].makeItem(var4);
-            Status.getShip().addCargo((Item)var5);
-            this.hud.catchCargo(var1, var4, false, false, true, false);
-            Status.minedOre += var4;
-            Status.minedOreTypes[var1 - 154] = true;
-         }
-
-         if (Status.getShip().getFreeCargo() <= 0) {
-            this.hud.catchCargo(var1, var4, true, false, true, false);
-         }
-      } else {
-         this.hud.catchCargo(var1, 0, true, false, true, false);
+      int oreId = ((PlayerAsteroid)this.lockedAsteroid).oreItemId;
+      int coreId = oreId - 154 + 165;
+      Ship ship = Status.getShip();
+      int free = ship.getFreeCargo();
+      int ore = AEMath.min(free, this.miningGame.getMiningProgressRounded());
+      // A successful core extraction claims cargo space before ordinary ore.
+      if (free > 0 && this.miningGame.gotCore()) {
+         int cores = AEMath.min(free, Item.coreYield(ship.getFirstEquipmentOfSort(19)));
+         ship.addCargo(Globals.getItems()[coreId].makeItem(cores));
+         this.hud.catchCargo(coreId, cores, false, false, false, false);
+         Status.minedCores += cores;
+         Status.minedCoreTypes[coreId - 165] = true;
+         ore = AEMath.min(ore, ship.getFreeCargo());
+      }
+      if (ore > 0) {
+         ship.addCargo(Globals.getItems()[oreId].makeItem(ore));
+         this.hud.catchCargo(oreId, ore, false, false, true, false);
+         Status.minedOre += ore;
+         Status.minedOreTypes[oreId - 154] = true;
+      }
+      if (ship.getFreeCargo() <= 0) {
+         this.hud.catchCargo(oreId, free > 0 ? ore : 0, true, false, true, false);
       }
 
       this.setExhaustVisible(true);

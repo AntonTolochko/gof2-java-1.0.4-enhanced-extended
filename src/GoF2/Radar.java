@@ -928,7 +928,7 @@ public final class Radar {
                   this.meteorClass.setRefPixelPosition(GlobalStatus.screenWidth - 2, GlobalStatus.screenHeight - 2);
                   this.meteorClass.paint(GlobalStatus.graphics);
                   Font.drawString(
-                     GlobalStatus.gameText.getText(569 + ((PlayerAsteroid)var7).oreItemId),
+                     GlobalStatus.gameText.particleItemName(569 + ((PlayerAsteroid)var7).oreItemId),
                      GlobalStatus.screenWidth - 4 - this.meteorClass.getHeight(),
                      GlobalStatus.screenHeight - Font.getFontSpacingY() - 2,
                      1,

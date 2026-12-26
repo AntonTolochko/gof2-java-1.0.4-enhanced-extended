@@ -144,7 +144,7 @@ public final class Hud {
          int var25 = 0;
          if (var26 != null) {
             this.actionmenuButtonsState[0][1] = 1;
-            this.actionmenuLabels[0][1] = GlobalStatus.gameText.getText(569 + var26.getIndex());
+            this.actionmenuLabels[0][1] = GlobalStatus.gameText.particleItemName(569 + var26.getIndex());
             var25++;
             this.cloakAndDrive[0] = var26;
          } else {
@@ -154,7 +154,7 @@ public final class Hud {
 
          if (var24 != null) {
             this.actionmenuButtonsState[0][3] = 1;
-            this.actionmenuLabels[0][3] = GlobalStatus.gameText.getText(569 + var24.getIndex());
+            this.actionmenuLabels[0][3] = GlobalStatus.gameText.particleItemName(569 + var24.getIndex());
             this.cloakAndDrive[var25] = var24;
          } else {
             this.actionmenuButtonsState[0][3] = 0;
@@ -389,7 +389,7 @@ public final class Hud {
       ListItem var7;
       if (var4) {
          this.logMsg = GlobalStatus.gameText.getText(261);
-         this.logMsg = Status.replaceTokens(this.logMsg, GlobalStatus.gameText.getText(569 + (Status.getMission().getType() == 3 ? 116 : 117)), "#N");
+         this.logMsg = Status.replaceTokens(this.logMsg, GlobalStatus.gameText.particleItemName(569 + (Status.getMission().getType() == 3 ? 116 : 117)), "#N");
          this.logMsg = Status.replaceTokens(this.logMsg, "1", "#Q");
          (var7 = new ListItem(this.logMsg)).items = this.items;
          var7.itemId = var1;
@@ -405,11 +405,11 @@ public final class Hud {
          }
 
          if (var5) {
-            this.logMsg = var2 + "t " + GlobalStatus.gameText.getText(var1 + 569);
+            this.logMsg = var2 + "t " + GlobalStatus.gameText.particleItemName(var1 + 569);
          } else if (var6) {
-            this.logMsg = GlobalStatus.gameText.getText(var1 + 569);
+            this.logMsg = GlobalStatus.gameText.particleItemName(var1 + 569);
          } else {
-            this.logMsg = var2 + "x " + GlobalStatus.gameText.getText(var1 + 569);
+            this.logMsg = var2 + "x " + GlobalStatus.gameText.particleItemName(var1 + 569);
          }
 
          (var7 = new ListItem(this.logMsg)).items = this.items;

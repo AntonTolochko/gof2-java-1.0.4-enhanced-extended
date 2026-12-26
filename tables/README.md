@@ -1,6 +1,6 @@
 # Stock Mascot V3 data tables
 
-This directory contains editable JSON for every standalone binary table and language table in the original 1.0.4 V3 JAR. The build applies these tables before the mod patches.
+[Build.ps1](../Build.ps1) reads all 21 editable JSON tables in [stock/](stock/) for both Stock and Enhanced. The source build needs no original game JAR. To use a separate copy, pass `-TableDirectory` with the directory containing `txt/` and `lang/`.
 
 | Files under `stock/` | Rows or contents |
 | --- | --- |
@@ -13,16 +13,28 @@ This directory contains editable JSON for every standalone binary table and lang
 
 In a string table the array index is the text ID. In the stock language table, ship names start at 532 and item names at 569. In the item table, attribute IDs 3, 7 and 8 are tech level, minimum price and maximum price. For shields, 16 and 17 are capacity and recharge time in milliseconds. Other attribute values depend on item type. Fields such as `field4` retain their position and signed value where the codec does not assign a gameplay meaning.
 
-Keep record order, IDs and fixed table sizes. A stock recipe must retain its existing number of ingredient slots because save files store progress by slot. Edit existing records or add entries to name dictionaries. Creating items, ships, systems or stations requires game code changes for the additional records and may require save migration. The exporter excludes images and models, and does not lift rules or tables embedded in class files. There is no standalone mission table in this JAR.
+Keep record order, IDs and fixed table sizes. A stock recipe must retain its existing number of ingredient slots because save files store progress by slot. Name dictionaries can grow. Adding items, ships, systems or stations requires changes to [the table encoder](../tools/tables.js) and game code, and may require [save migration](../src/GoF2/RecordHandler.java). Mission logic lives in Java, including [Mission.java](../src/GoF2/Mission.java). There is no standalone mission table.
 
-## Commands
+## Enhanced overrides
 
-From the repository root in PowerShell, with Java 8's `jjs.exe` on PATH and `$base` pointing to the [original Mascot V3 JAR](https://github.com/BaalNetbek/DeepOpen/blob/main/Recaf/GoF2/V3_1.0.4/GoF2_V3_1.0.4.jar):
+After the stock tables are encoded, [EnhancedData.js](../tools/EnhancedData.js) applies the following changes for Enhanced.
+
+- [content.json](../content.json) controls Particle Shield and its blueprint, stock blueprint prices, the core price multiplier, drill yields and cloak settings. The build appends Particle Shield at item ID 176 and generates `GoF2.ModConfig` for settings used in Java.
+- [EnhancedData.json](../tools/EnhancedData.json) replaces selected recipes and English strings. Recipe keys are product IDs. Each slot contains `[itemId, quantity]` or `null` to inherit that slot from the stock table. Keep the slot counts expected by the save migration. String keys are text IDs.
+
+## Optional resource checks
+
+Run these commands from the repository root in PowerShell with JDK 8's `jjs.exe` on PATH. The source build uses `create` to combine [613 assets](../assets/README.md) with the serialized tables. The resulting archive contains 634 resources. Use `Build.ps1` for a playable game.
+
+```powershell
+./tools/StockAssets.ps1 -Mode Create -OutputJar ./assets-only.jar
+jjs.exe -J-Duser.timezone=UTC ./tools/tables.js -- create ./assets-only.jar ./tables/stock ./data-only.jar
+```
+
+For comparison with an existing [Mascot V3 1.0.4 JAR](https://github.com/BaalNetbek/DeepOpen/blob/main/Recaf/GoF2/V3_1.0.4/GoF2_V3_1.0.4.jar), set `$base` to its path. Export into a separate directory to preserve local edits.
 
     jjs.exe .\tools\tables.js -- export $base .\exported-tables
     jjs.exe .\tools\tables.js -- verify $base .\tables\stock
     jjs.exe .\tools\tables.js -- repack $base .\exported-tables .\stock-repacked.jar
 
-`verify` serializes every JSON table and checks the resulting bytes against the original entry. `repack` uses the serialized data to build a standalone JAR without applying the mod. With unchanged tables it copies the original JAR byte for byte. Text uses Java's modified UTF-8 format on disk and ordinary UTF-8 in the JSON.
-
-To apply the mod on top of a modified export, run `Build.ps1` with `-TableDirectory .\exported-tables`. Existing mod fields are still controlled by `content.json`.
+`verify` serializes every JSON table and checks the resulting bytes against the original entry. `repack` replaces tables in a copy of the supplied JAR without compiling Java or applying the mod. With unchanged tables it copies the original JAR byte for byte. Text uses Java's modified UTF-8 format in the JAR and ordinary UTF-8 in the JSON.

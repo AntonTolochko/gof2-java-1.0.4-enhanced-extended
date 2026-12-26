@@ -482,16 +482,16 @@ public final class Status {
             return;
          case 33:
             startStoryMission(new Mission(8, 0, 10));
-            currentMissions[0].setCommodity(164, 50);
+            currentMissions[0].setCommodity(175, 5);
             return;
          case 34:
-            playersShip.removeCargo(164, 50);
+            playersShip.removeCargo(175, 5);
 
             for (int var1 = 0; var1 < blueprints.length; var1++) {
                if (blueprints[var1].getIndex() == 85) {
                   BluePrint var0;
                   (var0 = blueprints[var1]).unlocked = true;
-                  blueprints[var1].startProduction(Globals.getItems()[164].makeItem(), 50, -1);
+                  blueprints[var1].startProduction(Globals.getItems()[175].makeItem(), 5, -1);
                   BluePrint var10000 = blueprints[var1];
                   boolean var2 = false;
                   var10000.investedCredits = 0;
@@ -1010,10 +1010,10 @@ public final class Status {
       acceptedNotAskingDifficulty = 0;
       acceptedNotAskingLocation = 0;
       Achievements.init();
-      highestItemPrices = new int[176];
-      lowestItemPrices = new int[176];
-      highestItemPriceSystems = new byte[176];
-      lowestItemPriceSystems = new byte[176];
+      highestItemPrices = new int[177];
+      lowestItemPrices = new int[177];
+      highestItemPriceSystems = new byte[177];
+      lowestItemPriceSystems = new byte[177];
       boolean[] var6 = Galaxy.getVisitedStations();
 
       for (int var1 = 0; var1 < var6.length; var1++) {

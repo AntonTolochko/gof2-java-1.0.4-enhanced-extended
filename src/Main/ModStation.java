@@ -319,7 +319,7 @@ public final class ModStation extends IApplicationModule {
                         if ((var6 = var4[var5]) != null && var6.stationId == Status.getStation().getId()) {
                            Item var10 = Globals.getItems()[var6.index].makeItem(var6.producedQuantity);
                            Status.getShip().addCargo(var10);
-                           var3 = var3 + "\n" + var10.getAmount() + "x " + GlobalStatus.gameText.getText(569 + var10.getIndex());
+                           var3 = var3 + "\n" + var10.getAmount() + "x " + GlobalStatus.gameText.particleItemName(569 + var10.getIndex());
                            var4[var5] = null;
                            var2.popupOpen = true;
                         }

@@ -273,7 +273,7 @@ public final class FileRead {
       try {
          InputStream var1 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/items.bin");
          DataInputStream var9 = new DataInputStream(var1);
-         var0 = new Item[176];
+         var0 = new Item[177];
          int var2 = 0;
          var2 = 0;
          var2 = 0;
@@ -281,7 +281,7 @@ public final class FileRead {
          int[] var4 = null;
          int[] var5 = null;
 
-         for (int var6 = 0; var6 < 176; var6++) {
+         for (int var6 = 0; var6 < 177; var6++) {
             if ((var2 = var9.readInt()) > 0) {
                var3 = new int[var2];
 

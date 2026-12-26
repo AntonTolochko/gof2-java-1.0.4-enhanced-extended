@@ -1,11 +1,11 @@
 // JDK 8, run in a fresh VM for each build:
 // java -Xverify:all -Djava.awt.headless=true -cp "game.jar;KEmulator.jar;micro3d_sw.jar" jdk.nashorn.tools.Shell tests/CheckGame.js -- stock path/to/1.rms
-// Use "enhanced" for the 177-item build. The emulator and renderer supply the API classes only.
-if (arguments.length !== 2 || !/^(stock|enhanced)$/.test(arguments[0])) {
-    throw new Error('Expected stock or enhanced followed by the path to a V3 1.0.4 RMS record');
+// Use "enhanced" for the 177-item build. Omit the RMS record to skip just the save checks.
+if (arguments.length < 1 || arguments.length > 2 || !/^(stock|enhanced)$/.test(arguments[0])) {
+    throw new Error('Expected stock or enhanced, optionally followed by the path to a V3 1.0.4 RMS record');
 }
 var enhanced = arguments[0] === 'enhanced';
-var savePath = new java.io.File(arguments[1]).toPath();
+var savePath = arguments.length === 2 ? new java.io.File(arguments[1]).toPath() : null;
 var FileRead = Java.type('GoF2.FileRead');
 var Globals = Java.type('GoF2.Globals');
 var Status = Java.type('GoF2.Status');
@@ -136,12 +136,20 @@ function restore(record) {
     Status.setShip(record.egoShip);
     Status.loadingTime = record.timeSpentLoading;
     GlobalStatus.somehelpShown_unused_ = record.unused12121_;
+    // Nashorn's "in" operator does not enumerate reflected Java fields.
+    // Map the actual GameRecord declarations before copying the shared state.
+    var fields = Object.create(null);
+    for each (var source in record.getClass().getFields()) {
+        fields[String(source.getName())] = source;
+    }
     for each (var target in [Status.class, GlobalStatus.class]) {
         for each (var field in target.getFields()) {
             var name = String(field.getName());
-            if (name in record) field.set(null, record.getClass().getField(name).get(record));
+            if (fields[name]) field.set(null, fields[name].get(record));
         }
     }
+    expect(Status.specialAgents === record.specialAgents && Status.blueprints === record.blueprints,
+           'Saved agents or blueprint progress were not restored');
     Status.setCurrentStation_andInitSystem_(record.currentStation);
 }
 
@@ -171,6 +179,285 @@ function checkSave() {
     expect(Arrays.equals(bytes, write.invoke(handler)), 'RMS serialization is unstable');
     print('PASS: RMS loaded and reserialized in memory, ' + data.length + ' -> ' + bytes.length +
           ' bytes, ' + blueprintCount + ' blueprints, identical to input: ' + Arrays.equals(data, bytes));
+    if (enhanced) checkRecipeProgress(handler, read, write);
+}
+
+// Exercise the two extra RCP1 slots and the separate Particle Shield record.
+// Change only in-memory objects. Use distinct remaining amounts to catch slot swaps.
+function checkRecipeProgress(handler, read, write) {
+    var Plan = Java.type('GoF2.BluePrint');
+    var plans = Status.getBluePrints();
+    var station = Status.getStation().getId();
+    var scenarios = [
+        [9, 67, 171, 2, 1],   // Rhoda Blackhole, Pure Wolperite
+        [12, 96, 168, 3, 2],  // Shadow Ninja, Pure Uranium
+        [13, 176, 174, 4, 6]  // Particle Shield, Pure Wueterion
+    ];
+    scenarios.forEach(function (row) {
+        var plan = new Plan(row[1]);
+        plans[row[0]] = plan;
+        plan.unlock();
+        plan.startProduction(Globals.getItems()[row[2]].makeItem(row[3]), row[3], station);
+    });
+    var bytes = write.invoke(handler);
+    var loaded = read.invoke(handler, bytes);
+    scenarios.forEach(function (row) {
+        var plan = loaded.blueprints[row[0]];
+        expect(plan.getIndex() === row[1] && plan.unlocked && plan.productionStationId === station &&
+               plan.getRemainingAmount(row[2]) === row[4], 'Production progress lost for item ' + row[1]);
+    });
+    restore(loaded);
+    expect(Arrays.equals(bytes, write.invoke(handler)), 'Partial production changed on repeat save');
+    print('PASS: partial Rhoda Blackhole, Shadow Ninja and Particle Shield production survived reload');
+}
+
+// All enhanced scenarios start with fresh in-memory game state. No RMS store
+// or renderer is opened, including when a test fails.
+function freshShip() {
+    var ship = Globals.getShips()[10].cloneBase();
+    Status.setShip(ship);
+    return ship;
+}
+
+function add(id, tons) {
+    Status.getShip().addCargo(Globals.getItems()[id].makeItem(tons));
+}
+
+function cargo(id) {
+    var hold = Status.getShip().getCargo();
+    var count = 0;
+    if (hold) {
+        for each (var item in hold) {
+            if (item && item.getIndex() === id) count += item.getAmount();
+        }
+    }
+    return count;
+}
+
+function checkRefinery() {
+    var Hangar = Java.type('Main.HangarWindow');
+    Status.startNewGame();
+    var credits = Status.getCredits();
+    for (var ore = 154; ore <= 163; ore++) {
+        freshShip();
+        add(ore, 29);
+        expect(!Hangar.refineCargo(ore, 1) && cargo(ore) === 29 && !cargo(ore + 11),
+               'Refined less than 30 tons of ore ' + ore);
+        add(ore, 1);
+        expect(Hangar.refineCargo(ore, 1) && !cargo(ore) && cargo(ore + 11) === 1,
+               'Wrong 30:1 output for ore ' + ore);
+    }
+    freshShip();
+    add(160, 65);
+    add(171, 2);
+    expect(!Hangar.refineCargo(160, 0) && !Hangar.refineCargo(160, 3) &&
+           cargo(160) === 65 && cargo(171) === 2, 'Invalid batch count changed cargo');
+    expect(Hangar.refineCargo(160, 2) && cargo(160) === 5 && cargo(171) === 4,
+           'Multi-batch output or remainder');
+    freshShip();
+    add(164, 30);
+    add(175, 30);
+    expect(!Hangar.refineCargo(164, 1) && !Hangar.refineCargo(175, 1) &&
+           cargo(164) === 30 && cargo(175) === 30, 'Invalid Void recipe');
+    expect(Status.getCredits() === credits, 'Refining changed credits');
+    print('PASS: all 10 refinery pairs at 29 and 30 tons, multiple batches, remainder, Void exclusion');
+}
+
+// Scene constructors expect a live Micro3D context. For these headless
+// fixtures, only initialize the fields needed by the game methods under test.
+function blank(name) {
+    var access = Java.type('sun.misc.Unsafe').class.getDeclaredField('theUnsafe');
+    access.setAccessible(true);
+    return access.get(null).allocateInstance(Java.type(name).class);
+}
+
+function field(object, name) {
+    var target = object.getClass().getDeclaredField(name);
+    target.setAccessible(true);
+    return target;
+}
+
+function checkMining() {
+    Status.startNewGame();
+    function mine(ore, drill, free, success, cores, normal) {
+        var ship = freshShip();
+        ship.getEquipment()[0] = Globals.getItems()[drill].makeItem(1);
+        add(119, ship.getFreeCargo() - free);
+        var miner = blank('GoF2.PlayerEgo');
+        var rock = blank('GoF2.PlayerAsteroid');
+        var game = blank('GoF2.MiningGame');
+        var hud = blank('GoF2.Hud');
+        var messages = new (Java.type('GoF2.ListItem[]'))(20);
+        field(game, 'succeed').setBoolean(game, success);
+        field(game, 'levels').setInt(game, 7);
+        field(game, 'miningProgress').setFloat(game, 10);
+        rock.oreItemId = ore;
+        rock.player = blank('GoF2.Player');
+        field(hud, 'logMessages').set(hud, messages);
+        field(miner, 'shipGroup').set(miner, blank('AE.Group'));
+        field(miner, 'lockedAsteroid').set(miner, rock);
+        field(miner, 'miningGame').set(miner, game);
+        field(miner, 'hud').set(miner, hud);
+        Status.minedCores = 0;
+        Status.minedOre = 0;
+        miner.endMining();
+        var scenario = 'ore ' + ore + ', drill ' + drill + ', free ' + free + ', success ' + success;
+        expect(cargo(ore + 11) === cores && cargo(ore) === normal && ship.getFreeCargo() === 0,
+               'Mining cargo for ' + scenario);
+        expect(Status.minedCores === cores && Status.minedOre === normal, 'Mining counters for ' + scenario);
+        if (cores) {
+            expect(messages[1].label === cores + 'x ' + GlobalStatus.gameText.getText(569 + ore + 11),
+                   'Mining notification for ' + scenario);
+        }
+    }
+    for (var free = 0; free <= 4; free++) {
+        mine(160, 90, free, true, Math.min(free, 3), Math.max(0, free - 3));
+    }
+    mine(160, 86, 4, true, 1, 3);
+    mine(160, 90, 4, false, 0, 4);
+    mine(164, 90, 4, true, 3, 1);
+    print('PASS: core priority at 0-4 tons free, ordinary drill, failed core, Void Essence, HUD counts');
+}
+
+function checkKhador() {
+    Status.startNewGame();
+    freshShip();
+    Status.setCurrentStation_andInitSystem_(Galaxy.getStation(10));
+    Status.setCurrentCampaignMission(32);
+    Status.nextCampaignMission();
+    var mission = Status.getCampaignMission();
+    expect(mission.getCommodityIndex() === 175 && mission.getCommodityAmount_() === 5,
+           'Khador mission objective');
+    add(164, 50);
+    expect(Status.missionCompleted_(true, 0) === null, 'Khador accepted Void Crystals');
+    add(175, 4);
+    expect(Status.missionCompleted_(true, 0) === null, 'Khador accepted four Void Essence');
+    add(175, 1);
+    expect(Status.missionCompleted_(true, 0) !== null, 'Khador rejected five Void Essence');
+    Status.nextCampaignMission();
+    var drive = Status.getBluePrints()[10];
+    expect(cargo(175) === 0 && cargo(164) === 50 && drive.getIndex() === 85 && drive.unlocked &&
+           drive.getTotalAmount(175) === 5 && drive.getRemainingAmount(175) === 0, 'Khador hand-in');
+    print('PASS: Khador rejects crystals and four essence, consumes five and credits the recipe');
+}
+
+function buyParticlePlan(agents, shield) {
+    // Let the lounge wrap text without loading image textures. These calls
+    // are internal game events in the test JVM, with no keyboard or window.
+    var font = blank('AE.ImageFont');
+    var widths = new (Java.type('byte[]'))(240);
+    Arrays.fill(widths, 5);
+    field(font, 'widths').set(font, widths);
+    var maps = Java.type('AE.PaintCanvas.Font').class.getDeclaredField('symbolMaps');
+    maps.setAccessible(true);
+    maps.set(null, Java.to([font], 'AE.ImageFont[]'));
+    var bar = blank('Main.SpaceLounge');
+    field(bar, 'agents').set(bar, agents);
+    field(bar, 'popup').set(bar, new (Java.type('GoF2.Popup'))());
+    var stage = field(bar, 'chatType_');
+    function choose() {
+        bar.handleKeystate(256);
+    }
+    choose();
+    var pitch = "I've got the plans for a new plasma shield prototype. How I got them is extra.";
+    expect(agents[0].getMessage().contains(pitch) && agents[0].getMessage().contains('Particle Shield'),
+           'Incorrect Mashon offer text');
+    for (var i = 0; i < 10 && stage.getInt(bar) === 1; i++) choose();
+    expect(stage.getInt(bar) === 2, 'No buy option');
+    Status.setCredits(159999);
+    choose();
+    expect(field(bar, 'transactionConfirmPopup_').getBoolean(bar) && !shield.unlocked &&
+           Status.getCredits() === 159999, 'Insufficient funds did not block the purchase');
+    choose(); // dismiss warning
+    Status.setCredits(160000);
+    choose(); // request purchase
+    expect(field(bar, 'missionConfirmPopup').getBoolean(bar) && !shield.unlocked, 'Missing confirmation');
+    choose();
+    expect(shield.unlocked && agents[0].hasAcceptedOffer() && Status.getCredits() === 0,
+           'Particle Shield purchase failed or charged wrong amount');
+    for (var j = 0; j < 10 && stage.getInt(bar) === 3; j++) choose();
+    expect(stage.getInt(bar) === 0, 'Purchase dialog did not close');
+    choose();
+    expect(stage.getInt(bar) === 3, 'Mashon offered a second purchase');
+}
+
+function checkBlueprintsAndMedals() {
+    Status.startNewGame();
+    freshShip();
+    var blueprints = Status.getBluePrints();
+    expect(blueprints.length === 14 && blueprints[13].getIndex() === 176, 'New game blueprint list');
+    var shield = blueprints[13];
+    expect(!shield.unlocked && shield.timesProduced === 0, 'Initial Particle Shield progress');
+    expect(Java.from(Achievements.retainedMedalIds).join(',') === '0,2,3,11,12,13,14,30', 'Retained medals');
+    // Populate only the six unrelated gold medals and the 13 original plans.
+    var medals = new (Java.type('int[]'))(37);
+    [0, 2, 3, 11, 12, 30].forEach(function (id) { medals[id] = 1; });
+    Achievements.setMedals(medals);
+    for (var i = 0; i < 13; i++) {
+        blueprints[i].unlock();
+        blueprints[i].timesProduced = 1;
+    }
+    function checkLevels(bought, produced) {
+        Achievements.resetNewMedals();
+        Achievements.checkForNewMedal(null);
+        Achievements.applyNewMedals();
+        var earned = Achievements.getMedals();
+        expect(earned[13] === bought && earned[14] === produced,
+               'Blueprint medal levels ' + earned[13] + '/' + earned[14] + ', expected ' + bought + '/' + produced);
+        expect(Achievements.gotAllMedals() && Achievements.gotAllGoldMedals() === (produced === 1),
+               'All-medal status for levels ' + bought + '/' + produced);
+    }
+    function findShip(station, id) {
+        Status.setCurrentStation_andInitSystem_(Galaxy.getStation(station));
+        var stock = Java.type('GoF2.Generator').getShipBuyList(Status.getStation());
+        if (stock) {
+            for each (var ship in stock) if (ship.getIndex() === id) return ship;
+        }
+        return null;
+    }
+    checkLevels(2, 2);
+    expect(!findShip(10, 8), 'VoidX available before gold');
+    var phantom = findShip(41, 10);
+    expect(phantom && phantom.getPrice() > 0, 'Missing Phantom');
+
+    var AgentArray = Java.type('GoF2.Agent[]');
+    var lounge = Java.type('Main.SpaceLounge').class.getDeclaredMethod('particleLounge', AgentArray.class);
+    lounge.setAccessible(true);
+    function visit(agents) {
+        return lounge.invoke(null, Java.to([agents], 'java.lang.Object[]'));
+    }
+    expect(visit(new AgentArray(0)).length === 0, 'Mashon offered outside K\'ane');
+    Status.setCurrentStation_andInitSystem_(Galaxy.getStation(14));
+    var agents = visit(new AgentArray(0));
+    var mashon = agents[0];
+    expect(agents.length === 1 && mashon.getFullName() === 'Mashon Redal' && mashon.getRace() === 2 &&
+           mashon.getStationId() === 14 && mashon.getSystemId() === 21 && mashon.getImageParts() !== null &&
+           mashon.getSellBlueprintIndex() === 176 && mashon.getSellItemPrice() === 160000 &&
+           !mashon.hasAcceptedOffer(), 'Mashon identity or offer at K\'ane');
+    buyParticlePlan(agents, shield);
+    agents = visit(Status.getStation().getBarAgents());
+    expect(agents.length === 1 && agents[0] === mashon && mashon.hasAcceptedOffer(),
+           'Mashon missing, duplicated, or still offering the blueprint after unlock');
+    checkLevels(1, 2);
+
+    var items = Globals.getItems();
+    var ids = shield.getIngredientList();
+    var amounts = items[176].getBlueprintComponentsQuantities();
+    expect(Java.from(ids).join(',') === '54,174,121,122,127' &&
+           Java.from(amounts).join(',') === '1,10,30,20,25', 'Particle Shield recipe');
+    for (var j = 0; j < ids.length; j++) {
+        expect(!shield.isComplete(), 'Particle Shield finished without component ' + ids[j]);
+        shield.startProduction(items[ids[j]].makeItem(amounts[j]), amounts[j], Status.getStation().getId());
+    }
+    expect(shield.isComplete(), 'Particle Shield still missing components');
+    shield.finishProduction();
+    expect(shield.timesProduced === 1 && !shield.isComplete(), 'Particle Shield production reset');
+    checkLevels(1, 1);
+    expect(findShip(10, 8), 'Missing VoidX after eight gold medals');
+    var after = findShip(41, 10);
+    expect(after && after.getPrice() === phantom.getPrice(), 'Phantom price changed after gold');
+    print('PASS: Mashon at 159999/160000 credits, repeat dialog, Particle Shield recipe, 14-plan medals, VoidX, Phantom price ' +
+          after.getPrice());
 }
 
 checkClasses();
@@ -182,4 +469,16 @@ resourceClass.set(null, FileRead.class);
 GlobalStatus.random = new java.util.Random(1);
 Globals.OnInitialize();
 checkTables();
-checkSave();
+if (savePath !== null) checkSave();
+else print('SKIP: pass an RMS record to check save compatibility');
+if (enhanced) {
+    GlobalStatus.screenWidth = 640;
+    GlobalStatus.screenHeight = 320;
+    GlobalStatus.gameText = new (Java.type('GoF2.GameText'))();
+    GlobalStatus.gameText.setLanguage(6);
+    expect(GlobalStatus.gameText.getText(744) !== '<ERROR|LANG>', 'Missing game text');
+    checkRefinery();
+    checkMining();
+    checkKhador();
+    checkBlueprintsAndMedals();
+}

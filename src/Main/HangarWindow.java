@@ -1,10 +1,12 @@
 package Main;
 
 import AE.GlobalStatus;
+import GoF2.Globals;
 import GoF2.Item;
 import GoF2.Layout;
 import GoF2.ListItem;
 import GoF2.Popup;
+import GoF2.Ship;
 import GoF2.Status;
 
 public final class HangarWindow {
@@ -24,6 +26,9 @@ public final class HangarWindow {
    private int speedSellTick;
    private int speedBuyTick;
    private int openedBluePrint;
+   private Popup refineryDialog;
+   private int refineryOre;
+   private int refineryBatches;
 
    public final void OnRelease() {
       this.tabWidths_unused_ = null;
@@ -42,7 +47,7 @@ public final class HangarWindow {
 
    public final void initialize() {
       this.list = new HangarList(
-         new String[]{GlobalStatus.gameText.getText(77), GlobalStatus.gameText.getText(79), GlobalStatus.gameText.getText(130), "", ""},
+         new String[]{GlobalStatus.gameText.getText(77), GlobalStatus.gameText.getText(79), GlobalStatus.gameText.getText(130), "", "", "Refinery"},
          GlobalStatus.gameText.getText(62)
       );
       this.list.initShipTab(Status.getShip());
@@ -95,119 +100,124 @@ public final class HangarWindow {
    }
 
    public final boolean handleKeyPressed(int var1) {
-      this.selectedItem = (ListItem)this.list.getSelectedItem();
-      if (var1 == 256) {
-         if (this.freeSlotInfoPopupOpen && this.timeOpen > 200L) {
-            this.freeSlotInfoPopupOpen = false;
-            return true;
-         }
-
-         if (this.state__ == 4) {
-            this.state__ = 0;
-         } else if (this.state__ == 0) {
-            if (this.list.getCurrentTab() == 2) {
-               this.openedBluePrint = this.list.getSelectedEntry();
-            }
-
-            this.list.selectItem();
-         } else if (this.state__ != 1) {
-            if (this.state__ == 2) {
-               this.state__ = 0;
-            } else if (this.state__ == 3) {
-               this.state__ = 0;
-               this.list.initShipTab(Status.getShip());
-            }
-         }
-      }
-
-      if (this.freeSlotInfoPopupOpen) {
+      if (this.refineryKey(var1)) {
          return true;
       } else {
-         if (var1 == 2 && this.state__ == 0) {
-            this.list.scrollUp();
-         }
-
-         if (var1 == 64 && this.state__ == 0) {
-            this.list.scrollDown();
-         }
-
-         if (var1 == 4 && (this.state__ == 4 || this.state__ == 0)) {
-            this.list.leftAction();
-         }
-
-         if (var1 == 32 && (this.state__ == 4 || this.state__ == 0)) {
-            this.list.rightAction();
-         }
-
-         if (var1 == 8192) {
-            if (this.state__ == 4) {
-               initTab = this.list.getCurrentTab();
-               return false;
-            }
-
-            if (this.state__ == 0 && !this.list.popupOpen) {
-               if (this.list.isTrading()) {
-                  this.list.cancelTransaction(false);
-                  return true;
-               }
-
-               if (this.list.getCurrentTab() == 3) {
-                  this.list.setCurrentTab(0);
-                  return true;
-               }
-
-               if (this.list.getCurrentTab() != 4) {
-                  if (this.list.browsingInterrupted_()) {
-                     return true;
-                  }
-
-                  this.itemInfo.updateCamera_(false);
-                  return false;
-               }
-
-               if (!this.list.browsingInterrupted_()) {
-                  this.list.setCurrentTab(2);
-
-                  for (int var3 = 0; var3 < this.openedBluePrint - 1; var3++) {
-                     this.list.scrollDown();
-                  }
-
-                  this.list.draw();
-               }
-
+         this.selectedItem = (ListItem)this.list.getSelectedItem();
+         if (var1 == 256) {
+            if (this.freeSlotInfoPopupOpen && this.timeOpen > 200L) {
+               this.freeSlotInfoPopupOpen = false;
                return true;
             }
 
-            if (this.state__ == 1) {
+            if (this.state__ == 4) {
                this.state__ = 0;
-            } else if (this.state__ == 5) {
-               this.state__ = 4;
+            } else if (this.state__ == 0) {
+               if (this.list.getCurrentTab() == 2) {
+                  this.openedBluePrint = this.list.getSelectedEntry();
+               }
+
+               this.list.selectItem();
+            } else if (this.state__ != 1) {
+               if (this.state__ == 2) {
+                  this.state__ = 0;
+               } else if (this.state__ == 3) {
+                  this.state__ = 0;
+                  this.list.initShipTab(Status.getShip());
+               }
             }
          }
 
-         if (var1 == 16384) {
-            if (this.state__ == 4) {
-               this.state__ = 5;
-            } else if (this.state__ == 0 && this.selectedItem != null) {
-               if (this.selectedItem.isItem() || this.selectedItem.isShip() || this.selectedItem.isBluePrint() || this.selectedItem.isPendingProduct()) {
-                  this.itemInfo.setup((ListItem)this.list.getSelectedItem(), this.list.items, this.list.itemTypes, this.list.ships, this.list.shipsColor, true);
-                  this.state__ = 1;
+         if (this.freeSlotInfoPopupOpen) {
+            return true;
+         } else {
+            if (var1 == 2 && this.state__ == 0) {
+               this.list.scrollUp();
+            }
+
+            if (var1 == 64 && this.state__ == 0) {
+               this.list.scrollDown();
+            }
+
+            if (var1 == 4 && (this.state__ == 4 || this.state__ == 0)) {
+               this.list.leftAction();
+            }
+
+            if (var1 == 32 && (this.state__ == 4 || this.state__ == 0)) {
+               this.list.rightAction();
+            }
+
+            if (var1 == 8192) {
+               if (this.state__ == 4) {
+                  initTab = this.list.getCurrentTab();
+                  return false;
                }
 
-               if (this.selectedItem != null) {
-                  if (this.selectedItem.isMedal__()) {
-                     Popup var10000 = this.freeSlotInfoPopup;
-                     String var2 = GlobalStatus.gameText.getText(82);
-                     var10000.set(var2, false);
-                     this.freeSlotInfoPopupOpen = true;
-                  } else {
-                     this.itemInfo.updateCamera_(this.selectedItem.isShip());
+               if (this.state__ == 0 && !this.list.popupOpen) {
+                  if (this.list.isTrading()) {
+                     this.list.cancelTransaction(false);
+                     return true;
+                  }
+
+                  if (this.list.getCurrentTab() == 3) {
+                     this.list.setCurrentTab(0);
+                     return true;
+                  }
+
+                  if (this.list.getCurrentTab() != 4) {
+                     if (this.list.browsingInterrupted_()) {
+                        return true;
+                     }
+
+                     this.itemInfo.updateCamera_(false);
+                     return false;
+                  }
+
+                  if (!this.list.browsingInterrupted_()) {
+                     this.list.setCurrentTab(2);
+
+                     for (int var3 = 0; var3 < this.openedBluePrint - 1; var3++) {
+                        this.list.scrollDown();
+                     }
+
+                     this.list.draw();
+                  }
+
+                  return true;
+               }
+
+               if (this.state__ == 1) {
+                  this.state__ = 0;
+               } else if (this.state__ == 5) {
+                  this.state__ = 4;
+               }
+            }
+
+            if (var1 == 16384) {
+               if (this.state__ == 4) {
+                  this.state__ = 5;
+               } else if (this.state__ == 0 && this.selectedItem != null) {
+                  if (this.selectedItem.isItem() || this.selectedItem.isShip() || this.selectedItem.isBluePrint() || this.selectedItem.isPendingProduct()) {
+                     this.itemInfo
+                        .setup((ListItem)this.list.getSelectedItem(), this.list.items, this.list.itemTypes, this.list.ships, this.list.shipsColor, true);
+                     this.state__ = 1;
+                  }
+
+                  if (this.selectedItem != null) {
+                     if (this.selectedItem.isMedal__()) {
+                        Popup var10000 = this.freeSlotInfoPopup;
+                        String var2 = GlobalStatus.gameText.getText(82);
+                        var10000.set(var2, false);
+                        this.freeSlotInfoPopupOpen = true;
+                     } else {
+                        this.itemInfo.updateCamera_(this.selectedItem.isShip());
+                     }
                   }
                }
             }
-         }
 
-         return true;
+            return true;
+         }
       }
    }
 
@@ -247,7 +257,7 @@ public final class HangarWindow {
                   var10000 = "";
                } else {
                   if (this.state__ == 0 && (this.list.getSelectedItem() == null || !((ListItem)this.list.getSelectedItem()).isSelectable)) {
-                     Layout.drawFooter(
+                     this.refineryFooter(
                         "",
                         this.state__ == 0 && this.list.isTrading() && !this.list.popupOpen
                            ? GlobalStatus.gameText.getText(246)
@@ -277,7 +287,7 @@ public final class HangarWindow {
                var10001 = "";
             }
 
-            Layout.drawFooter(var10000, var10001);
+            this.refineryFooter(var10000, var10001);
          }
 
          if (this.freeSlotInfoPopupOpen) {
@@ -322,6 +332,177 @@ public final class HangarWindow {
 
             return true;
          }
+      }
+   }
+
+   private static Item refineryStock(int var0) {
+      if (var0 >= 154 && var0 <= 163) {
+         Ship var10000 = Status.getShip();
+         if (var10000 != null) {
+            Item[] var1 = var10000.getCargo();
+            if (var1 != null) {
+               for (int var2 = 0; var2 < var1.length; var2++) {
+                  Item var3 = var1[var2];
+                  if (var3 != null && var3.getIndex() == var0) {
+                     return var3;
+                  }
+               }
+            }
+         }
+      }
+
+      return null;
+   }
+
+   public static boolean refineCargo(int var0, int var1) {
+      if (var1 > 0) {
+         Item var2 = refineryStock(var0);
+         if (var2 != null && var1 <= var2.getAmount() / 30) {
+            Item var3 = Globals.getItems()[var0 + 11].makeItem(var1);
+            Status.getShip().removeCargo(var0, var1 * 30);
+            Status.getShip().addCargo(var3);
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   private Item refinerySelection() {
+      if (this.state__ == 0 && !this.freeSlotInfoPopupOpen && this.list != null && this.list.getCurrentTab() == 5 && !this.list.browsingInterrupted_()) {
+         Object var1 = this.list.getSelectedItem();
+         if (var1 instanceof ListItem) {
+            Item var2 = ((ListItem)var1).item;
+            if (var2 != null) {
+               return refineryStock(var2.getIndex());
+            }
+         }
+      }
+
+      return null;
+   }
+
+   private int refineryCount() {
+      Item var1 = refineryStock(this.refineryOre);
+      return var1 != null ? var1.getAmount() / 30 : 0;
+   }
+
+   private void refineryRows() {
+      Object[] var1 = new Object[10];
+      int var2 = 0;
+
+      for (int var3 = 154; var3 <= 163; var3++) {
+         Item var4 = refineryStock(var3);
+         if (var4 != null && var4.getAmount() > 0) {
+            var1[var2] = new ListItem(var4);
+            var2++;
+         }
+      }
+
+      if (var2 == 0) {
+         var1[0] = new ListItem("No refinable ore in cargo.", true, -1);
+      }
+
+      this.list.setEntries(5, var1);
+   }
+
+   private void refineryText() {
+      this.refineryDialog
+         .setAsWarning(
+            this.refineryBatches <= 0
+               ? "Refine ore\nYou need at least 30t of this ore."
+               : "Refine ore\n"
+                  + this.refineryBatches * 30
+                  + "t "
+                  + Globals.getItemName(this.refineryOre)
+                  + " -> "
+                  + this.refineryBatches
+                  + "t "
+                  + Globals.getItemName(this.refineryOre + 11)
+                  + "\nLeft/Right: quantity\nFire: confirm"
+         );
+   }
+
+   private boolean refineryKey(int var1) {
+      if (this.refineryDialog != null) {
+         if (var1 != 8192) {
+            if (var1 != 256 && var1 != 16384) {
+               int var10000;
+               if (var1 != 32 && var1 != 2) {
+                  if (var1 != 4 && var1 != 64) {
+                     return true;
+                  }
+
+                  var10000 = this.refineryBatches - 1;
+               } else {
+                  var10000 = this.refineryBatches + 1;
+               }
+
+               int var4 = Math.min(Math.max(var10000, 1), this.refineryCount());
+               this.refineryBatches = var4;
+               this.refineryText();
+               return true;
+            }
+
+            if (refineCargo(this.refineryOre, this.refineryBatches)) {
+               this.list.initShipTab(Status.getShip());
+               Status.calcCargoPrices();
+               this.list.initShopTab(Item.combineItems(Status.getShip().getCargo(), Status.getStation().getShopItems()));
+               this.refineryRows();
+               this.list.setCurrentTab(5);
+            }
+         }
+
+         this.refineryDialog = null;
+         return true;
+      } else {
+         if (this.state__ == 0 && !this.freeSlotInfoPopupOpen && this.list != null && !this.list.browsingInterrupted_()) {
+            int var2 = this.list.getCurrentTab();
+            if (var2 != 5) {
+               if (var2 == 1 ? var1 == 32 : var2 == 2 && var1 == 4) {
+                  this.refineryRows();
+                  this.list.setCurrentTab(5);
+                  return true;
+               }
+            } else {
+               if (var1 == 4) {
+                  this.list.setCurrentTab(1);
+                  return true;
+               }
+
+               if (var1 == 32) {
+                  this.list.setCurrentTab(2);
+                  return true;
+               }
+
+               if (var1 == 256 || var1 == 16384) {
+                  Item var3 = this.refinerySelection();
+                  if (var3 != null) {
+                     this.refineryOre = var3.getIndex();
+                     this.refineryBatches = Math.min(1, this.refineryCount());
+                     this.refineryDialog = new Popup();
+                     this.refineryText();
+                  }
+
+                  return true;
+               }
+            }
+         }
+
+         return false;
+      }
+   }
+
+   private void refineryFooter(String var1, String var2) {
+      if (this.refineryDialog != null) {
+         this.refineryDialog.draw();
+         Layout.drawFooter("OK", "Back");
+      } else {
+         if (this.refinerySelection() != null) {
+            var1 = "Refine";
+         }
+
+         Layout.drawFooter(var1, var2);
       }
    }
 }

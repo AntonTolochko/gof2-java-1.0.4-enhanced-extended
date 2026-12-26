@@ -192,7 +192,7 @@ public final class MiningGame {
       boolean var9 = this.minedIndicatorHighlightCounter < 400;
       String var12;
       Font.drawString(
-         var12 = "    t " + GlobalStatus.gameText.getText(569 + this.minedItemId),
+         var12 = "    t " + GlobalStatus.gameText.particleItemName(569 + this.minedItemId),
          GlobalStatus.screenWidth >> 1,
          this.boardPosY + Font.getFontSpacingY(),
          2,

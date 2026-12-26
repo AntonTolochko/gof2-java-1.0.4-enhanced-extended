@@ -106,4 +106,9 @@ public final class ImageFactory {
       GlobalStatus.graphics.drawRegion(var3, var1 * itemFrameWidth, 0, itemFrameWidth, itemFrameHeight, 0, var4, var5, 6);
       GlobalStatus.graphics.drawRegion(var2, var0 * itemWidth, 0, itemWidth, itemHeight, 0, var4, var5, 6);
    }
+
+   public static void drawWideItem(int var0, int var1, Image var2, Image var3, int var4, int var5, int var6) {
+      GlobalStatus.graphics.drawRegion(var3, var1 * GoF2.ModConfig.CELL_WIDTH, 0, GoF2.ModConfig.CELL_WIDTH, itemFrameHeight, 0, var4, var5, 6);
+      GlobalStatus.graphics.drawRegion(var2, var0 * itemWidth, 0, itemWidth, itemHeight, 0, var4 + (GoF2.ModConfig.CELL_WIDTH - 31) / 2, var5, 6);
+   }
 }

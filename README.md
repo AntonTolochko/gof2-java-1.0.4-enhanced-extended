@@ -1,26 +1,119 @@
-# Galaxy on Fire 2 Java ME 1.0.4 · Mascot V3
+# Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
 
 **Languages** · English · [Русский](README.ru.md)
 
-This revision builds the stock MIDlet from 125 reconstructed Java files, a MIDlet manifest, 613 editable assets and 21 JSON tables. The compiler has an empty application classpath. Neither an original game JAR nor a decompiler is needed.
+Build **Mascot Capsule V3** from Java, 613 editable assets and 21 JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
-## Build from a clean checkout
+## Build on Windows
 
-On Windows use PowerShell 7, a full JDK 8 with Nashorn and the Java ME SDK files under [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Only `tools/preverify.exe` and five API libraries under `libs/` are used (`cldc11`, `midp21`, `jsr135`, `mascotv3`, `nokiaui`). The SDK is a build dependency and is not included in the game.
+Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required.
+
+From a full checkout of the `source-reconstruction` branch, replace the example paths and run the commands for the variants you need.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
 $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 ./Build.ps1
+./Build.ps1 -Variant Stock
 ```
 
-Open `dist/GOF2-1.0.4-stock.jar` in KEmulator. Keep a separate RMS folder for tests. The MIDlet name and vendor match the original, so the emulator can see existing saves if you reuse a profile.
+| Command | Output | Java classes |
+| --- | --- | --- |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 125 sources plus generated `GoF2.ModConfig` |
+| `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 sources from the [clean V3 snapshot](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
-## Source layout
+**ZIP or shallow clone.** Enhanced works directly from the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
 
-- [src/AE](src/AE) contains the engine, Mascot V3 rendering, math, input and sound.
-- [src/GoF2](src/GoF2) contains the game state, items, combat, campaign and save format.
-- [src/Main](src/Main) contains the MIDlet, screens, Hangar and bar.
-- [Stock assets](assets/stock/data/) and [tables](tables/stock/) contain game resources. [Equipment icon guide](docs/icons/README.md) explains the pixel art. Material for the enhanced edition is not applied in this revision.
+```powershell
+./Build.ps1 -Variant Stock -StockSource 'C:\path\to\clean\src'
+```
 
-The Java was reconstructed from the supplied V3 1.0.4 binaries and [DeepOpen](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) names using Vineflower 1.11.2. Class names, compiler optimizations and the ZIP container differ from the original. Some local names still reflect decompilation. The build targets CLDC 1.1 and MIDP 2.0. It compiles Java 1.3 to class format 1.1, preverifies the classes, serializes the resources and writes a new JAR with fixed entry timestamps. Rebuilds can be compared using the same JDK and PowerShell version.
+Both variants use the current stock tables and assets. Keep those directories unchanged for a clean baseline. Use `-OutputJar` to choose another output path.
+
+**Testing in KEmulator.** Give each variant a separate copy of the RMS directory. The MIDlet name and vendor match, so both games can see the same saves in a shared profile. Enhanced reads stock progress and appends the 14th blueprint and new recipe progress when saving. Stock cannot safely load an Enhanced save containing item 176.
+
+## Gameplay changes
+
+### Particle Shield and blueprint
+
+- Mashon Redal sells the Particle Shield blueprint for 160,000 credits on K’ane in the Ni’mrrod system. He stays in the Space Lounge after the sale.
+- The shield has 380 capacity and a recharge time of 55,000 ms. Crafting requires a Fluxed Matter Shield, 10 Pure Wueterion, 30 Nanotech, 20 Energy Cells and 25 Microchips.
+- Stock equipment and missile blueprints use rounded PC Full HD prices. Primary weapon blueprints cost one quarter of their rounded PC Full HD prices, with Wolverine set to 30,000 credits. The Khador Drive remains a story reward. Prices are editable in `blueprint.stockPrices` in [content.json](content.json).
+
+### Mining
+
+- Drill Info shows **Core Yield**, the number of cores awarded on a successful core extraction, subject to free cargo space. Gunant’s Drill yields 3 cores. Other drills default to 1. Cores take priority and ordinary ore fills the remaining space.
+- Ore cores and Void Essence use five times their stock price ranges.
+- The ten ordinary cores are named **Pure Gold**, **Pure Titanium**, and so on. Their Info description covers both mining and refining. Void Essence keeps its name.
+- Khador asks for 5 Void Essence from class A asteroids in Void space and credits it toward the Khador Drive recipe. The recipe also uses one unit each of Pure Hacekaite, Pure Wolperite and Pure Wueterion.
+- The Shadow Ninja, Gunant’s Drill, T’yol, Fluxed Matter Shield and Rhoda Blackhole recipes use the updated mix of pure materials and components.
+- In the Hangar, open **Refinery** between Shop and Blueprints. Ore uses the same icons as in Shop. Select an ore, choose **Refine**, pick the number of batches with left/right and confirm with Fire. Each batch turns 30 t of ore into 1 t of the matching Pure material, with no credit fee. Void Crystals and Void Essence are excluded.
+
+### Cloaking
+
+- Cloaks use the full-game durations. The J2ME cooldown combines the full-game activation charge time and the 7-second Normal cooldown, with U’tool set to 5 seconds. The cooldown starts when the cloak ends, including manual deactivation.
+- Shadow Ninja’s configured item price range is 59,800 to 91,699 credits.
+
+### Ships and pricing
+
+- Phantom is always stocked at Ko-on. It uses standard ship pricing regardless of medals.
+- Ship prices and trade-in values in the Hangar use the base price with a discount equal to the station’s tech level as a percentage. Phantom’s base price is 332,200 credits, giving a price of 315,590 at tech level 5 on Ko-on.
+
+### Medals and rewards
+
+- The mod removes 29 medals that rewarded grinding, trivial actions or redundant milestones. The eight remaining medals are **Veteran, Void Terror, Space Tourist, Explorer, Geologist, Adv. Geologist, Handyman and Engineer**.
+- Gold Handyman requires owning all 14 blueprints. Gold Engineer requires completing all 14 distinct blueprints.
+- Gold in all eight medals unlocks VoidX for purchase at Thynome and Keith’s golden portrait.
+
+### Interface
+
+- The menu omits the obsolete Online tab.
+- Info uses **Recharge time** for weapons, boosters and cloaks. Positive percentage bonuses for boosters, steering nozzles and cargo compressors display a leading `+`.
+- The Hangar and Info screens use 37 × 15 item cells. The Hangar groups items by type when buying and selling.
+- Info shows shield recharge time and recovery rate, plus hull and armor repair rates for repair bots. The map uses a 512 × 512 background by default.
+
+## Customize the build
+
+Use this section to find the file to edit when making your own build. After editing, rerun [Build.ps1](Build.ps1).
+
+| To change | Edit | Alternate input |
+| --- | --- | --- |
+| Particle Shield stats, blueprint and seller, gold requirements for Handyman and Engineer, guaranteed ship stock or item cell width | [content.json](content.json) | `-ContentFile` |
+| Core Yield per drill and the core price multiplier | [content.json](content.json), `mining` | `-ContentFile` |
+| Cloak duration, cooldown and optional maximum item price | [content.json](content.json), `cloaks` | `-ContentFile` |
+| Recipe changes for six existing blueprints, names of pure materials and Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Existing ships, items, stations, systems, agents and game text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
+| Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
+| The mod’s Particle Shield icon or default map background | [assets/particle-shield.png](assets/particle-shield.png) or [assets/fog-512.png](assets/fog-512.png) | |
+
+The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
+
+The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex are artwork for future items. Particle Shield is integrated into the item atlas and the game.
+
+## Java source and compatibility
+
+- [src/AE](src/AE) contains Mascot V3 rendering, input, audio and math.
+- [src/GoF2](src/GoF2) contains the game state, combat, mining, missions and [save handling](src/GoF2/RecordHandler.java).
+- [src/Main](src/Main) contains the MIDlet and screens, including the [Hangar](src/Main/HangarWindow.java) and [Space Lounge](src/Main/SpaceLounge.java).
+- [tools/EnhancedData.js](tools/EnhancedData.js) applies the mod to the packed resources and generates Java constants in a temporary directory. The older bytecode scripts in `patches/` are retained for reference. Build.ps1 does not run them.
+
+Keep Particle Shield ID 176, seller ID 16 and the five blueprint slots stable. Recipe progress is stored by slot. Test recipe edits with a save where production has yet to start. Adding ships, systems or stations requires extending the table encoder and the Java code. Missions are scripted in Java. Changes to IDs or record sizes may require save migration.
+
+The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming information](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) and Vineflower 1.11.2. Some variable names still come from the decompiler. The compiler targets Java 1.3 source and 1.1 class files with an empty application classpath. CLDC preverification and packaging produce a MIDP 2.0 JAR with fixed timestamps. For repeatable hashes use the same tool versions.
+
+## Checks
+
+The two builds were tested on KEmulator nnx64 2.22.1 at 640 × 320 with copies of a V3 save. Checks included loading Thynome, entering the Hangar, leaving the station and boosting. In Enhanced, refining 60 t of Titan yielded 2 t of Pure Titanium. All 634 resources and the manifest matched the respective stock and previous enhanced builds byte for byte. Compiled classes differ from the original release. The full campaign has yet to be played through.
+
+To run [the tests](tests/CheckGame.js) without opening a window, build both variants with their default settings, then set the path to the emulator directory.
+
+```powershell
+$kem = 'C:\path\to\KEmulator'
+foreach ($variant in 'stock', 'enhanced') {
+    $cp = "dist/GOF2-1.0.4-$variant.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar"
+    & "$env:JAVA_HOME/bin/java.exe" -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell tests/CheckGame.js -- $variant
+    if ($LASTEXITCODE) { throw "Failed checks for $variant" }
+}
+```
+
+For an in-memory save round trip, append the path to a **copy** of a stock `1.rms` record after `-- $variant` on the Java line. Use the actual slot data, separate from its preview. Without it only the save check is skipped. Enhanced tests exercise refining, core priority with limited cargo, Khador's hand-in, Mashon's sale, Particle Shield production, blueprint medals, VoidX availability and Phantom pricing.

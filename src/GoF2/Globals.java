@@ -133,7 +133,7 @@ public final class Globals {
    }
 
    public static String getItemName(int var0) {
-      return GlobalStatus.gameText.getText(var0 + 569);
+      return GlobalStatus.gameText.particleItemName(var0 + 569);
    }
 
    public static int[] getRaceUVkeyframeId_(int var0) {

@@ -411,4 +411,8 @@ public final class Item {
    public final void setUnsaleable(boolean var1) {
       this.unsaleable = var1;
    }
+
+   public static int coreYield(Item var0) {
+      return var0 != null ? Math.max(1, var0.getAttribute(37)) : 1;
+   }
 }
