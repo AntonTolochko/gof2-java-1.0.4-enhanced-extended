@@ -67,7 +67,7 @@ function modifyEquipment(id, fields, config) {
 
 function shieldFields(fluxed, shield) {
     var replace = {
-        0: 176, 3: shield.techLevel, 4: 19, 5: 21, 6: 0,
+        0: shieldId, 3: shield.techLevel, 4: 19, 5: 21, 6: 0,
         7: shield.minPrice, 8: shield.maxPrice, 16: shield.capacity, 17: shield.rechargeMs
     };
     var fields = [];
@@ -93,7 +93,7 @@ function changeRecipe(id, parts, amounts, recipe) {
             parts[slot] = pair[0];
             amounts[slot] = pair[1];
         }
-        assertInteger(parts[slot], 0, 175, 'ingredient ID');
+        assertInteger(parts[slot], 0, fixedCounts.items - 1, 'ingredient ID');
         assertInteger(amounts[slot], 1, 2147483647, 'ingredient quantity');
         if (parts[slot] === id || used[parts[slot]]) throw 'Invalid or duplicate ingredient on item ' + id;
         used[parts[slot]] = true;
@@ -104,7 +104,7 @@ function changeRecipe(id, parts, amounts, recipe) {
 function items(bytes, config, recipes) {
     var input = new Reader(new BytesIn(bytes)), buffer = new BytesOut(), output = new Writer(buffer);
     var fluxed;
-    for (var id = 0; id < 176; id++) {
+    for (var id = 0; id < fixedCounts.items; id++) {
         var parts = readArray(input), amounts = readArray(input), fields = readArray(input);
         if (parts.length !== amounts.length || fields.length % 2 !== 0 || fields[attribute(fields, 0)] !== id) {
             throw 'Invalid stock item ' + id;
@@ -116,7 +116,7 @@ function items(bytes, config, recipes) {
         writeArray(output, amounts);
         writeArray(output, fields);
     }
-    if (input.available() !== 0) throw 'Expected exactly 176 stock items';
+    if (input.available() !== 0) throw 'Unexpected trailing stock item data';
     var ingredients = config.blueprint.ingredients;
     writeArray(output, ingredients.map(function(part) { return part.itemId; }));
     writeArray(output, ingredients.map(function(part) { return part.quantity; }));
@@ -163,16 +163,16 @@ function writeImage(image) {
     return swap(result.toByteArray());
 }
 function itemAtlas(bytes, assets) {
-    var stock = readImage(bytes, 31 * 176, 15);
+    var stock = readImage(bytes, 31 * fixedCounts.items, 15);
     var shield = ImageIO.read(assets.resolve('particle-shield.png').toFile());
     if (shield === null || shield.getWidth() !== 31 || shield.getHeight() !== 15 || !shield.getColorModel().hasAlpha()) {
         throw 'Particle Shield needs a transparent 31 x 15 PNG';
     }
-    var atlas = new Image(31 * 177, 15, Image.TYPE_INT_ARGB);
+    var atlas = new Image(31 * itemCount, 15, Image.TYPE_INT_ARGB);
     var graphics = atlas.createGraphics();
     try { graphics.drawImage(stock, 0, 0, null); } finally { graphics.dispose(); }
     for (var y = 0; y < 15; y++) for (var x = 0; x < 31; x++) {
-        atlas.setRGB(31 * 176 + x, y, shield.getRGB(x, y));
+        atlas.setRGB(31 * shieldId + x, y, shield.getRGB(x, y));
     }
     return writeImage(atlas);
 }
@@ -235,7 +235,7 @@ function enhance(inputPath, outputPath, config, assets, edits) {
     } finally { zip.close(); }
     Files.createDirectories(outputPath.getParent());
     Files.write(outputPath, result.toByteArray());
-    print('Enhanced 634 data files, 177 item icons, ' + width + ' x 15 cells');
+    print('Enhanced 634 data files, ' + itemCount + ' item icons, ' + width + ' x 15 cells');
 }
 
 // Content-derived Java constants keep the build configurable without rewriting class files.
@@ -250,6 +250,12 @@ function writeModConfig(path, config) {
         var type = typeof value === 'string' ? 'String' : 'int';
         lines.push('   public static final ' + type + ' ' + name + ' = ' + JSON.stringify(value) + ';');
     }
+    constant('ITEM_COUNT', itemCount);
+    constant('SHIP_COUNT', fixedCounts.ships);
+    constant('SYSTEM_COUNT', fixedCounts.systems);
+    constant('STATION_COUNT', fixedCounts.stations);
+    constant('AGENT_COUNT', fixedCounts.agents);
+    constant('SHIELD_ID', shieldId);
     constant('SHIELD_NAME', shield.name);
     constant('SHIELD_DESCRIPTION', shield.description);
     constant('SHIELD_PLAN_PRICE', bp.price);
@@ -268,7 +274,7 @@ function writeModConfig(path, config) {
     Object.keys(bp.stockPrices || {}).sort(function(a, b) { return Number(a) - Number(b); }).forEach(function(id) {
         lines.push('         case ' + id + ': return ' + bp.stockPrices[id] + ';');
     });
-    lines.push('         case 176: return SHIELD_PLAN_PRICE;',
+    lines.push('         case SHIELD_ID: return SHIELD_PLAN_PRICE;',
                '         default: return fallback;', '      }', '   }', '}', '');
     Files.write(path, new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
 }

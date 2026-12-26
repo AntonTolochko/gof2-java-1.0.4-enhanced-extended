@@ -11,6 +11,24 @@ public final class BluePrint {
    public String productionStationName;
    int producedTons;
 
+   // RMS stores the original plans in ascending product ID order.
+   static BluePrint[] forItems(Item[] items) {
+      int count = 0;
+      for (int i = 0; i < items.length; i++) {
+         if (items[i].getBluePrintComponentsIds() != null) {
+            count++;
+         }
+      }
+      BluePrint[] plans = new BluePrint[count];
+      int next = 0;
+      for (int id = 0; id < items.length; id++) {
+         if (items[id].getBluePrintComponentsIds() != null) {
+            plans[next++] = new BluePrint(id);
+         }
+      }
+      return plans;
+   }
+
    public BluePrint(int var1) {
       this.productId = var1;
       this.tonsPerProduction = Globals.getItems()[var1].getType() == 1 ? 10 : 1;

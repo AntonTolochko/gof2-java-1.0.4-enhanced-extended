@@ -62,59 +62,40 @@ public final class Item {
       true,
       true
    };
-   private int id;
-   private int type;
-   private int subType;
-   private int tecLevel;
-   private int lowestPriceSystemId;
-   private int highestPriceSystemId;
+   private final ItemDefinition definition;
    private int price;
-   private int occurance;
-   private int minPrice;
-   private int maxPrice;
-   private int[] blueprintComponentsIds;
-   private int[] blueprintComponentsQuantities;
-   private int[] attributes;
    private int amount;
    private int stationAmount;
    private int blueprintAmount;
    private boolean unsaleable;
 
    public Item(int[] ingredients, int[] quantities, int[] attributes) {
-      this.blueprintComponentsIds = ingredients;
-      this.blueprintComponentsQuantities = quantities;
-      this.attributes = attributes;
-      // The first nine pairs are ordered by the table encoder (IDs 0 through 8).
-      this.id = attributes[1];
-      this.type = attributes[3];
-      this.subType = attributes[5];
-      this.tecLevel = attributes[7];
-      this.lowestPriceSystemId = attributes[9];
-      this.highestPriceSystemId = attributes[11];
-      this.occurance = attributes[13];
-      this.minPrice = attributes[15];
-      this.maxPrice = attributes[17];
-      this.price = this.minPrice + (this.maxPrice - this.minPrice) / 2;
+      this.definition = new ItemDefinition(ingredients, quantities, attributes);
+      this.price = getMinPrice() + (getMaxPrice() - getMinPrice()) / 2;
+   }
+
+   private Item(ItemDefinition definition) {
+      this.definition = definition;
    }
 
    public final boolean canBeInstalledMultipleTimes() {
-      return installableMultipleTimes[this.subType];
+      return installableMultipleTimes[getSort()];
    }
 
    public final int getIndex() {
-      return this.id;
+      return this.definition.core(0);
    }
 
    public final int getType() {
-      return this.type;
+      return this.definition.core(1);
    }
 
    public final int getTecLevel() {
-      return this.tecLevel;
+      return this.definition.core(3);
    }
 
    public final int getSort() {
-      return this.subType;
+      return this.definition.core(2);
    }
 
    public final int getSinglePrice() {
@@ -126,19 +107,19 @@ public final class Item {
    }
 
    public final int getMaxPrice() {
-      return this.maxPrice;
+      return this.definition.core(8);
    }
 
    public final int getMinPrice() {
-      return this.minPrice;
+      return this.definition.core(7);
    }
 
    public final int getHighestPriceSystemId() {
-      return this.highestPriceSystemId;
+      return this.definition.core(5);
    }
 
    public final int getLowestPriceSystemId() {
-      return this.lowestPriceSystemId;
+      return this.definition.core(4);
    }
 
    public final void setPrice(int var1) {
@@ -150,7 +131,7 @@ public final class Item {
    }
 
    public final int getOccurance() {
-      return this.occurance;
+      return this.definition.core(6);
    }
 
    public final int getAmount() {
@@ -186,20 +167,15 @@ public final class Item {
    }
 
    public final int[] getBluePrintComponentsIds() {
-      return this.blueprintComponentsIds;
+      return this.definition.ingredients;
    }
 
    public final int[] getBlueprintComponentsQuantities() {
-      return this.blueprintComponentsQuantities;
+      return this.definition.quantities;
    }
 
    public final int getAttribute(int key) {
-      for (int i = 0; i < this.attributes.length; i += 2) {
-         if (this.attributes[i] == key) {
-            return this.attributes[i + 1];
-         }
-      }
-      return NO_ATTRIBUTE;
+      return this.definition.attribute(key);
    }
 
    public final int transaction(boolean var1) {
@@ -241,7 +217,7 @@ public final class Item {
       } else {
          for (int var3 = 0; var3 < var2.length; var3++) {
             Item var4;
-            if ((var4 = var2[var3]).id == var0 && (var4 = var2[var3]).amount >= var1) {
+            if ((var4 = var2[var3]).getIndex() == var0 && (var4 = var2[var3]).amount >= var1) {
                return true;
             }
          }
@@ -339,7 +315,7 @@ public final class Item {
 
             for (int var8 = 1; var8 < var0.length; var8++) {
                Item var22;
-               if ((var22 = var0[var8 - 1]).id > (var22 = var0[var8]).id) {
+               if ((var22 = var0[var8 - 1]).getIndex() > (var22 = var0[var8]).getIndex()) {
                   Item var13 = var0[var8 - 1];
                   var0[var8 - 1] = var0[var8];
                   var0[var8] = var13;
@@ -369,7 +345,7 @@ public final class Item {
 
          for (int var4 = 0; var4 < var0.length; var4++) {
             for (int var5 = 0; var5 < var2.length; var5++) {
-               if (var2[var5] != null && ((Item)(var9 = var0[var4])).id == ((Item)(var9 = var2[var5])).id) {
+               if (var2[var5] != null && ((Item)(var9 = var0[var4])).getIndex() == ((Item)(var9 = var2[var5])).getIndex()) {
                   var0[var4].changeAmount(((Item)(var9 = var2[var5])).amount);
                   var6--;
                   var2[var5] = null;
@@ -405,7 +381,8 @@ public final class Item {
    }
 
    public final boolean isWeapon() {
-      return this.type == 0 || this.type == 1 || this.type == 2;
+      int type = getType();
+      return type == 0 || type == 1 || type == 2;
    }
 
    public final Item makeItem(int amount) {
@@ -413,7 +390,7 @@ public final class Item {
    }
 
    public final Item getCopyInAmmount(int amount, int price) {
-      Item copy = new Item(this.blueprintComponentsIds, this.blueprintComponentsQuantities, this.attributes);
+      Item copy = new Item(this.definition);
       copy.unsaleable = this.unsaleable;
       copy.price = price;
       copy.amount = amount;
@@ -425,11 +402,11 @@ public final class Item {
    }
 
    public final boolean equals(Item var1) {
-      return var1 == null ? false : this.id == var1.id;
+      return var1 == null ? false : this.getIndex() == var1.getIndex();
    }
 
    public final String toString() {
-      return Globals.getItemName(this.id);
+      return Globals.getItemName(this.getIndex());
    }
 
    public final boolean setUnsaleable() {

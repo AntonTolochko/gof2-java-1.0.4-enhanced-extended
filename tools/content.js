@@ -1,3 +1,7 @@
+// Stock sizes are shared by the table encoder, validation and generated Java.
+var fixedCounts = readContent(String(Java.type('java.nio.file.Paths').get(__DIR__, 'catalog.json')));
+var shieldId = fixedCounts.items;
+var itemCount = fixedCounts.items + 1;
 var coreYieldAttribute = 37;
 
 function readContent(path) {
@@ -39,22 +43,22 @@ function validateContent(config, basePath) {
         }
         Object.keys(bp.stockPrices).forEach(function(id) {
             if (!/^(0|[1-9][0-9]*)$/.test(id)) throw 'Invalid blueprint item ID: ' + id;
-            assertInteger(Number(id), 0, 175, 'blueprint item ID');
+            assertInteger(Number(id), 0, fixedCounts.items - 1, 'blueprint item ID');
             assertInteger(bp.stockPrices[id], 1, 10000000, 'blueprint.stockPrices.' + id);
         });
     }
     assertText(seller.name, 32, 'blueprint.seller.name');
     assertText(seller.offer, 250, 'blueprint.seller.offer');
     assertInteger(seller.race, 0, 7, 'blueprint.seller.race');
-    assertInteger(seller.stationId, 0, 99, 'blueprint.seller.stationId');
-    assertInteger(seller.systemId, 0, 21, 'blueprint.seller.systemId');
+    assertInteger(seller.stationId, 0, fixedCounts.stations - 1, 'blueprint.seller.stationId');
+    assertInteger(seller.systemId, 0, fixedCounts.systems - 1, 'blueprint.seller.systemId');
 
     if (!Array.isArray(bp.ingredients) || bp.ingredients.length !== 5) {
         throw 'blueprint.ingredients requires five entries for compatibility with existing Particle Shield saves';
     }
     var seen = {};
     for each (var ingredient in bp.ingredients) {
-        assertInteger(ingredient.itemId, 0, 175, 'ingredient.itemId');
+        assertInteger(ingredient.itemId, 0, fixedCounts.items - 1, 'ingredient.itemId');
         assertInteger(ingredient.quantity, 1, 1000, 'ingredient.quantity');
         if (seen[ingredient.itemId]) throw 'Duplicate ingredient itemId ' + ingredient.itemId;
         seen[ingredient.itemId] = true;
@@ -62,8 +66,8 @@ function validateContent(config, basePath) {
 
     assertInteger(config.medals.handymanGold, 7, 14, 'medals.handymanGold');
     assertInteger(config.medals.engineerGold, 7, 14, 'medals.engineerGold');
-    assertInteger(config.shipStock.stationId, 0, 99, 'shipStock.stationId');
-    assertInteger(config.shipStock.shipId, 0, 36, 'shipStock.shipId');
+    assertInteger(config.shipStock.stationId, 0, fixedCounts.stations - 1, 'shipStock.stationId');
+    assertInteger(config.shipStock.shipId, 0, fixedCounts.ships - 1, 'shipStock.shipId');
     if (config.mining !== undefined) {
         var yields = config.mining && config.mining.coreYieldByDrill;
         if (!yields || typeof yields !== 'object' || Array.isArray(yields)) {
@@ -71,7 +75,7 @@ function validateContent(config, basePath) {
         }
         Object.keys(yields).forEach(function(id) {
             if (!/^(0|[1-9][0-9]*)$/.test(id)) throw 'Invalid mining drill ID: ' + id;
-            assertInteger(Number(id), 0, 175, 'mining drill ID');
+            assertInteger(Number(id), 0, fixedCounts.items - 1, 'mining drill ID');
             assertInteger(yields[id], 1, 100, 'mining.coreYieldByDrill.' + id);
         });
         if (config.mining.corePriceMultiplier !== undefined) {
@@ -84,7 +88,7 @@ function validateContent(config, basePath) {
         }
         Object.keys(config.cloaks).forEach(function(id) {
             if (!/^(0|[1-9][0-9]*)$/.test(id)) throw 'Invalid cloak item ID: ' + id;
-            assertInteger(Number(id), 0, 175, 'cloak item ID');
+            assertInteger(Number(id), 0, fixedCounts.items - 1, 'cloak item ID');
             var cloak = config.cloaks[id];
             if (!cloak) throw 'Missing cloak timings for item ' + id;
             assertInteger(cloak.durationMs, 1, 1000000, 'cloaks.' + id + '.durationMs');

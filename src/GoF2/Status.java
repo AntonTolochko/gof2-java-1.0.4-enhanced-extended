@@ -36,7 +36,7 @@ public final class Status {
    public static int wingmanRace;
    public static int wingmenTimeRemaining;
    public static int passengerCount;
-   public static boolean[] visibleSystems = new boolean[22];
+   public static boolean[] visibleSystems = new boolean[ModConfig.SYSTEM_COUNT];
    public static int[] lowestItemPrices;
    public static int[] highestItemPrices;
    public static byte[] lowestItemPriceSystems;
@@ -60,7 +60,7 @@ public final class Status {
    public static int boughtBooze;
    public static boolean[] drinkTypesPossesed = new boolean[22];
    public static int destroyedJunk;
-   public static boolean[] systemsVisited = new boolean[22];
+   public static boolean[] systemsVisited = new boolean[ModConfig.SYSTEM_COUNT];
    public static int passengersCarried;
    public static long invisibleTime;
    public static int bombsUsed;
@@ -272,7 +272,7 @@ public final class Status {
             boolean var19 = false;
 
             while (!var19) {
-               wormholeSystem = GlobalStatus.random.nextInt(22);
+               wormholeSystem = GlobalStatus.random.nextInt(ModConfig.SYSTEM_COUNT);
                if (visibleSystems[wormholeSystem]
                   && wormholeSystem != 10
                   && wormholeSystem != 15
@@ -1007,10 +1007,10 @@ public final class Status {
       acceptedNotAskingDifficulty = 0;
       acceptedNotAskingLocation = 0;
       Achievements.init();
-      highestItemPrices = new int[177];
-      lowestItemPrices = new int[177];
-      highestItemPriceSystems = new byte[177];
-      lowestItemPriceSystems = new byte[177];
+      highestItemPrices = new int[ModConfig.ITEM_COUNT];
+      lowestItemPrices = new int[ModConfig.ITEM_COUNT];
+      highestItemPriceSystems = new byte[ModConfig.ITEM_COUNT];
+      lowestItemPriceSystems = new byte[ModConfig.ITEM_COUNT];
       boolean[] var6 = Galaxy.getVisitedStations();
 
       for (int var1 = 0; var1 < var6.length; var1++) {
@@ -1018,26 +1018,7 @@ public final class Status {
       }
 
       Galaxy.setVisitedStations(var6);
-      int var14 = 0;
-      Item[] var7 = Globals.getItems();
-
-      for (int var2 = 0; var2 < var7.length; var2++) {
-         if (var7[var2].getBluePrintComponentsIds() != null) {
-            var14++;
-         }
-      }
-
-      if (var14 > 0) {
-         blueprints = new BluePrint[var14];
-         int var17 = 0;
-
-         for (int var15 = 0; var15 < var7.length; var15++) {
-            if (var7[var15].getBluePrintComponentsIds() != null) {
-               blueprints[var17++] = new BluePrint(var15);
-            }
-         }
-      }
-
+      blueprints = BluePrint.forItems(Globals.getItems());
       waitingGoods = null;
       specialAgents = FileRead.loadAgents();
       standing = new Standing();

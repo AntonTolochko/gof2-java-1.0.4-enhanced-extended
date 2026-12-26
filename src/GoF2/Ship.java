@@ -79,14 +79,14 @@ public final class Ship {
       -72,
       -402
    };
-   private int id;
-   private int baseHP;
+   private final int id;
+   private final int baseHP;
    private int basePrice;
-   private int baseCargo;
+   private final int baseCargo;
    private int cargo;
    private int price;
-   private int[] itemTypeSlots;
-   private float handling;
+   private final int[] itemTypeSlots;
+   private final float handling;
    private int shield;
    private int additionalArmour;
    private int shieldRegenTime;
@@ -526,18 +526,21 @@ public final class Ship {
       return var2;
    }
 
+   // Slot counts are fixed by the hull. Equipment, cargo, race and prices are per ship.
+   private Ship(Ship hull) {
+      this.id = hull.id;
+      this.baseHP = hull.baseHP;
+      this.baseCargo = hull.baseCargo;
+      this.itemTypeSlots = hull.itemTypeSlots;
+      this.price = hull.price;
+      // Preserve the original conversion through hundredths on each clone.
+      this.handling = hull.handling * 100.0F / 100.0F;
+      this.equipped = new Item[itemTypeSlots[0] + itemTypeSlots[1] + itemTypeSlots[2] + itemTypeSlots[3]];
+      this.refreshValue();
+   }
+
    public final Ship cloneBase() {
-      return new Ship(
-         this.id,
-         this.baseHP,
-         this.baseCargo,
-         this.price,
-         this.itemTypeSlots[0],
-         this.itemTypeSlots[1],
-         this.itemTypeSlots[2],
-         this.itemTypeSlots[3],
-         this.handling * 100.0F
-      );
+      return new Ship(this);
    }
 
    public final void setSellingPrice() {

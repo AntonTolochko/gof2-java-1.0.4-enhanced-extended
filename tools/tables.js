@@ -55,7 +55,7 @@ var formats = {
         ['coordinates', ints], ['stationIds', ints], ['connectedSystemIds', ints], ['field12', ints]
     ]
 };
-var fixedCounts = {agents: 16, items: 176, ships: 37, stations: 100, systems: 22};
+var fixedCounts = JSON.parse(String(new JavaString(Files.readAllBytes(Paths.get(__DIR__, 'catalog.json')), UTF8)));
 
 // When building without a stock JAR, keep the same record positions and save layout.
 var groupIds = {

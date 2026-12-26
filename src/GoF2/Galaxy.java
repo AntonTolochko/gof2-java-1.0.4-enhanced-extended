@@ -6,7 +6,7 @@ import AE.Math.AEVector3D;
 public final class Galaxy {
    private static AEVector3D tempSysPos1 = new AEVector3D();
    private static AEVector3D tempSysPos2 = new AEVector3D();
-   private static boolean[] visitedStations = new boolean[100];
+   private static boolean[] visitedStations = new boolean[ModConfig.STATION_COUNT];
 
    public static SolarSystem loadSystem_(int var0) {
       if (var0 < 0) {

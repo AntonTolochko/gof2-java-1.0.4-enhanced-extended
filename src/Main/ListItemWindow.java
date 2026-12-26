@@ -543,7 +543,7 @@ public final class ListItemWindow {
    }
 
    private static String itemDescription(GameText var0, short[] var1, int var2) {
-      if (var2 == 176) {
+      if (var2 == GoF2.ModConfig.SHIELD_ID) {
          return GoF2.ModConfig.SHIELD_DESCRIPTION;
       } else {
          return var2 >= 165 && var2 <= 174

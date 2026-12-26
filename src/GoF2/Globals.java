@@ -157,7 +157,7 @@ public final class Globals {
    }
 
    public static String getRandomPlanetName() {
-      return new FileRead().loadStation(GlobalStatus.random.nextInt(100)).getName();
+      return new FileRead().loadStation(GlobalStatus.random.nextInt(ModConfig.STATION_COUNT)).getName();
    }
 
    public static int getRandomEnemyFighter(int var0) {
@@ -168,7 +168,7 @@ public final class Globals {
          var1 = 9;
       } else {
          do {
-            while ((var1 = GlobalStatus.random.nextInt(37)) == 0) {
+            while ((var1 = GlobalStatus.random.nextInt(ModConfig.SHIP_COUNT)) == 0) {
             }
          } while (var1 == 9 || var1 == 8 || var1 == 10 || var1 == 13 || var1 == 14 || var1 == 15);
       }

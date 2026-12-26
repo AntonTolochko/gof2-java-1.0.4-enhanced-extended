@@ -21,7 +21,7 @@ public final class FileRead {
          var1 = new Station[var0.length];
          int var3 = 0;
 
-         for (int var4 = 0; var4 < 100; var4++) {
+         for (int var4 = 0; var4 < ModConfig.STATION_COUNT; var4++) {
             String var5 = var12.readUTF();
             int var6 = var12.readInt();
             int var7 = var12.readInt();
@@ -50,7 +50,7 @@ public final class FileRead {
          InputStream var2 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/shipparts.bin");
          DataInputStream var7 = new DataInputStream(var2);
 
-         for (int var3 = 0; var3 < 37; var3++) {
+         for (int var3 = 0; var3 < ModConfig.SHIP_COUNT; var3++) {
             if (var7.available() == 0) {
                return null;
             }
@@ -140,7 +140,7 @@ public final class FileRead {
          var1 = new Station[var12.length];
          int var3 = 0;
 
-         for (int var4 = 0; var4 < 100; var4++) {
+         for (int var4 = 0; var4 < ModConfig.STATION_COUNT; var4++) {
             String var5 = var13.readUTF();
             int var6 = var13.readInt();
             int var7 = var13.readInt();
@@ -172,7 +172,7 @@ public final class FileRead {
       try {
          InputStream var1 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/agents.bin");
          DataInputStream var14 = new DataInputStream(var1);
-         var0 = new Agent[16];
+         var0 = new Agent[ModConfig.AGENT_COUNT];
          int var2 = 0;
 
          for (int var3 = 0; var3 < var0.length; var3++) {
@@ -212,9 +212,9 @@ public final class FileRead {
       try {
          InputStream var1 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/systems.bin");
          DataInputStream var18 = new DataInputStream(var1);
-         var0 = new SolarSystem[22];
+         var0 = new SolarSystem[ModConfig.SYSTEM_COUNT];
 
-         for (int var2 = 0; var2 < 22; var2++) {
+         for (int var2 = 0; var2 < var0.length; var2++) {
             String var3 = var18.readUTF();
             int var4 = var18.readInt();
             boolean var5 = var18.readInt() == 1;
@@ -267,57 +267,38 @@ public final class FileRead {
       return var0;
    }
 
-   public static Item[] loadItemsBinary() {
-      Item[] var0 = null;
-
-      try {
-         InputStream var1 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/items.bin");
-         DataInputStream var9 = new DataInputStream(var1);
-         var0 = new Item[177];
-         int var2 = 0;
-         var2 = 0;
-         var2 = 0;
-         int[] var3 = null;
-         int[] var4 = null;
-         int[] var5 = null;
-
-         for (int var6 = 0; var6 < 177; var6++) {
-            if ((var2 = var9.readInt()) > 0) {
-               var3 = new int[var2];
-
-               for (int var7 = 0; var7 < var2; var7++) {
-                  var3[var7] = var9.readInt();
-               }
-            }
-
-            if ((var2 = var9.readInt()) > 0) {
-               var4 = new int[var2];
-
-               for (int var15 = 0; var15 < var2; var15++) {
-                  var4[var15] = var9.readInt();
-               }
-            }
-
-            if ((var2 = var9.readInt()) > 0) {
-               var5 = new int[var2];
-
-               for (int var16 = 0; var16 < var2; var16++) {
-                  var5[var16] = var9.readInt();
-               }
-            }
-
-            var0[var6] = new Item(var3, var4, var5);
-            var3 = null;
-            var4 = null;
-            var5 = null;
-         }
-
-         var9.close();
-      } catch (IOException var8) {
-         var8.printStackTrace();
+   private static int[] readItemArray(DataInputStream input) throws IOException {
+      int count = input.readInt();
+      if (count <= 0) {
+         return null;
       }
+      int[] values = new int[count];
+      for (int i = 0; i < count; i++) {
+         values[i] = input.readInt();
+      }
+      return values;
+   }
 
-      return var0;
+   public static Item[] loadItemsBinary() {
+      Item[] items = new Item[ModConfig.ITEM_COUNT];
+      try {
+         if (varClass == null) {
+            varClass = getClassForName("java.lang.Class");
+         }
+         DataInputStream input = new DataInputStream(varClass.getResourceAsStream("/data/txt/items.bin"));
+         try {
+            for (int id = 0; id < items.length; id++) {
+               int[] ingredients = readItemArray(input);
+               int[] quantities = readItemArray(input);
+               items[id] = new Item(ingredients, quantities, readItemArray(input));
+            }
+         } finally {
+            input.close();
+         }
+      } catch (IOException error) {
+         error.printStackTrace();
+      }
+      return items;
    }
 
    public static Ship[] loadShipsBinary() {
@@ -326,9 +307,9 @@ public final class FileRead {
       try {
          InputStream var1 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/ships.bin");
          DataInputStream var4 = new DataInputStream(var1);
-         var0 = new Ship[37];
+         var0 = new Ship[ModConfig.SHIP_COUNT];
 
-         for (int var2 = 0; var2 < 37; var2++) {
+         for (int var2 = 0; var2 < var0.length; var2++) {
             var0[var2] = new Ship(
                var4.readInt(), var4.readInt(), var4.readInt(), var4.readInt(), var4.readInt(), var4.readInt(), var4.readInt(), var4.readInt(), var4.readInt()
             );

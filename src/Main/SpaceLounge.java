@@ -988,7 +988,7 @@ public final class SpaceLounge {
             Agent[] var1 = new Agent[var0.length + 1];
             System.arraycopy(var0, 0, var1, 1, var0.length);
             Agent var2 = new Agent(16, GoF2.ModConfig.SELLER_NAME, GoF2.ModConfig.SELLER_STATION,
-                  GoF2.ModConfig.SELLER_SYSTEM, GoF2.ModConfig.SELLER_RACE, true, -1, 176, GoF2.ModConfig.SHIELD_PLAN_PRICE);
+                  GoF2.ModConfig.SELLER_SYSTEM, GoF2.ModConfig.SELLER_RACE, true, -1, GoF2.ModConfig.SHIELD_ID, GoF2.ModConfig.SHIELD_PLAN_PRICE);
             var2.setImageParts(ImageFactory.createChar(true, GoF2.ModConfig.SELLER_RACE));
             var2.setOfferAccepted(Status.getBluePrints()[13].unlocked);
             var1[0] = var2;
