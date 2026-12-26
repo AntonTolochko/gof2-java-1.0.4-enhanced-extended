@@ -12,7 +12,7 @@ import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
 import GoF2.Achievements;
 import GoF2.Agent;
-import GoF2.FileRead;
+import GoF2.Galaxy;
 import GoF2.Generator;
 import GoF2.Globals;
 import GoF2.Item;
@@ -470,7 +470,7 @@ public final class SpaceLounge {
                               } else if (var15 == 4) {
                                  var4 = GlobalStatus.gameText.getText(504);
                                  Object var16 = null;
-                                 SolarSystem[] var17 = FileRead.loadSystemsBinary();
+                                 SolarSystem[] var17 = Galaxy.getSystems();
                                  var4 = Status.replaceTokens(
                                     Status.replaceTokens(var4, var17[var5.getSellSystemIndex()].getName(), "#S"),
                                     Layout.formatCredits(var5.getSellItemPrice()),
@@ -772,7 +772,7 @@ public final class SpaceLounge {
                   var10 = GlobalStatus.gameText.getText(505 + GlobalStatus.random.nextInt(2));
                   var10 = var10 + " " + GlobalStatus.gameText.blueprintSellerLine(516 + var1.getMessageId());
                   var10 = var10 + " " + GlobalStatus.gameText.getText(508);
-                  SolarSystem[] var22 = FileRead.loadSystemsBinary();
+                  SolarSystem[] var22 = Galaxy.getSystems();
                   var10 = Status.replaceTokens(
                      Status.replaceTokens((String)var10, var22[var1.getSellSystemIndex()].getName(), "#S"), Layout.formatCredits(var1.getSellItemPrice()), "#C"
                   );

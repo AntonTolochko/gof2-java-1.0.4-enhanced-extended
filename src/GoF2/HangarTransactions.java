@@ -13,7 +13,7 @@ public final class HangarTransactions {
    }
 
    static void updatePrices(Station station, Ship ship) {
-      SolarSystem[] systems = FileRead.loadSystemsBinary();
+      SolarSystem[] systems = Galaxy.getSystems();
       priceItems(station, systems, ship.getCargo());
       priceItems(station, systems, ship.getEquipment());
       priceItems(station, systems, station.getShopItems());

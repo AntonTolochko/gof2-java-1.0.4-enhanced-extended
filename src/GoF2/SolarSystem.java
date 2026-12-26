@@ -1,53 +1,53 @@
 package GoF2;
 
 public final class SolarSystem {
-   private String name;
-   private int id;
-   private int safety;
-   private int race;
-   private int posX;
-   private int posY;
-   private int posZ;
-   private int jumpgateStationId;
-   private int starTextureId;
-   private int[] stationIDs;
-   private int[] neighbourSystems;
-   private boolean visibleByDeafult;
-   public int starR;
-   public int starG;
-   public int starB;
+   private final String name;
+   private final int id;
+   private final int safety;
+   private final int race;
+   private final int posX;
+   private final int posY;
+   private final int posZ;
+   private final int jumpgateStationId;
+   private final int starTextureId;
+   private final int[] stationIDs;
+   private final int[] neighbourSystems;
+   private final boolean visibleByDefault;
+   public final int starR;
+   public final int starG;
+   public final int starB;
 
    public SolarSystem(
-      int var1,
-      String var2,
-      int var3,
-      boolean var4,
-      int var5,
-      int var6,
-      int var7,
-      int var8,
-      int var9,
-      int var10,
-      int[] var11,
-      int[] var12,
-      int[] var13,
-      int[] var14
+      int id,
+      String name,
+      int safety,
+      boolean visibleByDefault,
+      int race,
+      int posX,
+      int posY,
+      int posZ,
+      int jumpgateStationId,
+      int starTextureId,
+      int[] starRGB,
+      int[] stationIDs,
+      int[] neighbourSystems,
+      int[] unused
    ) {
-      this.id = var1;
-      this.name = var2;
-      this.safety = var3;
-      this.visibleByDeafult = var4;
-      this.race = var5;
-      this.posX = var6;
-      this.posY = var7;
-      this.posZ = var8;
-      this.jumpgateStationId = var9;
-      this.starTextureId = var10;
-      this.starR = var11[0];
-      this.starG = var11[1];
-      this.starB = var11[2];
-      this.stationIDs = var12;
-      this.neighbourSystems = var13;
+      this.id = id;
+      this.name = name;
+      this.safety = safety;
+      this.visibleByDefault = visibleByDefault;
+      this.race = race;
+      this.posX = posX;
+      this.posY = posY;
+      this.posZ = posZ;
+      this.jumpgateStationId = jumpgateStationId;
+      this.starTextureId = starTextureId;
+      this.starR = starRGB[0];
+      this.starG = starRGB[1];
+      this.starB = starRGB[2];
+      this.stationIDs = stationIDs;
+      this.neighbourSystems = neighbourSystems;
    }
 
    public final int getId() {
@@ -149,6 +149,6 @@ public final class SolarSystem {
    }
 
    public final boolean isVisibleByDeafult() {
-      return this.visibleByDeafult;
+      return this.visibleByDefault;
    }
 }

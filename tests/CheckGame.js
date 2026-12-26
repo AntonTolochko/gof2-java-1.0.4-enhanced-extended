@@ -336,6 +336,24 @@ function checkShops() {
     Status.setLastVisitedStations(new (Java.type('GoF2.Station[]'))(3));
 }
 
+function checkSystemReuse() {
+    var definitions = Galaxy.getSystems();
+    expect(definitions === Galaxy.getSystems(), 'Reparsed the system table');
+    for (var i = 0; i < definitions.length; ++i) {
+        expect(Galaxy.loadSystem_(i) === definitions[i], 'System lookup ' + i);
+    }
+    var first = Galaxy.getStation(41);
+    first.setShopItems(Java.to([Globals.getItems()[155].makeItem(1)], 'GoF2.Item[]'));
+    var second = Galaxy.getStation(41);
+    expect(!second.getShopItems() && first !== second, 'Shared mutable station inventory');
+    var release = Galaxy.class.getDeclaredMethod('releaseSystems');
+    release.setAccessible(true);
+    release.invoke(null);
+    expect(definitions !== Galaxy.getSystems() && Galaxy.getSystems()[0].getName() === definitions[0].getName(),
+           'System definitions not reloaded after release');
+    print('PASS: shared system definitions, independent inventories and cache release');
+}
+
 function checkHangar() {
     Status.startNewGame();
     var station = Galaxy.getStation(41);
@@ -685,6 +703,7 @@ if (enhanced) {
     GlobalStatus.gameText = new (Java.type('GoF2.GameText'))();
     GlobalStatus.gameText.setLanguage(6);
     expect(GlobalStatus.gameText.getText(744) !== '<ERROR|LANG>', 'Missing game text');
+    checkSystemReuse();
     checkShops();
     checkHangar();
     checkRefinery();

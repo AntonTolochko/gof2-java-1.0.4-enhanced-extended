@@ -451,13 +451,9 @@ public final class Globals {
    }
 
    public static void OnRelease() {
+      Galaxy.releaseSystems();
       ships = null;
       items = null;
       AEResourceManager.releaseTextures();
-   }
-
-   static {
-      short[][] var10000 = new short[][]{{11, 22, 28, 5, 7}, {4, 30}, {3, 14}, {9, 16}};
-      var10000 = new short[][]{{11, 22, 28, 5, 7}, {4, 30}, {3, 14}, {9, 16}};
    }
 }

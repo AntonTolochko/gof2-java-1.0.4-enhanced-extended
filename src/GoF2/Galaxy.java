@@ -8,21 +8,33 @@ public final class Galaxy {
    private static AEVector3D tempSysPos2 = new AEVector3D();
    private static boolean[] visitedStations = new boolean[ModConfig.STATION_COUNT];
 
-   public static SolarSystem loadSystem_(int var0) {
-      if (var0 < 0) {
-         return null;
-      } else {
-         SolarSystem[] var1 = FileRead.loadSystemsBinary();
-         if (Status.getPlayingTime() == 0L) {
-            boolean[] var2 = Status.getVisibleSystems();
+   // Only the system definitions and their ID lists are shared. Discovery, prices,
+   // bar agents and shop stock belong to the current game and stay outside this cache.
+   private static SolarSystem[] systems;
 
-            for (int var3 = 0; var3 < var2.length; var3++) {
-               var2[var3] = var1[var3].isVisibleByDeafult();
-            }
-         }
-
-         return var1[var0];
+   public static SolarSystem[] getSystems() {
+      if (systems == null) {
+         systems = FileRead.loadSystemsBinary();
       }
+      return systems;
+   }
+
+   static void releaseSystems() {
+      systems = null;
+   }
+
+   public static SolarSystem loadSystem_(int systemId) {
+      if (systemId < 0) {
+         return null;
+      }
+      SolarSystem[] catalog = getSystems();
+      if (Status.getPlayingTime() == 0L) {
+         boolean[] visible = Status.getVisibleSystems();
+         for (int i = 0; i < visible.length; i++) {
+            visible[i] = catalog[i].isVisibleByDeafult();
+         }
+      }
+      return catalog[systemId];
    }
 
    public static Station getStation(int var0) {
@@ -64,8 +76,7 @@ public final class Galaxy {
       boolean inAlienOrbit = Status.inAlienOrbit();
       SolarSystem[] var2 = null;
       if (!inAlienOrbit) {
-         Object var3 = null;
-         var2 = FileRead.loadSystemsBinary();
+         var2 = getSystems();
       }
 
       Item[] var14 = Globals.getItems();

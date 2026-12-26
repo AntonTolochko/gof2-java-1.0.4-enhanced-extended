@@ -16,6 +16,7 @@ import AE.Math.Matrix;
 import AE.PaintCanvas.Font;
 import GoF2.Achievements;
 import GoF2.FileRead;
+import GoF2.Galaxy;
 import GoF2.Layout;
 import GoF2.Level;
 import GoF2.Mission;
@@ -139,7 +140,7 @@ public final class StarMap {
       this.logos = new Sprite(var15, var15.getHeight(), var15.getHeight());
       this.backGroundTileX = this.fog.getWidth() << 1;
       this.backGroundTileY = this.fog.getHeight() << 1;
-      this.systems = FileRead.loadSystemsBinary();
+      this.systems = Galaxy.getSystems();
       this.backgroundStars = AbstractMesh.newParticlesMesh(0, 48, 14, 62, 200, 200, (byte)2);
       this.backgroundStars.setTexture(AEResourceManager.getTextureResource(0));
       int[] var16 = ((ParticlesMesh)this.backgroundStars).getPositions();

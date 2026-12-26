@@ -18,7 +18,7 @@ public final class Generator {
       }
 
       Vector stock = new Vector();
-      SolarSystem[] systems = FileRead.loadSystemsBinary();
+      SolarSystem[] systems = Galaxy.getSystems();
       SolarSystem here = systems[station.getSystemIndex()];
       int tech = station.getTecLevel();
       int minimum = tech < 4 ? 1 : tech / 2;
@@ -150,7 +150,7 @@ public final class Generator {
             int[] var5;
             var3 = (var5 = var1[Status.getSystem().getId()].getStations())[GlobalStatus.random.nextInt(var5.length)];
          } else {
-            var3 = GlobalStatus.random.nextInt(100);
+            var3 = GlobalStatus.random.nextInt(ModConfig.STATION_COUNT);
          }
 
          if (Status.getSystem().getId() == 15) {
@@ -308,7 +308,7 @@ public final class Generator {
    }
 
    public final Mission createFreelanceMission(Agent var1) {
-      SolarSystem[] var2 = FileRead.loadSystemsBinary();
+      SolarSystem[] var2 = Galaxy.getSystems();
       int var3 = this.generateStationIndex(var2, var1.getStationId());
       if (Status.getSystem().getId() == 15) {
          var3 = Status.getSystem().getStations()[0] + GlobalStatus.random.nextInt(4);

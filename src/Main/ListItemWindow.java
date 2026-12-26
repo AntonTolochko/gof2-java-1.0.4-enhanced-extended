@@ -5,7 +5,7 @@ import AE.GlobalStatus;
 import AE.Group;
 import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
-import GoF2.FileRead;
+import GoF2.Galaxy;
 import GoF2.GameText;
 import GoF2.Globals;
 import GoF2.Item;
@@ -362,7 +362,7 @@ public final class ListItemWindow {
 
          if (var1.isItem()) {
             Object var31 = null;
-            SolarSystem[] var35 = FileRead.loadSystemsBinary();
+            SolarSystem[] var35 = Galaxy.getSystems();
             if (Status.lowestItemPrices[var1.getIndex()] > 0) {
                if (Status.lowestItemPriceSystems[var1.getIndex()] == Status.getSystem().getId()) {
                   this.lowPriceSysRow = GlobalStatus.gameText.getText(95);
