@@ -8,7 +8,7 @@
 
 Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Сборка использует семь файлов из каталога SDK — `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Оба EXE должны лежать рядом. Собирать другие проекты DeepOpen не требуется.
 
-В полном клоне ветки `refactor-core` укажите свои пути и запустите команды для нужных вариантов.
+В полном клоне ветки `main` укажите свои пути и запустите команды для нужных вариантов.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
