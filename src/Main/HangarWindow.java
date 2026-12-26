@@ -2,11 +2,11 @@ package Main;
 
 import AE.GlobalStatus;
 import GoF2.Globals;
+import GoF2.HangarTransactions;
 import GoF2.Item;
 import GoF2.Layout;
 import GoF2.ListItem;
 import GoF2.Popup;
-import GoF2.Ship;
 import GoF2.Status;
 
 public final class HangarWindow {
@@ -335,46 +335,17 @@ public final class HangarWindow {
       }
    }
 
-   private static Item refineryStock(int var0) {
-      if (var0 >= 154 && var0 <= 163) {
-         Ship var10000 = Status.getShip();
-         if (var10000 != null) {
-            Item[] var1 = var10000.getCargo();
-            if (var1 != null) {
-               for (int var2 = 0; var2 < var1.length; var2++) {
-                  Item var3 = var1[var2];
-                  if (var3 != null && var3.getIndex() == var0) {
-                     return var3;
-                  }
-               }
-            }
-         }
-      }
-
-      return null;
-   }
-
-   public static boolean refineCargo(int var0, int var1) {
-      if (var1 > 0) {
-         Item var2 = refineryStock(var0);
-         if (var2 != null && var1 <= var2.getAmount() / 30) {
-            Item var3 = Globals.getItems()[var0 + 11].makeItem(var1);
-            Status.getShip().removeCargo(var0, var1 * 30);
-            Status.getShip().addCargo(var3);
-            return true;
-         }
-      }
-
-      return false;
+   public static boolean refineCargo(int oreId, int batches) {
+      return HangarTransactions.refineCargo(oreId, batches);
    }
 
    private Item refinerySelection() {
       if (this.state__ == 0 && !this.freeSlotInfoPopupOpen && this.list != null && this.list.getCurrentTab() == 5 && !this.list.browsingInterrupted_()) {
-         Object var1 = this.list.getSelectedItem();
-         if (var1 instanceof ListItem) {
-            Item var2 = ((ListItem)var1).item;
-            if (var2 != null) {
-               return refineryStock(var2.getIndex());
+         Object selection = this.list.getSelectedItem();
+         if (selection instanceof ListItem) {
+            Item item = ((ListItem)selection).item;
+            if (item != null) {
+               return HangarTransactions.oreInCargo(item.getIndex());
             }
          }
       }
@@ -382,43 +353,37 @@ public final class HangarWindow {
       return null;
    }
 
-   private int refineryCount() {
-      Item var1 = refineryStock(this.refineryOre);
-      return var1 != null ? var1.getAmount() / 30 : 0;
-   }
-
    private void refineryRows() {
-      Object[] var1 = new Object[10];
-      int var2 = 0;
+      Object[] rows = new Object[HangarTransactions.ORE_COUNT];
+      int count = 0;
 
-      for (int var3 = 154; var3 <= 163; var3++) {
-         Item var4 = refineryStock(var3);
-         if (var4 != null && var4.getAmount() > 0) {
-            var1[var2] = new ListItem(var4);
-            var2++;
+      for (int i = 0; i < rows.length; i++) {
+         Item ore = HangarTransactions.oreInCargo(HangarTransactions.FIRST_ORE + i);
+         if (ore != null && ore.getAmount() > 0) {
+            rows[count++] = new ListItem(ore);
          }
       }
 
-      if (var2 == 0) {
-         var1[0] = new ListItem("No refinable ore in cargo.", true, -1);
+      if (count == 0) {
+         rows[0] = new ListItem("No refinable ore in cargo.", true, -1);
       }
 
-      this.list.setEntries(5, var1);
+      this.list.setEntries(5, rows);
    }
 
    private void refineryText() {
       this.refineryDialog
          .setAsWarning(
             this.refineryBatches <= 0
-               ? "Refine ore\nYou need at least 30t of this ore."
+               ? "Refine ore\nYou need at least " + HangarTransactions.TONS_PER_BATCH + "t of this ore."
                : "Refine ore\n"
-                  + this.refineryBatches * 30
+                  + this.refineryBatches * HangarTransactions.TONS_PER_BATCH
                   + "t "
                   + Globals.getItemName(this.refineryOre)
                   + " -> "
                   + this.refineryBatches
                   + "t "
-                  + Globals.getItemName(this.refineryOre + 11)
+                  + Globals.getItemName(HangarTransactions.refinedItemId(this.refineryOre))
                   + "\nLeft/Right: quantity\nFire: confirm"
          );
    }
@@ -427,19 +392,16 @@ public final class HangarWindow {
       if (this.refineryDialog != null) {
          if (var1 != 8192) {
             if (var1 != 256 && var1 != 16384) {
-               int var10000;
-               if (var1 != 32 && var1 != 2) {
-                  if (var1 != 4 && var1 != 64) {
-                     return true;
-                  }
-
-                  var10000 = this.refineryBatches - 1;
+               int requested;
+               if (var1 == 32 || var1 == 2) {
+                  requested = this.refineryBatches + 1;
+               } else if (var1 == 4 || var1 == 64) {
+                  requested = this.refineryBatches - 1;
                } else {
-                  var10000 = this.refineryBatches + 1;
+                  return true;
                }
 
-               int var4 = Math.min(Math.max(var10000, 1), this.refineryCount());
-               this.refineryBatches = var4;
+               this.refineryBatches = Math.min(Math.max(requested, 1), HangarTransactions.availableBatches(this.refineryOre));
                this.refineryText();
                return true;
             }
@@ -479,7 +441,7 @@ public final class HangarWindow {
                   Item var3 = this.refinerySelection();
                   if (var3 != null) {
                      this.refineryOre = var3.getIndex();
-                     this.refineryBatches = Math.min(1, this.refineryCount());
+                     this.refineryBatches = Math.min(1, HangarTransactions.availableBatches(this.refineryOre));
                      this.refineryDialog = new Popup();
                      this.refineryText();
                   }

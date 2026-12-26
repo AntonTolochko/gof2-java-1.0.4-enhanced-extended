@@ -305,6 +305,73 @@ function checkEconomy() {
     print('PASS: item copies, equipment effects, prices at four stations and trade limits');
 }
 
+// Ignore wall-clock reseeding while exercising the actual station inventory path.
+function checkShops() {
+    var rng = new java.util.Random(1623);
+    var FixedRandom = Java.extend(java.util.Random, {
+        nextInt: function (limit) { return limit === undefined ? rng.nextInt() : rng.nextInt(limit); },
+        setSeed: function () {}
+    });
+    GlobalStatus.random = new FixedRandom();
+    Status.startNewGame();
+    var snapshot = [];
+    [[0, 78], [17, 14], [21, 41], [30, 10], [30, 78]].forEach(function (pair) {
+        Status.setCurrentCampaignMission(pair[0]);
+        var station = Galaxy.getStation(pair[1]);
+        Status.departStation(station);
+        var inventory = station.getShopItems();
+        expect(inventory && inventory.length, 'Empty inventory at ' + pair[1]);
+        snapshot.push(pair[1], inventory.length);
+        for each (var item in inventory) {
+            snapshot.push(item.getIndex(), item.getAmount(), item.getSinglePrice());
+        }
+        Status.departStation(Galaxy.getStation(pair[1]));
+        expect(Status.getStation() === station && Status.getStation().getShopItems() === inventory,
+            'Station lost its inventory on immediate revisit');
+    });
+    var signature = Arrays.hashCode(Java.to(snapshot, 'int[]'));
+    expect(signature === -1140377443, 'Station stock changed: ' + signature);
+    print('PASS: tutorial inventory, station stock and repeat visits');
+    GlobalStatus.random = new java.util.Random(1);
+    Status.setLastVisitedStations(new (Java.type('GoF2.Station[]'))(3));
+}
+
+function checkHangar() {
+    Status.startNewGame();
+    var station = Galaxy.getStation(41);
+    Status.setCurrentStation_andInitSystem_(station);
+    var oldShip = freshShip();
+    oldShip.setRace(2);
+    oldShip.adjustPrice();
+    add(155, 3);
+    oldShip.setEquipment(Globals.getItems()[54].makeItem(1), 0);
+    var offer = Globals.getShips()[8].cloneBase();
+    offer.setRace(1);
+    offer.adjustPrice();
+    station.setShopShips(Java.to([offer], 'GoF2.Ship[]'));
+    Status.setCredits(10000000);
+    var balance = Status.getCredits() + oldShip.getPrice() - offer.getPrice();
+    Java.type('GoF2.HangarTransactions').exchangeShip(offer);
+    var traded = station.getShopShips()[0];
+    expect(Status.getCredits() === balance && Status.getShip().getIndex() === 8 &&
+           Status.getShip().getRace() === 1 && traded.getIndex() === 10 && traded.getRace() === 2 &&
+           traded.getPrice() === Globals.getShips()[10].getPrice() &&
+           cargo(155) === 3 && cargo(54) === 1, 'Ship trade-in, cargo, race or equipment');
+
+    var rows = Java.type('Main.ListItemWindow').class.getDeclaredMethod('recoveryRows',
+        Java.type('GoF2.Item').class, java.lang.Boolean.TYPE, java.lang.String.class);
+    rows.setAccessible(true);
+    function values(item) {
+        return String(rows.invoke(null, Java.to([item, true, ''], 'java.lang.Object[]')));
+    }
+    expect(values(Globals.getItems()[176]) === '55000 ms\n6.91 /s', 'Shield Info');
+    expect(values(Globals.getItems()[90]) === '3', 'Drill Info');
+    var bot;
+    for each (var item in Globals.getItems()) if (item.getSort() === 15) bot = item;
+    expect(bot && values(bot) === '1.67 /s\n1.00 /s', 'Repair bot Info');
+    print('PASS: trade-in, equipment transfer and shield, drill and bot Info values');
+}
+
 function checkRefinery() {
     var Hangar = Java.type('Main.HangarWindow');
     Status.startNewGame();
@@ -618,6 +685,8 @@ if (enhanced) {
     GlobalStatus.gameText = new (Java.type('GoF2.GameText'))();
     GlobalStatus.gameText.setLanguage(6);
     expect(GlobalStatus.gameText.getText(744) !== '<ERROR|LANG>', 'Missing game text');
+    checkShops();
+    checkHangar();
     checkRefinery();
     checkMining();
     checkKhador();

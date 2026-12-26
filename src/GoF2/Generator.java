@@ -3,10 +3,57 @@ package GoF2;
 import AE.GlobalStatus;
 import AE.Math.AEMath;
 import AE.PaintCanvas.ImageFactory;
+import java.util.Vector;
 
 public final class Generator {
    private final int[] GENERATOR_CAMPAIGN_STATIONS = new int[]{10, 22, 27, 29, 30, 48, 55, 56, 76, 79, 91, 98};
    private final int[] GENERATOR_TYPE_PROBS = new int[]{5, 20, 2, 5, 100};
+
+   static Item[] createShopItems(Station station, int campaignStage) {
+      Item[] catalog = Globals.getItems();
+      if (station.getId() == 78 && campaignStage < 7) {
+         return new Item[]{
+            catalog[0].getCopyInAmmount(1, 0), catalog[22].getCopyInAmmount(1, 0), catalog[55].getCopyInAmmount(1, 0)
+         };
+      }
+
+      Vector stock = new Vector();
+      SolarSystem[] systems = FileRead.loadSystemsBinary();
+      SolarSystem here = systems[station.getSystemIndex()];
+      int tech = station.getTecLevel();
+      int minimum = tech < 4 ? 1 : tech / 2;
+      if (campaignStage > 16 && campaignStage < 25 && GlobalStatus.random.nextInt(100) < 40) {
+         stock.addElement(catalog[68].makeItem());
+      }
+
+      GlobalStatus.random.setSeed(System.currentTimeMillis());
+      for (int id = 0; id < catalog.length; id++) {
+         Item item = catalog[id];
+         if (station.getId() != item.getAttribute(Item.ATTR_STOCK_STATION)) {
+            boolean drink = id >= 132 && id < 154;
+            if (item.getBluePrintComponentsIds() != null || id == 175 || id == 164
+               || item.getTecLevel() > tech || item.getOccurance() == 0 || item.getSinglePrice() == 0
+               || (item.getAttribute(35) == 1 && here.getRace() != 1)
+               || (drink ? id != 132 + station.getSystemIndex() : item.getTecLevel() < minimum)
+               || GlobalStatus.random.nextInt(100) >= item.getOccurance()) {
+               continue;
+            }
+         }
+
+         SolarSystem origin = systems[item.getLowestPriceSystemId()];
+         int proximity = Galaxy.invDistancePercent(here.getPosX(), here.getPosY(), origin.getPosX(), origin.getPosY());
+         int quantity = 5 + GlobalStatus.random.nextInt(15);
+         if (item.getType() != 4 && item.getType() != 1) {
+            quantity = AEMath.max(1, quantity / 5);
+         } else if (item.getType() == 4 && proximity > 50) {
+            quantity *= AEMath.max(1, (int)((proximity - 50) / 50.0F * 20.0F));
+         }
+         stock.addElement(item.makeItem(quantity));
+      }
+      Item[] inventory = new Item[stock.size()];
+      stock.copyInto(inventory);
+      return inventory;
+   }
 
    private static Ship[] originalShipStock(Station var0) {
       if (var0.getSystemIndex() == 15 && Status.getCurrentCampaignMission() < 16) {

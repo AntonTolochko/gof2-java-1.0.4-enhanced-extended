@@ -1,8 +1,6 @@
 package GoF2;
 
 import AE.GlobalStatus;
-import AE.Math.AEMath;
-import java.util.Vector;
 
 public final class Status {
    private static int credits;
@@ -171,70 +169,7 @@ public final class Status {
 
          if (var1 == null) {
             Generator var5 = new Generator();
-            Station var2 = var0;
-            Item[] var10001;
-            if (var0.getId() == 78 && currentCampaignMissionIndex < 7) {
-               Item[] var21;
-               (var21 = new Item[3])[0] = Globals.getItems()[0].getCopyInAmmount(1, 0);
-               var21[1] = Globals.getItems()[22].getCopyInAmmount(1, 0);
-               var21[2] = Globals.getItems()[55].getCopyInAmmount(1, 0);
-               var10001 = var21;
-            } else {
-               Vector var20 = new Vector();
-               Item[] var23 = Globals.getItems();
-               SolarSystem[] var14 = FileRead.loadSystemsBinary();
-               int var6;
-               int var7 = (var6 = var0.getTecLevel()) < 4 ? 1 : var6 / 2;
-               if (currentCampaignMissionIndex > 16 && currentCampaignMissionIndex < 25 && GlobalStatus.random.nextInt(100) < 40) {
-                  Item var8 = var23[68].makeItem();
-                  var20.addElement(var8);
-               }
-
-               GlobalStatus.random.setSeed(System.currentTimeMillis());
-
-               for (int var25 = 0; var25 < var23.length; var25++) {
-                  Item var9 = var23[var25];
-                  boolean guaranteedStock = var2.getId() == var9.getAttribute(Item.ATTR_STOCK_STATION);
-
-                  int var11 = var9.getTecLevel();
-                  boolean var12 = var9.getIndex() >= 132 && var9.getIndex() < 154;
-                  if (guaranteedStock
-                     || var9.getBluePrintComponentsIds() == null
-                        && var25 != 175
-                        && var25 != 164
-                        && var11 <= var2.getTecLevel()
-                        && var9.getOccurance() != 0
-                        && var9.getSinglePrice() != 0
-                        && (var9.getAttribute(35) != 1 || var14[var2.getSystemIndex()].getRace() == 1)
-                        && (!var12 || var9.getIndex() == 132 + var2.getSystemIndex())) {
-                     int var13 = var9.getOccurance();
-                     if (guaranteedStock || (var12 || var11 <= var6 && var11 >= var7) && GlobalStatus.random.nextInt(100) < var13) {
-                        int var10 = var14[var9.getLowestPriceSystemId()].getPosX();
-                        var11 = var14[var9.getLowestPriceSystemId()].getPosY();
-                        int var29 = Galaxy.invDistancePercent(var14[var2.getSystemIndex()].getPosX(), var14[var2.getSystemIndex()].getPosY(), var10, var11);
-                        int var32 = 5 + GlobalStatus.random.nextInt(15);
-                        if (var9.getType() != 4 && var9.getType() != 1) {
-                           var32 = AEMath.max(1, var32 / 5);
-                        } else if (var9.getType() == 4 && var29 > 50) {
-                           var32 *= AEMath.max(1, (int)((var29 - 50) / 50.0F * 20.0F));
-                        }
-
-                        var20.addElement(var9.makeItem(var32));
-                     }
-                  }
-               }
-
-               int var26;
-               Item[] var27 = new Item[var26 = var20.size()];
-
-               for (int var30 = 0; var30 < var26; var30++) {
-                  var27[var30] = (Item)var20.elementAt(var30);
-               }
-
-               var10001 = var27;
-            }
-
-            var0.setShopItems(var10001);
+            var0.setShopItems(Generator.createShopItems(var0, currentCampaignMissionIndex));
             var0.setShopShips(Generator.getShipBuyList(var0));
             var0.setBarAgents(var5.createAgents(var0));
          }
@@ -918,39 +853,7 @@ public final class Status {
    }
 
    public static void calcCargoPrices() {
-      SolarSystem[] var0 = FileRead.loadSystemsBinary();
-
-      for (int var1 = 0; var1 < 3; var1++) {
-         Item[] var2;
-         if ((var2 = var1 == 0 ? playersShip.getCargo() : (var1 == 1 ? playersShip.getEquipment() : currentStation.getShopItems())) != null) {
-            for (int var3 = 0; var3 < var2.length; var3++) {
-               Item var4;
-               if ((var4 = var2[var3]) != null) {
-                  int var5 = Galaxy.distancePercent(
-                     var0[var4.getLowestPriceSystemId()].getPosX(),
-                     var0[var4.getLowestPriceSystemId()].getPosY(),
-                     var0[var4.getHighestPriceSystemId()].getPosX(),
-                     var0[var4.getHighestPriceSystemId()].getPosY()
-                  );
-                  int var6 = Galaxy.distancePercent(
-                     var0[var2[var3].getLowestPriceSystemId()].getPosX(),
-                     var0[var2[var3].getLowestPriceSystemId()].getPosY(),
-                     var0[currentStation.getSystemIndex()].getPosX(),
-                     var0[currentStation.getSystemIndex()].getPosY()
-                  );
-                  int var8 = var4.getMinPrice() + (int)(AEMath.min(1.0F, 100.0F / var5 * var6 / 100.0F) * (var4.getMaxPrice() - var4.getMinPrice()));
-                  if (var4.getSinglePrice() > 0) {
-                     GlobalStatus.random.setSeed(currentStation.getId());
-                     var5 = AEMath.max(1, (int)(var8 * 0.05F));
-                     var6 = var8 + -var5 + GlobalStatus.random.nextInt((var5 << 1) + 1);
-                     var4.setPrice(var6);
-                  }
-               }
-            }
-
-            GlobalStatus.random.setSeed(System.currentTimeMillis());
-         }
-      }
+      HangarTransactions.updatePrices(currentStation, playersShip);
    }
 
    public static void startNewGame() {

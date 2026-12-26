@@ -6,6 +6,7 @@ import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
 import GoF2.BluePrint;
 import GoF2.Globals;
+import GoF2.HangarTransactions;
 import GoF2.Item;
 import GoF2.Layout;
 import GoF2.ListItem;
@@ -522,6 +523,19 @@ public class HangarList extends TabbedWindow_ {
       }
    }
 
+   private void promptShipPurchase(Ship offer) {
+      if (offer.getPrice() > Status.getCredits() + Status.getShip().getPrice()) {
+         int missing = offer.getPrice() - Status.getCredits() - Status.getShip().getPrice();
+         this.popup.setAsWarning(Status.replaceTokens(GlobalStatus.gameText.getText(83), Layout.formatCredits(missing), "#C"));
+      } else if (Status.passengerCount > 0) {
+         this.popup.setAsWarning(GlobalStatus.gameText.getText(161));
+      } else {
+         this.isShipBuyPopup = true;
+         this.popup.set(GlobalStatus.gameText.getText(144), true);
+      }
+      this.popupOpen = true;
+   }
+
    public final int selectItem() {
       if (this.popupOpen) {
          this.popupOpen = false;
@@ -541,40 +555,16 @@ public class HangarList extends TabbedWindow_ {
             this.isShipBuyPopup = false;
             this.popupOpen = false;
             if (this.popup.getChoice()) {
-               ListItem var7 = (ListItem)this.perTabEntries[this.selectedTab][this.selectedEntry];
-               Status.changeCredits(Status.getShip().getPrice() - var7.ship.getPrice());
-               Ship var12;
-               Item[] var17 = (var12 = Status.getShip()).getEquipment();
-               Item[] var26 = var12.getCargo();
-               Status.setShip(Globals.getShips()[var7.ship.getIndex()].cloneBase());
-               Status.getShip().setRace(var7.ship.getRace());
-               Status.getShip().adjustPrice();
-               Status.getShip().setCargo(var26);
-               if (var17 != null) {
-                  for (int var32 = 0; var32 < var17.length; var32++) {
-                     if (var17[var32] != null) {
-                        Status.getShip().addCargo(var17[var32]);
-                     }
-                  }
-               }
-
-               Ship[] var33 = Status.getStation().getShopShips();
-
-               for (int var37 = 0; var37 < var33.length; var37++) {
-                  if (var33[var37].getIndex() == var7.ship.getIndex()) {
-                     var33[var37] = Globals.getShips()[var12.getIndex()].cloneBase();
-                     var33[var37].setRace(var12.getRace());
-                     break;
-                  }
-               }
+               Ship offer = ((ListItem)this.perTabEntries[this.selectedTab][this.selectedEntry]).ship;
+               HangarTransactions.exchangeShip(offer);
 
                this.initShipTab(Status.getShip());
                this.initShopTab(Item.combineItems(Status.getShip().getCargo(), Status.getStation().getShopItems()));
                this.setCurrentTab(0);
-               String var38 = Status.replaceTokens(
-                  new String(GlobalStatus.gameText.getText(143)), GlobalStatus.gameText.getText(532 + var7.ship.getIndex()), "#N"
+               String message = Status.replaceTokens(
+                  new String(GlobalStatus.gameText.getText(143)), GlobalStatus.gameText.getText(532 + offer.getIndex()), "#N"
                );
-               this.popup.setAsWarning(var38);
+               this.popup.setAsWarning(message);
                this.popupOpen = true;
                ((ModStation)GlobalStatus.scenes[1]).getCutScene().replacePlayerShip(Status.getShip().getIndex(), Status.getShip().getRace());
             }
@@ -635,28 +625,7 @@ public class HangarList extends TabbedWindow_ {
                }
             } else if (this.selectedTab == 1) {
                if (var1.isShip()) {
-                  if (var1.ship.getPrice() > Status.getCredits() + Status.getShip().getPrice()) {
-                     this.popup
-                        .setAsWarning(
-                           Status.replaceTokens(
-                              GlobalStatus.gameText.getText(83),
-                              Layout.formatCredits(var1.getPrice() - Status.getCredits() - Status.getShip().getPrice()),
-                              "#C"
-                           )
-                        );
-                     this.popupOpen = true;
-                     return 0;
-                  }
-
-                  if (Status.passengerCount > 0) {
-                     this.popup.setAsWarning(GlobalStatus.gameText.getText(161));
-                     this.popupOpen = true;
-                     return 0;
-                  }
-
-                  this.isShipBuyPopup = true;
-                  this.popup.set(GlobalStatus.gameText.getText(144), true);
-                  this.popupOpen = true;
+                  this.promptShipPurchase(var1.ship);
                   return 0;
                }
 
@@ -745,28 +714,7 @@ public class HangarList extends TabbedWindow_ {
                   }
 
                   if (var1.isShip()) {
-                     if (var1.ship.getPrice() > Status.getCredits() + Status.getShip().getPrice()) {
-                        this.popup
-                           .setAsWarning(
-                              Status.replaceTokens(
-                                 GlobalStatus.gameText.getText(83),
-                                 Layout.formatCredits(var1.getPrice() - Status.getCredits() - Status.getShip().getPrice()),
-                                 "#C"
-                              )
-                           );
-                        this.popupOpen = true;
-                        return 0;
-                     }
-
-                     if (Status.passengerCount > 0) {
-                        this.popup.setAsWarning(GlobalStatus.gameText.getText(161));
-                        this.popupOpen = true;
-                        return 0;
-                     }
-
-                     this.isShipBuyPopup = true;
-                     this.popup.set(GlobalStatus.gameText.getText(144), true);
-                     this.popupOpen = true;
+                     this.promptShipPurchase(var1.ship);
                      return 0;
                   }
 

@@ -552,67 +552,49 @@ public final class ListItemWindow {
       }
    }
 
-   private static String recoveryRows(Item var0, boolean var1, String var2) {
-      int var3 = var0.getSort();
-      int var4;
-      int var5;
-      if (var3 == 9) {
-         var4 = var0.getAttribute(Item.ATTR_SHIELD_RECHARGE_MS);
-         if (var4 <= 0) {
-            return var2;
-         }
+   private static String ratePerSecond(int units, int millis) {
+      int hundredths = (units * 100000 + millis / 2) / millis;
+      int fraction = hundredths % 100;
+      return hundredths / 100 + "." + (fraction < 10 ? "0" : "") + fraction + " /s";
+   }
 
-         var5 = var0.getAttribute(Item.ATTR_SHIELD_CAPACITY);
-         if (var5 <= 0) {
-            return var2;
-         }
-      } else if (var3 == 15) {
-         var4 = 0;
-         var5 = 0;
-      } else {
-         if (var3 != 19) {
-            return var2;
-         }
-
-         var4 = Item.coreYield(var0);
-         var5 = 0;
-      }
-
-      StringBuffer var10000 = new StringBuffer().append(var2);
-      if (var2.length() != 0) {
-         var10000 = var10000.append("\n");
-      }
-
-      if (var3 == 9) {
-         if (!var1) {
-            return var10000.append("Recharge time\nLoading speed").toString();
-         } else {
-            var10000 = var10000.append(var4).append(" ms\n");
-            int var6 = (var5 * 100000 + var4 / 2) / var4;
-            StringBuffer var9 = var10000.append(var6 / 100).append(".");
-            int var7 = var6 % 100;
-            if (var7 < 10) {
-               var9 = var9.append("0");
+   private static String recoveryRows(Item item, boolean values, String rows) {
+      String extra;
+      switch (item.getSort()) {
+         case Item.SORT_SHIELD:
+            int millis = item.getAttribute(Item.ATTR_SHIELD_RECHARGE_MS);
+            int capacity = item.getAttribute(Item.ATTR_SHIELD_CAPACITY);
+            if (millis <= 0 || capacity <= 0) {
+               return rows;
             }
-
-            return var9.append(var7).append(" /s").toString();
-         }
-      } else if (var3 == 19) {
-         return !var1 ? var10000.append("Core Yield").toString() : var10000.append(var4).toString();
-      } else {
-         return !var1 ? var10000.append("Hull repair\nArmor repair").toString() : var10000.append("1.67 /s\n1.00 /s").toString();
+            extra = values ? millis + " ms\n" + ratePerSecond(capacity, millis) : "Recharge time\nLoading speed";
+            break;
+         case Item.SORT_DRILL:
+            extra = values ? String.valueOf(Item.coreYield(item)) : "Core Yield";
+            break;
+         case Item.SORT_REPAIR_BOT:
+            extra = values ? ratePerSecond(1, Item.HULL_REPAIR_MS) + "\n" + ratePerSecond(1, Item.ARMOUR_REPAIR_MS)
+                           : "Hull repair\nArmor repair";
+            break;
+         default:
+            return rows;
       }
+      return rows.length() == 0 ? extra : rows + "\n" + extra;
    }
 
-   private static String equipmentStatLabel(GameText var0, int var1, Item var2, int var3) {
-      return var3 != 11 && var3 != 24 && (var3 != 34 || var2.getSort() != Item.SORT_CLOAK) ? var0.getText(var1) : "Recharge time";
+   private static String equipmentStatLabel(GameText text, int textId, Item item, int attribute) {
+      if (attribute == Item.ATTR_WEAPON_RECHARGE_MS || attribute == Item.ATTR_BOOST_RECHARGE_MS
+         || (attribute == Item.ATTR_CLOAK_RECHARGE_MS && item.getSort() == Item.SORT_CLOAK)) {
+         return "Recharge time";
+      }
+      return text.getText(textId);
    }
 
-   private static StringBuffer appendEquipmentValue(StringBuffer var0, int var1, int var2) {
-      if (var1 > 0 && (var2 == 20 || var2 == 23 || var2 == 26)) {
-         var0.append("+");
+   private static StringBuffer appendEquipmentValue(StringBuffer result, int value, int attribute) {
+      if (value > 0 && (attribute == Item.ATTR_CARGO_PERCENT || attribute == Item.ATTR_BOOST_PERCENT
+         || attribute == Item.ATTR_HANDLING_PERCENT)) {
+         result.append("+");
       }
-
-      return var0.append(var1);
+      return result.append(value);
    }
 }

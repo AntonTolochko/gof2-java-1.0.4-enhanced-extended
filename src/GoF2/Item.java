@@ -32,6 +32,9 @@ public final class Item {
    public static final int ATTR_CLOAK_RECHARGE_MS = 34;
    public static final int ATTR_STOCK_STATION = 36;
    public static final int ATTR_CORE_YIELD = 37;
+   // Time between single-point repair ticks, also used to format nominal Info rates.
+   public static final int HULL_REPAIR_MS = 600;
+   public static final int ARMOUR_REPAIR_MS = 1000;
    public static final int NO_ATTRIBUTE = -979797979;
 
 

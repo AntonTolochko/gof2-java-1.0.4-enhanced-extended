@@ -681,14 +681,14 @@ public final class PlayerEgo {
          if (Status.getShip().hasRepairBot()) {
             this.repairHPTick += var1;
             this.repairArmorTick += var1;
-            if (this.repairHPTick > 600L) {
+            if (this.repairHPTick > Item.HULL_REPAIR_MS) {
                this.repairHPTick = 0L;
                if (this.player.getHitpoints() < this.player.getMaxHitpoints()) {
                   this.player.regenerateHull();
                }
             }
 
-            if (this.repairArmorTick > 1000L) {
+            if (this.repairArmorTick > Item.ARMOUR_REPAIR_MS) {
                this.repairArmorTick = 0L;
                if (this.player.getArmorHP() < this.player.getMaxArmorHP()) {
                   this.player.regenerateArmor();
