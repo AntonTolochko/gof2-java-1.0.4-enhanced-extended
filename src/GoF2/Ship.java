@@ -104,20 +104,20 @@ public final class Ship {
    private Item[] equipped;
    private Item[] cargoHold;
 
-   public Ship(int var1, int var2, int var3, int var4, int var5, int var6, int var7, int var8, float var9) {
-      this.id = var1;
-      this.baseHP = var2;
-      this.baseCargo = var3;
+   public Ship(int id, int hull, int cargoCapacity, int price, int primarySlots, int secondarySlots, int turretSlots, int equipmentSlots, float handlingHundredths) {
+      this.id = id;
+      this.baseHP = hull;
+      this.baseCargo = cargoCapacity;
       this.cargo = 0;
-      this.price = var4;
-      this.basePrice = var4;
+      this.price = price;
+      this.basePrice = price;
       this.itemTypeSlots = new int[4];
-      this.itemTypeSlots[0] = var5;
-      this.itemTypeSlots[1] = var6;
-      this.itemTypeSlots[2] = var7;
-      this.itemTypeSlots[3] = var8;
-      this.handling = var9 / 100.0F;
-      this.equipped = new Item[var5 + var6 + var7 + var8];
+      this.itemTypeSlots[0] = primarySlots;
+      this.itemTypeSlots[1] = secondarySlots;
+      this.itemTypeSlots[2] = turretSlots;
+      this.itemTypeSlots[3] = equipmentSlots;
+      this.handling = handlingHundredths / 100.0F;
+      this.equipped = new Item[primarySlots + secondarySlots + turretSlots + equipmentSlots];
       this.cargoHold = null;
       this.race = 0;
       this.refreshValue();
@@ -413,72 +413,63 @@ public final class Ship {
       this.passengersCapacity = 0;
       this.basePrice = this.price;
 
-      for (int var1 = 0; var1 < this.equipped.length; var1++) {
-         if (this.equipped[var1] != null) {
-            switch (this.equipped[var1].getSort()) {
-               case 0:
-               case 1:
-               case 2:
-               case 3:
-               case 8:
-                  this.firePower = this.firePower + this.equipped[var1].getAttribute(9);
-               case 4:
-               case 5:
-               case 6:
-               case 7:
-               case 11:
-               case 13:
-               case 17:
-               case 19:
-               default:
-                  break;
-               case 9:
-                  this.shield = this.equipped[var1].getAttribute(16);
-                  this.shieldRegenTime = this.equipped[var1].getAttribute(17);
-                  break;
-               case 10:
-                  this.additionalArmour = this.equipped[var1].getAttribute(18);
-                  break;
-               case 12:
-                  this.extendedCargo = this.extendedCargo + this.equipped[var1].getAttribute(20);
-                  break;
-               case 14:
-                  this.boostPercent = this.equipped[var1].getAttribute(23);
-                  this.boostDuration = this.equipped[var1].getAttribute(25);
-                  this.boostRegenTime = this.equipped[var1].getAttribute(24);
-                  break;
-               case 15:
-                  this.repairBot = true;
-                  break;
-               case 16:
-                  this.extendedHandlingPercent = this.equipped[var1].getAttribute(26);
-                  break;
-               case 18:
-                  this.jumpDrive = true;
-                  break;
-               case 20:
-                  this.passengersCapacity = this.passengersCapacity + this.equipped[var1].getAttribute(32);
-                  break;
-               case 21:
-                  this.cloak = true;
-            }
-
-            this.basePrice = this.basePrice + this.equipped[var1].getTotalPrice();
+      for (int slot = 0; slot < this.equipped.length; slot++) {
+         Item module = this.equipped[slot];
+         if (module != null) {
+            applyEquipment(module);
+            this.basePrice += module.getTotalPrice();
          }
       }
-
       this.extendedCargo = (int)((float)this.baseCargo * this.extendedCargo / 100.0F);
-      Ship var4 = this;
-      int var2 = 0;
       if (this.cargoHold != null) {
-         for (int var3 = 0; var3 < var4.cargoHold.length; var3++) {
-            if (var4.cargoHold[var3] != null) {
-               var2 += var4.cargoHold[var3].getTotalPrice();
+         for (int i = 0; i < this.cargoHold.length; i++) {
+            if (this.cargoHold[i] != null) {
+               this.basePrice += this.cargoHold[i].getTotalPrice();
             }
          }
       }
+   }
 
-      this.basePrice += var2;
+   private void applyEquipment(Item module) {
+      switch (module.getSort()) {
+         case 0:
+         case 1:
+         case 2:
+         case 3:
+         case 8:
+            this.firePower += module.getAttribute(Item.ATTR_DAMAGE);
+            break;
+         case Item.SORT_SHIELD:
+            this.shield = module.getAttribute(Item.ATTR_SHIELD_CAPACITY);
+            this.shieldRegenTime = module.getAttribute(Item.ATTR_SHIELD_RECHARGE_MS);
+            break;
+         case Item.SORT_ARMOUR:
+            this.additionalArmour = module.getAttribute(Item.ATTR_ARMOUR);
+            break;
+         case Item.SORT_COMPRESSOR:
+            this.extendedCargo += module.getAttribute(Item.ATTR_CARGO_PERCENT);
+            break;
+         case Item.SORT_BOOSTER:
+            this.boostPercent = module.getAttribute(Item.ATTR_BOOST_PERCENT);
+            this.boostDuration = module.getAttribute(Item.ATTR_BOOST_DURATION_MS);
+            this.boostRegenTime = module.getAttribute(Item.ATTR_BOOST_RECHARGE_MS);
+            break;
+         case Item.SORT_REPAIR_BOT:
+            this.repairBot = true;
+            break;
+         case Item.SORT_NOZZLE:
+            this.extendedHandlingPercent = module.getAttribute(Item.ATTR_HANDLING_PERCENT);
+            break;
+         case Item.SORT_JUMP_DRIVE:
+            this.jumpDrive = true;
+            break;
+         case Item.SORT_CABIN:
+            this.passengersCapacity += module.getAttribute(Item.ATTR_PASSENGERS);
+            break;
+         case Item.SORT_CLOAK:
+            this.cloak = true;
+            break;
+      }
    }
 
    public final int getMaxPassengers() {

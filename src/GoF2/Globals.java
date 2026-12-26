@@ -119,7 +119,6 @@ public final class Globals {
    }
 
    public static void OnInitialize() {
-      new FileRead();
       ships = FileRead.loadShipsBinary();
       items = FileRead.loadItemsBinary();
    }
@@ -150,7 +149,6 @@ public final class Globals {
    }
 
    public static String getRandomName(int var0, boolean var1) {
-      new FileRead();
       String[] var2 = FileRead.loadNamesBinary(var0, var1, true);
       String[] var3 = FileRead.loadNamesBinary(var0, var1, false);
       String var5 = var2 == null ? "" : var2[GlobalStatus.random.nextInt(var2.length)];
@@ -180,7 +178,6 @@ public final class Globals {
 
    public static Group getShipGroup(int var0, int var1) {
       Group var2 = new Group();
-      new FileRead();
       int[] var3 = FileRead.loadShipParts(var0);
       int[] var6 = getRaceUVkeyframeId_(var1);
 
@@ -218,7 +215,6 @@ public final class Globals {
    }
 
    public static void buildShip(Group var0, int var1) {
-      new FileRead();
       int[] var4;
       int var2 = (var4 = FileRead.loadShipParts(var1)).length - 10;
 

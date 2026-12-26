@@ -137,10 +137,10 @@ public final class PlayerEgo {
       this.lockedOnAsteroid = false;
       this.isMinig = false;
       this.inWormhole = false;
-      this.cloak = Status.getShip().getFirstEquipmentOfSort(21);
+      this.cloak = Status.getShip().getFirstEquipmentOfSort(Item.SORT_CLOAK);
       this.cloakTime = -1;
-      this.cloakDuration = this.cloak == null ? 0 : this.cloak.getAttribute(33);
-      this.cloakLoadingTime = this.cloak == null ? 0 : this.cloak.getAttribute(34);
+      this.cloakDuration = this.cloak == null ? 0 : this.cloak.getAttribute(Item.ATTR_CLOAK_DURATION_MS);
+      this.cloakLoadingTime = this.cloak == null ? 0 : this.cloak.getAttribute(Item.ATTR_CLOAK_RECHARGE_MS);
       this.cloakOn = false;
       this.autoDriven = false;
    }
@@ -177,8 +177,8 @@ public final class PlayerEgo {
       }
 
       this.shipGrandGroup_.uniqueAppend_(this.shipGroup);
-      if (Status.getShip().getFirstEquipmentOfSort(13) != null) {
-         this.tractorBeam = new TractorBeam(this.shipGrandGroup_, Status.getShip().getFirstEquipmentOfSort(13).getIndex() - 68);
+      if (Status.getShip().getFirstEquipmentOfSort(Item.SORT_TRACTOR_BEAM) != null) {
+         this.tractorBeam = new TractorBeam(this.shipGrandGroup_, Status.getShip().getFirstEquipmentOfSort(Item.SORT_TRACTOR_BEAM).getIndex() - 68);
       }
    }
 
@@ -1043,7 +1043,7 @@ public final class PlayerEgo {
       int ore = AEMath.min(free, this.miningGame.getMiningProgressRounded());
       // A successful core extraction claims cargo space before ordinary ore.
       if (free > 0 && this.miningGame.gotCore()) {
-         int cores = AEMath.min(free, Item.coreYield(ship.getFirstEquipmentOfSort(19)));
+         int cores = AEMath.min(free, Item.coreYield(ship.getFirstEquipmentOfSort(Item.SORT_DRILL)));
          ship.addCargo(Globals.getItems()[coreId].makeItem(cores));
          this.hud.catchCargo(coreId, cores, false, false, false, false);
          Status.minedCores += cores;

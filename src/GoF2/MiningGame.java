@@ -66,7 +66,7 @@ public final class MiningGame {
       this.succeed = false;
       this.minedItemId = var2;
       this.levels = var1;
-      Item var5 = Status.getShip().getFirstEquipmentOfSort(19);
+      Item var5 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_DRILL);
       this.nextLevelTreshold = 6000;
       if (var5 != null) {
          float var6 = var5.getAttribute(30) / 100.0F;

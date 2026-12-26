@@ -261,7 +261,6 @@ public final class Generator {
    }
 
    public final Mission createFreelanceMission(Agent var1) {
-      new FileRead();
       SolarSystem[] var2 = FileRead.loadSystemsBinary();
       int var3 = this.generateStationIndex(var2, var1.getStationId());
       if (Status.getSystem().getId() == 15) {

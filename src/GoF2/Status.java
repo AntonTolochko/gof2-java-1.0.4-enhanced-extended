@@ -182,7 +182,6 @@ public final class Status {
             } else {
                Vector var20 = new Vector();
                Item[] var23 = Globals.getItems();
-               new FileRead();
                SolarSystem[] var14 = FileRead.loadSystemsBinary();
                int var6;
                int var7 = (var6 = var0.getTecLevel()) < 4 ? 1 : var6 / 2;
@@ -195,7 +194,7 @@ public final class Status {
 
                for (int var25 = 0; var25 < var23.length; var25++) {
                   Item var9 = var23[var25];
-                  boolean guaranteedStock = var2.getId() == var9.getAttribute(36);
+                  boolean guaranteedStock = var2.getId() == var9.getAttribute(Item.ATTR_STOCK_STATION);
 
                   int var11 = var9.getTecLevel();
                   boolean var12 = var9.getIndex() >= 132 && var9.getIndex() < 154;
@@ -387,7 +386,7 @@ public final class Status {
             startStoryMission(new Mission(11, 0, 78));
             return;
          case 10:
-            Item var6 = playersShip.getFirstEquipmentOfSort(19);
+            Item var6 = playersShip.getFirstEquipmentOfSort(Item.SORT_DRILL);
             playersShip.removeEquipment(var6);
             startStoryMission(new Mission(11, 0, 79));
             return;
@@ -649,7 +648,7 @@ public final class Status {
                   for (int var8 = 0; var8 < var9.length; var8++) {
                      if (var9[var8] != null && var9[var8].getType() == 0) {
                         var12 = true;
-                     } else if (var9[var8] != null && var9[var8].getSort() == 10) {
+                     } else if (var9[var8] != null && var9[var8].getSort() == Item.SORT_ARMOUR) {
                         var7 = true;
                      }
                   }
@@ -748,7 +747,6 @@ public final class Status {
       currentStation = var0;
       if ((currentSolarSystem = Galaxy.loadSystem_(var0.getSystemIndex())) != null) {
          systemsVisited[currentStation.getSystemIndex()] = true;
-         new FileRead();
          Station[] var3 = FileRead.loadStationsBinary(currentSolarSystem);
          currSysPlanetNames = null;
          currSysPlanetNames = new String[var3.length];
@@ -920,7 +918,6 @@ public final class Status {
    }
 
    public static void calcCargoPrices() {
-      new FileRead();
       SolarSystem[] var0 = FileRead.loadSystemsBinary();
 
       for (int var1 = 0; var1 < 3; var1++) {
@@ -1042,7 +1039,6 @@ public final class Status {
       }
 
       waitingGoods = null;
-      new FileRead();
       specialAgents = FileRead.loadAgents();
       standing = new Standing();
       wormholeStation = -1;

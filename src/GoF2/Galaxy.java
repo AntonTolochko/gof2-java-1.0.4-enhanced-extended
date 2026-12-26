@@ -12,7 +12,6 @@ public final class Galaxy {
       if (var0 < 0) {
          return null;
       } else {
-         new FileRead();
          SolarSystem[] var1 = FileRead.loadSystemsBinary();
          if (Status.getPlayingTime() == 0L) {
             boolean[] var2 = Status.getVisibleSystems();
@@ -65,7 +64,6 @@ public final class Galaxy {
       boolean inAlienOrbit = Status.inAlienOrbit();
       SolarSystem[] var2 = null;
       if (!inAlienOrbit) {
-         new FileRead();
          Object var3 = null;
          var2 = FileRead.loadSystemsBinary();
       }

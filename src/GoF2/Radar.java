@@ -175,9 +175,9 @@ public final class Radar {
          Image var34 = AEFile.loadImage("/data/interface/hud_meteor_class.png", true);
          this.meteorClass = new Sprite(var34, 11, 11);
          this.meteorClass.defineReferencePixel(11, 11);
-         Item var35 = Status.getShip().getFirstEquipmentOfSort(19);
+         Item var35 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_DRILL);
          Item var38 = Status.getShip().getFirstEquipmentOfSort(17);
-         Item var3 = Status.getShip().getFirstEquipmentOfSort(13);
+         Item var3 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_TRACTOR_BEAM);
          this.drillPresent = var35 != null;
          if (var38 != null) {
             this.scanerPresent = true;
@@ -193,8 +193,8 @@ public final class Radar {
 
          if (var3 != null) {
             this.tractorBeamPresent = true;
-            this.tractorBeamAutomatic = var3.getAttribute(21) == 1;
-            this.tractorBeamScanTime = var3.getAttribute(22);
+            this.tractorBeamAutomatic = var3.getAttribute(Item.ATTR_BEAM_AUTOMATIC) == 1;
+            this.tractorBeamScanTime = var3.getAttribute(Item.ATTR_BEAM_SCAN_MS);
          } else {
             this.tractorBeamPresent = false;
             this.tractorBeamScanTime = 0;

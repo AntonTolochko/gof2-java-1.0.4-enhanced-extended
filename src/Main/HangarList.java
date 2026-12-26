@@ -738,7 +738,7 @@ public class HangarList extends TabbedWindow_ {
                      return 0;
                   }
 
-                  if (var8 != null && var8.getSort() == 20 && Status.passengerCount > 0) {
+                  if (var8 != null && var8.getSort() == Item.SORT_CABIN && Status.passengerCount > 0) {
                      this.popup.setAsWarning(GlobalStatus.gameText.getText(160));
                      this.popupOpen = true;
                      return 0;

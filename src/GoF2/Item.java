@@ -1,6 +1,40 @@
 package GoF2;
 
 public final class Item {
+   // Equipment subtypes. These values belong to the V3 item format.
+   public static final int SORT_SHIELD = 9;
+   public static final int SORT_ARMOUR = 10;
+   public static final int SORT_COMPRESSOR = 12;
+   public static final int SORT_TRACTOR_BEAM = 13;
+   public static final int SORT_BOOSTER = 14;
+   public static final int SORT_REPAIR_BOT = 15;
+   public static final int SORT_NOZZLE = 16;
+   public static final int SORT_JUMP_DRIVE = 18;
+   public static final int SORT_DRILL = 19;
+   public static final int SORT_CABIN = 20;
+   public static final int SORT_CLOAK = 21;
+
+   // Attribute IDs are independent of subtypes.
+   public static final int ATTR_DAMAGE = 9;
+   public static final int ATTR_WEAPON_RECHARGE_MS = 11;
+   public static final int ATTR_SHIELD_CAPACITY = 16;
+   public static final int ATTR_SHIELD_RECHARGE_MS = 17;
+   public static final int ATTR_ARMOUR = 18;
+   public static final int ATTR_CARGO_PERCENT = 20;
+   public static final int ATTR_BEAM_AUTOMATIC = 21;
+   public static final int ATTR_BEAM_SCAN_MS = 22;
+   public static final int ATTR_BOOST_PERCENT = 23;
+   public static final int ATTR_BOOST_RECHARGE_MS = 24;
+   public static final int ATTR_BOOST_DURATION_MS = 25;
+   public static final int ATTR_HANDLING_PERCENT = 26;
+   public static final int ATTR_PASSENGERS = 32;
+   public static final int ATTR_CLOAK_DURATION_MS = 33;
+   public static final int ATTR_CLOAK_RECHARGE_MS = 34;
+   public static final int ATTR_STOCK_STATION = 36;
+   public static final int ATTR_CORE_YIELD = 37;
+   public static final int NO_ATTRIBUTE = -979797979;
+
+
    private static final boolean[] installableMultipleTimes = new boolean[]{
       true,
       true,
@@ -40,28 +74,27 @@ public final class Item {
    private int maxPrice;
    private int[] blueprintComponentsIds;
    private int[] blueprintComponentsQuantities;
-   private int[] atributesIndexed;
+   private int[] attributes;
    private int amount;
    private int stationAmount;
    private int blueprintAmount;
    private boolean unsaleable;
 
-   public Item(int[] var1, int[] var2, int[] var3) {
-      this.blueprintComponentsIds = var1;
-      this.blueprintComponentsQuantities = var2;
-      this.atributesIndexed = var3;
-      this.id = this.atributesIndexed[1];
-      this.type = this.atributesIndexed[3];
-      this.subType = this.atributesIndexed[5];
-      this.tecLevel = this.atributesIndexed[7];
-      this.occurance = this.atributesIndexed[13];
-      this.minPrice = this.atributesIndexed[15];
-      this.maxPrice = this.atributesIndexed[17];
-      this.lowestPriceSystemId = this.atributesIndexed[9];
-      this.highestPriceSystemId = this.atributesIndexed[11];
+   public Item(int[] ingredients, int[] quantities, int[] attributes) {
+      this.blueprintComponentsIds = ingredients;
+      this.blueprintComponentsQuantities = quantities;
+      this.attributes = attributes;
+      // The first nine pairs are ordered by the table encoder (IDs 0 through 8).
+      this.id = attributes[1];
+      this.type = attributes[3];
+      this.subType = attributes[5];
+      this.tecLevel = attributes[7];
+      this.lowestPriceSystemId = attributes[9];
+      this.highestPriceSystemId = attributes[11];
+      this.occurance = attributes[13];
+      this.minPrice = attributes[15];
+      this.maxPrice = attributes[17];
       this.price = this.minPrice + (this.maxPrice - this.minPrice) / 2;
-      boolean var4 = false;
-      this.unsaleable = var4;
    }
 
    public final boolean canBeInstalledMultipleTimes() {
@@ -160,14 +193,13 @@ public final class Item {
       return this.blueprintComponentsQuantities;
    }
 
-   public final int getAttribute(int var1) {
-      for (int var2 = 0; var2 < this.atributesIndexed.length; var2 += 2) {
-         if (this.atributesIndexed[var2] == var1) {
-            return this.atributesIndexed[var2 + 1];
+   public final int getAttribute(int key) {
+      for (int i = 0; i < this.attributes.length; i += 2) {
+         if (this.attributes[i] == key) {
+            return this.attributes[i + 1];
          }
       }
-
-      return -979797979;
+      return NO_ATTRIBUTE;
    }
 
    public final int transaction(boolean var1) {
@@ -376,20 +408,16 @@ public final class Item {
       return this.type == 0 || this.type == 1 || this.type == 2;
    }
 
-   public final Item makeItem(int var1) {
-      return this.getCopyInAmmount(var1, this.price);
+   public final Item makeItem(int amount) {
+      return this.getCopyInAmmount(amount, this.price);
    }
 
-   public final Item getCopyInAmmount(int var1, int var2) {
-      Item var4;
-      Item var10000 = var4 = new Item(this.blueprintComponentsIds, this.blueprintComponentsQuantities, this.atributesIndexed);
-      int var6 = this.price;
-      var10000.price = var6;
-      boolean var7 = this.unsaleable;
-      var4.unsaleable = var7;
-      var4.price = var2;
-      var4.amount = var1;
-      return var4;
+   public final Item getCopyInAmmount(int amount, int price) {
+      Item copy = new Item(this.blueprintComponentsIds, this.blueprintComponentsQuantities, this.attributes);
+      copy.unsaleable = this.unsaleable;
+      copy.price = price;
+      copy.amount = amount;
+      return copy;
    }
 
    public final Item makeItem() {
@@ -412,7 +440,7 @@ public final class Item {
       this.unsaleable = var1;
    }
 
-   public static int coreYield(Item var0) {
-      return var0 != null ? Math.max(1, var0.getAttribute(37)) : 1;
+   public static int coreYield(Item drill) {
+      return drill != null ? Math.max(1, drill.getAttribute(ATTR_CORE_YIELD)) : 1;
    }
 }

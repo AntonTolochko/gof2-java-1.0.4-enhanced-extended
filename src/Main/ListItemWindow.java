@@ -314,7 +314,7 @@ public final class ListItemWindow {
             }
 
             int var37;
-            if (!hidden && (var37 = var29.getAttribute(var30)) != -979797979 && (var30 != 17 || var29.getSort() != 9)) {
+            if (!hidden && (var37 = var29.getAttribute(var30)) != -979797979 && (var30 != 17 || var29.getSort() != Item.SORT_SHIELD)) {
                if (!var9.equals("")) {
                   var9 = var9 + "\n";
                   var19 = var19 + "\n";
@@ -361,7 +361,6 @@ public final class ListItemWindow {
          }
 
          if (var1.isItem()) {
-            new FileRead();
             Object var31 = null;
             SolarSystem[] var35 = FileRead.loadSystemsBinary();
             if (Status.lowestItemPrices[var1.getIndex()] > 0) {
@@ -558,12 +557,12 @@ public final class ListItemWindow {
       int var4;
       int var5;
       if (var3 == 9) {
-         var4 = var0.getAttribute(17);
+         var4 = var0.getAttribute(Item.ATTR_SHIELD_RECHARGE_MS);
          if (var4 <= 0) {
             return var2;
          }
 
-         var5 = var0.getAttribute(16);
+         var5 = var0.getAttribute(Item.ATTR_SHIELD_CAPACITY);
          if (var5 <= 0) {
             return var2;
          }
@@ -606,7 +605,7 @@ public final class ListItemWindow {
    }
 
    private static String equipmentStatLabel(GameText var0, int var1, Item var2, int var3) {
-      return var3 != 11 && var3 != 24 && (var3 != 34 || var2.getSort() != 21) ? var0.getText(var1) : "Recharge time";
+      return var3 != 11 && var3 != 24 && (var3 != 34 || var2.getSort() != Item.SORT_CLOAK) ? var0.getText(var1) : "Recharge time";
    }
 
    private static StringBuffer appendEquipmentValue(StringBuffer var0, int var1, int var2) {

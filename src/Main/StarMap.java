@@ -139,7 +139,6 @@ public final class StarMap {
       this.logos = new Sprite(var15, var15.getHeight(), var15.getHeight());
       this.backGroundTileX = this.fog.getWidth() << 1;
       this.backGroundTileY = this.fog.getHeight() << 1;
-      new FileRead();
       this.systems = FileRead.loadSystemsBinary();
       this.backgroundStars = AbstractMesh.newParticlesMesh(0, 48, 14, 62, 200, 200, (byte)2);
       this.backgroundStars.setTexture(AEResourceManager.getTextureResource(0));
@@ -662,7 +661,6 @@ public final class StarMap {
    private void initStarSysMap() {
       int var1 = this.systems[this.selectedSystem].getStations().length;
       this.selectedSystemStations = new Station[var1];
-      new FileRead();
       this.selectedSystemStations = FileRead.loadStationsBinary(this.systems[this.selectedSystem]);
       this.planetRevolutAngs = new int[var1];
       this.distsToStar = new int[var1];

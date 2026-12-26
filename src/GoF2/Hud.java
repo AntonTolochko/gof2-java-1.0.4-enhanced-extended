@@ -133,8 +133,8 @@ public final class Hud {
             this.actionmenuButtonsState[0][0] = 0;
          }
 
-         Item var26 = Status.getShip().getFirstEquipmentOfSort(21);
-         Item var24 = Status.getShip().getFirstEquipmentOfSort(18);
+         Item var26 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_CLOAK);
+         Item var24 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_JUMP_DRIVE);
          if (var26 == null && var24 == null) {
             this.cloakAndDrive = null;
          } else {

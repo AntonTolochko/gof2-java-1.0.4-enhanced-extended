@@ -231,8 +231,8 @@ public final class Level {
                                  var26,
                                  var14[var26].getSort(),
                                  var28,
-                                 var14[var26].getAttribute(9),
-                                 var14[var26].getAttribute(11),
+                                 var14[var26].getAttribute(Item.ATTR_DAMAGE),
+                                 var14[var26].getAttribute(Item.ATTR_WEAPON_RECHARGE_MS),
                                  var14[var26].getAttribute(12),
                                  var14[var26].getAttribute(13)
                               ))

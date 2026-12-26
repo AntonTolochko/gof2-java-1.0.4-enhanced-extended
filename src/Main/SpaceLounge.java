@@ -469,7 +469,6 @@ public final class SpaceLounge {
                                  );
                               } else if (var15 == 4) {
                                  var4 = GlobalStatus.gameText.getText(504);
-                                 new FileRead();
                                  Object var16 = null;
                                  SolarSystem[] var17 = FileRead.loadSystemsBinary();
                                  var4 = Status.replaceTokens(
@@ -773,7 +772,6 @@ public final class SpaceLounge {
                   var10 = GlobalStatus.gameText.getText(505 + GlobalStatus.random.nextInt(2));
                   var10 = var10 + " " + GlobalStatus.gameText.blueprintSellerLine(516 + var1.getMessageId());
                   var10 = var10 + " " + GlobalStatus.gameText.getText(508);
-                  new FileRead();
                   SolarSystem[] var22 = FileRead.loadSystemsBinary();
                   var10 = Status.replaceTokens(
                      Status.replaceTokens((String)var10, var22[var1.getSellSystemIndex()].getName(), "#S"), Layout.formatCredits(var1.getSellItemPrice()), "#C"
