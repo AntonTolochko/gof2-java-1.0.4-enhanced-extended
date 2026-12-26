@@ -234,6 +234,65 @@ function cargo(id) {
     return count;
 }
 
+// The same operations should give the same numbers across source refactors.
+// Use real copies of the templates to exercise pricing and equipment resets.
+function checkEconomy() {
+    Status.startNewGame();
+    var items = Globals.getItems();
+    var ship = freshShip();
+    var prices = [];
+    var moduleStats = [];
+    for (var id = 0; id < items.length; id++) {
+        var item = items[id];
+        var copy = item.getCopyInAmmount(3, 42);
+        expect(copy.getAmount() === 3 && copy.getSinglePrice() === 42 && copy.getIndex() === id &&
+            copy.getSort() === item.getSort() && copy.getType() === item.getType() &&
+            copy.getAttribute(7) === item.getMinPrice() && copy.getAttribute(8) === item.getMaxPrice(),
+            'Item template ' + id);
+        copy.setUnsaleable(true);
+        var second = copy.makeItem(2);
+        expect(second.setUnsaleable() && !item.setUnsaleable() && second.getTotalPrice() === 84,
+               'Item state isolation ' + id);
+        if (item.getType() === 3) {
+            ship.setEquipment(item.makeItem(), 0);
+            moduleStats.push(id, ship.getShield(), ship.getShieldRegenTime(), ship.getAdditionalArmour(),
+                ship.getCargoPlus(), ship.getBoostPercent(), ship.getBoostDelay(), ship.getBoostDuration(),
+                ship.getAddHandlingPercent(), ship.getMaxPassengers(), +ship.hasRepairBot(), +ship.hasCloak(),
+                +ship.hasJumpDrive());
+        }
+    }
+    [10, 14, 41, 78].forEach(function (stationId) {
+        var station = Galaxy.getStation(stationId);
+        Status.setCurrentStation_andInitSystem_(station);
+        var shop = new (Java.type('GoF2.Item[]'))(items.length);
+        for (var i = 0; i < items.length; ++i) shop[i] = items[i].makeItem();
+        station.setShopItems(shop);
+        Status.calcCargoPrices();
+        for each (var product in shop) prices.push(product.getSinglePrice());
+        for each (var template in Globals.getShips()) {
+            var offer = template.cloneBase();
+            offer.adjustPrice();
+            prices.push(offer.getPrice());
+        }
+    });
+    var loadout = Arrays.hashCode(Java.to(moduleStats, 'int[]'));
+    var market = Arrays.hashCode(Java.to(prices, 'int[]'));
+    // Recorded on 5b3abf5 with the default tables, in item/ship ID order.
+    expect(loadout === (enhanced ? -1877921182 : 1307480910), 'Equipment results changed: ' + loadout);
+    expect(market === (enhanced ? 534536279 : 1056600816), 'Market prices changed: ' + market);
+    var trade = items[155].getCopyInAmmount(0, 100);
+    trade.setStationAmount(1);
+    Status.setCredits(99);
+    expect(trade.transaction(true) === 0 && trade.getStationAmount() === 1, 'Insufficient funds');
+    Status.setCredits(100);
+    expect(trade.transaction(true) === -100 && trade.getAmount() === 1 && trade.transaction(true) === 0,
+        'Purchase or out of stock');
+    expect(trade.transaction(false) === 100 && trade.getAmount() === 0 && trade.getStationAmount() === 1,
+        'Sale');
+    GlobalStatus.random = new java.util.Random(1);
+    print('PASS: item copies, equipment effects, prices at four stations and trade limits');
+}
+
 function checkRefinery() {
     var Hangar = Java.type('Main.HangarWindow');
     Status.startNewGame();
@@ -317,6 +376,75 @@ function checkMining() {
     mine(160, 90, 4, false, 0, 4);
     mine(164, 90, 4, true, 3, 1);
     print('PASS: core priority at 0-4 tons free, ordinary drill, failed core, Void Essence, HUD counts');
+}
+
+// Characterize initialization and side effects, without simulating mission completion.
+function checkCampaign() {
+    var types = [
+        4, 11, 18, 11, 18, 11, 22, 4, 11, 11,
+        11, 11, 11, 13, 4, 11, 4, 11, 20, 20,
+        23, 4, 11, 11, 4, 20, 4, 11, 4, 4,
+        20, 11, 11, 8, 11, 11, 12, 24, 4, 11,
+        25, 4, 24, 11, 11, -1
+    ];
+    var stations = [
+        78, 78, 78, 78, 78, 78, 78, 78, 78, 78,
+        79, 76, 79, 0, 79, 98, 98, 98, 56, 55,
+        55, 55, 55, 10, 48, -1, 48, 10, 91, -1,
+        91, 98, 10, 10, 30, 29, 27, 27, 22, 30,
+        -1, -1, -1, 98, 98, 0
+    ];
+    Status.startNewGame();
+    Status.setMissionCount(5);
+    Status.getVisibleSystems()[6] = false;
+    var ship = Status.getShip();
+    var items = Globals.getItems();
+    var freelance = new (Java.type('GoF2.Mission'))(11, 0, 10);
+    Status.setFreelanceMission(freelance);
+    for (var stage = 0; stage <= 45; stage++) {
+        if (stage === 4 || stage === 6) add(155, 2);
+        if (stage === 8) {
+            add(155, 1);
+            ship.getCargo()[0].setUnsaleable(true);
+            ship.getEquipment()[0].setUnsaleable(true);
+        }
+        if (stage === 10) ship.setEquipment(items[90].makeItem(), 0);
+        if (stage === 18) ship.setRace(3);
+        if (stage === 25) add(131, 1);
+        if (stage === 33) add(175, 6);
+        if (stage > 0) Status.nextCampaignMission();
+
+        var m = Status.getCampaignMission();
+        var threshold = {2:10, 4:25, 13:7, 20:6}[stage] || 0;
+        var reward = {23:20000, 31:30000}[stage] || 0;
+        var visible = stage !== 13 && stage !== 37 && stage !== 45;
+        expect(Status.getCurrentCampaignMission() === stage && m.isCampaignMission() &&
+               m.getType() === types[stage] && m.getTargetStation() === stations[stage] &&
+               m.getReward() === reward && m.getStatusValue_() === threshold && m.isVisible() === visible &&
+               Status.getFreelanceMission() === freelance, 'Campaign mission at stage ' + stage);
+        expect(Status.getVisibleSystems()[6] === (stage >= 23) && Status.gameWon() === (stage === 45) &&
+               Status.getCredits() === (stage === 45 ? 40000 : 0), 'Campaign progress at stage ' + stage);
+        var wormhole = stage >= 42 ? [-10, -10] : stage >= 28 ? [91, 18] :
+            stage === 24 || stage === 25 ? [48, 9] : [-1, -1];
+        expect(Status.wormholeStation === wormhole[0] && Status.wormholeSystem === wormhole[1],
+               'Wormhole at stage ' + stage);
+        if (stage === 4 || stage === 6) expect(!ship.getCargo(), 'Cargo reset at stage ' + stage);
+        if (stage === 8) {
+            var equipment = ship.getEquipment()[0];
+            var ore = ship.getCargo()[0];
+            expect(!equipment.setUnsaleable() && !ore.setUnsaleable() &&
+                   equipment.getSinglePrice() === items[0].getSinglePrice() &&
+                   ore.getSinglePrice() === items[0].getSinglePrice(), 'Tutorial sale prices');
+        }
+        if (stage === 10) expect(!ship.hasEquipment(90), 'Drill removal');
+        if (stage === 18) expect(ship.getRace() === 0, 'Ship race');
+        if (stage === 25) expect(ship.getCargo()[1].setUnsaleable(), 'Alien remains locked');
+        if (stage === 33) expect(m.getCommodityIndex() === 175 && m.getCommodityAmount_() === 5, 'Khador request');
+        if (stage === 34) expect(cargo(175) === 1 && Status.getBluePrints()[10].unlocked, 'Khador hand-in');
+    }
+    Status.nextCampaignMission();
+    expect(Status.getCredits() === 40000 && Status.getCampaignMission().isEmpty(), 'Duplicate ending reward');
+    print('PASS: campaign setup for stages 0-45, tutorial, map, cargo, wormholes, rewards and free mission slot');
 }
 
 function checkKhador() {
@@ -469,6 +597,7 @@ resourceClass.set(null, FileRead.class);
 GlobalStatus.random = new java.util.Random(1);
 Globals.OnInitialize();
 checkTables();
+checkEconomy();
 if (savePath !== null) checkSave();
 else print('SKIP: pass an RMS record to check save compatibility');
 if (enhanced) {
@@ -481,4 +610,5 @@ if (enhanced) {
     checkMining();
     checkKhador();
     checkBlueprintsAndMedals();
+    checkCampaign();
 }
