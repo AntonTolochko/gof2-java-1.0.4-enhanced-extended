@@ -251,6 +251,12 @@ function buildOverlay(zip, tableDir, command) {
         var stock = create ? null : decode(zip, descriptor);
         var file = tableDir.resolve(path);
         if (command === 'export') {
+            // Paths live only in source. Restore them by ID when exporting a binary table.
+            if (descriptor.key === 'items') {
+                var source = Paths.get(__DIR__, '../tables/stock/txt/items.json');
+                var icons = JSON.parse(String(new JavaString(Files.readAllBytes(source), UTF8)));
+                stock.forEach(function(row) { row.icon = icons[row.itemId].icon; });
+            }
             Files.createDirectories(file.getParent());
             Files.write(file, new JavaString(JSON.stringify(stock, null, 2) + '\n').getBytes(UTF8));
             print(path + ': ' + stock.length);

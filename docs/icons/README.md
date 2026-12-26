@@ -2,7 +2,7 @@
 
 **Languages** · English · [Русский](README.ru.md)
 
-[Asset directory](../../assets/) · [Stock atlas](../../assets/stock/data/interface/items.png)
+[Item directories](../../assets/items/) · [Item table](../../tables/stock/txt/items.json)
 
 Start with the Java ME sprite closest to the new item. Overlay the two pixel grids, identify what stays put and change one feature at a time. The measurements below describe the approved art. For another tier, measure its family first.
 
@@ -14,15 +14,15 @@ Coordinates start at **(0, 0) in the top left**. X increases rightwards and Y do
 
 | File in `assets/` | Canvas | Visible X | Visible Y | Visible size |
 | --- | --- | --- | --- | --- |
-| [Polytron Boost](../../assets/polytron-boost.png) | 37 × 15 | 3–34 | 0–14 | 32 × 15 |
-| [AB-4 Octopus](../../assets/ab-4-octopus.png) | 37 × 15 | 3–34 | 1–13 | 32 × 13 |
-| [Ketar Repair Bot II](../../assets/ketar-repair-bot-ii.png) | 37 × 15 | 6–30 | 3–12 | 25 × 10 |
-| [Rhoda Vortex](../../assets/rhoda-vortex.png) | 37 × 15 | 6–30 | 0–14 | 25 × 15 |
-| [Particle Shield](../../assets/particle-shield.png) | 31 × 15 | 0–30 | 1–13 | 31 × 13 |
+| [Polytron Boost](../../assets/items/boosters/polytron-boost.png) | 37 × 15 | 3–34 | 0–14 | 32 × 15 |
+| [AB-4 Octopus](../../assets/items/tractor-beams/ab-4-octopus.png) | 37 × 15 | 3–34 | 1–13 | 32 × 13 |
+| [Ketar Repair Bot II](../../assets/items/repair-bots/ketar-repair-bot-ii.png) | 37 × 15 | 6–30 | 3–12 | 25 × 10 |
+| [Rhoda Vortex](../../assets/items/time-extenders/rhoda-vortex.png) | 37 × 15 | 6–30 | 0–14 | 25 × 15 |
+| [Particle Shield](../../assets/items/shields/particle-shield.png) | 37 × 15 | 3–33 | 1–13 | 31 × 13 |
 
-The stock atlas is a single row of **31 × 15** cells. For zero-based index `i`, read `atlas[31*i + x, y]`. The [renderer](../../src/AE/PaintCanvas/ImageFactory.java) widens the Hangar and Info cells to **37 × 15** at the default setting. It centers the stock sprite with a three-pixel inset. Add 3 to stock X when comparing with a 37-wide PNG. Keep Y unchanged. Use native coordinates for comparisons between two 31-wide sprites.
+All source PNGs are **37 × 15**. The [builder](../../tools/ItemAtlas.ps1) uses a single row in ID order. A source pixel at x in item i goes to `37*i + x` in Enhanced. Stock takes columns 3–33 and writes them at `31*i + x - 3`. Y stays fixed.
 
-The [shield installer](../../tools/EnhancedData.js) reads a 31 × 15 PNG into slot 176. The other four PNGs are approved artwork. Adding them to `assets/` alone does not register game items. Preserve their full width when integrating them. A centered 31-pixel crop would cut the right edge off Polytron and Octopus.
+Particle Shield occupies slot 176 in Enhanced. The other four sprites are reserved for future items. Rhoda Vortex is a time extender. Polytron and Octopus reach X = 34 and need the full Enhanced width.
 
 ## How to compare a design
 
@@ -86,11 +86,11 @@ Use the HD Vortex as the shape reference. This design has no stock Java tier seq
 
 ![Six shield tiers, then Fluxed Matter Shield and Particle Shield enlarged 8× and a pixel difference map.](shield-overlay.png)
 
-Read the stock shields from index 50 to 54. Targe Shield, Riot Shield, H'Belam, Beamshield II and Fluxed Matter Shield have visible sizes of **11 × 9, 15 × 13, 19 × 13, 23 × 13 and 27 × 13**. One new layer on each side brings Particle Shield to **31 × 13**. Width grows by four at each step. Height stays at 13 from Riot Shield onward. Particle Shield uses the full width of its atlas cell. Another pair of side layers would require more room in the atlas.
+Read the stock shields from index 50 to 54. Targe Shield, Riot Shield, H'Belam, Beamshield II and Fluxed Matter Shield have visible sizes of **11 × 9, 15 × 13, 19 × 13, 23 × 13 and 27 × 13**. One new layer on each side brings Particle Shield to **31 × 13**. Width grows by four at each step. Height stays at 13 from Riot Shield onward.
 
 ### Recreate the approved sprite
 
-1. **Keep the origin fixed.** Copy the full 31 × 15 Fluxed Matter Shield cell at index 54, atlas X = 1674–1704. Its visible X = 2–28 leaves two transparent columns per side. Keep the center at (15, 7). Never crop to the visible box or scale the artwork.
+1. **Keep the origin fixed.** Copy the full [Fluxed Matter Shield](../../assets/items/shields/fluxed-matter-shield.png). This section and its diagram use the original 31 × 15 coordinates. Add 3 to every X in the 37 × 15 files. The center (15, 7) becomes (18, 7) and the visible range 2–28 becomes 5–31. Keep the outside margins transparent.
 2. **Recolor in place.** For each opaque pixel use its original RGB to look up one replacement below. The blue shades shift by approximately −35° in HSV toward turquoise. Use the exact table to retain each shade and the isolated accent at (14, 12). Leave all other pixels unchanged, including 202 outline and divider pixels in `#09101D` and eight center highlights in `#B3CDEB`, `#A5ABD7` and `#6D83E5`.
 
 | Fluxed Matter | Particle | Pixels |
@@ -109,7 +109,7 @@ Read the stock shields from index 50 to 54. Targe Shield, Riot Shield, H'Belam, 
 
 ### Repeat the check
 
-From the repository root in Windows PowerShell, run the [read-only example](Check-ParticleShield.ps1). It derives each expected pixel from the stock atlas and the rules above before reading the matching pixel in the approved PNG. It reports coordinates and expected and actual ARGB values on a mismatch. Different PNG encodings can represent the same pixels.
+From the repository root in Windows PowerShell, run the [read-only example](Check-ParticleShield.ps1). It derives each expected pixel from the Fluxed Matter Shield PNG and the rules above before reading the matching pixel in the approved PNG. It reports coordinates and expected and actual ARGB values on a mismatch. Different PNG encodings can represent the same pixels.
 
 ```powershell
 ./docs/icons/Check-ParticleShield.ps1

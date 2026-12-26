@@ -1,4 +1,4 @@
-# Read-only pixel overlay for the two 31 x 15 sprites. Run in Windows PowerShell.
+# Read-only pixel overlay for the central 31 x 15 pixels of the two padded sprites. Run in Windows PowerShell.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $assets = Join-Path $PSScriptRoot '../../assets'
@@ -13,18 +13,18 @@ $colors = @{
     '3A6AC5' = '3ABBC5'
 }
 
-$stock = [Drawing.Bitmap]::new((Join-Path $assets 'stock/data/interface/items.png'))
+$stock = [Drawing.Bitmap]::new((Join-Path $assets 'items/shields/fluxed-matter-shield.png'))
 try {
-    $shield = [Drawing.Bitmap]::new((Join-Path $assets 'particle-shield.png'))
+    $shield = [Drawing.Bitmap]::new((Join-Path $assets 'items/shields/particle-shield.png'))
     try {
-        if ($shield.Width -ne 31 -or $shield.Height -ne 15) {
-            throw 'Particle Shield must be 31 x 15.'
+        if ($stock.Width -ne 37 -or $stock.Height -ne 15 -or $shield.Width -ne 37 -or $shield.Height -ne 15) {
+            throw 'Both shields must be 37 x 15.'
         }
         $differences = 0
         foreach ($y in 0..14) {
             foreach ($x in 0..30) {
-                # Read only the original atlas to calculate the expected pixel.
-                $source = $stock.GetPixel((54 * 31 + $x), $y)
+                # Read only the Fluxed Matter Shield PNG to calculate the expected pixel.
+                $source = $stock.GetPixel((3 + $x), $y)
                 $expected = $source
                 $rgb = $source.ToArgb().ToString('X8').Substring(2)
                 if ($source.A -eq 255 -and $colors.ContainsKey($rgb)) {
@@ -38,7 +38,7 @@ try {
                         [Drawing.ColorTranslator]::FromHtml('#083837')
                     }
                 }
-                $actual = $shield.GetPixel($x, $y)
+                $actual = $shield.GetPixel((3 + $x), $y)
                 if ($expected.ToArgb() -ne $actual.ToArgb()) {
                     $differences++
                     '({0},{1}) expected #{2:X8}, got #{3:X8} (AARRGGBB)' -f $x, $y, $expected.ToArgb(), $actual.ToArgb()

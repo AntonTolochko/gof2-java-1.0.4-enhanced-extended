@@ -3,6 +3,9 @@ param(
     [Parameter(Mandatory)][ValidateSet('Export', 'Verify', 'Repack', 'Create')][string]$Mode,
     [string]$BaseJar,
     [string]$AssetDirectory = (Join-Path $PSScriptRoot '../assets/stock'),
+    [string]$TableDirectory = (Join-Path $PSScriptRoot '../tables/stock'),
+    [string]$IconDirectory = (Join-Path $PSScriptRoot '../assets/items'),
+    [string]$EnhancedContent,
     [string]$OutputJar
 )
 
@@ -10,6 +13,8 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($AssetDirectory)
+. (Join-Path $PSScriptRoot 'ItemAtlas.ps1')
+$atlasName = 'data/interface/items.png'
 $pngSignature = '89-50-4E-47-0D-0A-1A-0A'
 
 function Test-Png([byte[]]$Bytes) {
@@ -44,6 +49,8 @@ function New-StockArchive([string]$Directory, [string]$Destination) {
             $name
         }
     }
+    if ($names -ccontains $atlasName) { throw "Remove the old $atlasName from the stock directory. Build uses individual icons." }
+    $names += $atlasName
     if ($names.Count -ne 613) { throw "Expected 613 Mascot V3 assets, found $($names.Count) under $Directory." }
     foreach ($name in $plain) {
         if ($names -cnotcontains $name) { throw "Missing plain PNG: $name" }
@@ -56,7 +63,11 @@ function New-StockArchive([string]$Directory, [string]$Destination) {
         $archive = [IO.Compression.ZipArchive]::new($buffer, [IO.Compression.ZipArchiveMode]::Create, $true)
         try {
             foreach ($name in $names) {
-                $bytes = [IO.File]::ReadAllBytes((Join-Path $prefix $name))
+                if ($name -ceq $atlasName) {
+                    $bytes = New-ItemAtlasPng $TableDirectory $IconDirectory $EnhancedContent
+                } else {
+                    $bytes = [IO.File]::ReadAllBytes((Join-Path $prefix $name))
+                }
                 if ($name.EndsWith('.png', [StringComparison]::Ordinal)) {
                     if (!(Test-Png $bytes)) { throw "Expected an unpacked PNG: $name" }
                     if ($plain -cnotcontains $name) {
@@ -120,7 +131,14 @@ try {
             continue
         }
 
-        $bytes = [IO.File]::ReadAllBytes($file)
+        if ($name -ceq $atlasName -and !(Test-Path -LiteralPath $file)) {
+            $bytes = New-ItemAtlasPng $TableDirectory $IconDirectory $null
+            $decoded = $original.Clone()
+            if ($encoded) { Swap-ImageEdges $decoded }
+            if (Test-SameAtlasPixels $decoded $bytes) { continue }
+        } else {
+            $bytes = [IO.File]::ReadAllBytes($file)
+        }
         if ($isPng -and !(Test-Png $bytes)) { throw "Expected an unpacked PNG: $file" }
         if ($encoded) { Swap-ImageEdges $bytes }
         if (![Collections.StructuralComparisons]::StructuralEqualityComparer.Equals($original, $bytes)) {

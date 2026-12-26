@@ -162,20 +162,6 @@ function writeImage(image) {
     if (!ImageIO.write(image, 'png', result)) throw 'Missing PNG writer';
     return swap(result.toByteArray());
 }
-function itemAtlas(bytes, assets) {
-    var stock = readImage(bytes, 31 * fixedCounts.items, 15);
-    var shield = ImageIO.read(assets.resolve('particle-shield.png').toFile());
-    if (shield === null || shield.getWidth() !== 31 || shield.getHeight() !== 15 || !shield.getColorModel().hasAlpha()) {
-        throw 'Particle Shield needs a transparent 31 x 15 PNG';
-    }
-    var atlas = new Image(31 * itemCount, 15, Image.TYPE_INT_ARGB);
-    var graphics = atlas.createGraphics();
-    try { graphics.drawImage(stock, 0, 0, null); } finally { graphics.dispose(); }
-    for (var y = 0; y < 15; y++) for (var x = 0; x < 31; x++) {
-        atlas.setRGB(31 * shieldId + x, y, shield.getRGB(x, y));
-    }
-    return writeImage(atlas);
-}
 function cellBackgrounds(bytes, cells, width) {
     var source = readImage(bytes, 31 * cells, 15);
     var image = new Image(width * cells, 15, Image.TYPE_INT_ARGB);
@@ -206,7 +192,6 @@ function enhance(inputPath, outputPath, config, assets, edits) {
         'data/interface/fog.png': function(b) { return fog(b, assets); },
         'data/interface/item_types.png': function(b) { return cellBackgrounds(b, 5, width); },
         'data/interface/item_types_sel.png': function(b) { return cellBackgrounds(b, 1, width); },
-        'data/interface/items.png': function(b) { return itemAtlas(b, assets); },
         'data/txt/items.bin': function(b) { return items(b, config, edits.recipes); },
         'data/lang/ru/ru.lang': function(b) { return language(b, edits.strings); }
     };

@@ -2,7 +2,7 @@
 
 **Языки** · [English](README.md) · Русский
 
-Обе версии **Mascot Capsule V3** собираются из Java-кода, 613 редактируемых ресурсов и 21 таблицы JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
+Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и 21 таблицы JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
 ## Сборка в Windows
 
@@ -84,7 +84,10 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | Правки шести штатных рецептов, названия чистых материалов и реплики Khador | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Штатные корабли, предметы, станции, системы, NPC и игровые тексты | [tables/stock](tables/stock) · [Руководство по таблицам](tables/README.md) | `-TableDirectory` |
 | Штатные изображения, звуки, текстуры, модели и анимации | [assets/stock](assets/stock) · [Руководство по ресурсам](assets/README.md) | `-AssetDirectory` |
-| Иконку Particle Shield или стандартный фон карты мода | [assets/particle-shield.png](assets/particle-shield.png) или [assets/fog-512.png](assets/fog-512.png) | |
+| Иконки по классам предметов, включая Particle Shield | [assets/items](assets/items) · [Сборка атласа](assets/README.md#item-icons) | `-IconDirectory` |
+| Фон карты мода | [assets/fog-512.png](assets/fog-512.png) | |
+
+Редактируйте PNG размером **37 × 15**. Stock берёт центральный 31 столбец каждой иконки, Enhanced сохраняет полную ширину. Поле `icon` в [items.json](tables/stock/txt/items.json) и [content.json](content.json) задаёт путь относительно `assets/items/`. Порядок файлов в папках на ID не влияет.
 
 В [руководстве по иконкам оборудования](docs/icons/README.ru.md) показано, как меняется рисунок от уровня к уровню и как проверить Particle Shield покоординатным наложением.
 

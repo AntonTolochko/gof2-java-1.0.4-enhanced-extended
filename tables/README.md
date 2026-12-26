@@ -4,7 +4,7 @@
 
 | Files under `stock/` | Rows or contents |
 | --- | --- |
-| `txt/items.json` | 176 stock items and their recipes. Attribute records contain an ID and a value in on-disk order. |
+| `txt/items.json` | 176 stock items, icon paths and recipes. Attribute records contain an ID and a value in on-disk order. |
 | `txt/ships.json`, `txt/shipparts.json` | 37 ships and 37 groups of model parts. |
 | `txt/systems.json`, `txt/stations.json`, `txt/stationparts.json` | 22 systems, 100 stations and 82 groups of model parts. |
 | `txt/agents.json` | 16 fixed agents, including blueprint and system coordinate sellers. |
@@ -12,6 +12,8 @@
 | `lang/ru/ru.json` | 1,198 strings, including menus, item and ship names, and story dialogue. The path is named `ru` in this JAR and its strings are in English. |
 
 In a string table the array index is the text ID. In the stock language table, ship names start at 532 and item names at 569. In the item table, attribute IDs 3, 7 and 8 are tech level, minimum price and maximum price. For shields, 16 and 17 are capacity and recharge time in milliseconds. Other attribute values depend on item type. Fields such as `field4` retain their position and signed value where the codec does not assign a gameplay meaning.
+
+Each `icon` is relative to [assets/items](../assets/items). The build packs it at the matching `itemId`. The table encoder omits this field from `items.bin`. On export it restores paths by ID from this repository's [item table](stock/txt/items.json). Particle Shield uses `particleShield.icon` in [content.json](../content.json).
 
 Keep record order, IDs and fixed table sizes. A stock recipe must retain its existing number of ingredient slots because save files store progress by slot. Name dictionaries can grow. Adding items, ships, systems or stations requires changes to [the table encoder](../tools/tables.js) and game code, and may require [save migration](../src/GoF2/RecordHandler.java). [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. There is no standalone mission table.
 

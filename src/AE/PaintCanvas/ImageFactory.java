@@ -3,12 +3,13 @@ package AE.PaintCanvas;
 import AE.AEFile;
 import AE.GlobalStatus;
 import GoF2.Layout;
+import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 
 public final class ImageFactory {
    public static int itemFrameWidth = 31;
    private static int itemFrameHeight = 15;
-   private static int itemWidth = 31;
+   private static final int ITEM_WIDTH = 37;
    public static int itemHeight = 15;
    public static int faceWidth = 42;
    public static int faceHeight = 52;
@@ -93,22 +94,27 @@ public final class ImageFactory {
    }
 
    public static void drawItem(int var0, int var1, Image var2, Image var3, int var4, int var5, int var6) {
-      GlobalStatus.graphics.drawRegion(var3, var1 * itemFrameWidth, 0, itemFrameWidth, itemFrameHeight, 0, var4, var5, 6);
-      GlobalStatus.graphics.drawRegion(var2, var0 * itemWidth, 0, itemWidth, itemHeight, 0, var4, var5, 6);
+      drawWideItem(var0, var1, var2, var3, var4, var5, var6);
    }
 
-   public static void drawItemFrameless(int var0, Image var1, int var2, int var3, int var4) {
-      GlobalStatus.graphics.drawRegion(var1, var0 * itemWidth, 0, itemWidth, itemHeight, 0, var2, var3, var4);
+   public static void drawItemFrameless(int id, Image atlas, int x, int y, int anchor) {
+      // Preserve the HUD's original left/right edges. Centred anchors need no shift.
+      int inset = (ITEM_WIDTH - 31) / 2;
+      if ((anchor & Graphics.LEFT) != 0) x -= inset;
+      if ((anchor & Graphics.RIGHT) != 0) x += inset;
+      GlobalStatus.graphics.drawRegion(atlas, id * ITEM_WIDTH, 0, ITEM_WIDTH, itemHeight, 0, x, y, anchor);
    }
 
    public static void drawShip(int var0, int var1, Image var2, Image var3, int var4, int var5, int var6) {
       var1 = var1 == 0 ? 0 : (var1 == 2 ? 1 : (var1 == 8 ? 3 : 2));
       GlobalStatus.graphics.drawRegion(var3, var1 * itemFrameWidth, 0, itemFrameWidth, itemFrameHeight, 0, var4, var5, 6);
-      GlobalStatus.graphics.drawRegion(var2, var0 * itemWidth, 0, itemWidth, itemHeight, 0, var4, var5, 6);
+      GlobalStatus.graphics.drawRegion(var2, var0 * itemFrameWidth, 0, itemFrameWidth, itemHeight, 0, var4, var5, 6);
    }
 
-   public static void drawWideItem(int var0, int var1, Image var2, Image var3, int var4, int var5, int var6) {
-      GlobalStatus.graphics.drawRegion(var3, var1 * GoF2.ModConfig.CELL_WIDTH, 0, GoF2.ModConfig.CELL_WIDTH, itemFrameHeight, 0, var4, var5, 6);
-      GlobalStatus.graphics.drawRegion(var2, var0 * itemWidth, 0, itemWidth, itemHeight, 0, var4 + (GoF2.ModConfig.CELL_WIDTH - 31) / 2, var5, 6);
+   public static void drawWideItem(int id, int type, Image atlas, Image frames, int x, int y, int anchor) {
+      int width = GoF2.ModConfig.CELL_WIDTH;
+      int left = x + (width - ITEM_WIDTH) / 2;
+      GlobalStatus.graphics.drawRegion(frames, type * width, 0, width, itemFrameHeight, 0, x, y, anchor);
+      GlobalStatus.graphics.drawRegion(atlas, id * ITEM_WIDTH, 0, ITEM_WIDTH, itemHeight, 0, left, y, anchor);
    }
 }

@@ -6,6 +6,7 @@ param(
     [string]$OutputJar,
     [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json'),
     [string]$StockSource,
+    [string]$IconDirectory = (Join-Path $PSScriptRoot 'assets/items'),
     [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock'),
     [string]$AssetDirectory = (Join-Path $PSScriptRoot 'assets/stock')
 )
@@ -93,14 +94,15 @@ function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
 
 try {
     foreach ($path in $classes, $verified, $empty) { [void][IO.Directory]::CreateDirectory($path) }
-    & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Create -AssetDirectory $assets -OutputJar $assetJar
+    $config = if ($Variant -eq 'Enhanced') { (Resolve-Path -LiteralPath $ContentFile).Path }
+    & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Create -AssetDirectory $assets -OutputJar $assetJar `
+        -TableDirectory $tables -IconDirectory $IconDirectory -EnhancedContent $config
     & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar
     if ($LASTEXITCODE) { throw 'Table encoding failed.' }
 
     $source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'src')).Path
     $generated = @()
     if ($Variant -eq 'Enhanced') {
-        $config = (Resolve-Path -LiteralPath $ContentFile).Path
         $code = Join-Path $work 'ModConfig.java'
         $enhanced = Join-Path $work 'enhanced.jar'
         $validate = Join-Path $PSScriptRoot 'tools/content.js'

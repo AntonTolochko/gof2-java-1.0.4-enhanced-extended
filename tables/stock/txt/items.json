@@ -64,7 +64,8 @@
         "value": 52
       }
     ],
-    "itemId": 0
+    "itemId": 0,
+    "icon": "lasers/nirai-impulse-ex-1.png"
   },
   {
     "ingredientIds": [],
@@ -131,7 +132,8 @@
         "value": 52
       }
     ],
-    "itemId": 1
+    "itemId": 1,
+    "icon": "lasers/nirai-impulse-ex-2.png"
   },
   {
     "ingredientIds": [],
@@ -198,7 +200,8 @@
         "value": 52
       }
     ],
-    "itemId": 2
+    "itemId": 2,
+    "icon": "lasers/nirai-charged-impulse.png"
   },
   {
     "ingredientIds": [],
@@ -265,7 +268,8 @@
         "value": 52
       }
     ],
-    "itemId": 3
+    "itemId": 3,
+    "icon": "lasers/vskorr.png"
   },
   {
     "ingredientIds": [],
@@ -332,7 +336,8 @@
         "value": 52
       }
     ],
-    "itemId": 4
+    "itemId": 4,
+    "icon": "lasers/shkoom.png"
   },
   {
     "ingredientIds": [],
@@ -399,7 +404,8 @@
         "value": 52
       }
     ],
-    "itemId": 5
+    "itemId": 5,
+    "icon": "lasers/berger-focus-i.png"
   },
   {
     "ingredientIds": [],
@@ -466,7 +472,8 @@
         "value": 52
       }
     ],
-    "itemId": 6
+    "itemId": 6,
+    "icon": "lasers/berger-focus-ii-a1.png"
   },
   {
     "ingredientIds": [],
@@ -533,7 +540,8 @@
         "value": 52
       }
     ],
-    "itemId": 7
+    "itemId": 7,
+    "icon": "lasers/berger-retribution.png"
   },
   {
     "ingredientIds": [],
@@ -600,7 +608,8 @@
         "value": 52
       }
     ],
-    "itemId": 8
+    "itemId": 8,
+    "icon": "lasers/berger-converge-iv.png"
   },
   {
     "ingredientIds": [],
@@ -667,7 +676,8 @@
         "value": 52
       }
     ],
-    "itemId": 9
+    "itemId": 9,
+    "icon": "lasers/m6-a1-wulf.png"
   },
   {
     "ingredientIds": [],
@@ -734,7 +744,8 @@
         "value": 52
       }
     ],
-    "itemId": 10
+    "itemId": 10,
+    "icon": "lasers/m6-a2-cougar.png"
   },
   {
     "ingredientIds": [
@@ -811,7 +822,8 @@
         "value": 0
       }
     ],
-    "itemId": 11
+    "itemId": 11,
+    "icon": "lasers/m6-a3-wolverine.png"
   },
   {
     "ingredientIds": [],
@@ -878,7 +890,8 @@
         "value": 53
       }
     ],
-    "itemId": 12
+    "itemId": 12,
+    "icon": "blasters/nsaan.png"
   },
   {
     "ingredientIds": [],
@@ -945,7 +958,8 @@
         "value": 53
       }
     ],
-    "itemId": 13
+    "itemId": 13,
+    "icon": "blasters/kbooskk.png"
   },
   {
     "ingredientIds": [],
@@ -1012,7 +1026,8 @@
         "value": 53
       }
     ],
-    "itemId": 14
+    "itemId": 14,
+    "icon": "blasters/shgaal.png"
   },
   {
     "ingredientIds": [
@@ -1089,7 +1104,8 @@
         "value": 1
       }
     ],
-    "itemId": 15
+    "itemId": 15,
+    "icon": "blasters/hnookk.png"
   },
   {
     "ingredientIds": [],
@@ -1160,7 +1176,8 @@
         "value": 53
       }
     ],
-    "itemId": 16
+    "itemId": 16,
+    "icon": "blasters/luna-emp-mk-i.png"
   },
   {
     "ingredientIds": [],
@@ -1231,7 +1248,8 @@
         "value": 53
       }
     ],
-    "itemId": 17
+    "itemId": 17,
+    "icon": "blasters/sol-emp-mk-ii.png"
   },
   {
     "ingredientIds": [],
@@ -1302,7 +1320,8 @@
         "value": 53
       }
     ],
-    "itemId": 18
+    "itemId": 18,
+    "icon": "blasters/dia-emp-mk-iii.png"
   },
   {
     "ingredientIds": [],
@@ -1369,7 +1388,8 @@
         "value": 53
       }
     ],
-    "itemId": 19
+    "itemId": 19,
+    "icon": "blasters/gram-blaster.png"
   },
   {
     "ingredientIds": [],
@@ -1436,7 +1456,8 @@
         "value": 53
       }
     ],
-    "itemId": 20
+    "itemId": 20,
+    "icon": "blasters/ridil-blaster.png"
   },
   {
     "ingredientIds": [],
@@ -1503,7 +1524,8 @@
         "value": 53
       }
     ],
-    "itemId": 21
+    "itemId": 21,
+    "icon": "blasters/tyrfing-blaster.png"
   },
   {
     "ingredientIds": [],
@@ -1570,7 +1592,8 @@
         "value": 54
       }
     ],
-    "itemId": 22
+    "itemId": 22,
+    "icon": "autocannons/micro-gun-mk-i.png"
   },
   {
     "ingredientIds": [],
@@ -1637,7 +1660,8 @@
         "value": 54
       }
     ],
-    "itemId": 23
+    "itemId": 23,
+    "icon": "autocannons/micro-gun-mkii.png"
   },
   {
     "ingredientIds": [],
@@ -1704,7 +1728,8 @@
         "value": 54
       }
     ],
-    "itemId": 24
+    "itemId": 24,
+    "icon": "autocannons/64mj-railgun.png"
   },
   {
     "ingredientIds": [
@@ -1779,7 +1804,8 @@
         "value": 0
       }
     ],
-    "itemId": 25
+    "itemId": 25,
+    "icon": "autocannons/128mj-railgun.png"
   },
   {
     "ingredientIds": [],
@@ -1846,7 +1872,8 @@
         "value": 54
       }
     ],
-    "itemId": 26
+    "itemId": 26,
+    "icon": "autocannons/scram-cannon.png"
   },
   {
     "ingredientIds": [
@@ -1921,7 +1948,8 @@
         "value": 0
       }
     ],
-    "itemId": 27
+    "itemId": 27,
+    "icon": "autocannons/mass-driver-md-10.png"
   },
   {
     "ingredientIds": [],
@@ -1988,7 +2016,8 @@
         "value": 54
       }
     ],
-    "itemId": 28
+    "itemId": 28,
+    "icon": "thermo-weapons/thermic-o5.png"
   },
   {
     "ingredientIds": [],
@@ -2055,7 +2084,8 @@
         "value": 54
       }
     ],
-    "itemId": 29
+    "itemId": 29,
+    "icon": "thermo-weapons/reheat-o10.png"
   },
   {
     "ingredientIds": [],
@@ -2122,7 +2152,8 @@
         "value": 54
       }
     ],
-    "itemId": 30
+    "itemId": 30,
+    "icon": "thermo-weapons/maxheat-o20.png"
   },
   {
     "ingredientIds": [],
@@ -2189,7 +2220,8 @@
         "value": 34
       }
     ],
-    "itemId": 31
+    "itemId": 31,
+    "icon": "rockets/gliissk.png"
   },
   {
     "ingredientIds": [],
@@ -2256,7 +2288,8 @@
         "value": 34
       }
     ],
-    "itemId": 32
+    "itemId": 32,
+    "icon": "rockets/jet-rocket.png"
   },
   {
     "ingredientIds": [
@@ -2331,7 +2364,8 @@
         "value": 0
       }
     ],
-    "itemId": 33
+    "itemId": 33,
+    "icon": "rockets/amour-rocket.png"
   },
   {
     "ingredientIds": [],
@@ -2402,7 +2436,8 @@
         "value": 34
       }
     ],
-    "itemId": 34
+    "itemId": 34,
+    "icon": "rockets/emp-rocket-mk-i.png"
   },
   {
     "ingredientIds": [],
@@ -2473,7 +2508,8 @@
         "value": 34
       }
     ],
-    "itemId": 35
+    "itemId": 35,
+    "icon": "rockets/emp-rocket-mk-ii.png"
   },
   {
     "ingredientIds": [],
@@ -2540,7 +2576,8 @@
         "value": 34
       }
     ],
-    "itemId": 36
+    "itemId": 36,
+    "icon": "torpedoes/edo.png"
   },
   {
     "ingredientIds": [
@@ -2617,7 +2654,8 @@
         "value": 0
       }
     ],
-    "itemId": 37
+    "itemId": 37,
+    "icon": "torpedoes/intelli-jet.png"
   },
   {
     "ingredientIds": [],
@@ -2684,7 +2722,8 @@
         "value": 34
       }
     ],
-    "itemId": 38
+    "itemId": 38,
+    "icon": "torpedoes/skoonn.png"
   },
   {
     "ingredientIds": [],
@@ -2755,7 +2794,8 @@
         "value": 34
       }
     ],
-    "itemId": 39
+    "itemId": 39,
+    "icon": "torpedoes/mamba-emp.png"
   },
   {
     "ingredientIds": [],
@@ -2826,7 +2866,8 @@
         "value": 34
       }
     ],
-    "itemId": 40
+    "itemId": 40,
+    "icon": "torpedoes/dephase-emp.png"
   },
   {
     "ingredientIds": [],
@@ -2901,7 +2942,8 @@
         "value": 11
       }
     ],
-    "itemId": 41
+    "itemId": 41,
+    "icon": "emp-bombs/emp-gl-i.png"
   },
   {
     "ingredientIds": [],
@@ -2976,7 +3018,8 @@
         "value": 11
       }
     ],
-    "itemId": 42
+    "itemId": 42,
+    "icon": "emp-bombs/emp-gl-ii.png"
   },
   {
     "ingredientIds": [],
@@ -3051,7 +3094,8 @@
         "value": 11
       }
     ],
-    "itemId": 43
+    "itemId": 43,
+    "icon": "emp-bombs/emp-gl-dx.png"
   },
   {
     "ingredientIds": [],
@@ -3122,7 +3166,8 @@
         "value": 11
       }
     ],
-    "itemId": 44
+    "itemId": 44,
+    "icon": "nukes/amr-tormentor.png"
   },
   {
     "ingredientIds": [],
@@ -3193,7 +3238,8 @@
         "value": 11
       }
     ],
-    "itemId": 45
+    "itemId": 45,
+    "icon": "nukes/amr-oppressor.png"
   },
   {
     "ingredientIds": [
@@ -3274,7 +3320,8 @@
         "value": 0
       }
     ],
-    "itemId": 46
+    "itemId": 46,
+    "icon": "nukes/amr-extinctor.png"
   },
   {
     "ingredientIds": [],
@@ -3345,7 +3392,8 @@
         "value": 0
       }
     ],
-    "itemId": 47
+    "itemId": 47,
+    "icon": "turrets/hammerhead-d1.png"
   },
   {
     "ingredientIds": [],
@@ -3416,7 +3464,8 @@
         "value": 0
       }
     ],
-    "itemId": 48
+    "itemId": 48,
+    "icon": "turrets/hammerhead-d2a2.png"
   },
   {
     "ingredientIds": [],
@@ -3487,7 +3536,8 @@
         "value": 0
       }
     ],
-    "itemId": 49
+    "itemId": 49,
+    "icon": "turrets/lksaar.png"
   },
   {
     "ingredientIds": [],
@@ -3546,7 +3596,8 @@
         "value": 2
       }
     ],
-    "itemId": 50
+    "itemId": 50,
+    "icon": "shields/targe-shield.png"
   },
   {
     "ingredientIds": [],
@@ -3605,7 +3656,8 @@
         "value": 2
       }
     ],
-    "itemId": 51
+    "itemId": 51,
+    "icon": "shields/riot-shield.png"
   },
   {
     "ingredientIds": [],
@@ -3664,7 +3716,8 @@
         "value": 2
       }
     ],
-    "itemId": 52
+    "itemId": 52,
+    "icon": "shields/hbelam.png"
   },
   {
     "ingredientIds": [],
@@ -3723,7 +3776,8 @@
         "value": 2
       }
     ],
-    "itemId": 53
+    "itemId": 53,
+    "icon": "shields/beamshield-ii.png"
   },
   {
     "ingredientIds": [
@@ -3790,7 +3844,8 @@
         "value": 0
       }
     ],
-    "itemId": 54
+    "itemId": 54,
+    "icon": "shields/fluxed-matter-shield.png"
   },
   {
     "ingredientIds": [],
@@ -3845,7 +3900,8 @@
         "value": 4
       }
     ],
-    "itemId": 55
+    "itemId": 55,
+    "icon": "armor/e2-exoclad.png"
   },
   {
     "ingredientIds": [],
@@ -3900,7 +3956,8 @@
         "value": 4
       }
     ],
-    "itemId": 56
+    "itemId": 56,
+    "icon": "armor/e4-ultra-lamina.png"
   },
   {
     "ingredientIds": [],
@@ -3955,7 +4012,8 @@
         "value": 4
       }
     ],
-    "itemId": 57
+    "itemId": 57,
+    "icon": "armor/e6-d-x-plating.png"
   },
   {
     "ingredientIds": [],
@@ -4010,7 +4068,8 @@
         "value": 4
       }
     ],
-    "itemId": 58
+    "itemId": 58,
+    "icon": "armor/diol.png"
   },
   {
     "ingredientIds": [
@@ -4073,7 +4132,8 @@
         "value": 1
       }
     ],
-    "itemId": 59
+    "itemId": 59,
+    "icon": "armor/tyol.png"
   },
   {
     "ingredientIds": [],
@@ -4124,7 +4184,8 @@
         "value": 0
       }
     ],
-    "itemId": 60
+    "itemId": 60,
+    "icon": "emp-protection/retropulse.png"
   },
   {
     "ingredientIds": [],
@@ -4175,7 +4236,8 @@
         "value": 0
       }
     ],
-    "itemId": 61
+    "itemId": 61,
+    "icon": "emp-protection/pulseflect.png"
   },
   {
     "ingredientIds": [],
@@ -4226,7 +4288,8 @@
         "value": 0
       }
     ],
-    "itemId": 62
+    "itemId": 62,
+    "icon": "emp-protection/shureblock.png"
   },
   {
     "ingredientIds": [],
@@ -4281,7 +4344,8 @@
         "value": 6
       }
     ],
-    "itemId": 63
+    "itemId": 63,
+    "icon": "cargo-compressors/zmi-optistore.png"
   },
   {
     "ingredientIds": [],
@@ -4336,7 +4400,8 @@
         "value": 6
       }
     ],
-    "itemId": 64
+    "itemId": 64,
+    "icon": "cargo-compressors/autopacker-2.png"
   },
   {
     "ingredientIds": [],
@@ -4391,7 +4456,8 @@
         "value": 6
       }
     ],
-    "itemId": 65
+    "itemId": 65,
+    "icon": "cargo-compressors/ultracompact.png"
   },
   {
     "ingredientIds": [],
@@ -4446,7 +4512,8 @@
         "value": 6
       }
     ],
-    "itemId": 66
+    "itemId": 66,
+    "icon": "cargo-compressors/shrinker-bt.png"
   },
   {
     "ingredientIds": [
@@ -4507,7 +4574,8 @@
         "value": 0
       }
     ],
-    "itemId": 67
+    "itemId": 67,
+    "icon": "cargo-compressors/rhoda-blackhole.png"
   },
   {
     "ingredientIds": [],
@@ -4566,7 +4634,8 @@
         "value": 8
       }
     ],
-    "itemId": 68
+    "itemId": 68,
+    "icon": "tractor-beams/ab-1-retractor.png"
   },
   {
     "ingredientIds": [],
@@ -4625,7 +4694,8 @@
         "value": 8
       }
     ],
-    "itemId": 69
+    "itemId": 69,
+    "icon": "tractor-beams/ab-2-glue-gun.png"
   },
   {
     "ingredientIds": [],
@@ -4684,7 +4754,8 @@
         "value": 8
       }
     ],
-    "itemId": 70
+    "itemId": 70,
+    "icon": "tractor-beams/ab-3-kingfisher.png"
   },
   {
     "ingredientIds": [],
@@ -4747,7 +4818,8 @@
         "value": 13
       }
     ],
-    "itemId": 71
+    "itemId": 71,
+    "icon": "boosters/linear-boost.png"
   },
   {
     "ingredientIds": [],
@@ -4810,7 +4882,8 @@
         "value": 13
       }
     ],
-    "itemId": 72
+    "itemId": 72,
+    "icon": "boosters/cyclotron-boost.png"
   },
   {
     "ingredientIds": [],
@@ -4873,7 +4946,8 @@
         "value": 13
       }
     ],
-    "itemId": 73
+    "itemId": 73,
+    "icon": "boosters/synchrotron-boost.png"
   },
   {
     "ingredientIds": [],
@@ -4936,7 +5010,8 @@
         "value": 13
       }
     ],
-    "itemId": 74
+    "itemId": 74,
+    "icon": "boosters/meal.png"
   },
   {
     "ingredientIds": [],
@@ -4983,7 +5058,8 @@
         "value": 0
       }
     ],
-    "itemId": 75
+    "itemId": 75,
+    "icon": "repair-bots/ketar-repair-bot.png"
   },
   {
     "ingredientIds": [],
@@ -5038,7 +5114,8 @@
         "value": 13
       }
     ],
-    "itemId": 76
+    "itemId": 76,
+    "icon": "steering-nozzles/static-thrust.png"
   },
   {
     "ingredientIds": [],
@@ -5093,7 +5170,8 @@
         "value": 13
       }
     ],
-    "itemId": 77
+    "itemId": 77,
+    "icon": "steering-nozzles/electrodynamic-thrust.png"
   },
   {
     "ingredientIds": [],
@@ -5148,7 +5226,8 @@
         "value": 13
       }
     ],
-    "itemId": 78
+    "itemId": 78,
+    "icon": "steering-nozzles/dozzt-thrust.png"
   },
   {
     "ingredientIds": [],
@@ -5203,7 +5282,8 @@
         "value": 13
       }
     ],
-    "itemId": 79
+    "itemId": 79,
+    "icon": "steering-nozzles/mpzzzm-thrust.png"
   },
   {
     "ingredientIds": [],
@@ -5258,7 +5338,8 @@
         "value": 13
       }
     ],
-    "itemId": 80
+    "itemId": 80,
+    "icon": "steering-nozzles/pulsed-plasma-thrust.png"
   },
   {
     "ingredientIds": [],
@@ -5321,7 +5402,8 @@
         "value": 11
       }
     ],
-    "itemId": 81
+    "itemId": 81,
+    "icon": "scanners/telta-quickscan.png"
   },
   {
     "ingredientIds": [],
@@ -5384,7 +5466,8 @@
         "value": 11
       }
     ],
-    "itemId": 82
+    "itemId": 82,
+    "icon": "scanners/telta-ecoscan.png"
   },
   {
     "ingredientIds": [],
@@ -5447,7 +5530,8 @@
         "value": 11
       }
     ],
-    "itemId": 83
+    "itemId": 83,
+    "icon": "scanners/hiroto-proscan.png"
   },
   {
     "ingredientIds": [],
@@ -5510,7 +5594,8 @@
         "value": 11
       }
     ],
-    "itemId": 84
+    "itemId": 84,
+    "icon": "scanners/hiroto-ultrascan.png"
   },
   {
     "ingredientIds": [
@@ -5575,7 +5660,8 @@
         "value": 0
       }
     ],
-    "itemId": 85
+    "itemId": 85,
+    "icon": "jump-drives/khador-drive.png"
   },
   {
     "ingredientIds": [],
@@ -5634,7 +5720,8 @@
         "value": 8
       }
     ],
-    "itemId": 86
+    "itemId": 86,
+    "icon": "mining-drills/imt-extract-1-3.png"
   },
   {
     "ingredientIds": [],
@@ -5693,7 +5780,8 @@
         "value": 8
       }
     ],
-    "itemId": 87
+    "itemId": 87,
+    "icon": "mining-drills/imt-extract-2-7.png"
   },
   {
     "ingredientIds": [],
@@ -5752,7 +5840,8 @@
         "value": 8
       }
     ],
-    "itemId": 88
+    "itemId": 88,
+    "icon": "mining-drills/kyuul.png"
   },
   {
     "ingredientIds": [],
@@ -5811,7 +5900,8 @@
         "value": 8
       }
     ],
-    "itemId": 89
+    "itemId": 89,
+    "icon": "mining-drills/imt-extract-4-0x.png"
   },
   {
     "ingredientIds": [
@@ -5878,7 +5968,8 @@
         "value": 0
       }
     ],
-    "itemId": 90
+    "itemId": 90,
+    "icon": "mining-drills/gunants-drill.png"
   },
   {
     "ingredientIds": [],
@@ -5933,7 +6024,8 @@
         "value": 14
       }
     ],
-    "itemId": 91
+    "itemId": 91,
+    "icon": "cabins/small-cabin.png"
   },
   {
     "ingredientIds": [],
@@ -5988,7 +6080,8 @@
         "value": 14
       }
     ],
-    "itemId": 92
+    "itemId": 92,
+    "icon": "cabins/medium-cabin.png"
   },
   {
     "ingredientIds": [],
@@ -6043,7 +6136,8 @@
         "value": 14
       }
     ],
-    "itemId": 93
+    "itemId": 93,
+    "icon": "cabins/large-cabin.png"
   },
   {
     "ingredientIds": [],
@@ -6102,7 +6196,8 @@
         "value": 14
       }
     ],
-    "itemId": 94
+    "itemId": 94,
+    "icon": "cloaking-devices/sight-suppressor-ii.png"
   },
   {
     "ingredientIds": [],
@@ -6161,7 +6256,8 @@
         "value": 14
       }
     ],
-    "itemId": 95
+    "itemId": 95,
+    "icon": "cloaking-devices/utool.png"
   },
   {
     "ingredientIds": [
@@ -6230,7 +6326,8 @@
         "value": 0
       }
     ],
-    "itemId": 96
+    "itemId": 96,
+    "icon": "cloaking-devices/yin-co-shadow-ninja.png"
   },
   {
     "ingredientIds": [],
@@ -6277,7 +6374,8 @@
         "value": 0
       }
     ],
-    "itemId": 97
+    "itemId": 97,
+    "icon": "commodities/drinking-water.png"
   },
   {
     "ingredientIds": [],
@@ -6324,7 +6422,8 @@
         "value": 0
       }
     ],
-    "itemId": 98
+    "itemId": 98,
+    "icon": "commodities/medical-supplies.png"
   },
   {
     "ingredientIds": [],
@@ -6371,7 +6470,8 @@
         "value": 0
       }
     ],
-    "itemId": 99
+    "itemId": 99,
+    "icon": "commodities/space-waste.png"
   },
   {
     "ingredientIds": [],
@@ -6418,7 +6518,8 @@
         "value": 0
       }
     ],
-    "itemId": 100
+    "itemId": 100,
+    "icon": "commodities/artefact.png"
   },
   {
     "ingredientIds": [],
@@ -6465,7 +6566,8 @@
         "value": 0
       }
     ],
-    "itemId": 101
+    "itemId": 101,
+    "icon": "commodities/rare-animals.png"
   },
   {
     "ingredientIds": [],
@@ -6512,7 +6614,8 @@
         "value": 0
       }
     ],
-    "itemId": 102
+    "itemId": 102,
+    "icon": "commodities/rare-plants.png"
   },
   {
     "ingredientIds": [],
@@ -6559,7 +6662,8 @@
         "value": 0
       }
     ],
-    "itemId": 103
+    "itemId": 103,
+    "icon": "commodities/drugs.png"
   },
   {
     "ingredientIds": [],
@@ -6606,7 +6710,8 @@
         "value": 0
       }
     ],
-    "itemId": 104
+    "itemId": 104,
+    "icon": "commodities/luxury.png"
   },
   {
     "ingredientIds": [],
@@ -6653,7 +6758,8 @@
         "value": 0
       }
     ],
-    "itemId": 105
+    "itemId": 105,
+    "icon": "commodities/premium-food.png"
   },
   {
     "ingredientIds": [],
@@ -6700,7 +6806,8 @@
         "value": 0
       }
     ],
-    "itemId": 106
+    "itemId": 106,
+    "icon": "commodities/basic-food.png"
   },
   {
     "ingredientIds": [],
@@ -6747,7 +6854,8 @@
         "value": 0
       }
     ],
-    "itemId": 107
+    "itemId": 107,
+    "icon": "commodities/organs.png"
   },
   {
     "ingredientIds": [],
@@ -6794,7 +6902,8 @@
         "value": 0
       }
     ],
-    "itemId": 108
+    "itemId": 108,
+    "icon": "commodities/vossk-organs.png"
   },
   {
     "ingredientIds": [],
@@ -6841,7 +6950,8 @@
         "value": 0
       }
     ],
-    "itemId": 109
+    "itemId": 109,
+    "icon": "commodities/buskat.png"
   },
   {
     "ingredientIds": [],
@@ -6888,7 +6998,8 @@
         "value": 0
       }
     ],
-    "itemId": 110
+    "itemId": 110,
+    "icon": "commodities/collectible-figure.png"
   },
   {
     "ingredientIds": [],
@@ -6935,7 +7046,8 @@
         "value": 0
       }
     ],
-    "itemId": 111
+    "itemId": 111,
+    "icon": "commodities/digital-watch.png"
   },
   {
     "ingredientIds": [],
@@ -6982,7 +7094,8 @@
         "value": 0
       }
     ],
-    "itemId": 112
+    "itemId": 112,
+    "icon": "commodities/towels.png"
   },
   {
     "ingredientIds": [],
@@ -7029,7 +7142,8 @@
         "value": 0
       }
     ],
-    "itemId": 113
+    "itemId": 113,
+    "icon": "commodities/implants.png"
   },
   {
     "ingredientIds": [],
@@ -7076,7 +7190,8 @@
         "value": 0
       }
     ],
-    "itemId": 114
+    "itemId": 114,
+    "icon": "commodities/explosives.png"
   },
   {
     "ingredientIds": [],
@@ -7123,7 +7238,8 @@
         "value": 0
       }
     ],
-    "itemId": 115
+    "itemId": 115,
+    "icon": "commodities/documents.png"
   },
   {
     "ingredientIds": [],
@@ -7170,7 +7286,8 @@
         "value": 0
       }
     ],
-    "itemId": 116
+    "itemId": 116,
+    "icon": "commodities/secure-container.png"
   },
   {
     "ingredientIds": [],
@@ -7217,7 +7334,8 @@
         "value": 0
       }
     ],
-    "itemId": 117
+    "itemId": 117,
+    "icon": "commodities/secure-cabin.png"
   },
   {
     "ingredientIds": [],
@@ -7264,7 +7382,8 @@
         "value": 0
       }
     ],
-    "itemId": 118
+    "itemId": 118,
+    "icon": "commodities/electronics.png"
   },
   {
     "ingredientIds": [],
@@ -7311,7 +7430,8 @@
         "value": 0
       }
     ],
-    "itemId": 119
+    "itemId": 119,
+    "icon": "commodities/chemicals.png"
   },
   {
     "ingredientIds": [],
@@ -7358,7 +7478,8 @@
         "value": 0
       }
     ],
-    "itemId": 120
+    "itemId": 120,
+    "icon": "commodities/plastics.png"
   },
   {
     "ingredientIds": [],
@@ -7405,7 +7526,8 @@
         "value": 0
       }
     ],
-    "itemId": 121
+    "itemId": 121,
+    "icon": "commodities/nanotech.png"
   },
   {
     "ingredientIds": [],
@@ -7452,7 +7574,8 @@
         "value": 0
       }
     ],
-    "itemId": 122
+    "itemId": 122,
+    "icon": "commodities/energy-cells.png"
   },
   {
     "ingredientIds": [],
@@ -7499,7 +7622,8 @@
         "value": 0
       }
     ],
-    "itemId": 123
+    "itemId": 123,
+    "icon": "commodities/biowaste.png"
   },
   {
     "ingredientIds": [],
@@ -7546,7 +7670,8 @@
         "value": 0
       }
     ],
-    "itemId": 124
+    "itemId": 124,
+    "icon": "commodities/radioactive-goods.png"
   },
   {
     "ingredientIds": [],
@@ -7593,7 +7718,8 @@
         "value": 0
       }
     ],
-    "itemId": 125
+    "itemId": 125,
+    "icon": "commodities/mechanical-supplies.png"
   },
   {
     "ingredientIds": [],
@@ -7640,7 +7766,8 @@
         "value": 0
       }
     ],
-    "itemId": 126
+    "itemId": 126,
+    "icon": "commodities/noble-gas.png"
   },
   {
     "ingredientIds": [],
@@ -7687,7 +7814,8 @@
         "value": 0
       }
     ],
-    "itemId": 127
+    "itemId": 127,
+    "icon": "commodities/microchips.png"
   },
   {
     "ingredientIds": [],
@@ -7734,7 +7862,8 @@
         "value": 0
       }
     ],
-    "itemId": 128
+    "itemId": 128,
+    "icon": "commodities/com-devices.png"
   },
   {
     "ingredientIds": [],
@@ -7781,7 +7910,8 @@
         "value": 0
       }
     ],
-    "itemId": 129
+    "itemId": 129,
+    "icon": "commodities/optics.png"
   },
   {
     "ingredientIds": [],
@@ -7828,7 +7958,8 @@
         "value": 0
       }
     ],
-    "itemId": 130
+    "itemId": 130,
+    "icon": "commodities/hydraulics.png"
   },
   {
     "ingredientIds": [],
@@ -7875,7 +8006,8 @@
         "value": 0
       }
     ],
-    "itemId": 131
+    "itemId": 131,
+    "icon": "commodities/alien-remains.png"
   },
   {
     "ingredientIds": [],
@@ -7922,7 +8054,8 @@
         "value": 0
       }
     ],
-    "itemId": 132
+    "itemId": 132,
+    "icon": "commodities/suteo-liqueur.png"
   },
   {
     "ingredientIds": [],
@@ -7969,7 +8102,8 @@
         "value": 0
       }
     ],
-    "itemId": 133
+    "itemId": 133,
+    "icon": "commodities/pan-whiskey.png"
   },
   {
     "ingredientIds": [],
@@ -8016,7 +8150,8 @@
         "value": 0
       }
     ],
-    "itemId": 134
+    "itemId": 134,
+    "icon": "commodities/behen-wine.png"
   },
   {
     "ingredientIds": [],
@@ -8063,7 +8198,8 @@
         "value": 0
       }
     ],
-    "itemId": 135
+    "itemId": 135,
+    "icon": "commodities/vikka-fusel.png"
   },
   {
     "ingredientIds": [],
@@ -8110,7 +8246,8 @@
         "value": 0
       }
     ],
-    "itemId": 136
+    "itemId": 136,
+    "icon": "commodities/eanya-tonic.png"
   },
   {
     "ingredientIds": [],
@@ -8157,7 +8294,8 @@
         "value": 0
       }
     ],
-    "itemId": 137
+    "itemId": 137,
+    "icon": "commodities/skloptorr-rum.png"
   },
   {
     "ingredientIds": [],
@@ -8204,7 +8342,8 @@
         "value": 0
       }
     ],
-    "itemId": 138
+    "itemId": 138,
+    "icon": "commodities/wolf-reiser-brandy.png"
   },
   {
     "ingredientIds": [],
@@ -8251,7 +8390,8 @@
         "value": 0
       }
     ],
-    "itemId": 139
+    "itemId": 139,
+    "icon": "commodities/aquila-cocktail.png"
   },
   {
     "ingredientIds": [],
@@ -8298,7 +8438,8 @@
         "value": 0
       }
     ],
-    "itemId": 140
+    "itemId": 140,
+    "icon": "commodities/buntta-aperitif.png"
   },
   {
     "ingredientIds": [],
@@ -8345,7 +8486,8 @@
         "value": 0
       }
     ],
-    "itemId": 141
+    "itemId": 141,
+    "icon": "commodities/weymire-punch.png"
   },
   {
     "ingredientIds": [],
@@ -8392,7 +8534,8 @@
         "value": 0
       }
     ],
-    "itemId": 142
+    "itemId": 142,
+    "icon": "commodities/ymirr-schnaps.png"
   },
   {
     "ingredientIds": [],
@@ -8439,7 +8582,8 @@
         "value": 0
       }
     ],
-    "itemId": 143
+    "itemId": 143,
+    "icon": "commodities/union-beer.png"
   },
   {
     "ingredientIds": [],
@@ -8486,7 +8630,8 @@
         "value": 0
       }
     ],
-    "itemId": 144
+    "itemId": 144,
+    "icon": "commodities/oombak-gin.png"
   },
   {
     "ingredientIds": [],
@@ -8533,7 +8678,8 @@
         "value": 0
       }
     ],
-    "itemId": 145
+    "itemId": 145,
+    "icon": "commodities/vulpes-soup.png"
   },
   {
     "ingredientIds": [],
@@ -8580,7 +8726,8 @@
         "value": 0
       }
     ],
-    "itemId": 146
+    "itemId": 146,
+    "icon": "commodities/magnetar-juice.png"
   },
   {
     "ingredientIds": [],
@@ -8627,7 +8774,8 @@
         "value": 0
       }
     ],
-    "itemId": 147
+    "itemId": 147,
+    "icon": "commodities/mido-distillate.png"
   },
   {
     "ingredientIds": [],
@@ -8674,7 +8822,8 @@
         "value": 0
       }
     ],
-    "itemId": 148
+    "itemId": 148,
+    "icon": "commodities/prospero-flip.png"
   },
   {
     "ingredientIds": [],
@@ -8721,7 +8870,8 @@
         "value": 0
       }
     ],
-    "itemId": 149
+    "itemId": 149,
+    "icon": "commodities/nesla-brandy.png"
   },
   {
     "ingredientIds": [],
@@ -8768,7 +8918,8 @@
         "value": 0
       }
     ],
-    "itemId": 150
+    "itemId": 150,
+    "icon": "commodities/pescal-inartu-brew.png"
   },
   {
     "ingredientIds": [],
@@ -8815,7 +8966,8 @@
         "value": 0
       }
     ],
-    "itemId": 151
+    "itemId": 151,
+    "icon": "commodities/augmenta-fizz.png"
   },
   {
     "ingredientIds": [],
@@ -8862,7 +9014,8 @@
         "value": 0
       }
     ],
-    "itemId": 152
+    "itemId": 152,
+    "icon": "commodities/kontrr-dishwater.png"
   },
   {
     "ingredientIds": [],
@@ -8909,7 +9062,8 @@
         "value": 0
       }
     ],
-    "itemId": 153
+    "itemId": 153,
+    "icon": "commodities/nimrrod-muck.png"
   },
   {
     "ingredientIds": [],
@@ -8960,7 +9114,8 @@
         "value": 51
       }
     ],
-    "itemId": 154
+    "itemId": 154,
+    "icon": "ores/gold.png"
   },
   {
     "ingredientIds": [],
@@ -9011,7 +9166,8 @@
         "value": 51
       }
     ],
-    "itemId": 155
+    "itemId": 155,
+    "icon": "ores/titan.png"
   },
   {
     "ingredientIds": [],
@@ -9062,7 +9218,8 @@
         "value": 51
       }
     ],
-    "itemId": 156
+    "itemId": 156,
+    "icon": "ores/iron.png"
   },
   {
     "ingredientIds": [],
@@ -9113,7 +9270,8 @@
         "value": 51
       }
     ],
-    "itemId": 157
+    "itemId": 157,
+    "icon": "ores/uranium.png"
   },
   {
     "ingredientIds": [],
@@ -9164,7 +9322,8 @@
         "value": 51
       }
     ],
-    "itemId": 158
+    "itemId": 158,
+    "icon": "ores/hacekaite.png"
   },
   {
     "ingredientIds": [],
@@ -9215,7 +9374,8 @@
         "value": 51
       }
     ],
-    "itemId": 159
+    "itemId": 159,
+    "icon": "ores/brunitium.png"
   },
   {
     "ingredientIds": [],
@@ -9266,7 +9426,8 @@
         "value": 51
       }
     ],
-    "itemId": 160
+    "itemId": 160,
+    "icon": "ores/wolperite.png"
   },
   {
     "ingredientIds": [],
@@ -9317,7 +9478,8 @@
         "value": 51
       }
     ],
-    "itemId": 161
+    "itemId": 161,
+    "icon": "ores/uberite.png"
   },
   {
     "ingredientIds": [],
@@ -9368,7 +9530,8 @@
         "value": 51
       }
     ],
-    "itemId": 162
+    "itemId": 162,
+    "icon": "ores/nagelate.png"
   },
   {
     "ingredientIds": [],
@@ -9419,7 +9582,8 @@
         "value": 51
       }
     ],
-    "itemId": 163
+    "itemId": 163,
+    "icon": "ores/wueterion.png"
   },
   {
     "ingredientIds": [],
@@ -9466,7 +9630,8 @@
         "value": 0
       }
     ],
-    "itemId": 164
+    "itemId": 164,
+    "icon": "ores/void-crystals.png"
   },
   {
     "ingredientIds": [],
@@ -9517,7 +9682,8 @@
         "value": 50
       }
     ],
-    "itemId": 165
+    "itemId": 165,
+    "icon": "pure-materials/pure-gold.png"
   },
   {
     "ingredientIds": [],
@@ -9568,7 +9734,8 @@
         "value": 50
       }
     ],
-    "itemId": 166
+    "itemId": 166,
+    "icon": "pure-materials/pure-titanium.png"
   },
   {
     "ingredientIds": [],
@@ -9619,7 +9786,8 @@
         "value": 50
       }
     ],
-    "itemId": 167
+    "itemId": 167,
+    "icon": "pure-materials/pure-iron.png"
   },
   {
     "ingredientIds": [],
@@ -9670,7 +9838,8 @@
         "value": 50
       }
     ],
-    "itemId": 168
+    "itemId": 168,
+    "icon": "pure-materials/pure-uranium.png"
   },
   {
     "ingredientIds": [],
@@ -9721,7 +9890,8 @@
         "value": 50
       }
     ],
-    "itemId": 169
+    "itemId": 169,
+    "icon": "pure-materials/pure-hacekaite.png"
   },
   {
     "ingredientIds": [],
@@ -9772,7 +9942,8 @@
         "value": 50
       }
     ],
-    "itemId": 170
+    "itemId": 170,
+    "icon": "pure-materials/pure-brunitium.png"
   },
   {
     "ingredientIds": [],
@@ -9823,7 +9994,8 @@
         "value": 50
       }
     ],
-    "itemId": 171
+    "itemId": 171,
+    "icon": "pure-materials/pure-wolperite.png"
   },
   {
     "ingredientIds": [],
@@ -9874,7 +10046,8 @@
         "value": 50
       }
     ],
-    "itemId": 172
+    "itemId": 172,
+    "icon": "pure-materials/pure-uberite.png"
   },
   {
     "ingredientIds": [],
@@ -9925,7 +10098,8 @@
         "value": 50
       }
     ],
-    "itemId": 173
+    "itemId": 173,
+    "icon": "pure-materials/pure-nagelate.png"
   },
   {
     "ingredientIds": [],
@@ -9976,7 +10150,8 @@
         "value": 50
       }
     ],
-    "itemId": 174
+    "itemId": 174,
+    "icon": "pure-materials/pure-wueterion.png"
   },
   {
     "ingredientIds": [],
@@ -10023,6 +10198,7 @@
         "value": 0
       }
     ],
-    "itemId": 175
+    "itemId": 175,
+    "icon": "pure-materials/void-essence.png"
   }
 ]

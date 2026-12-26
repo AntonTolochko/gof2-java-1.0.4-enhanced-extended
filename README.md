@@ -2,7 +2,7 @@
 
 **Languages** · English · [Русский](README.ru.md)
 
-Build **Mascot Capsule V3** from Java, 613 editable assets and 21 JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
+Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons and 21 JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
 ## Build on Windows
 
@@ -84,7 +84,10 @@ Use this section to find the file to edit when making your own build. After edit
 | Recipe changes for six existing blueprints, names of pure materials and Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Existing ships, items, stations, systems, agents and game text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
 | Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
-| The mod’s Particle Shield icon or default map background | [assets/particle-shield.png](assets/particle-shield.png) or [assets/fog-512.png](assets/fog-512.png) | |
+| Item icons by class, including Particle Shield | [assets/items](assets/items) · [Atlas build](assets/README.md#item-icons) | `-IconDirectory` |
+| Enhanced map background | [assets/fog-512.png](assets/fog-512.png) | |
+
+Edit **37 × 15** PNGs. Stock packs the middle 31 columns of each icon. Enhanced packs the full width. The `icon` fields in [items.json](tables/stock/txt/items.json) and [content.json](content.json) associate artwork with item IDs.
 
 The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
 

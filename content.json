@@ -1,6 +1,7 @@
 {
   "particleShield": {
     "name": "Particle Shield",
+    "icon": "shields/particle-shield.png",
     "description": "A particle shield generator that surrounds the ship with a bubble of antimatter.",
     "capacity": 380,
     "rechargeMs": 55000,

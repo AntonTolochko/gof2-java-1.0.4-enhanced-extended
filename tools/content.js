@@ -100,7 +100,7 @@ function validateContent(config, basePath) {
     }
     var width = config.interface.itemCellWidth;
     assertInteger(width, 31, 41, 'interface.itemCellWidth');
-    if (width % 2 !== 1) throw 'interface.itemCellWidth must be odd to center the 31-pixel sprite';
+    if (width % 2 !== 1) throw 'interface.itemCellWidth must be odd to center the item sprite';
 
     var Zip = Java.type('java.util.zip.ZipFile');
     var Input = Java.type('java.io.DataInputStream');
