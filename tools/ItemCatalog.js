@@ -134,7 +134,16 @@ var ItemCatalog = (function() {
         if (ordered.length !== counts.items + (enhanced ? 1 : 0)) throw 'Unexpected item count';
         for (var i = 0; i < ordered.length; i++) if (!ordered[i]) throw 'Missing item ID ' + i;
         if (enhanced && ordered[counts.items].key !== 'particle-shield') throw 'Keep Particle Shield at ID 176';
-        return ordered.map(function(entry) { return record(entry, byKey, multiplier); });
+        // Only the original fourteen plans have fixed positions in existing saves.
+        var slots = {11:6, 15:6, 25:5, 27:5, 33:3, 37:4, 46:6, 54:5, 59:5,
+                     67:enhanced ? 5 : 4, 85:8, 90:enhanced ? 4 : 5, 96:enhanced ? 7 : 6, 176:5};
+        return ordered.map(function(entry) {
+            var row = record(entry, byKey, multiplier);
+            if (entry.id <= counts.items && row.ingredientIds.length !== (slots[entry.id] || 0)) {
+                throw entry.key + ': keep the original recipe slot count for save compatibility';
+            }
+            return row;
+        });
     }
     return {read:read, load:load, compile:compile, record:record, variant:variant};
 })();

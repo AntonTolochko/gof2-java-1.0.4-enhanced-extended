@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory)][ValidateSet('Export', 'Verify', 'Repack', 'Create')][string]$Mode,
     [string]$BaseJar,
     [string]$AssetDirectory = (Join-Path $PSScriptRoot '../assets/stock'),
-    [string]$TableDirectory = (Join-Path $PSScriptRoot '../tables/stock'),
+    [string]$ItemCatalog,
     [string]$IconDirectory = (Join-Path $PSScriptRoot '../assets/items'),
     [string]$EnhancedContent,
     [string]$OutputJar
@@ -64,7 +64,7 @@ function New-StockArchive([string]$Directory, [string]$Destination) {
         try {
             foreach ($name in $names) {
                 if ($name -ceq $atlasName) {
-                    $bytes = New-ItemAtlasPng $TableDirectory $IconDirectory $EnhancedContent
+                    $bytes = New-ItemAtlasPng $ItemCatalog $IconDirectory $EnhancedContent
                 } else {
                     $bytes = [IO.File]::ReadAllBytes((Join-Path $prefix $name))
                 }
@@ -132,7 +132,7 @@ try {
         }
 
         if ($name -ceq $atlasName -and !(Test-Path -LiteralPath $file)) {
-            $bytes = New-ItemAtlasPng $TableDirectory $IconDirectory $null
+            $bytes = New-ItemAtlasPng $ItemCatalog $IconDirectory $null
             $decoded = $original.Clone()
             if ($encoded) { Swap-ImageEdges $decoded }
             if (Test-SameAtlasPixels $decoded $bytes) { continue }

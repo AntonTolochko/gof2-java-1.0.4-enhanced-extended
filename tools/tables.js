@@ -190,7 +190,7 @@ function itemRecord(row, slots, itemId, location) {
     }
     var seenIngredients = {};
     row.ingredientIds.forEach(function(id, index) {
-        if (id < 0 || id >= fixedCounts.items || id === itemId || seenIngredients[id] ||
+        if (id < 0 || id >= (catalog ? catalog.length : fixedCounts.items) || id === itemId || seenIngredients[id] ||
                 row.ingredientQuantities[index] < 1) {
             throw location + ' has an invalid or duplicate recipe ingredient';
         }
@@ -202,7 +202,8 @@ function encode(descriptor, rows, stock, location) {
     if (!Array.isArray(rows)) throw location + ' must contain an array';
     var key = descriptor.key;
     var count = fixedCounts[key];
-    if (stock) count = stock.length;
+    if (key === 'items' && catalog) count = catalog.length;
+    else if (stock) count = stock.length;
     else if (descriptor.text) count = 1198;
     else if (groupIds[key]) count = groupIds[key].length;
     if (!descriptor.names && rows.length !== count) {
@@ -225,7 +226,7 @@ function encode(descriptor, rows, stock, location) {
                     throw at + ' must keep its original modelGroupId';
                 }
                 if (key === 'items') {
-                    var slots = original ? original.ingredientIds.length : (recipeSlots[i] || 0);
+                    var slots = catalog ? row.ingredientIds.length : original ? original.ingredientIds.length : (recipeSlots[i] || 0);
                     row = itemRecord(row, slots, i, at);
                 }
             }
@@ -251,17 +252,15 @@ function buildOverlay(zip, tableDir, command) {
         var stock = create ? null : decode(zip, descriptor);
         var file = tableDir.resolve(path);
         if (command === 'export') {
-            // Paths live only in source. Restore them by ID when exporting a binary table.
-            if (descriptor.key === 'items') {
-                var source = Paths.get(__DIR__, '../tables/stock/txt/items.json');
-                var icons = JSON.parse(String(new JavaString(Files.readAllBytes(source), UTF8)));
-                stock.forEach(function(row) { row.icon = icons[row.itemId].icon; });
-            }
             Files.createDirectories(file.getParent());
             Files.write(file, new JavaString(JSON.stringify(stock, null, 2) + '\n').getBytes(UTF8));
             print(path + ': ' + stock.length);
         } else {
-            var rows = JSON.parse(String(new JavaString(Files.readAllBytes(file), UTF8)));
+            var rows = catalog && descriptor.key === 'items' ? catalog :
+                JSON.parse(String(new JavaString(Files.readAllBytes(file), UTF8)));
+            if (catalog && descriptor.text) {
+                for (var i = 0; i < fixedCounts.items; i++) rows[569 + i] = catalog[i].name;
+            }
             var bytes = encode(descriptor, rows, stock, path);
             if (command === 'verify' && !Arrays.equals(readBytes(zip, descriptor.entry), bytes)) throw 'Round-trip differs: ' + path;
             rebuilt[String(descriptor.entry.getName())] = bytes;
@@ -317,12 +316,20 @@ function repack(zip, inputPath, overlay, outputPath, create) {
 
 var command = String(arguments[0]);
 var writesJar = command === 'repack' || command === 'create';
-if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || arguments.length !== (writesJar ? 4 : 3)) {
+if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || (!(command === 'create' && arguments.length === 5) && arguments.length !== (writesJar ? 4 : 3))) {
     throw 'Usage: jjs tools/tables.js -- export|verify|repack Base.jar TableDirectory [Output.jar]\n' +
           '       jjs tools/tables.js -- create Assets.jar TableDirectory Output.jar';
 }
 var input = Paths.get(arguments[1]).toAbsolutePath().normalize();
 var tableDir = Paths.get(arguments[2]).toAbsolutePath().normalize();
+// Full builds pass the compiler output. Standalone stock checks also accept raw exported tables.
+var catalog = null;
+if (arguments.length === 5) {
+    catalog = JSON.parse(String(new JavaString(Files.readAllBytes(Paths.get(arguments[4])), UTF8)));
+} else if (command !== 'export' && !Files.exists(tableDir.resolve('txt/items.json'))) {
+    load(String(Paths.get(__DIR__, 'ItemCatalog.js')));
+    catalog = ItemCatalog.compile(ItemCatalog.load(String(Paths.get(__DIR__, '../data/items'))), false, 1);
+}
 var zip = new Zip(input.toFile());
 try {
     var overlay = buildOverlay(zip, tableDir, command);

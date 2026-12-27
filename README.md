@@ -2,7 +2,7 @@
 
 **Languages** · English · [Русский](README.ru.md)
 
-Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons and 21 JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
+Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons and JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
 ## Build on Windows
 
@@ -38,7 +38,7 @@ Both variants use the current stock tables and assets. Keep those directories un
 
 - Mashon Redal sells the Particle Shield blueprint for 160,000 credits on K’ane in the Ni’mrrod system. He stays in the Space Lounge after the sale.
 - The shield has 380 capacity and a recharge time of 55,000 ms. Crafting requires a Fluxed Matter Shield, 10 Pure Wueterion, 30 Nanotech, 20 Energy Cells and 25 Microchips.
-- Stock equipment and missile blueprints use rounded PC Full HD prices. Primary weapon blueprints cost one quarter of their rounded PC Full HD prices, with Wolverine set to 30,000 credits. The Khador Drive remains a story reward. Prices are editable in `blueprint.stockPrices` in [content.json](content.json).
+- Stock equipment and missile blueprints use rounded PC Full HD prices. Primary weapon blueprints cost one quarter of their rounded PC Full HD prices, with Wolverine set to 30,000 credits. The Khador Drive remains a story reward. Prices are editable in `blueprintPrice` in the [item definition](data/items).
 
 ### Mining
 
@@ -78,16 +78,15 @@ Use this section to find the file to edit when making your own build. After edit
 
 | To change | Edit | Alternate input |
 | --- | --- | --- |
-| Particle Shield stats, blueprint and seller, gold requirements for Handyman and Engineer, guaranteed ship stock or item cell width | [content.json](content.json) | `-ContentFile` |
-| Core Yield per drill and the core price multiplier | [content.json](content.json), `mining` | `-ContentFile` |
-| Cloak duration, cooldown and optional maximum item price | [content.json](content.json), `cloaks` | `-ContentFile` |
-| Recipe changes for six existing blueprints, names of pure materials and Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
-| Existing ships, items, stations, systems, agents and game text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
+| Items, stats, recipes and blueprint prices | [data/items](data/items) · [Format](docs/item-fields.md) | `-ItemDirectory` |
+| Particle Shield seller, core price multiplier, medals, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
+| Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Existing ships, stations, systems, agents and game text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
 | Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
 | Item icons by class, including Particle Shield | [assets/items](assets/items) · [Atlas build](assets/README.md#item-icons) | `-IconDirectory` |
 | Enhanced map background | [assets/fog-512.png](assets/fog-512.png) | |
 
-Edit **37 × 15** PNGs. Stock packs the middle 31 columns of each icon. Enhanced packs the full width. The `icon` fields in [items.json](tables/stock/txt/items.json) and [content.json](content.json) associate artwork with item IDs.
+Match the class folder and filename for each **37 × 15** PNG and its JSON. For example, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) uses [this icon](assets/items/tractor-beams/ab-3-kingfisher.png). The `enhanced` overrides apply only to the mod. Preserve IDs and recipe slot order for save compatibility.
 
 The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
 

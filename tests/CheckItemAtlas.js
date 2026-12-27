@@ -4,9 +4,7 @@ var ImageIO = Java.type('javax.imageio.ImageIO');
 var Files = Java.type('java.nio.file.Files');
 var Paths = Java.type('java.nio.file.Paths');
 
-function json(path) {
-    return JSON.parse(String(new java.lang.String(Files.readAllBytes(Paths.get(path)), 'UTF-8')));
-}
+load(String(Paths.get(__DIR__, '../tools/ItemCatalog.js')));
 
 function readAtlas(path) {
     var jar = new java.util.jar.JarFile(String(path));
@@ -43,6 +41,6 @@ function check(path, rows, width) {
 }
 
 if (arguments.length !== 2) throw 'Supply Stock and Enhanced JAR paths in that order';
-var rows = json('tables/stock/txt/items.json');
-check(arguments[0], rows, 31);
-check(arguments[1], rows.concat(json('content.json').particleShield), 37);
+var entries = ItemCatalog.load('data/items');
+check(arguments[0], ItemCatalog.compile(entries, false, 1), 31);
+check(arguments[1], ItemCatalog.compile(entries, true, 1), 37);

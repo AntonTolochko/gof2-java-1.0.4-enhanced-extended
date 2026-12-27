@@ -2,7 +2,7 @@
 
 **Языки** · [English](README.md) · Русский
 
-Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и 21 таблицы JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
+Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и таблиц JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
 ## Сборка в Windows
 
@@ -38,7 +38,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 - Mashon Redal продаёт чертёж Particle Shield за 160 000 кредитов на K’ane в системе Ni’mrrod. После покупки он остаётся в баре.
 - Ёмкость щита — 380 единиц, время восстановления — 55 000 мс. Для сборки нужны Fluxed Matter Shield, 10 Pure Wueterion, 30 Nanotech, 20 Energy Cells и 25 Microchips.
-- Штатные чертежи оборудования и ракет стоят как в PC Full HD с округлением. Для основного оружия цена составляет четверть округлённой, а для Wolverine установлена цена 30 000 кредитов. Khador Drive выдаётся по сюжету. Цены можно менять в `blueprint.stockPrices` в [content.json](content.json).
+- Штатные чертежи оборудования и ракет стоят как в PC Full HD с округлением. Для основного оружия цена составляет четверть округлённой, а для Wolverine установлена цена 30 000 кредитов. Khador Drive выдаётся по сюжету. Цены можно менять в `blueprintPrice` в [описании предмета](data/items).
 
 ### Добыча
 
@@ -78,16 +78,15 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Что изменить | Где править | Как передать свою копию |
 | --- | --- | --- |
-| Характеристики Particle Shield, чертёж и продавца, золотые пороги Handyman и Engineer, гарантированный корабль в продаже или ширину ячейки | [content.json](content.json) | `-ContentFile` |
-| Выход ядер по моделям буров и множитель цен ядер | [content.json](content.json), `mining` | `-ContentFile` |
-| Время работы, кулдаун и верхняя граница цены маскировок | [content.json](content.json), `cloaks` | `-ContentFile` |
-| Правки шести штатных рецептов, названия чистых материалов и реплики Khador | [tools/EnhancedData.json](tools/EnhancedData.json) | |
-| Штатные корабли, предметы, станции, системы, NPC и игровые тексты | [tables/stock](tables/stock) · [Руководство по таблицам](tables/README.md) | `-TableDirectory` |
+| Предметы, характеристики, рецепты и цены чертежей | [data/items](data/items) · [Формат](docs/item-fields.md) | `-ItemDirectory` |
+| Продавца Particle Shield, множитель цены ядер, медали, продажу Phantom и ширину ячейки | [content.json](content.json) | `-ContentFile` |
+| Реплики Хадора | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Штатные корабли, станции, системы, NPC и игровые тексты | [tables/stock](tables/stock) · [Руководство по таблицам](tables/README.md) | `-TableDirectory` |
 | Штатные изображения, звуки, текстуры, модели и анимации | [assets/stock](assets/stock) · [Руководство по ресурсам](assets/README.md) | `-AssetDirectory` |
 | Иконки по классам предметов, включая Particle Shield | [assets/items](assets/items) · [Сборка атласа](assets/README.md#item-icons) | `-IconDirectory` |
 | Фон карты мода | [assets/fog-512.png](assets/fog-512.png) | |
 
-Редактируйте PNG размером **37 × 15**. Stock берёт центральный 31 столбец каждой иконки, Enhanced сохраняет полную ширину. Поле `icon` в [items.json](tables/stock/txt/items.json) и [content.json](content.json) задаёт путь относительно `assets/items/`. Порядок файлов в папках на ID не влияет.
+У предмета и PNG **37 × 15** совпадают подпапка и имя файла. Например, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) использует [эту иконку](assets/items/tractor-beams/ab-3-kingfisher.png). Поля `enhanced` меняют только версию мода. Исходные ID и порядок ингредиентов определяют совместимость сейвов.
 
 В [руководстве по иконкам оборудования](docs/icons/README.ru.md) показано, как меняется рисунок от уровня к уровню и как проверить Particle Shield покоординатным наложением.
 

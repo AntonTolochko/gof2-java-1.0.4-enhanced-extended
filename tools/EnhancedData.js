@@ -1,4 +1,4 @@
-// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java
+// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json
 // Resource-only input and output. EnhancedData.json lives beside this script.
 var J = Java.type;
 var Files = J('java.nio.file.Files'), Paths = J('java.nio.file.Paths');
@@ -15,114 +15,6 @@ function readEntry(zip, entry) {
         for (var n; (n = stream.read(block)) !== -1;) buffer.write(block, 0, n);
         return buffer.toByteArray();
     } finally { stream.close(); }
-}
-
-function readArray(input) {
-    var count = input.readInt(), values = [];
-    if (count < 0 || count > input.available() / 4) throw 'Invalid item array size ' + count;
-    for (var i = 0; i < count; i++) values.push(input.readInt());
-    return values;
-}
-
-function writeArray(output, values) {
-    output.writeInt(values.length);
-    values.forEach(function(value) {
-        assertInteger(value, -2147483648, 2147483647, 'item value');
-        output.writeInt(value);
-    });
-}
-
-// Keep the original attribute order. Search only IDs, never the values interleaved with them.
-function attribute(fields, key) {
-    for (var i = 0; i < fields.length; i += 2) if (fields[i] === key) return i + 1;
-    throw 'Missing attribute ' + key + ' on item ' + fields[1];
-}
-
-function modifyEquipment(id, fields, config) {
-    var type = fields[attribute(fields, 2)];
-    var mining = config.mining || {}, yields = mining.coreYieldByDrill || {};
-    if (type === 24) {
-        var multiplier = mining.corePriceMultiplier || 1;
-        fields[attribute(fields, 7)] *= multiplier;
-        fields[attribute(fields, 8)] *= multiplier;
-    }
-    if (yields[id] !== undefined) {
-        if (type !== 19) throw 'Expected a drill at item ' + id;
-        var index = 0;
-        while (index < fields.length && fields[index] !== coreYieldAttribute) index += 2;
-        fields[index] = coreYieldAttribute;
-        fields[index + 1] = yields[id];
-    }
-    var cloak = config.cloaks && config.cloaks[id];
-    if (cloak) {
-        if (type !== 21) throw 'Expected a cloak at item ' + id;
-        fields[attribute(fields, 33)] = cloak.durationMs;
-        fields[attribute(fields, 34)] = cloak.cooldownMs;
-        if (cloak.maxPrice !== undefined) {
-            if (cloak.maxPrice < fields[attribute(fields, 7)]) throw 'Invalid maximum price on cloak ' + id;
-            fields[attribute(fields, 8)] = cloak.maxPrice;
-        }
-    }
-}
-
-function shieldFields(fluxed, shield) {
-    var replace = {
-        0: shieldId, 3: shield.techLevel, 4: 19, 5: 21, 6: 0,
-        7: shield.minPrice, 8: shield.maxPrice, 16: shield.capacity, 17: shield.rechargeMs
-    };
-    var fields = [];
-    for (var i = 0; i < fluxed.length; i += 2) {
-        var key = fluxed[i];
-        if (key === 36 || key === 52) continue;
-        fields.push(key, replace[key] === undefined ? fluxed[i + 1] : replace[key]);
-        delete replace[key];
-    }
-    Object.keys(replace).forEach(function(key) { fields.push(Number(key), replace[key]); });
-    return fields;
-}
-
-function changeRecipe(id, parts, amounts, recipe) {
-    // The corresponding Java save migration expects this many active slots per blueprint.
-    var sizes = {54: 5, 59: 5, 67: 5, 85: 8, 90: 4, 96: 7};
-    if (!Array.isArray(recipe) || recipe.length !== sizes[id]) throw 'Unexpected slot count for recipe ' + id;
-    var used = {};
-    recipe.forEach(function(pair, slot) {
-        // A null slot inherits both values from the editable stock item table.
-        if (pair !== null) {
-            if (!Array.isArray(pair) || pair.length !== 2) throw 'Expected [itemId, quantity] for recipe ' + id;
-            parts[slot] = pair[0];
-            amounts[slot] = pair[1];
-        }
-        assertInteger(parts[slot], 0, fixedCounts.items - 1, 'ingredient ID');
-        assertInteger(amounts[slot], 1, 2147483647, 'ingredient quantity');
-        if (parts[slot] === id || used[parts[slot]]) throw 'Invalid or duplicate ingredient on item ' + id;
-        used[parts[slot]] = true;
-    });
-    parts.length = amounts.length = recipe.length;
-}
-
-function items(bytes, config, recipes) {
-    var input = new Reader(new BytesIn(bytes)), buffer = new BytesOut(), output = new Writer(buffer);
-    var fluxed;
-    for (var id = 0; id < fixedCounts.items; id++) {
-        var parts = readArray(input), amounts = readArray(input), fields = readArray(input);
-        if (parts.length !== amounts.length || fields.length % 2 !== 0 || fields[attribute(fields, 0)] !== id) {
-            throw 'Invalid stock item ' + id;
-        }
-        if (recipes[id]) changeRecipe(id, parts, amounts, recipes[id]);
-        modifyEquipment(id, fields, config);
-        if (id === 54) fluxed = fields;
-        writeArray(output, parts);
-        writeArray(output, amounts);
-        writeArray(output, fields);
-    }
-    if (input.available() !== 0) throw 'Unexpected trailing stock item data';
-    var ingredients = config.blueprint.ingredients;
-    writeArray(output, ingredients.map(function(part) { return part.itemId; }));
-    writeArray(output, ingredients.map(function(part) { return part.quantity; }));
-    writeArray(output, shieldFields(fluxed, config.particleShield));
-    output.flush();
-    return buffer.toByteArray();
 }
 
 function language(bytes, strings) {
@@ -192,7 +84,6 @@ function enhance(inputPath, outputPath, config, assets, edits) {
         'data/interface/fog.png': function(b) { return fog(b, assets); },
         'data/interface/item_types.png': function(b) { return cellBackgrounds(b, 5, width); },
         'data/interface/item_types_sel.png': function(b) { return cellBackgrounds(b, 1, width); },
-        'data/txt/items.bin': function(b) { return items(b, config, edits.recipes); },
         'data/lang/ru/ru.lang': function(b) { return language(b, edits.strings); }
     };
     var zip = new Zip(inputPath.toFile()), result = new BytesOut();
@@ -225,7 +116,7 @@ function enhance(inputPath, outputPath, config, assets, edits) {
 
 // Content-derived Java constants keep the build configurable without rewriting class files.
 function writeModConfig(path, config) {
-    var bp = config.blueprint, seller = bp.seller, shield = config.particleShield;
+    var seller = config.blueprint.seller, shield = catalog[shieldId];
     var lines = [
         'package GoF2;', '',
         'public final class ModConfig {',
@@ -243,7 +134,7 @@ function writeModConfig(path, config) {
     constant('SHIELD_ID', shieldId);
     constant('SHIELD_NAME', shield.name);
     constant('SHIELD_DESCRIPTION', shield.description);
-    constant('SHIELD_PLAN_PRICE', bp.price);
+    constant('SHIELD_PLAN_PRICE', shield.blueprintPrice);
     constant('SELLER_NAME', seller.name);
     constant('SELLER_OFFER', seller.offer);
     constant('SELLER_RACE', seller.race);
@@ -256,18 +147,21 @@ function writeModConfig(path, config) {
     constant('ENGINEER_GOLD', config.medals.engineerGold);
     lines.push('   public static int blueprintPrice(int productId, int fallback) {',
                '      switch (productId) {');
-    Object.keys(bp.stockPrices || {}).sort(function(a, b) { return Number(a) - Number(b); }).forEach(function(id) {
-        lines.push('         case ' + id + ': return ' + bp.stockPrices[id] + ';');
+    catalog.forEach(function(row) {
+        if (row.blueprintPrice && row.itemId !== shieldId) {
+            lines.push('         case ' + row.itemId + ': return ' + row.blueprintPrice + ';');
+        }
     });
     lines.push('         case SHIELD_ID: return SHIELD_PLAN_PRICE;',
                '         default: return fallback;', '      }', '   }', '}', '');
     Files.write(path, new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
 }
 
-if (arguments.length !== 5 || typeof validateContent !== 'function') {
+if (arguments.length !== 6 || typeof validateContent !== 'function') {
     throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java';
 }
 var config = readContent(arguments[2]);
+var catalog = readContent(arguments[5]), itemCount = catalog.length;
 var edits = readContent(String(Paths.get(__DIR__, 'EnhancedData.json')));
 enhance(Paths.get(arguments[0]).toAbsolutePath().normalize(), Paths.get(arguments[1]).toAbsolutePath().normalize(),
         config, Paths.get(arguments[3]), edits);

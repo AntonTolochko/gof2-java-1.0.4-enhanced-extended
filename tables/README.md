@@ -1,10 +1,10 @@
 # Stock Mascot V3 data tables
 
-[Build.ps1](../Build.ps1) reads all 21 editable JSON tables in [stock/](stock/) for both Stock and Enhanced. The source build needs no original game JAR. To use a separate copy, pass `-TableDirectory` with the directory containing `txt/` and `lang/`.
+[Build.ps1](../Build.ps1) reads 20 JSON tables in [stock/](stock/) and generates the item table from [data/items](../data/items) for both Stock and Enhanced. The source build needs no original game JAR. To use a separate copy, pass `-TableDirectory` with the directory containing `txt/` and `lang/`.
 
 | Files under `stock/` | Rows or contents |
 | --- | --- |
-| `txt/items.json` | 176 stock items, icon paths and recipes. Attribute records contain an ID and a value in on-disk order. |
+| Generated `items.bin` | 176 stock records or the Enhanced catalog, ordered by permanent ID |
 | `txt/ships.json`, `txt/shipparts.json` | 37 ships and 37 groups of model parts. |
 | `txt/systems.json`, `txt/stations.json`, `txt/stationparts.json` | 22 systems, 100 stations and 82 groups of model parts. |
 | `txt/agents.json` | 16 fixed agents, including blueprint and system coordinate sellers. |
@@ -13,16 +13,13 @@
 
 In a string table the array index is the text ID. In the stock language table, ship names start at 532 and item names at 569. In the item table, attribute IDs 3, 7 and 8 are tech level, minimum price and maximum price. For shields, 16 and 17 are capacity and recharge time in milliseconds. Other attribute values depend on item type. Fields such as `field4` retain their position and signed value where the codec does not assign a gameplay meaning.
 
-Each `icon` is relative to [assets/items](../assets/items). The build packs it at the matching `itemId`. The table encoder omits this field from `items.bin`. On export it restores paths by ID from this repository's [item table](stock/txt/items.json). Particle Shield uses `particleShield.icon` in [content.json](../content.json).
+The null entries at text IDs 569–744 reserve space for names supplied by the [item catalog](../data/items). Preserve the placeholders. See the [field guide](../docs/item-fields.md) for the item format.
 
-Keep record order, IDs and fixed table sizes. A stock recipe must retain its existing number of ingredient slots because save files store progress by slot. Name dictionaries can grow. Adding items, ships, systems or stations requires changes to [the table encoder](../tools/tables.js) and game code, and may require [save migration](../src/GoF2/RecordHandler.java). [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. There is no standalone mission table.
+Keep record order, IDs and fixed table sizes. A stock recipe must retain its existing number of ingredient slots because save files store progress by slot. Name dictionaries can grow. Adding ships, systems or stations requires changes to [the table encoder](../tools/tables.js) and game code, and may require [save migration](../src/GoF2/RecordHandler.java). [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. There is no standalone mission table.
 
 ## Enhanced overrides
 
-After the stock tables are encoded, [EnhancedData.js](../tools/EnhancedData.js) applies the following changes for Enhanced.
-
-- [content.json](../content.json) controls Particle Shield and its blueprint, stock blueprint prices, the core price multiplier, drill yields and cloak settings. The build appends Particle Shield at item ID 176 and generates `GoF2.ModConfig` for settings used in Java.
-- [EnhancedData.json](../tools/EnhancedData.json) replaces selected recipes and English strings. Recipe keys are product IDs. Each slot contains `[itemId, quantity]` or `null` to inherit that slot from the stock table. Keep the slot counts expected by the save migration. String keys are text IDs.
+The [item compiler](../tools/ItemCatalog.js) resolves names, variants, attributes and ordered ingredients before packing. [content.json](../content.json) controls the core price multiplier and seller. [EnhancedData.json](../tools/EnhancedData.json) overrides dialogue. A raw export contains a numeric `txt/items.json` for comparison and repacking. Playable builds always use the source catalog.
 
 ## Optional resource checks
 

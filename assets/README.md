@@ -4,13 +4,13 @@
 
 [Build.ps1](../Build.ps1) reads 612 files from [stock/data](stock/data) for both Stock and Enhanced. The source build needs no original game JAR. All 292 interface PNGs open in standard editors. BMP textures, WAV and MIDI audio, and native Mascot V3 model and animation files retain their original bytes.
 
-Replace a file at its existing path, keeping its format, dimensions and layout. [StockAssets.ps1](../tools/StockAssets.ps1) packs 288 PNGs for the game loader and leaves the four fonts and MIDlet icon in standard PNG format. To use a separate copy of the tree, pass `-AssetDirectory` to `Build.ps1` with the directory containing `data/`. The build also reads [21 data tables](../tables/README.md).
+Replace a file at its existing path, keeping its format, dimensions and layout. [StockAssets.ps1](../tools/StockAssets.ps1) packs 288 PNGs for the game loader and leaves the four fonts and MIDlet icon in standard PNG format. To use a separate copy of the tree, pass `-AssetDirectory` to `Build.ps1` with the directory containing `data/`. The build also reads [data tables](../tables/README.md).
 
 ## Item icons
 
 Edit a **37 × 15** PNG in [items/](items/). Use a transparent background and the full English item name in kebab-case. The 25 stock classes come from attribute 2. Rhoda Vortex has a separate [time-extenders](items/time-extenders) folder.
 
-- [items.json](../tables/stock/txt/items.json) maps each stock ID to a relative `icon` path. [content.json](../content.json) sets `particleShield.icon` for slot 176.
+- Match each [item file](../data/items) with the same relative path under [items](items), replacing `.json` with `.png`. The ID in the definition sets its atlas slot.
 - [ItemAtlas.ps1](../tools/ItemAtlas.ps1) generates `data/interface/items.png` in ID order. Stock takes columns 3–33 of 176 images (5456 × 15). Enhanced keeps all 37 columns of 177 images (6549 × 15). No resampling occurs. Keep the outer three columns transparent for art shared with Stock to avoid clipping.
 - To use a different tree, pass `-IconDirectory` pointing to the folder containing the class directories. Adding a file alone leaves the game unchanged. Keep the generated atlas out of `stock/data/interface/`.
 - To check every slot after building both variants with the defaults, run `jjs.exe tests/CheckItemAtlas.js -- dist/GOF2-1.0.4-stock.jar dist/GOF2-1.0.4-enhanced.jar` from the repository root.

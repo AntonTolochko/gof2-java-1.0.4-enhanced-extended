@@ -2,7 +2,7 @@
 
 **Languages** · English · [Русский](README.ru.md)
 
-[Item directories](../../assets/items/) · [Item table](../../tables/stock/txt/items.json)
+[Item directories](../../assets/items/) · [Item table](../../data/items)
 
 Start with the Java ME sprite closest to the new item. Overlay the two pixel grids, identify what stays put and change one feature at a time. The measurements below describe the approved art. For another tier, measure its family first.
 
