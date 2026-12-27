@@ -1,0 +1,11 @@
+{
+  "name": "Salvéhn",
+  "hull": 156,
+  "cargoCapacity": 110,
+  "price": 94200,
+  "primarySlots": 2,
+  "secondarySlots": 1,
+  "turretSlots": 1,
+  "equipmentSlots": 6,
+  "handlingHundredths": 102
+}

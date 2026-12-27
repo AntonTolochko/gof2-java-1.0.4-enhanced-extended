@@ -1,0 +1,11 @@
+{
+  "name": "Velasco",
+  "hull": 170,
+  "cargoCapacity": 95,
+  "price": 683900,
+  "primarySlots": 3,
+  "secondarySlots": 2,
+  "turretSlots": 1,
+  "equipmentSlots": 8,
+  "handlingHundredths": 125
+}

@@ -101,10 +101,10 @@ public final class ImageFactory {
       GlobalStatus.graphics.drawImage(icon, x, y, anchor);
    }
 
-   public static void drawShip(int var0, int var1, Image var2, Image var3, int var4, int var5, int var6) {
-      var1 = var1 == 0 ? 0 : (var1 == 2 ? 1 : (var1 == 8 ? 3 : 2));
-      GlobalStatus.graphics.drawRegion(var3, var1 * itemFrameWidth, 0, itemFrameWidth, itemFrameHeight, 0, var4, var5, 6);
-      GlobalStatus.graphics.drawRegion(var2, var0 * itemFrameWidth, 0, itemFrameWidth, itemHeight, 0, var4, var5, 6);
+   public static void drawShip(int id, int race, Image frames, int x, int y) {
+      int frame = race == 0 ? 0 : (race == 2 ? 1 : (race == 8 ? 3 : 2));
+      GlobalStatus.graphics.drawRegion(frames, frame * itemFrameWidth, 0, itemFrameWidth, itemFrameHeight, 0, x, y, 6);
+      GlobalStatus.graphics.drawImage(ItemIcons.ship(id), x, y, 6);
    }
 
    public static void drawWideItem(int id, int type, Image frames, int x, int y, int anchor) {

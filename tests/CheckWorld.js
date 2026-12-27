@@ -12,7 +12,7 @@
         'f2495b3def6819a4f0bfedd64030e0cf942cbf0a44570bb44cc6a656da5e1f93', 'released slot order');
     var source = {ru:read('tables/stock/lang/ru/ru.json')};
     ['ships','systems','stations','agents','shipparts','stationparts'].forEach(function(kind) {
-        source[kind] = read('tables/stock/txt/' + kind + '.json');
+        source[kind] = kind === 'ships' ? World.base(kind) : read('tables/stock/txt/' + kind + '.json');
     });
     var items = read('data/items/ids.json');
     function resolve(change) {

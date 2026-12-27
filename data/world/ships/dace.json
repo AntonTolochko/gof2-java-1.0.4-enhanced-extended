@@ -1,0 +1,11 @@
+{
+  "name": "Dace",
+  "hull": 170,
+  "cargoCapacity": 38,
+  "price": 63400,
+  "primarySlots": 4,
+  "secondarySlots": 1,
+  "turretSlots": 0,
+  "equipmentSlots": 5,
+  "handlingHundredths": 162
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Azov",
+  "hull": 205,
+  "cargoCapacity": 55,
+  "price": 65200,
+  "primarySlots": 2,
+  "secondarySlots": 2,
+  "turretSlots": 1,
+  "equipmentSlots": 5,
+  "handlingHundredths": 128
+}

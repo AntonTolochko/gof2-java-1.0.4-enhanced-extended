@@ -1,0 +1,11 @@
+{
+  "name": "Hector",
+  "hull": 105,
+  "cargoCapacity": 42,
+  "price": 38200,
+  "primarySlots": 2,
+  "secondarySlots": 1,
+  "turretSlots": 0,
+  "equipmentSlots": 5,
+  "handlingHundredths": 148
+}

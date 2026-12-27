@@ -589,7 +589,6 @@ public final class SpaceLounge {
                                     new ListItem(Globals.getItems()[this.agents[this.selectedAgent].getSellItemIndex()]),
                                     this.itemTypes,
                                     null,
-                                    null,
                                     false
                                  );
                            } else {
@@ -599,7 +598,6 @@ public final class SpaceLounge {
                                        .setup(
                                           new ListItem(Globals.getItems()[Status.getBluePrints()[var14].getIndex()]),
                                           this.itemTypes,
-                                          null,
                                           null,
                                           false
                                        );

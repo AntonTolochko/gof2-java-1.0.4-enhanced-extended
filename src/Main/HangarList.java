@@ -21,7 +21,6 @@ import javax.microedition.lcdui.Image;
 
 public class HangarList extends TabbedWindow_ {
    public Image itemTypes;
-   public Image ships;
    public Image shipsColor;
    protected String unused_2_;
    private Image raceLogo;
@@ -57,7 +56,6 @@ public class HangarList extends TabbedWindow_ {
 
    public final void OnRelease() {
       this.itemTypes = null;
-      this.ships = null;
       this.stationItems = null;
    }
 
@@ -69,8 +67,6 @@ public class HangarList extends TabbedWindow_ {
             this.itemTypes = AEFile.loadImage("/data/interface/item_types.png", true);
             var2 = "/data/interface/item_types_sel.png";
             this.itemTypesSel = AEFile.loadImage("/data/interface/item_types_sel.png", true);
-            var2 = "/data/interface/ships.png";
-            this.ships = AEFile.loadImage("/data/interface/ships.png", true);
             var2 = "/data/interface/ships_color.png";
             this.shipsColor = AEFile.loadImage("/data/interface/ships_color.png", true);
          } catch (Exception var7) {
@@ -1163,11 +1159,9 @@ public class HangarList extends TabbedWindow_ {
                      ImageFactory.drawShip(
                         var9.ship.getIndex(),
                         var9.ship.getRace(),
-                        this.ships,
                         this.shipsColor,
                         this.innerLeftMargin + 3 + 20,
-                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                        6
+                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1
                      );
                      Font.drawString(
                         GlobalStatus.gameText.shipName(var9.ship.getIndex()),
@@ -1262,11 +1256,9 @@ public class HangarList extends TabbedWindow_ {
                   ImageFactory.drawShip(
                      var9.ship.getIndex(),
                      var9.ship.getRace(),
-                     this.ships,
                      this.shipsColor,
                      this.innerLeftMargin + 1,
-                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                     6
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1
                   );
                   Font.drawString(
                      GlobalStatus.gameText.shipName(var9.ship.getIndex()),

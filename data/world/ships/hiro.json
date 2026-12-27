@@ -1,0 +1,11 @@
+{
+  "name": "Hiro",
+  "hull": 155,
+  "cargoCapacity": 52,
+  "price": 32200,
+  "primarySlots": 1,
+  "secondarySlots": 2,
+  "turretSlots": 0,
+  "equipmentSlots": 4,
+  "handlingHundredths": 150
+}

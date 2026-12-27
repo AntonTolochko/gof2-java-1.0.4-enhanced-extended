@@ -1,0 +1,11 @@
+{
+  "name": "Furious Flounder",
+  "hull": 176,
+  "cargoCapacity": 108,
+  "price": 75400,
+  "primarySlots": 1,
+  "secondarySlots": 2,
+  "turretSlots": 1,
+  "equipmentSlots": 6,
+  "handlingHundredths": 112
+}

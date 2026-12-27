@@ -1,0 +1,11 @@
+{
+  "name": "Phantom",
+  "hull": 200,
+  "cargoCapacity": 100,
+  "price": 332200,
+  "primarySlots": 2,
+  "secondarySlots": 4,
+  "turretSlots": 0,
+  "equipmentSlots": 5,
+  "handlingHundredths": 150
+}

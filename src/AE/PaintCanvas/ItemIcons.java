@@ -8,18 +8,27 @@ import javax.microedition.lcdui.Image;
 public final class ItemIcons {
    private static final Image[] cache = new Image[ModConfig.ITEM_COUNT];
 
+   private static final Image[] ships = new Image[ModConfig.SHIP_COUNT];
+
    private ItemIcons() {}
 
    public static Image get(int itemId) {
-      Image icon = cache[itemId];
+      return load(cache, itemId, ModConfig.itemIconPath(itemId));
+   }
+
+   public static Image ship(int id) {
+      return load(ships, id, ModConfig.shipIconPath(id));
+   }
+
+   private static Image load(Image[] images, int id, String path) {
+      Image icon = images[id];
       if (icon == null) {
-         String path = ModConfig.itemIconPath(itemId);
          try {
             icon = Image.createImage(path);
          } catch (IOException e) {
             throw new IllegalStateException(path);
          }
-         cache[itemId] = icon;
+         images[id] = icon;
       }
       return icon;
    }

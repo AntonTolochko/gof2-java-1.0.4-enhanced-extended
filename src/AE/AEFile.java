@@ -62,7 +62,7 @@ public final class AEFile {
          int var2;
          DataInputStream var8;
          byte[] var3 = new byte[var2 = (var8 = new DataInputStream(var7)).available()];
-         var8.read(var3, 0, var2);
+         var8.readFully(var3);
          var8.close();
          int var9;
          if (var2 < 100) {

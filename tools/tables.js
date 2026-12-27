@@ -253,6 +253,7 @@ function buildOverlay(zip, tableDir, command) {
         Object.keys(descriptors).forEach(function(path) {
             var key = descriptors[path].key;
             source[key] = catalog && key === 'items' ? catalog :
+                key === 'ships' && !Files.exists(tableDir.resolve(path)) ? World.base(key) :
                 JSON.parse(String(new JavaString(Files.readAllBytes(tableDir.resolve(path)), UTF8)));
         });
         var itemKeys = catalog ? catalog.map(function(item) { return item.key; }) : [];

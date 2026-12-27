@@ -1,0 +1,11 @@
+{
+  "name": "Type 43",
+  "hull": 175,
+  "cargoCapacity": 30,
+  "price": 72300,
+  "primarySlots": 2,
+  "secondarySlots": 3,
+  "turretSlots": 0,
+  "equipmentSlots": 6,
+  "handlingHundredths": 132
+}

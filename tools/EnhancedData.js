@@ -1,4 +1,4 @@
-// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world
+// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world shipIcons
 // Resource-only input and output. EnhancedData.json lives beside this script.
 var J = Java.type;
 var Files = J('java.nio.file.Files'), Paths = J('java.nio.file.Paths');
@@ -78,15 +78,15 @@ function iconPath(row) {
     return 'data/items/' + row.icon;
 }
 
-function packIcon(output, row) {
-    var file = iconRoot.resolve(row.icon);
-    if (!/^[a-z0-9-]+\/[a-z0-9-]+\.png$/.test(row.icon) ||
-        !file.toRealPath().endsWith(Paths.get(row.icon))) throw 'Invalid icon path or case: ' + row.icon;
+function packIcon(output, root, name, path, width) {
+    var file = root.resolve(name);
+    if (!/^(?:[a-z0-9-]+\/)?[a-z0-9-]+\.png$/.test(name) ||
+        !file.toRealPath().endsWith(Paths.get(name))) throw 'Invalid icon path or case: ' + name;
     var bytes = Files.readAllBytes(file);
     var image = ImageIO.read(new BytesIn(bytes));
     if (!image || bytes[0] !== -119 || bytes[1] !== 80 || bytes[2] !== 78 || bytes[3] !== 71 ||
-        image.getWidth() !== 37 || image.getHeight() !== 15) throw 'Expected 37 x 15 PNG: ' + file;
-    var entry = new Entry(iconPath(row));
+        image.getWidth() !== width || image.getHeight() !== 15) throw 'Expected ' + width + ' x 15 PNG: ' + file;
+    var entry = new Entry(path);
     entry.setTime(946684800000);
     output.putNextEntry(entry);
     output.write(bytes);
@@ -114,6 +114,7 @@ function enhance(inputPath, outputPath, config, assets, edits) {
             while (entries.hasMoreElements()) {
                 var entry = entries.nextElement(), path = String(entry.getName());
                 if (path.indexOf('data/') !== 0) throw 'Unexpected file outside data/: ' + path;
+                if (path === 'data/interface/ships.png') continue;
                 var bytes = readEntry(zip, entry);
                 if (changes[path]) {
                     bytes = changes[path](bytes);
@@ -125,7 +126,10 @@ function enhance(inputPath, outputPath, config, assets, edits) {
                 output.write(bytes);
                 output.closeEntry();
             }
-            catalog.forEach(function(row) { packIcon(output, row); });
+            catalog.forEach(function(row) { packIcon(output, iconRoot, row.icon, iconPath(row), 37); });
+            World.keys.ships.forEach(function(key) {
+                packIcon(output, shipIcons, key + '.png', 'data/ships/' + key + '.png', 31);
+            });
         } finally { output.close(); }
         if (Object.keys(changes).length) throw 'Missing entries: ' + Object.keys(changes).join(', ');
     } finally { zip.close(); }
@@ -214,6 +218,9 @@ function writeModConfig(path, config) {
         lines.push('         case ' + World.id('ships', row.key) + ': return ' + JSON.stringify(row.name) + ';');
     });
     lines.push('         default: return "";', '      }', '   }');
+    lines.push('   private static final String[] SHIP_ICONS = {' + World.keys.ships.map(function(key) {
+        return '"/data/ships/' + key + '.png"';
+    }).join(',') + '};', '   public static String shipIconPath(int id) { return SHIP_ICONS[id]; }');
     // Stock text slots end just before the medal names. Never index past that boundary.
     lines.push('   public static String extraItemName(int id) {', '      switch (id) {');
     catalog.slice(fixedCounts.items).forEach(function(row) {
@@ -246,10 +253,11 @@ function writeModConfig(path, config) {
     Files.write(path, new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
 }
 
-if (arguments.length !== 8 || typeof validateContent !== 'function') {
-    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world';
+if (arguments.length !== 9 || typeof validateContent !== 'function') {
+    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world shipIcons';
 }
 World.configure(arguments[7]);
+var shipIcons = Paths.get(arguments[8]);
 var iconRoot = Paths.get(arguments[6]);
 var config = readContent(arguments[2]);
 var catalog = readContent(arguments[5]), itemCount = catalog.length;

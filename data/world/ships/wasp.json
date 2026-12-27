@@ -1,0 +1,11 @@
+{
+  "name": "Wasp",
+  "hull": 100,
+  "cargoCapacity": 30,
+  "price": 19400,
+  "primarySlots": 1,
+  "secondarySlots": 1,
+  "turretSlots": 0,
+  "equipmentSlots": 3,
+  "handlingHundredths": 160
+}

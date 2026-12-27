@@ -1,0 +1,11 @@
+{
+  "name": "Night Owl",
+  "hull": 155,
+  "cargoCapacity": 40,
+  "price": 27800,
+  "primarySlots": 1,
+  "secondarySlots": 2,
+  "turretSlots": 0,
+  "equipmentSlots": 4,
+  "handlingHundredths": 150
+}

@@ -56,3 +56,22 @@ rows.forEach(function(row, id) {
     compare(id, 6);
 });
 print('PASS: lazy loading, reuse and five draw positions for ' + rows.length + ' Enhanced icons');
+
+var sprite = javax.imageio.ImageIO.read(new java.io.File('assets/stock/data/interface/ships.png'));
+var shipFrames = Java.type('AE.AEFile').loadImage('/data/interface/ships_color.png', true);
+World.keys.ships.forEach(function(key, id) {
+    var icon = icons.ship(id);
+    if (icons.ship(id) !== icon || String(config.shipIconPath(id)) !== '/data/ships/' + key + '.png')
+        throw 'Ship cache or key: ' + key;
+    var rgb = sprite.getRGB(id * 31, 0, 31, 15, null, 0, 31);
+    var original = Image.createRGBImage(rgb, 31, 15, true);
+    [0,2,1,8].forEach(function(race, frame) {
+        g.fillRect(0, 0, 100, 40);
+        status.graphics.fillRect(0, 0, 100, 40);
+        g.drawRegion(shipFrames, frame * 31, 0, 31, 15, 0, 10, 20, 6);
+        g.drawImage(original, 10, 20, 6);
+        factory.drawShip(id, race, shipFrames, 10, 20);
+        compare(key, 6);
+    });
+});
+print('PASS: cached ship icons match all 37 atlas regions on all four frames');

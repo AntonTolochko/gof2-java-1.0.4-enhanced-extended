@@ -1,0 +1,11 @@
+{
+  "name": "Anaan",
+  "hull": 220,
+  "cargoCapacity": 240,
+  "price": 176300,
+  "primarySlots": 2,
+  "secondarySlots": 1,
+  "turretSlots": 1,
+  "equipmentSlots": 7,
+  "handlingHundredths": 65
+}

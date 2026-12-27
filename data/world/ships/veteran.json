@@ -1,0 +1,11 @@
+{
+  "name": "Veteran",
+  "hull": 195,
+  "cargoCapacity": 110,
+  "price": 3387400,
+  "primarySlots": 3,
+  "secondarySlots": 4,
+  "turretSlots": 1,
+  "equipmentSlots": 12,
+  "handlingHundredths": 92
+}

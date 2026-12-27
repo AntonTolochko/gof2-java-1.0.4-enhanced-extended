@@ -1,0 +1,11 @@
+{
+  "name": "Kinzer",
+  "hull": 180,
+  "cargoCapacity": 45,
+  "price": 2127800,
+  "primarySlots": 2,
+  "secondarySlots": 4,
+  "turretSlots": 0,
+  "equipmentSlots": 10,
+  "handlingHundredths": 120
+}

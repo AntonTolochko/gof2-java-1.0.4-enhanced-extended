@@ -1,0 +1,11 @@
+{
+  "name": "Mantis",
+  "hull": 240,
+  "cargoCapacity": 75,
+  "price": 4136300,
+  "primarySlots": 4,
+  "secondarySlots": 4,
+  "turretSlots": 0,
+  "equipmentSlots": 12,
+  "handlingHundredths": 118
+}

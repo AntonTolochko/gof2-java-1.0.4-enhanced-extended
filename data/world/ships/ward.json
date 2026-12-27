@@ -1,0 +1,11 @@
+{
+  "name": "Ward",
+  "hull": 145,
+  "cargoCapacity": 65,
+  "price": 1654500,
+  "primarySlots": 4,
+  "secondarySlots": 2,
+  "turretSlots": 0,
+  "equipmentSlots": 10,
+  "handlingHundredths": 95
+}

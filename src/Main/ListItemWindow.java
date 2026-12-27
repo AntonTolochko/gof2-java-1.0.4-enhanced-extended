@@ -65,7 +65,6 @@ public final class ListItemWindow {
    };
    private ListItem contextItem;
    private Image itemTypes;
-   private Image ships;
    private Image shipsColor;
    private TextBox textBox = new TextBox(10, 40, GlobalStatus.screenWidth - 20, GlobalStatus.screenHeight - 40 - 16 - 20, "");
    private TextBox highlightedText;
@@ -89,10 +88,9 @@ public final class ListItemWindow {
       this.highlightedText.setFont(0);
    }
 
-   public final void setup(ListItem var1, Image var3, Image var4, Image var5, boolean var6) {
+   public final void setup(ListItem var1, Image var3, Image var5, boolean var6) {
       this.contextItem = var1;
       this.itemTypes = var3;
-      this.ships = var4;
       this.shipsColor = var5;
       String var9 = "";
       String var19 = "";
@@ -262,7 +260,7 @@ public final class ListItemWindow {
 
       if (!this.contextItem.isItem() && !this.contextItem.isBluePrint() && !this.contextItem.isPendingProduct()) {
          if (this.contextItem.isShip()) {
-            ImageFactory.drawShip(this.contextItem.ship.getIndex(), this.contextItem.ship.getRace(), this.ships, this.shipsColor, 5, 27, 6);
+            ImageFactory.drawShip(this.contextItem.ship.getIndex(), this.contextItem.ship.getRace(), this.shipsColor, 5, 27);
             Font.drawString(GlobalStatus.gameText.shipName(this.contextItem.ship.getIndex()), 5 + ImageFactory.faceWidth + 5, 21, 1);
          }
       } else {

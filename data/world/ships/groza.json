@@ -1,0 +1,11 @@
+{
+  "name": "Groza",
+  "hull": 160,
+  "cargoCapacity": 130,
+  "price": 1262400,
+  "primarySlots": 3,
+  "secondarySlots": 3,
+  "turretSlots": 0,
+  "equipmentSlots": 9,
+  "handlingHundredths": 118
+}

@@ -16,8 +16,19 @@ var World = (function() {
 
     var kinds = ['ships', 'stations', 'systems'];
     var extra = {ships:[], stations:[], systems:[]};
+    var root = Paths.get(__DIR__, '../data/world');
+    function definition(kind, key) {
+        var row = read(root.resolve(kind).resolve(key + '.json'));
+        if (row.key !== undefined) throw 'Key is the filename: ' + key;
+        row.key = key;
+        return row;
+    }
+    function base(kind) {
+        return keys[kind].slice(0, counts[kind]).map(function(key) { return definition(kind, key); });
+    }
     function configure(dir) {
-        var root = Paths.get(String(dir)), additions = read(root.resolve('ids.json'));
+        root = Paths.get(String(dir));
+        var additions = read(root.resolve('ids.json'));
         Object.keys(additions).forEach(function(kind) {
             if (kinds.indexOf(kind) < 0) throw 'Unknown world catalog: ' + kind;
         });
@@ -27,10 +38,7 @@ var World = (function() {
                 if (typeof key !== 'string' || !/^[a-z][a-z0-9-]*$/.test(key) || keys[kind].indexOf(key) >= 0)
                     throw 'Invalid or duplicate ' + kind + ' key: ' + key;
                 keys[kind].push(key);
-                var row = read(root.resolve(kind).resolve(key + '.json'));
-                if (row.key !== undefined) throw 'Key is the filename: ' + key;
-                row.key = key;
-                return row;
+                return definition(kind, key);
             });
         });
         // Price history stores signed bytes, station references use signed shorts.
@@ -100,5 +108,5 @@ var World = (function() {
             if (row.station !== undefined) row.modelGroupId = id('stations', row.station) + 1;
         });
     }
-    return {keys:keys, id:id, resolve:resolve, configure:configure, extra:extra};
+    return {keys:keys, id:id, resolve:resolve, configure:configure, extra:extra, base:base};
 })();

@@ -1,0 +1,11 @@
+{
+  "name": "Betty",
+  "hull": 95,
+  "cargoCapacity": 25,
+  "price": 17200,
+  "primarySlots": 1,
+  "secondarySlots": 1,
+  "turretSlots": 0,
+  "equipmentSlots": 3,
+  "handlingHundredths": 140
+}

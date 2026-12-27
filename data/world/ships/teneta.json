@@ -1,0 +1,11 @@
+{
+  "name": "Teneta",
+  "hull": 192,
+  "cargoCapacity": 65,
+  "price": 145000,
+  "primarySlots": 2,
+  "secondarySlots": 4,
+  "turretSlots": 1,
+  "equipmentSlots": 7,
+  "handlingHundredths": 106
+}

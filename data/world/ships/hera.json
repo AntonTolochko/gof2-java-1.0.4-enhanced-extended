@@ -1,0 +1,11 @@
+{
+  "name": "Hera",
+  "hull": 152,
+  "cargoCapacity": 64,
+  "price": 106800,
+  "primarySlots": 2,
+  "secondarySlots": 2,
+  "turretSlots": 0,
+  "equipmentSlots": 7,
+  "handlingHundredths": 108
+}
