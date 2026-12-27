@@ -112,11 +112,11 @@ public final class Ship {
       this.cargo = 0;
       this.price = price;
       this.basePrice = price;
-      this.itemTypeSlots = new int[4];
-      this.itemTypeSlots[0] = primarySlots;
-      this.itemTypeSlots[1] = secondarySlots;
-      this.itemTypeSlots[2] = turretSlots;
-      this.itemTypeSlots[3] = equipmentSlots;
+      this.itemTypeSlots = new int[ItemGroup.SLOT_COUNT];
+      this.itemTypeSlots[ItemGroup.PRIMARY] = primarySlots;
+      this.itemTypeSlots[ItemGroup.SECONDARY] = secondarySlots;
+      this.itemTypeSlots[ItemGroup.TURRET] = turretSlots;
+      this.itemTypeSlots[ItemGroup.EQUIPMENT] = equipmentSlots;
       this.handling = handlingHundredths / 100.0F;
       this.equipped = new Item[primarySlots + secondarySlots + turretSlots + equipmentSlots];
       this.cargoHold = null;
@@ -294,7 +294,7 @@ public final class Ship {
    }
 
    public final boolean removeCargo(int var1) {
-      return this.removeCargo(131, 9999999);
+      return this.removeCargo(ItemIds.ALIEN_REMAINS, 9999999);
    }
 
    public final boolean removeCargo(int var1, int var2) {
@@ -443,42 +443,42 @@ public final class Ship {
 
    private void applyEquipment(Item module) {
       switch (module.getSort()) {
-         case 0:
-         case 1:
-         case 2:
-         case 3:
-         case 8:
+         case ItemType.LASER:
+         case ItemType.BLASTER:
+         case ItemType.AUTOCANNON:
+         case ItemType.THERMO:
+         case ItemType.TURRET:
             this.firePower += module.getAttribute(Item.ATTR_DAMAGE);
             break;
-         case Item.SORT_SHIELD:
+         case ItemType.SHIELD:
             this.shield = module.getAttribute(Item.ATTR_SHIELD_CAPACITY);
             this.shieldRegenTime = module.getAttribute(Item.ATTR_SHIELD_RECHARGE_MS);
             break;
-         case Item.SORT_ARMOUR:
+         case ItemType.ARMOR:
             this.additionalArmour = module.getAttribute(Item.ATTR_ARMOUR);
             break;
-         case Item.SORT_COMPRESSOR:
+         case ItemType.CARGO_COMPRESSOR:
             this.extendedCargo += module.getAttribute(Item.ATTR_CARGO_PERCENT);
             break;
-         case Item.SORT_BOOSTER:
+         case ItemType.BOOSTER:
             this.boostPercent = module.getAttribute(Item.ATTR_BOOST_PERCENT);
             this.boostDuration = module.getAttribute(Item.ATTR_BOOST_DURATION_MS);
             this.boostRegenTime = module.getAttribute(Item.ATTR_BOOST_RECHARGE_MS);
             break;
-         case Item.SORT_REPAIR_BOT:
+         case ItemType.REPAIR_BOT:
             this.hullRepairMs = module.getHullRepairMs();
             this.armorRepairMs = module.getArmorRepairMs();
             break;
-         case Item.SORT_NOZZLE:
+         case ItemType.STEERING_NOZZLE:
             this.extendedHandlingPercent = module.getAttribute(Item.ATTR_HANDLING_PERCENT);
             break;
-         case Item.SORT_JUMP_DRIVE:
+         case ItemType.JUMP_DRIVE:
             this.jumpDrive = true;
             break;
-         case Item.SORT_CABIN:
+         case ItemType.CABIN:
             this.passengersCapacity += module.getAttribute(Item.ATTR_PASSENGERS);
             break;
-         case Item.SORT_CLOAK:
+         case ItemType.CLOAK:
             this.cloak = true;
             break;
       }
@@ -547,7 +547,7 @@ public final class Ship {
       this.price = hull.price;
       // Preserve the original conversion through hundredths on each clone.
       this.handling = hull.handling * 100.0F / 100.0F;
-      this.equipped = new Item[itemTypeSlots[0] + itemTypeSlots[1] + itemTypeSlots[2] + itemTypeSlots[3]];
+      this.equipped = new Item[itemTypeSlots[ItemGroup.PRIMARY] + itemTypeSlots[ItemGroup.SECONDARY] + itemTypeSlots[ItemGroup.TURRET] + itemTypeSlots[ItemGroup.EQUIPMENT]];
       this.refreshValue();
    }
 

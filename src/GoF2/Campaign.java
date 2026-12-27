@@ -15,9 +15,6 @@ final class Campaign {
    private static final int DOCK_OR_LEAVE = 24;
    private static final int FIND_WORMHOLE = 25;
 
-   private static final int ALIEN_REMAINS = 131;
-   private static final int KHADOR_DRIVE = 85;
-   private static final int VOID_ESSENCE = 175;
    private static final int ESSENCE_REQUIRED = 5;
 
    private Campaign() {}
@@ -57,7 +54,7 @@ final class Campaign {
             return;
          case 10:
             Ship ship = Status.getShip();
-            ship.removeEquipment(ship.getFirstEquipmentOfSort(Item.SORT_DRILL));
+            ship.removeEquipment(ship.getFirstEquipmentOfSort(ItemType.MINING_DRILL));
             start(DOCK, 79);
             return;
          case 11:
@@ -91,7 +88,7 @@ final class Campaign {
             start(WAIT_IN_ORBIT, 55);
             return;
          case 20:
-            start(EQUIP_SUBTYPE, 55).setTasksTreshold_(6);
+            start(EQUIP_SUBTYPE, 55).setTasksTreshold_(ItemType.EMP_BOMB);
             return;
          case 21:
             start(COMBAT, 55);
@@ -138,7 +135,7 @@ final class Campaign {
             start(DOCK, 10);
             return;
          case 33:
-            start(DELIVER_GOODS, 10).setCommodity(VOID_ESSENCE, ESSENCE_REQUIRED);
+            start(DELIVER_GOODS, 10).setCommodity(ItemIds.VOID_ESSENCE, ESSENCE_REQUIRED);
             return;
          case 34:
             unlockKhadorDrive();
@@ -203,7 +200,7 @@ final class Campaign {
    private static void protectAlienRemains(Item[] cargo) {
       if (cargo == null) return;
       for (int slot = 0; slot < cargo.length; slot++) {
-         if (cargo[slot].getIndex() == ALIEN_REMAINS) {
+         if (cargo[slot].getIndex() == ItemIds.ALIEN_REMAINS) {
             cargo[slot].setUnsaleable(true);
             return;
          }
@@ -211,13 +208,13 @@ final class Campaign {
    }
 
    private static void unlockKhadorDrive() {
-      Status.getShip().removeCargo(VOID_ESSENCE, ESSENCE_REQUIRED);
+      Status.getShip().removeCargo(ItemIds.VOID_ESSENCE, ESSENCE_REQUIRED);
       BluePrint[] plans = Status.getBluePrints();
       for (int i = 0; i < plans.length; i++) {
          BluePrint plan = plans[i];
-         if (plan.getIndex() == KHADOR_DRIVE) {
+         if (plan.getIndex() == ItemIds.KHADOR_DRIVE) {
             plan.unlock();
-            plan.startProduction(Globals.getItems()[VOID_ESSENCE].makeItem(), ESSENCE_REQUIRED, -1);
+            plan.startProduction(Globals.getItems()[ItemIds.VOID_ESSENCE].makeItem(), ESSENCE_REQUIRED, -1);
             plan.investedCredits = 0;
          }
       }

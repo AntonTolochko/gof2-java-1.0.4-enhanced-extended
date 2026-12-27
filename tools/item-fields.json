@@ -1,30 +1,10 @@
 {
-  "types": [
-    "laser",
-    "blaster",
-    "autocannon",
-    "thermo",
-    "rocket",
-    "torpedo",
-    "emp-bomb",
-    "nuke",
-    "turret",
-    "shield",
-    "armor",
-    "emp-protection",
-    "cargo-compressor",
-    "tractor-beam",
-    "booster",
-    "repair-bot",
-    "steering-nozzle",
-    "scanner",
-    "jump-drive",
-    "mining-drill",
-    "cabin",
-    "cloak",
-    "commodity",
-    "ore",
-    "ore-core"
+  "groups": [
+    {"name": "primary", "types": ["laser", "blaster", "autocannon", "thermo"]},
+    {"name": "secondary", "types": ["rocket", "torpedo", "emp-bomb", "nuke"]},
+    {"name": "turret", "types": ["turret"]},
+    {"name": "equipment", "types": ["shield", "armor", "emp-protection", "cargo-compressor", "tractor-beam", "booster", "repair-bot", "steering-nozzle", "scanner", "jump-drive", "mining-drill", "cabin", "cloak"]},
+    {"name": "cargo", "types": ["commodity", "ore", "ore-core"]}
   ],
   "fields": [
     "id",

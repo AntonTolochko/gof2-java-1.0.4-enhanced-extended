@@ -7,4 +7,11 @@ if (typeof multiplier !== 'number' || multiplier !== Math.floor(multiplier) || m
     throw 'corePriceMultiplier must be an integer from 1 to 100';
 }
 var items = ItemCatalog.compile(ItemCatalog.load(arguments[0]), enhanced, multiplier);
+if (enhanced) {
+    var orderPath = java.nio.file.Paths.get(arguments[0], 'order.json');
+    if (java.nio.file.Files.exists(orderPath)) {
+        var ranks = ItemCatalog.displayOrder(items, ItemCatalog.read(orderPath));
+        items.forEach(function(row) { row.displayRank = ranks[row.itemId]; });
+    }
+}
 java.nio.file.Files.write(java.nio.file.Paths.get(arguments[1]), new java.lang.String(JSON.stringify(items)).getBytes('UTF-8'));

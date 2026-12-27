@@ -1001,9 +1001,9 @@ public final class RecordHandler {
    // The slot count in V3 can differ from the current in-game recipe.
    private static int stockRecipeWireSlots(BluePrint recipe) {
       switch (recipe.getIndex()) {
-         case 90: return 5; // Gunant's Drill lost a slot.
-         case 67: return 4; // Rhoda Blackhole gained a slot.
-         case 96: return 6; // Shadow Ninja gained a slot.
+         case ItemIds.GUNANTS_DRILL: return 5; // Gunant's Drill lost a slot.
+         case ItemIds.RHODA_BLACKHOLE: return 4; // Rhoda Blackhole gained a slot.
+         case ItemIds.YIN_CO_SHADOW_NINJA: return 6; // Shadow Ninja gained a slot.
          default: return recipe.missingComponentsTons.length;
       }
    }
@@ -1039,8 +1039,8 @@ public final class RecordHandler {
    private static void writeEnhancedProgress(DataOutputStream out, BluePrint[] plans) throws IOException {
       writeBlueprint(out, plans[LEGACY_BLUEPRINTS]);
       out.writeInt(RECIPE_PROGRESS);
-      out.writeInt(plans[9].missingComponentsTons[4]);
-      out.writeInt(plans[12].missingComponentsTons[6]);
+      out.writeInt(plans[ModConfig.PLAN_RHODA_BLACKHOLE].missingComponentsTons[4]);
+      out.writeInt(plans[ModConfig.PLAN_YIN_CO_SHADOW_NINJA].missingComponentsTons[6]);
       writeCatalogProgress(out, plans);
    }
 
@@ -1165,20 +1165,20 @@ public final class RecordHandler {
 
       // Stock saves end before the shield. Early mod saves end before RCP1.
       if (in.available() >= RECIPE_PROGRESS_BYTES && in.readInt() == RECIPE_PROGRESS) {
-         plans[9].missingComponentsTons[4] = in.readInt();  // Rhoda Blackhole
-         plans[12].missingComponentsTons[6] = in.readInt(); // Shadow Ninja
+         plans[ModConfig.PLAN_RHODA_BLACKHOLE].missingComponentsTons[4] = in.readInt();  // Rhoda Blackhole
+         plans[ModConfig.PLAN_YIN_CO_SHADOW_NINJA].missingComponentsTons[6] = in.readInt(); // Shadow Ninja
          readCatalogProgress(in, record);
       } else {
          migrateStockRecipes(plans);
       }
-      reconcileRecipeAmounts(shield, plans[10]);
+      reconcileRecipeAmounts(shield, plans[ModConfig.PLAN_KHADOR_DRIVE]);
       checkBlueprintMedals(record.achievements, shield);
    }
 
    private static void migrateStockRecipes(BluePrint[] plans) {
       // Preserve completed slots and credited uranium when materials change.
-      BluePrint fluxed = plans[7];
-      BluePrint tyol = plans[8];
+      BluePrint fluxed = plans[ModConfig.PLAN_FLUXED_MATTER_SHIELD];
+      BluePrint tyol = plans[ModConfig.PLAN_TYOL];
       replaceOutstandingSlot(fluxed, 0);
       replaceOutstandingSlot(tyol, 0);
       replaceOutstandingSlot(tyol, 2);

@@ -5,9 +5,9 @@ import AE.Math.AEMath;
 
 /** Inventory and credit changes shared by the hangar screens. */
 public final class HangarTransactions {
-   static final int FIRST_CORE = 165;
-   public static final int FIRST_ORE = 154;
-   public static final int ORE_COUNT = 10; // Void Crystals are excluded.
+   static final int FIRST_CORE = ItemIds.PURE_GOLD;
+   public static final int FIRST_ORE = ItemIds.GOLD;
+   public static final int ORE_COUNT = ItemIds.VOID_CRYSTALS - FIRST_ORE; // Void Crystals are excluded.
    public static final int TONS_PER_BATCH = 30;
 
    private HangarTransactions() {

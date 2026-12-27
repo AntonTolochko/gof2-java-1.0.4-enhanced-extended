@@ -5,6 +5,9 @@ import AE.GlobalStatus;
 import AE.IApplicationModule;
 import AE.Math.AEMath;
 import AE.PaintCanvas.Font;
+import GoF2.ItemGroup;
+import GoF2.ItemIds;
+import GoF2.ItemType;
 import GoF2.Achievements;
 import GoF2.Dialogue;
 import GoF2.Generator;
@@ -206,16 +209,16 @@ public final class ModStation extends IApplicationModule {
                Item[] var14 = Status.getStation().getShopItems();
 
                for (int var18 = 0; var18 < var14.length; var18++) {
-                  if (var14[var18].getIndex() == 41) {
+                  if (var14[var18].getIndex() == ItemIds.EMP_GL_I) {
                      var14[var18].setPrice(0);
                   }
                }
 
-               Status.getStation().addItem(Globals.getItems()[41].getCopyInAmmount(10, 0));
+               Status.getStation().addItem(Globals.getItems()[ItemIds.EMP_GL_I].getCopyInAmmount(10, 0));
             }
 
             if (Status.getCurrentCampaignMission() == 27 && Status.getCampaignMission().getTargetStation() == Status.getStation().getId()) {
-               Status.getShip().removeCargo(131);
+               Status.getShip().removeCargo(ItemIds.ALIEN_REMAINS);
             }
          }
 
@@ -229,9 +232,9 @@ public final class ModStation extends IApplicationModule {
             Status.setShip(Globals.getShips()[0]);
             Status.getShip().setRace(8);
             Item var15;
-            (var15 = Globals.getItems()[90].makeItem()).setUnsaleable(true);
+            (var15 = Globals.getItems()[ItemIds.GUNANTS_DRILL].makeItem()).setUnsaleable(true);
             Status.getShip().setEquipment(var15, 0);
-            Item var19 = Globals.getItems()[81].makeItem();
+            Item var19 = Globals.getItems()[ItemIds.TELTA_QUICKSCAN].makeItem();
             Status.getShip().setEquipment(var19, 1);
             var19.setUnsaleable(true);
             this.cutScene.replacePlayerShip(Status.getShip().getIndex(), 8);
@@ -490,7 +493,7 @@ public final class ModStation extends IApplicationModule {
                   Item[] var8;
                   if ((var8 = Status.getShip().getCargo()) != null) {
                      for (int var11 = 0; var11 < var8.length; var11++) {
-                        if (var8[var11].setUnsaleable() && var8[var11].getIndex() == 116 || var8[var11].getIndex() == 117) {
+                        if (var8[var11].setUnsaleable() && var8[var11].getIndex() == ItemIds.SECURE_CONTAINER || var8[var11].getIndex() == ItemIds.SECURE_CABIN) {
                            Status.getShip().removeCargo(var8[var11]);
                            if (this.hangarWindow != null) {
                               this.hangarWindow.initialize();
@@ -506,7 +509,7 @@ public final class ModStation extends IApplicationModule {
                   Item[] var7;
                   if ((var7 = Status.getShip().getCargo()) != null) {
                      for (int var10 = 0; var10 < var7.length; var10++) {
-                        if (var7[var10].setUnsaleable() && var7[var10].getIndex() == 116) {
+                        if (var7[var10].setUnsaleable() && var7[var10].getIndex() == ItemIds.SECURE_CONTAINER) {
                            Status.getShip().removeCargo(var7[var10]);
                            if (this.hangarWindow != null) {
                               this.hangarWindow.initialize();
@@ -578,7 +581,7 @@ public final class ModStation extends IApplicationModule {
                Item[] var9;
                if ((var9 = Status.getShip().getCargo()) != null) {
                   for (int var3 = 0; var3 < var9.length; var3++) {
-                     if (var9[var3].getIndex() >= 132 && var9[var3].getIndex() < 154) {
+                     if (var9[var3].getIndex() >= Item.FIRST_DRINK && var9[var3].getIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
                         var6 += var9[var3].getAmount();
                      }
                   }
@@ -690,7 +693,7 @@ public final class ModStation extends IApplicationModule {
                         Item[] var4;
                         if ((var4 = Status.getShip().getCargo()) != null) {
                            for (int var2 = 0; var2 < var4.length; var2++) {
-                              if (var4[var2].getIndex() >= 132 && var4[var2].getIndex() < 154) {
+                              if (var4[var2].getIndex() >= Item.FIRST_DRINK && var4[var2].getIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
                                  this.boozeOwnedAtArrival = this.boozeOwnedAtArrival + var4[var2].getAmount();
                               }
                            }
@@ -746,7 +749,7 @@ public final class ModStation extends IApplicationModule {
                            this.starMap.init(false, null, false, -1);
                         }
 
-                        if (Status.getShip().getFirstEquipmentOfSort(Item.SORT_JUMP_DRIVE) != null) {
+                        if (Status.getShip().getFirstEquipmentOfSort(ItemType.JUMP_DRIVE) != null) {
                            this.starMap.setJumpMapMode(false, true);
                         }
 
@@ -904,7 +907,7 @@ public final class ModStation extends IApplicationModule {
          this.helpMsgOpen = true;
       } else {
          if (Status.getCurrentCampaignMission() == 21 && Status.getStation().getId() == Status.getCampaignMission().getTargetStation()) {
-            Status.getShip().getEquipment(1);
+            Status.getShip().getEquipment(ItemGroup.SECONDARY);
             if (Status.getShip().hasEquipment(41)) {
                if (!this.popupOpen && !this.missionMsgOpen && !this.medalMsgOpen) {
                   this.popup.set(GlobalStatus.gameText.getText(217), true);

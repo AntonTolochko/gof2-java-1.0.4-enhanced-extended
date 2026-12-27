@@ -21,7 +21,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Команда | Результат | Классы Java |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 128 исходников и автоматически созданный `GoF2.ModConfig` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 129 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup` и `ItemType` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 исходников из [коммита чистой V3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP или неполный клон.** Enhanced собирается прямо из распакованного архива ветки. Для Stock скрипт извлекает чистые Java-файлы из локальной истории командой `git archive`. Если этого коммита нет, распакуйте [архив чистых исходников](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) и передайте путь к его каталогу `src` текущему скрипту.
@@ -91,6 +91,12 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 У предмета и PNG **37 × 15** совпадают подпапка и имя файла. Например, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) использует [эту иконку](assets/items/tractor-beams/ab-3-kingfisher.png). Поля `enhanced` меняют только версию мода. Исходные ID и порядок ингредиентов определяют совместимость сейвов.
 
 В [руководстве по иконкам оборудования](docs/icons/README.ru.md) показано, как меняется рисунок от уровня к уровню и как проверить Particle Shield покоординатным наложением.
+
+### Ключи предметов и порядок в ангаре
+
+- В рецептах и `visualFrom` указывайте имя файла без расширения. Название на экране можно менять независимо. Ключ нового предмета добавьте в конец [ids.json](data/items/ids.json). Его позиция задаёт номер в двоичных таблицах и сейвах. Существующие строки не переставляйте.
+- Для сортировки используйте [order.json](data/items/order.json). Перемещайте типы внутри группы и ключи внутри типа. Новый предмет по умолчанию попадает в конец своего типа. Техуровень на порядок не влияет. Сортировка меняет только отображение в магазине и списке выбора оборудования из груза.
+- В [beam-lasers](data/items/beam-lasers) вынесены Wulf, Cougar и Wolverine. В Info они подписаны **Beam Laser**. У всех трёх сохранены тип лазера V3 и исходная боевая модель.
 
 Четыре отдельных PNG для Polytron Boost, AB-4 Octopus, Ketar Repair Bot II и Rhoda Vortex подготовлены для будущих предметов. Particle Shield доступен в игре. Enhanced загружает отдельные PNG по первому запросу и кеширует их для всех экранов. В Stock сохранён атлас.
 

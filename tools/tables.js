@@ -259,7 +259,7 @@ function buildOverlay(zip, tableDir, command) {
             var rows = catalog && descriptor.key === 'items' ? catalog :
                 JSON.parse(String(new JavaString(Files.readAllBytes(file), UTF8)));
             if (catalog && descriptor.text) {
-                for (var i = 0; i < fixedCounts.items; i++) rows[569 + i] = catalog[i].name;
+                for (var i = 0; i < fixedCounts.items; i++) rows[fixedCounts.firstItemName + i] = catalog[i].name;
             }
             var bytes = encode(descriptor, rows, stock, path);
             if (command === 'verify' && !Arrays.equals(readBytes(zip, descriptor.entry), bytes)) throw 'Round-trip differs: ' + path;

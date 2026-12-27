@@ -50,13 +50,13 @@ public final class Status {
    public static int wormHoleTick;
    public static long loadingTime;
    public static long loadingsCount;
-   public static boolean[] minedOreTypes = new boolean[11];
-   public static boolean[] minedCoreTypes = new boolean[11];
+   public static boolean[] minedOreTypes = new boolean[Item.ORE_COUNT];
+   public static boolean[] minedCoreTypes = new boolean[Item.ORE_COUNT];
    public static int missionGoodsCarried;
    public static int minedOre;
    public static int minedCores;
    public static int boughtBooze;
-   public static boolean[] drinkTypesPossesed = new boolean[22];
+   public static boolean[] drinkTypesPossesed = new boolean[Item.DRINK_COUNT];
    public static int destroyedJunk;
    public static boolean[] systemsVisited = new boolean[ModConfig.SYSTEM_COUNT];
    public static int passengersCarried;
@@ -376,9 +376,9 @@ public final class Status {
                   boolean var7 = false;
 
                   for (int var8 = 0; var8 < var9.length; var8++) {
-                     if (var9[var8] != null && var9[var8].getType() == 0) {
+                     if (var9[var8] != null && var9[var8].getType() == ItemGroup.PRIMARY) {
                         var12 = true;
-                     } else if (var9[var8] != null && var9[var8].getSort() == Item.SORT_ARMOUR) {
+                     } else if (var9[var8] != null && var9[var8].getSort() == ItemType.ARMOR) {
                         var7 = true;
                      }
                   }
@@ -735,15 +735,15 @@ public final class Status {
       playersShip.setSellingPrice();
       setCurrentStation_andInitSystem_(Galaxy.getStation(78));
       playersShip.setCargo(null);
-      Item var18 = Globals.getItems()[3].makeItem();
+      Item var18 = Globals.getItems()[ItemIds.VSKORR].makeItem();
       playersShip.setEquipment(var18, 0);
-      Item var16 = Globals.getItems()[3].makeItem();
+      Item var16 = Globals.getItems()[ItemIds.VSKORR].makeItem();
       playersShip.setEquipment(var16, 1);
-      Item var11 = Globals.getItems()[54].makeItem();
+      Item var11 = Globals.getItems()[ItemIds.FLUXED_MATTER_SHIELD].makeItem();
       playersShip.setEquipment(var11, 0);
-      Item var12 = Globals.getItems()[59].makeItem();
+      Item var12 = Globals.getItems()[ItemIds.TYOL].makeItem();
       playersShip.setEquipment(var12, 0);
-      Item var13 = Globals.getItems()[82].makeItem();
+      Item var13 = Globals.getItems()[ItemIds.TELTA_ECOSCAN].makeItem();
       playersShip.setEquipment(var13, 0);
       baseArmour = playersShip.getBaseArmour();
       shield = playersShip.getShield();

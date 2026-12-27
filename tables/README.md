@@ -19,7 +19,7 @@ Keep record order, IDs and fixed table sizes. A stock recipe must retain its exi
 
 ## Enhanced overrides
 
-The [item compiler](../tools/ItemCatalog.js) resolves names, variants, attributes and ordered ingredients before packing. [content.json](../content.json) controls the core price multiplier and seller. [EnhancedData.json](../tools/EnhancedData.json) overrides dialogue. A raw export contains a numeric `txt/items.json` for comparison and repacking. Playable builds always use the source catalog.
+The [item compiler](../tools/ItemCatalog.js) resolves names, variants, attributes and ordered ingredients before packing. [content.json](../content.json) controls the core price multiplier and seller. [EnhancedData.json](../tools/EnhancedData.json) overrides dialogue. A raw export contains a numeric `txt/items.json` for comparison and repacking. Playable builds resolve the source catalog through [ids.json](../data/items/ids.json). Changing [order.json](../data/items/order.json) only affects Enhanced display ranks.
 
 ## Optional resource checks
 

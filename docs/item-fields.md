@@ -1,6 +1,6 @@
 # Mascot V3 item fields
 
-The [field map](../tools/item-fields.json) lists the 25 subtypes and the attribute IDs each one accepts. The index in each array is its V3 ID. Read each record as three length-prefixed arrays of 32-bit integers. The first two contain ingredient IDs and quantities in matching slot order. The third contains alternating attribute IDs and values. The first nine pairs must remain in order.
+The [field map](../tools/item-fields.json) lists the 25 subtypes and the attribute IDs each one accepts. Group indices and subtype indices across the flattened groups are V3 IDs. Preserve their order. Read each record as three length-prefixed arrays of 32-bit integers. The first two contain ingredient IDs and quantities in matching slot order. The third contains alternating attribute IDs and values. The first nine pairs must remain in order.
 
 | ID | Meaning |
 | --- | --- |
@@ -38,9 +38,25 @@ Names use text IDs 569–744 for stock items. Keep these positions fixed. Recipe
 
 ## Editing the catalog
 
-Each [definition](../data/items) has a matching 37 × 15 PNG at the same relative path under [assets/items](../assets/items). The unique filename stem serves as the recipe key. For example, [Particle Shield](../data/items/shields/particle-shield.json) references `fluxed-matter-shield`. The item compiler runs on JDK 8 before the game is compiled. It sorts by numeric ID and resolves keys to integers.
+Each [definition](../data/items) has a matching 37 × 15 PNG at the same relative path under [assets/items](../assets/items). The unique filename stem serves as the recipe key. For example, [Particle Shield](../data/items/shields/particle-shield.json) references `fluxed-matter-shield`. The JDK 8 compiler resolves keys before writing the binary table. Definition files have no numeric ID field.
 
-- Keep IDs 0–175 for Stock and 176 for Particle Shield. Append consecutive IDs to Enhanced. Never renumber or reuse a released ID. Enhanced resolves the PNG from the JSON path at build time. Its catalog size is independent of the width of a single image. Device memory and Java ME class limits still apply.
+### Identity and display
+
+| File | Purpose | Editing rule |
+| --- | --- | --- |
+| [ids.json](../data/items/ids.json) | Index of each stable filename key in the binary catalog and RMS | Append each new key once. Keep released entries in place. |
+| [order.json](../data/items/order.json) | Enhanced Shop and equipment selection from cargo | Move a section within a group or a key within its type. Unlisted keys follow their peers in registration order. |
+| [item-fields.json](../tools/item-fields.json) | V3 groups, subtypes and accepted attributes | Preserve serialized indices. Use the display file for sorting. |
+
+The default order matches the original group, subtype and ID sequence. For example, move `particle-shield` within the `shield` section to change its displayed position. Its save ID remains 176. Technology level, recipe slots, installed equipment and transaction order are independent of this setting.
+
+The compiler generates `ItemIds.GOLD`, `ItemGroup.EQUIPMENT`, `ItemType.SHIELD` and other constants from the catalog. In V3 Java, `getType()` returns the group and `getSort()` returns the subtype. Attribute constants live in [Item.java](../src/GoF2/Item.java). Fixed RMS block lengths stay in [RecordHandler.java](../src/GoF2/RecordHandler.java).
+
+The source type `beam-laser` has its own [folder](../data/items/beam-lasers), display section and Info label. It compiles to the original laser subtype. A new beam must reference an M6 template such as `m6-a1-wulf` through `visualFrom`. Projectile lasers use `laser`.
+
+### Adding an item
+
+- Keep IDs 0–175 for Stock and 176 for Particle Shield. Append new keys to the registry for Enhanced. Never renumber or reuse a released ID. Enhanced resolves the PNG from the JSON path at build time. Its catalog size is independent of the width of a single image. Device memory and Java ME class limits still apply.
 - Set `type` from the [field map](../tools/item-fields.json). Each subtype selects its group and allowed stats. Clone an existing definition of that subtype. Keep the class folder and use a unique lowercase kebab-case filename. The name shown in the game can change independently.
 - For additional equipment give a printable English `name` and `description`. Original descriptions use `descriptionTextId` to share existing strings. Extra names and descriptions are generated in ModConfig and never displace the medal text. Use `visualFrom` for additional weapons or turrets, pointing to an original weapon key of the same subtype.
 - `price` contains both credit anchors and system IDs. The Enhanced core multiplier is still in [content.json](../content.json). `availability.chance` is a percentage. Omit `guaranteedStation` for ordinary random stock.

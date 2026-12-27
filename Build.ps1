@@ -120,7 +120,7 @@ try {
         $art = Join-Path $PSScriptRoot 'assets'
         & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory
         if ($LASTEXITCODE) { throw 'Enhanced data generation failed.' }
-        $generated = @($code)
+        $generated = @($code, (Join-Path $work 'ItemIds.java'), (Join-Path $work 'ItemType.java'), (Join-Path $work 'ItemGroup.java'))
         $dataJar = $enhanced
     } elseif ($StockSource) {
         $source = (Resolve-Path -LiteralPath $StockSource).Path

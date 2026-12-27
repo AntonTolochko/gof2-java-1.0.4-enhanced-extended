@@ -160,7 +160,7 @@ public abstract class KIPlayer {
          }
 
          Status.getStanding().applyStealCargo(this.race);
-         boolean var5 = this.carriesMissionCrate && (var2.getIndex() == 116 || var2.getIndex() == 117);
+         boolean var5 = this.carriesMissionCrate && (var2.getIndex() == ItemIds.SECURE_CONTAINER || var2.getIndex() == ItemIds.SECURE_CABIN);
          if (Status.getShip().spaceAvailable(var2.getAmount())) {
             Status.incCargoSalvaged(var2.getAmount());
             if (var5) {
@@ -173,8 +173,8 @@ public abstract class KIPlayer {
                this.lostMissionCrateToEgo = true;
             } else if (this.race == 9) {
                Status.alienJunkSalvaged = Status.alienJunkSalvaged + var2.getAmount();
-            } else if (var2.getIndex() >= 132 && var2.getIndex() < 154) {
-               Status.drinkTypesPossesed[var2.getIndex() - 132] = true;
+            } else if (var2.getIndex() >= Item.FIRST_DRINK && var2.getIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
+               Status.drinkTypesPossesed[var2.getIndex() - Item.FIRST_DRINK] = true;
             }
 
             var1.catchCargo(var2.getIndex(), var2.getAmount(), false, var5, false, false);

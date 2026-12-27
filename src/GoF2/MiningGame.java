@@ -64,13 +64,13 @@ public final class MiningGame {
       this.succeed = false;
       this.minedItemId = var2;
       this.levels = var1;
-      Item var5 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_DRILL);
+      Item var5 = Status.getShip().getFirstEquipmentOfSort(ItemType.MINING_DRILL);
       this.nextLevelTreshold = 6000;
       if (var5 != null) {
-         float var6 = var5.getAttribute(30) / 100.0F;
+         float var6 = var5.getAttribute(Item.ATTR_DRILL_HANDLING_PERCENT) / 100.0F;
          this.driftSuppress = 25.0F + var6 * 55.0F;
          this.controlability = 50.0F + var6 * 200.0F;
-         this.minigSpeed = var5.getAttribute(31) / 100.0F;
+         this.minigSpeed = var5.getAttribute(Item.ATTR_DRILL_YIELD_PERCENT) / 100.0F;
       }
 
       this.minedIndicatorHighlightCounter = 400;

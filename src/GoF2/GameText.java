@@ -242,11 +242,23 @@ public final class GameText {
       medals = new String[48];
    }
 
+   private static final int FIRST_SHIP_NAME = 532;
+   private static final int FIRST_ITEM_TYPE = 98;
+   private static final int PARTICLE_OFFER_TEXT = 532;
+
+   public String shipName(int id) {
+      return getText(FIRST_SHIP_NAME + id);
+   }
+
+   public String itemTypeName(Item item) {
+      return item.isBeamLaser() ? "Beam Laser" : getText(FIRST_ITEM_TYPE + item.getSort());
+   }
+
    public String itemName(int id) {
-      return id >= ModConfig.STOCK_ITEM_COUNT ? ModConfig.extraItemName(id) : this.getText(569 + id);
+      return id >= ModConfig.STOCK_ITEM_COUNT ? ModConfig.extraItemName(id) : this.getText(ModConfig.FIRST_ITEM_NAME + id);
    }
 
    public String blueprintSellerLine(int var1) {
-      return var1 == 532 ? ModConfig.SELLER_OFFER : this.getText(var1);
+      return var1 == PARTICLE_OFFER_TEXT ? ModConfig.SELLER_OFFER : this.getText(var1);
    }
 }

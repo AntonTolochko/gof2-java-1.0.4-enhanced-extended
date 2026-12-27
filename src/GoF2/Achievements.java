@@ -62,10 +62,10 @@ public final class Achievements {
          Item[] var3;
          if ((var3 = Status.getShip().getEquipment()) != null) {
             for (int var4 = 0; var4 < var3.length; var4++) {
-               if (var3[var4] != null && var3[var4].getType() != 4) {
-                  if (var3[var4].getType() == 0) {
+               if (var3[var4] != null && var3[var4].getType() != ItemGroup.CARGO) {
+                  if (var3[var4].getType() == ItemGroup.PRIMARY) {
                      weaponsEquipped++;
-                  } else if (var3[var4].getType() == 3) {
+                  } else if (var3[var4].getType() == ItemGroup.EQUIPMENT) {
                      var1++;
                      continue;
                   }

@@ -10,6 +10,8 @@ import AE.LookAtCamera;
 import AE.TargetFollowCamera;
 import AE.Math.AEVector3D;
 import AE.PaintCanvas.Font;
+import GoF2.ItemGroup;
+import GoF2.ItemIds;
 import GoF2.Achievements;
 import GoF2.AutoPilotList;
 import GoF2.Dialogue;
@@ -955,7 +957,7 @@ public final class MGame extends IApplicationModule {
                         if ((Status.getMission().getType() == 3 || Status.getMission().getType() == 5 || Status.getMission().getType() == 11)
                            && (var3 = Status.getShip().getCargo()) != null) {
                            for (int var2 = 0; var2 < var3.length; var2++) {
-                              if (var3[var2].setUnsaleable() && var3[var2].getIndex() == 116 || var3[var2].getIndex() == 117) {
+                              if (var3[var2].setUnsaleable() && var3[var2].getIndex() == ItemIds.SECURE_CONTAINER || var3[var2].getIndex() == ItemIds.SECURE_CABIN) {
                                  Status.getShip().removeCargo(var3[var2]);
                                  break;
                               }
@@ -1253,7 +1255,7 @@ public final class MGame extends IApplicationModule {
                   this.hud.hudEvent(3, this.playerEgo);
                }
 
-               if (var1 == 32768 && this.playerEgo.player.hasGunOfType(1)) {
+               if (var1 == 32768 && this.playerEgo.player.hasGunOfType(ItemGroup.SECONDARY)) {
                   this.playerEgo.shoot((int)this.frameTime, 1);
                }
 

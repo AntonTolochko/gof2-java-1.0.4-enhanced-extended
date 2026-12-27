@@ -1,0 +1,309 @@
+[
+  {
+    "type": "laser",
+    "items": [
+      "nirai-impulse-ex-1",
+      "nirai-impulse-ex-2",
+      "nirai-charged-impulse",
+      "vskorr",
+      "shkoom",
+      "berger-focus-i",
+      "berger-focus-ii-a1",
+      "berger-retribution",
+      "berger-converge-iv"
+    ]
+  },
+  {
+    "type": "beam-laser",
+    "items": [
+      "m6-a1-wulf",
+      "m6-a2-cougar",
+      "m6-a3-wolverine"
+    ]
+  },
+  {
+    "type": "blaster",
+    "items": [
+      "nsaan",
+      "kbooskk",
+      "shgaal",
+      "hnookk",
+      "luna-emp-mk-i",
+      "sol-emp-mk-ii",
+      "dia-emp-mk-iii",
+      "gram-blaster",
+      "ridil-blaster",
+      "tyrfing-blaster"
+    ]
+  },
+  {
+    "type": "autocannon",
+    "items": [
+      "micro-gun-mk-i",
+      "micro-gun-mkii",
+      "64mj-railgun",
+      "128mj-railgun",
+      "scram-cannon",
+      "mass-driver-md-10"
+    ]
+  },
+  {
+    "type": "thermo",
+    "items": [
+      "thermic-o5",
+      "reheat-o10",
+      "maxheat-o20"
+    ]
+  },
+  {
+    "type": "rocket",
+    "items": [
+      "gliissk",
+      "jet-rocket",
+      "amour-rocket",
+      "emp-rocket-mk-i",
+      "emp-rocket-mk-ii"
+    ]
+  },
+  {
+    "type": "torpedo",
+    "items": [
+      "edo",
+      "intelli-jet",
+      "skoonn",
+      "mamba-emp",
+      "dephase-emp"
+    ]
+  },
+  {
+    "type": "emp-bomb",
+    "items": [
+      "emp-gl-i",
+      "emp-gl-ii",
+      "emp-gl-dx"
+    ]
+  },
+  {
+    "type": "nuke",
+    "items": [
+      "amr-tormentor",
+      "amr-oppressor",
+      "amr-extinctor"
+    ]
+  },
+  {
+    "type": "turret",
+    "items": [
+      "hammerhead-d1",
+      "hammerhead-d2a2",
+      "lksaar"
+    ]
+  },
+  {
+    "type": "shield",
+    "items": [
+      "targe-shield",
+      "riot-shield",
+      "hbelam",
+      "beamshield-ii",
+      "fluxed-matter-shield",
+      "particle-shield"
+    ]
+  },
+  {
+    "type": "armor",
+    "items": [
+      "e2-exoclad",
+      "e4-ultra-lamina",
+      "e6-d-x-plating",
+      "diol",
+      "tyol"
+    ]
+  },
+  {
+    "type": "emp-protection",
+    "items": [
+      "retropulse",
+      "pulseflect",
+      "shureblock"
+    ]
+  },
+  {
+    "type": "cargo-compressor",
+    "items": [
+      "zmi-optistore",
+      "autopacker-2",
+      "ultracompact",
+      "shrinker-bt",
+      "rhoda-blackhole"
+    ]
+  },
+  {
+    "type": "tractor-beam",
+    "items": [
+      "ab-1-retractor",
+      "ab-2-glue-gun",
+      "ab-3-kingfisher"
+    ]
+  },
+  {
+    "type": "booster",
+    "items": [
+      "linear-boost",
+      "cyclotron-boost",
+      "synchrotron-boost",
+      "meal"
+    ]
+  },
+  {
+    "type": "repair-bot",
+    "items": [
+      "ketar-repair-bot"
+    ]
+  },
+  {
+    "type": "steering-nozzle",
+    "items": [
+      "static-thrust",
+      "electrodynamic-thrust",
+      "dozzt-thrust",
+      "mpzzzm-thrust",
+      "pulsed-plasma-thrust"
+    ]
+  },
+  {
+    "type": "scanner",
+    "items": [
+      "telta-quickscan",
+      "telta-ecoscan",
+      "hiroto-proscan",
+      "hiroto-ultrascan"
+    ]
+  },
+  {
+    "type": "jump-drive",
+    "items": [
+      "khador-drive"
+    ]
+  },
+  {
+    "type": "mining-drill",
+    "items": [
+      "imt-extract-1-3",
+      "imt-extract-2-7",
+      "kyuul",
+      "imt-extract-4-0x",
+      "gunants-drill"
+    ]
+  },
+  {
+    "type": "cabin",
+    "items": [
+      "small-cabin",
+      "medium-cabin",
+      "large-cabin"
+    ]
+  },
+  {
+    "type": "cloak",
+    "items": [
+      "sight-suppressor-ii",
+      "utool",
+      "yin-co-shadow-ninja"
+    ]
+  },
+  {
+    "type": "commodity",
+    "items": [
+      "drinking-water",
+      "medical-supplies",
+      "space-waste",
+      "artefact",
+      "rare-animals",
+      "rare-plants",
+      "drugs",
+      "luxury",
+      "premium-food",
+      "basic-food",
+      "organs",
+      "vossk-organs",
+      "buskat",
+      "collectible-figure",
+      "digital-watch",
+      "towels",
+      "implants",
+      "explosives",
+      "documents",
+      "secure-container",
+      "secure-cabin",
+      "electronics",
+      "chemicals",
+      "plastics",
+      "nanotech",
+      "energy-cells",
+      "biowaste",
+      "radioactive-goods",
+      "mechanical-supplies",
+      "noble-gas",
+      "microchips",
+      "com-devices",
+      "optics",
+      "hydraulics",
+      "alien-remains",
+      "suteo-liqueur",
+      "pan-whiskey",
+      "behen-wine",
+      "vikka-fusel",
+      "eanya-tonic",
+      "skloptorr-rum",
+      "wolf-reiser-brandy",
+      "aquila-cocktail",
+      "buntta-aperitif",
+      "weymire-punch",
+      "ymirr-schnaps",
+      "union-beer",
+      "oombak-gin",
+      "vulpes-soup",
+      "magnetar-juice",
+      "mido-distillate",
+      "prospero-flip",
+      "nesla-brandy",
+      "pescal-inartu-brew",
+      "augmenta-fizz",
+      "kontrr-dishwater",
+      "nimrrod-muck"
+    ]
+  },
+  {
+    "type": "ore",
+    "items": [
+      "gold",
+      "titan",
+      "iron",
+      "uranium",
+      "hacekaite",
+      "brunitium",
+      "wolperite",
+      "uberite",
+      "nagelate",
+      "wueterion",
+      "void-crystals"
+    ]
+  },
+  {
+    "type": "ore-core",
+    "items": [
+      "pure-gold",
+      "pure-titanium",
+      "pure-iron",
+      "pure-uranium",
+      "pure-hacekaite",
+      "pure-brunitium",
+      "pure-wolperite",
+      "pure-uberite",
+      "pure-nagelate",
+      "pure-wueterion",
+      "void-essence"
+    ]
+  }
+]

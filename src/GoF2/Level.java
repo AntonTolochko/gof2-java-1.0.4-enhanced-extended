@@ -199,9 +199,9 @@ public final class Level {
                Ship var12 = Status.getShip();
                Item[] var14 = Status.getShip().getEquipment();
                int[] var17;
-               (var17 = new int[3])[0] = var12.getUsedSlots(0);
-               var17[1] = var12.getUsedSlots(1);
-               var17[2] = var12.getUsedSlots(2);
+               (var17 = new int[ItemGroup.WEAPON_COUNT])[ItemGroup.PRIMARY] = var12.getUsedSlots(ItemGroup.PRIMARY);
+               var17[ItemGroup.SECONDARY] = var12.getUsedSlots(ItemGroup.SECONDARY);
+               var17[ItemGroup.TURRET] = var12.getUsedSlots(ItemGroup.TURRET);
                Player var21;
                (var21 = new Player(1200.0F, Status.getShip().getBaseArmour(), var17[0], var17[1], var17[2])).setMaxShieldHP(Status.getShip().getShield());
                var21.setMaxArmorHP(Status.getShip().getAdditionalArmour());
@@ -212,9 +212,9 @@ public final class Level {
                int[] var24 = new int[]{0, 0, 0};
                Explosion var22 = new Explosion(var24.length / 3);
                var1.ego.setExplosion(var22);
-               Gun[][] var23 = new Gun[3][];
+               Gun[][] var23 = new Gun[ItemGroup.WEAPON_COUNT][];
 
-               for (int var25 = 0; var25 < 3; var25++) {
+               for (int var25 = 0; var25 < var23.length; var25++) {
                   if (var17[var25] > 0) {
                      var23[var25] = new Gun[var17[var25]];
                   }
@@ -225,7 +225,7 @@ public final class Level {
                      if (var14[var26] != null) {
                         Gun var7 = null;
                         if (var14[var26].isWeapon()) {
-                           int var28 = var14[var26].getType() == 1 ? var14[var26].getAmount() : -1;
+                           int var28 = var14[var26].getType() == ItemGroup.SECONDARY ? var14[var26].getAmount() : -1;
                            (var7 = var1.createGun(
                                  ModConfig.weaponVisual(var14[var26].getIndex()),
                                  var26,
@@ -233,22 +233,22 @@ public final class Level {
                                  var28,
                                  var14[var26].getAttribute(Item.ATTR_DAMAGE),
                                  var14[var26].getAttribute(Item.ATTR_WEAPON_RECHARGE_MS),
-                                 var14[var26].getAttribute(12),
-                                 var14[var26].getAttribute(13)
+                                 var14[var26].getAttribute(Item.ATTR_LIFETIME_MS),
+                                 var14[var26].getAttribute(Item.ATTR_SPEED)
                               ))
                               .index = var14[var26].getIndex();
                            var7.subType = var14[var26].getSort();
-                           var7.setMagnitude(var14[var26].getAttribute(14));
+                           var7.setMagnitude(var14[var26].getAttribute(Item.ATTR_MAGNITUDE));
                            switch (var14[var26].getType()) {
-                              case 0:
-                                 var7.setOffset(var17[0] - 1, var12.getUsedSlots(0));
-                                 var23[0][var17[0]-- - 1] = var7;
+                              case ItemGroup.PRIMARY:
+                                 var7.setOffset(var17[ItemGroup.PRIMARY] - 1, var12.getUsedSlots(ItemGroup.PRIMARY));
+                                 var23[ItemGroup.PRIMARY][var17[ItemGroup.PRIMARY]-- - 1] = var7;
                                  break;
-                              case 1:
-                                 var23[1][var17[1]-- - 1] = var7;
+                              case ItemGroup.SECONDARY:
+                                 var23[ItemGroup.SECONDARY][var17[ItemGroup.SECONDARY]-- - 1] = var7;
                                  break;
-                              case 2:
-                                 var23[2][var17[2]-- - 1] = var7;
+                              case ItemGroup.TURRET:
+                                 var23[ItemGroup.TURRET][var17[ItemGroup.TURRET]-- - 1] = var7;
                            }
                         }
                      }
@@ -351,7 +351,7 @@ public final class Level {
    }
 
    private void createAsteroids() {
-      int var1 = 154;
+      int var1 = ItemIds.GOLD;
       int var2 = 0;
       boolean var3 = false;
       this.asteroids = new KIPlayer[50];
@@ -367,15 +367,15 @@ public final class Level {
 
       for (int var8 = 0; var8 < this.asteroids.length; var8++) {
          if (Status.inAlienOrbit()) {
-            var1 = 164;
+            var1 = ItemIds.VOID_CRYSTALS;
          } else if (Status.inEmptyOrbit()) {
-            var1 = 154;
+            var1 = ItemIds.GOLD;
          } else {
             boolean var16 = false;
 
             while (!var16) {
                if (GlobalStatus.random.nextInt(100) < var4[var2 + 1]) {
-                  if ((var1 = var4[var2]) < 164) {
+                  if ((var1 = var4[var2]) < ItemIds.VOID_CRYSTALS) {
                      var16 = true;
                   }
 
@@ -427,17 +427,17 @@ public final class Level {
       Object var14 = null;
       Sparks var11 = this.gunSparks;
       switch (var3) {
-         case 0:
-         case 1:
-         case 3:
+         case ItemType.LASER:
+         case ItemType.BLASTER:
+         case ItemType.THERMO:
             if (Globals.TYPE_WEAPONS[visualId] >= 0) {
-               int var20 = var3 == 0 ? 800 : 400;
+               int var20 = var3 == ItemType.LASER ? 800 : 400;
                var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, var20), new AEVector3D());
                var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]);
-               if (var3 == 3) {
-                  var3 = 300 + 70 * (visualId - 28);
+               if (var3 == ItemType.THERMO) {
+                  var3 = 300 + 70 * (visualId - ItemIds.THERMIC_O5);
                   var10.setScale(var3, var3, var3);
-                  var10.setAnimationRangeInTime(visualId - 28 + 10, visualId - 28 + 10);
+                  var10.setAnimationRangeInTime(visualId - ItemIds.THERMIC_O5 + 10, visualId - ItemIds.THERMIC_O5 + 10);
                   var10.setAnimationMode((byte)1);
                   (var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 200), new AEVector3D())).setSpread(20);
                }
@@ -448,28 +448,28 @@ public final class Level {
                var14 = new LaserGun(var9, visualId, this);
             }
             break;
-         case 2:
+         case ItemType.AUTOCANNON:
             var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 200), new AEVector3D());
             var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]));
             break;
-         case 4:
-         case 5:
+         case ItemType.ROCKET:
+         case ItemType.TORPEDO:
             var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(), new AEVector3D());
             ((AbstractMesh)(var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]))).setRenderLayer(2);
-            var14 = new RocketGun(var9, (AbstractMesh)var10, var3 == 5);
+            var14 = new RocketGun(var9, (AbstractMesh)var10, var3 == ItemType.TORPEDO);
             var11 = this.missilesSparks;
             break;
-         case 6:
-         case 7:
+         case ItemType.EMP_BOMB:
+         case ItemType.NUKE:
             var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(0, -200, 400), new AEVector3D());
             AbstractMesh var12 = null;
-            if (var3 == 7) {
+            if (var3 == ItemType.NUKE) {
                var12 = AEResourceManager.getGeometryResource(18);
-               int var15 = visualId - 44 + 1 << 9;
+               int var15 = visualId - ItemIds.AMR_TORMENTOR + 1 << 9;
                var12.setScale(var15, var15, var15);
             } else {
                var12 = AEResourceManager.getGeometryResource(16);
-               int var16 = visualId - 41 + 1 << 9;
+               int var16 = visualId - ItemIds.EMP_GL_I + 1 << 9;
                var12.setScale(var16, var16, var16);
             }
 
@@ -477,7 +477,7 @@ public final class Level {
             var14 = new RocketGun(var9, var12, false);
             var11 = this.missilesSparks;
             break;
-         case 8:
+         case ItemType.TURRET:
             var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 0), new AEVector3D());
             var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]));
       }
@@ -1348,7 +1348,7 @@ public final class Level {
                var9.setLevel(this);
                var9.setSparks(this.gunSparks);
                var9.index = 18;
-               var9.subType = 1;
+               var9.subType = ItemType.BLASTER;
                this.enemyGuns[var7] = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[18]));
                this.enemyGuns[var7].setRenderLayer(2);
                var7++;

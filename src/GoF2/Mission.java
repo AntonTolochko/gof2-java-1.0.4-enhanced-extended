@@ -78,8 +78,8 @@ public final class Mission {
    }
 
    public final void setCommodity(int var1, int var2) {
-      if (this.getType() == 8 && var1 == 164 && var2 == 50) {
-         var1 = 175;
+      if (this.getType() == 8 && var1 == ItemIds.VOID_CRYSTALS && var2 == 50) {
+         var1 = ItemIds.VOID_ESSENCE;
          var2 = 5;
       }
 

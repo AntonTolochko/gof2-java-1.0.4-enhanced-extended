@@ -111,7 +111,7 @@ public final class Hud {
          this.hasArmor = Status.getShip().getAdditionalArmour() > 0;
          this.hasWeapon = Status.getShip().getFirePower() > 0;
          this.actionmenuButtonsState = new byte[5][4];
-         Item[] var23 = Status.getShip().getEquipment(1);
+         Item[] var23 = Status.getShip().getEquipment(ItemGroup.SECONDARY);
          boolean var2 = true;
          if (var23 != null) {
             for (int var3 = 0; var3 < var23.length; var3++) {
@@ -130,8 +130,8 @@ public final class Hud {
             this.actionmenuButtonsState[0][0] = 0;
          }
 
-         Item var26 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_CLOAK);
-         Item var24 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_JUMP_DRIVE);
+         Item var26 = Status.getShip().getFirstEquipmentOfSort(ItemType.CLOAK);
+         Item var24 = Status.getShip().getFirstEquipmentOfSort(ItemType.JUMP_DRIVE);
          if (var26 == null && var24 == null) {
             this.cloakAndDrive = null;
          } else {
@@ -184,7 +184,7 @@ public final class Hud {
    }
 
    private void initSecondariesSubMenu() {
-      this.secondaries = Status.getShip().getEquipment(1);
+      this.secondaries = Status.getShip().getEquipment(ItemGroup.SECONDARY);
       Item[] var1 = this.secondaries;
 
       for (int var2 = 0; var2 < this.actionmenuLabels[1].length; var2++) {
@@ -386,7 +386,7 @@ public final class Hud {
       ListItem var7;
       if (var4) {
          this.logMsg = GlobalStatus.gameText.getText(261);
-         this.logMsg = Status.replaceTokens(this.logMsg, GlobalStatus.gameText.itemName((Status.getMission().getType() == 3 ? 116 : 117)), "#N");
+         this.logMsg = Status.replaceTokens(this.logMsg, GlobalStatus.gameText.itemName((Status.getMission().getType() == 3 ? ItemIds.SECURE_CONTAINER : ItemIds.SECURE_CABIN)), "#N");
          this.logMsg = Status.replaceTokens(this.logMsg, "1", "#Q");
          var7 = new ListItem(this.logMsg);
          var7.hasItemIcon = true;
@@ -718,7 +718,7 @@ public final class Hud {
             Object var7 = null;
             Item[] var8;
             if (this.actionSubMenuOpen == 1) {
-               var8 = Status.getShip().getEquipment(1);
+               var8 = Status.getShip().getEquipment(ItemGroup.SECONDARY);
             } else {
                var8 = this.cloakAndDrive;
             }
@@ -843,8 +843,8 @@ public final class Hud {
 
                   var5 = var1 == 2 ? 0 : (var1 == 32 ? 1 : (var1 == 64 ? 2 : (var1 == 4 ? 3 : this.actionmenuSelectDir)));
                   if (!this.actionmenuLabels[1][var5].equals("")) {
-                     var1 = Status.getShip().getEquipment(1)[var5].getIndex();
-                     var2.getPlayer().setCurrentSecondaryWeaponIndex(Status.getShip().getEquipment(1)[var5].getIndex());
+                     var1 = Status.getShip().getEquipment(ItemGroup.SECONDARY)[var5].getIndex();
+                     var2.getPlayer().setCurrentSecondaryWeaponIndex(Status.getShip().getEquipment(ItemGroup.SECONDARY)[var5].getIndex());
                      GlobalStatus.displayedSecondary = var1;
                      drawSecondaryIcon = this.actionmenuSelectDir;
                   }

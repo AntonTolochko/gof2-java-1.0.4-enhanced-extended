@@ -62,6 +62,27 @@ if (arguments.length === 2) {
 // Prove that extensions are append-only and never enter Stock. No new files or game items.
 (function() {
     var entries = ItemCatalog.load('data/items');
+    // Freeze the released prefix independently of filesystem enumeration and future additions.
+    var keys = entries.slice().sort(function(a,b) { return a.id - b.id; }).slice(0,177).map(function(e) { return e.key; });
+    var digest = java.security.MessageDigest.getInstance('SHA-256').digest(new java.lang.String(keys.join('\n')).getBytes('UTF-8'));
+    if (String(new java.math.BigInteger(1, digest).toString(16)) !== '9966bb331ee6114ed0d8f76287f15c034b318a18cb8b2768851e97e4a14e0636')
+        throw 'Released item keys changed order';
+    var order = ItemCatalog.read(java.nio.file.Paths.get('data/items/order.json'));
+    var catalog = ItemCatalog.compile(entries, true, 5);
+    var original = JSON.stringify(catalog);
+    var ranks = ItemCatalog.displayOrder(catalog, order);
+    var first = order[0].items;
+    var a = first[0], b = first[1];
+    first[0] = b;
+    first[1] = a;
+    var changed = ItemCatalog.displayOrder(catalog, order);
+    if (changed[0] !== ranks[1] || changed[1] !== ranks[0] || JSON.stringify(catalog) !== original)
+        throw 'Display edits changed catalog data or failed to move the two items';
+    first.push(b);
+    var rejected = false;
+    try { ItemCatalog.displayOrder(catalog, order); } catch (e) { rejected = true; }
+    if (!rejected) throw 'Duplicate display key accepted';
+    print('PASS: independent display order and duplicate checks');
     function copy(id) { return JSON.parse(JSON.stringify(entries.filter(function(e) { return e.id === id; })[0])); }
     var next = entries.length;
     var fixture = copy(70);
@@ -91,5 +112,9 @@ if (arguments.length === 2) {
     invalid('visualFrom');
     fixture.visualFrom = copy(0).key;
     if (run()[next].visualId !== 0) throw 'Visual ID 0 not resolved';
-    print('PASS: append-only slots, stock isolation and weapon templates');
+    fixture.type = 'beam-laser';
+    invalid('visualFrom');
+    fixture.visualFrom = copy(9).key;
+    if (run()[next].visualId !== 9) throw 'Beam template mismatch';
+    print('PASS: released IDs, append-only slots, stock isolation and weapon templates');
 })();

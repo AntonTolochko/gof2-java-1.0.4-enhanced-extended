@@ -7,6 +7,8 @@ import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
 import GoF2.Achievements;
 import GoF2.Globals;
+import GoF2.Item;
+import GoF2.ItemIds;
 import GoF2.Layout;
 import GoF2.ListItem;
 import GoF2.Popup;
@@ -112,7 +114,7 @@ public final class StatusPanel {
       this.statsLeftColumn = new String[11];
       this.statsRightColumn = new String[11];
       this.statsLeftColumn[0] = GlobalStatus.gameText.getText(77);
-      this.statsRightColumn[0] = GlobalStatus.gameText.getText(532 + Status.getShip().getIndex());
+      this.statsRightColumn[0] = GlobalStatus.gameText.shipName(Status.getShip().getIndex());
       this.statsLeftColumn[1] = GlobalStatus.gameText.getText(290);
       this.statsRightColumn[1] = "" + Status.getShip().getFirePower();
       this.statsLeftColumn[2] = GlobalStatus.gameText.getText(291);
@@ -145,7 +147,7 @@ public final class StatusPanel {
 
                for (int var8 = 0; var8 < Status.minedOreTypes.length; var8++) {
                   if (!Status.minedOreTypes[var8]) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.getText(var8 + 723);
+                     var2 = var2 + "\n- " + GlobalStatus.gameText.itemName(ItemIds.GOLD + var8);
                   }
                }
             } else if (var3.itemId == 3 && var3.medalTier == 2) {
@@ -153,7 +155,7 @@ public final class StatusPanel {
 
                for (int var7 = 0; var7 < Status.minedCoreTypes.length; var7++) {
                   if (!Status.minedCoreTypes[var7]) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.getText(var7 + 734);
+                     var2 = var2 + "\n- " + GlobalStatus.gameText.itemName(ItemIds.PURE_GOLD + var7);
                   }
                }
             } else if (var3.itemId == 9 && var3.medalTier == 2) {
@@ -161,7 +163,7 @@ public final class StatusPanel {
 
                for (int var6 = 0; var6 < Status.drinkTypesPossesed.length; var6++) {
                   if (!Status.drinkTypesPossesed[var6]) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.getText(var6 + 701);
+                     var2 = var2 + "\n- " + GlobalStatus.gameText.itemName(Item.FIRST_DRINK + var6);
                   }
                }
             } else if (var3.itemId == 13 && var3.medalTier == 2) {

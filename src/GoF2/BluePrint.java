@@ -31,7 +31,7 @@ public final class BluePrint {
 
    public BluePrint(int var1) {
       this.productId = var1;
-      this.tonsPerProduction = Globals.getItems()[var1].getType() == 1 ? 10 : 1;
+      this.tonsPerProduction = Globals.getItems()[var1].getType() == ItemGroup.SECONDARY ? 10 : 1;
       this.productionStationId = -1;
       Item var2 = Globals.getItems()[var1];
       int[] var3 = Globals.getItems()[var1].getBlueprintComponentsQuantities();

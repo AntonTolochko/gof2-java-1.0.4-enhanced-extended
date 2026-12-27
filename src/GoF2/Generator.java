@@ -13,7 +13,7 @@ public final class Generator {
       Item[] catalog = Globals.getItems();
       if (station.getId() == 78 && campaignStage < 7) {
          return new Item[]{
-            catalog[0].getCopyInAmmount(1, 0), catalog[22].getCopyInAmmount(1, 0), catalog[55].getCopyInAmmount(1, 0)
+            catalog[ItemIds.NIRAI_IMPULSE_EX_1].getCopyInAmmount(1, 0), catalog[ItemIds.MICRO_GUN_MK_I].getCopyInAmmount(1, 0), catalog[ItemIds.E2_EXOCLAD].getCopyInAmmount(1, 0)
          };
       }
 
@@ -23,18 +23,18 @@ public final class Generator {
       int tech = station.getTecLevel();
       int minimum = tech < 4 ? 1 : tech / 2;
       if (campaignStage > 16 && campaignStage < 25 && GlobalStatus.random.nextInt(100) < 40) {
-         stock.addElement(catalog[68].makeItem());
+         stock.addElement(catalog[ItemIds.AB_1_RETRACTOR].makeItem());
       }
 
       GlobalStatus.random.setSeed(System.currentTimeMillis());
       for (int id = 0; id < catalog.length; id++) {
          Item item = catalog[id];
          if (station.getId() != item.getAttribute(Item.ATTR_STOCK_STATION)) {
-            boolean drink = id >= 132 && id < 154;
-            if (item.getBluePrintComponentsIds() != null || id == 175 || id == 164
+            boolean drink = id >= Item.FIRST_DRINK && id < Item.FIRST_DRINK + Item.DRINK_COUNT;
+            if (item.getBluePrintComponentsIds() != null || id == ItemIds.VOID_ESSENCE || id == ItemIds.VOID_CRYSTALS
                || item.getTecLevel() > tech || item.getOccurance() == 0 || item.getSinglePrice() == 0
-               || (item.getAttribute(35) == 1 && here.getRace() != 1)
-               || (drink ? id != 132 + station.getSystemIndex() : item.getTecLevel() < minimum)
+               || (item.getAttribute(Item.ATTR_RACE_RESTRICTED) == 1 && here.getRace() != 1)
+               || (drink ? id != Item.FIRST_DRINK + station.getSystemIndex() : item.getTecLevel() < minimum)
                || GlobalStatus.random.nextInt(100) >= item.getOccurance()) {
                continue;
             }
@@ -43,9 +43,9 @@ public final class Generator {
          SolarSystem origin = systems[item.getLowestPriceSystemId()];
          int proximity = Galaxy.invDistancePercent(here.getPosX(), here.getPosY(), origin.getPosX(), origin.getPosY());
          int quantity = 5 + GlobalStatus.random.nextInt(15);
-         if (item.getType() != 4 && item.getType() != 1) {
+         if (item.getType() != ItemGroup.CARGO && item.getType() != ItemGroup.SECONDARY) {
             quantity = AEMath.max(1, quantity / 5);
-         } else if (item.getType() == 4 && proximity > 50) {
+         } else if (item.getType() == ItemGroup.CARGO && proximity > 50) {
             quantity *= AEMath.max(1, (int)((proximity - 50) / 50.0F * 20.0F));
          }
          stock.addElement(item.makeItem(quantity));
@@ -115,20 +115,20 @@ public final class Generator {
                   && GlobalStatus.random.nextInt(100) < this.GENERATOR_TYPE_PROBS[var4]
                   && GlobalStatus.random.nextInt(100) < var1[var7].getOccurance()
                   && var3[var7].getSinglePrice() > 0
-                  && var7 != 175
-                  && var7 != 164
-                  && (var4 == 4 || var3[var7].getTecLevel() <= 7)) {
+                  && var7 != ItemIds.VOID_ESSENCE
+                  && var7 != ItemIds.VOID_CRYSTALS
+                  && (var4 == ItemGroup.CARGO || var3[var7].getTecLevel() <= 7)) {
                   var6 = true;
                }
             }
 
             if (!var6) {
-               var7 = 154 + GlobalStatus.random.nextInt(10);
-               var4 = 4;
+               var7 = HangarTransactions.FIRST_ORE + GlobalStatus.random.nextInt(HangarTransactions.ORE_COUNT);
+               var4 = ItemGroup.CARGO;
             }
 
             var9[var5] = var7;
-            if (var4 == 4) {
+            if (var4 == ItemGroup.CARGO) {
                var9[var5 + 1] = 1 + GlobalStatus.random.nextInt(9);
             } else {
                var9[var5 + 1] = 1;
@@ -260,13 +260,13 @@ public final class Generator {
             int itemId = 0;
 
             do {
-               while ((itemId = GlobalStatus.random.nextInt(var17.length)) == 175) {
+               while ((itemId = GlobalStatus.random.nextInt(var17.length)) == ItemIds.VOID_ESSENCE) {
                }
-            } while (itemId == 164 || itemId == 131 || var17[itemId].getBluePrintComponentsIds() != null || var17[itemId].getSinglePrice() == 0);
+            } while (itemId == ItemIds.VOID_CRYSTALS || itemId == ItemIds.ALIEN_REMAINS || var17[itemId].getBluePrintComponentsIds() != null || var17[itemId].getSinglePrice() == 0);
 
             Item var28 = var17[itemId];
             int var18 = 5 + GlobalStatus.random.nextInt(15);
-            if (var28.getType() == 3 || var28.getType() == 0 || var28.getType() == 2) {
+            if (var28.getType() == ItemGroup.EQUIPMENT || var28.getType() == ItemGroup.PRIMARY || var28.getType() == ItemGroup.TURRET) {
                var18 = 1;
             }
 
@@ -309,7 +309,7 @@ public final class Generator {
 
    private static boolean deliveryCandidate(Item item) {
       // Particle Shield was already selectable in Enhanced. Preserve that exception.
-      return item.getType() == 4 || item.getIndex() == ModConfig.SHIELD_ID;
+      return item.getType() == ItemGroup.CARGO || item.getIndex() == ItemIds.PARTICLE_SHIELD;
    }
 
    private static Item chooseDeliveryItem(Item[] items) {
@@ -325,7 +325,7 @@ public final class Generator {
             Item item = items[i];
             if (deliveryCandidate(item) && pick-- == 0) {
                int id = item.getIndex();
-               if (item.getSinglePrice() != 0 && id != 175 && id != 164 && id != 131) return item;
+               if (item.getSinglePrice() != 0 && id != ItemIds.VOID_ESSENCE && id != ItemIds.VOID_CRYSTALS && id != ItemIds.ALIEN_REMAINS) return item;
                break;
             }
          }
@@ -400,7 +400,7 @@ public final class Generator {
          var7 = delivery.getTecLevel();
       } else if (var5 == 3 || var5 == 5) {
          var8 = 2 + (int)(8.0F * (var7 / 10.0F));
-         var9 = var5 == 3 ? 116 : 117;
+         var9 = var5 == 3 ? ItemIds.SECURE_CONTAINER : ItemIds.SECURE_CABIN;
       } else if (var5 == 0) {
          var8 = 5 + (int)(95.0F * (var7 / 10.0F));
          var9 = GlobalStatus.random.nextInt(7);

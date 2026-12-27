@@ -5,6 +5,14 @@ var ItemCatalog = (function() {
         return JSON.parse(String(new java.lang.String(Files.readAllBytes(path), 'UTF-8')));
     }
     var schema = read(Paths.get(__DIR__, 'item-fields.json'));
+    var types = [], groupOf = [];
+    schema.groups.forEach(function(group, index) {
+        group.types.forEach(function(type) {
+            if (types.indexOf(type) !== -1) throw 'Duplicate item type: ' + type;
+            types.push(type);
+            groupOf.push(index);
+        });
+    });
     var counts = read(Paths.get(__DIR__, 'catalog.json'));
 
     function integer(value, low, high, where) {
@@ -46,9 +54,13 @@ var ItemCatalog = (function() {
         var id = item.id, key = item.key, p = item.price, shop = item.availability, stats = item.stats;
         fields(item, ['key','icon','id','type','name','descriptionTextId','description','techLevel','price',
             'availability','stats','recipe','blueprintPrice','enhanced','visualFrom'], key);
-        var sort = schema.types.indexOf(item.type);
+        // M6 beams share the serialized laser slot with projectile lasers.
+        var sort = types.indexOf(item.type === 'beam-laser' ? 'laser' : item.type);
+        if (id < counts.items && (item.type === 'beam-laser') !==
+            (['m6-a1-wulf','m6-a2-cougar','m6-a3-wolverine'].indexOf(key) >= 0))
+            throw key + ': keep the original V3 beam family';
         if (sort < 0) throw key + ': unknown type ' + item.type;
-        var group = sort < 4 ? 0 : sort < 8 ? 1 : sort === 8 ? 2 : sort < 22 ? 3 : 4;
+        var group = groupOf[sort];
         if (typeof item.name !== 'string' || !item.name.length || item.name.length > 64) throw key + ': invalid name';
         if (id < counts.items) integer(item.descriptionTextId, 0, 1197, key + '.descriptionTextId');
         if (id >= counts.items || item.description !== undefined) {
@@ -58,7 +70,7 @@ var ItemCatalog = (function() {
         }
         fields(p, ['min','max','minSystem','maxSystem'], key + '.price');
         fields(shop, ['chance','raceRestricted','guaranteedStation'], key + '.availability');
-        var factor = sort === 24 ? multiplier : 1;
+        var factor = item.type === 'ore-core' ? multiplier : 1;
         var attributes = [];
         function add(index, value) { attributes.push({id:index, value:value}); }
         add(0, id);
@@ -70,12 +82,12 @@ var ItemCatalog = (function() {
         add(6, integer(shop.chance, 0, 100, key + '.chance'));
         add(7, integer(p.min, 0, 10000000, key + '.min') * factor);
         // Original Void Crystals use reversed price anchors.
-        add(8, integer(p.max, id === 164 ? 0 : p.min, 10000000, key + '.max') * factor);
+        add(8, integer(p.max, key === 'void-crystals' ? 0 : p.min, 10000000, key + '.max') * factor);
         var keys = schema.stats[sort];
         fields(stats, keys.map(function(n) { return schema.fields[n]; }), key + '.stats');
         keys.forEach(function(n) {
             var name = schema.fields[n], value = stats[name];
-            if (n === 37 || (value === undefined && ((n === 10 && sort !== 6) || n === 38 || n === 39))) return;
+            if (n === 37 || (value === undefined && ((n === 10 && item.type !== 'emp-bomb') || n === 38 || n === 39))) return;
             var at = key + '.stats.' + name;
             if (n === 21 || n === 28 || n === 29) add(n, flag(value, at));
             else add(n, integer(value, /Ms$/.test(name) ? 1 : 0, 1000000, at));
@@ -84,7 +96,7 @@ var ItemCatalog = (function() {
         if (shop.guaranteedStation !== undefined) add(36, integer(shop.guaranteedStation, 0, counts.stations - 1, key + '.guaranteedStation'));
         if (stats.coreYield !== undefined) add(37, integer(stats.coreYield, 1, 100, key + '.coreYield'));
 
-        var row = {itemId:id, icon:item.icon, name:item.name, descriptionTextId:item.descriptionTextId,
+        var row = {key:key, type:item.type, itemId:id, icon:item.icon, name:item.name, descriptionTextId:item.descriptionTextId,
             description:item.description, attributes:attributes, ingredientIds:[], ingredientQuantities:[]};
         if (item.recipe !== undefined) {
             if (!Array.isArray(item.recipe) || !item.recipe.length) throw key + ': expected ordered recipe slots';
@@ -102,7 +114,7 @@ var ItemCatalog = (function() {
             if (!item.recipe) throw key + ': a blueprint price requires a recipe';
             row.blueprintPrice = integer(item.blueprintPrice, 1, 10000000, key + '.blueprintPrice');
         }
-        if (id > counts.items && group <= 2) {
+        if (id > counts.items && schema.groups[group].name !== 'equipment' && schema.groups[group].name !== 'cargo') {
             var base = byKey[item.visualFrom];
             if (!base || base.id >= counts.items || base.type !== item.type) {
                 throw key + ': visualFrom must name an original weapon of the same subtype';
@@ -118,21 +130,40 @@ var ItemCatalog = (function() {
     }
 
     function load(directory) {
-        var root = Paths.get(directory), records = [], files = Files.walk(root, 2);
+        var root = Paths.get(directory), records = [], registry = root.resolve('ids.json');
+        // Existing custom trees may still carry the ID in each definition.
+        var ids = Files.exists(registry) ? read(registry) : null;
+        var index = Object.create(null);
+        if (ids !== null) {
+            if (!Array.isArray(ids)) throw 'ids.json must be an ordered array of item keys';
+            ids.forEach(function(key, id) {
+                if (typeof key !== 'string' || !/^[a-z0-9-]+$/.test(key) || index[key] !== undefined)
+                    throw 'Invalid or duplicate key in ids.json: ' + key;
+                index[key] = id;
+            });
+        }
+        var files = Files.walk(root, 2);
         try {
             var it = files.iterator();
             while (it.hasNext()) {
                 var file = it.next(), relative = String(root.relativize(file)).replace(/\\/g, '/');
-                if (!/\.json$/i.test(relative)) continue;
+                if (relative === 'ids.json' || relative === 'order.json' || !/\.json$/i.test(relative)) continue;
                 if (!/^[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(relative)) throw 'Invalid item path ' + relative;
                 var entry;
                 try { entry = read(file); } catch (e) { throw relative + ': ' + e; }
                 if (entry.icon !== undefined || entry.key !== undefined) throw relative + ': key and icon come from the file path';
                 entry.key = relative.split('/')[1].slice(0, -5);
                 entry.icon = relative.slice(0, -5) + '.png';
+                if (ids) {
+                    if (entry.id !== undefined) throw relative + ': IDs belong in ids.json';
+                    if (index[entry.key] === undefined) throw 'Append ' + entry.key + ' to ids.json';
+                    entry.id = index[entry.key];
+                    delete index[entry.key];
+                }
                 records.push(entry);
             }
         } finally { files.close(); }
+        if (Object.keys(index).length) throw 'Missing item definitions: ' + Object.keys(index).join(', ');
         return records;
     }
     function compile(records, enhanced, multiplier) {
@@ -152,15 +183,56 @@ var ItemCatalog = (function() {
             }
         }
         // Only the original fourteen plans have fixed positions in existing saves.
-        var slots = {11:6, 15:6, 25:5, 27:5, 33:3, 37:4, 46:6, 54:5, 59:5,
-                     67:enhanced ? 5 : 4, 85:8, 90:enhanced ? 4 : 5, 96:enhanced ? 7 : 6, 176:5};
+        var slots = {
+            'm6-a3-wolverine': 6,
+            'hnookk': 6,
+            '128mj-railgun': 5,
+            'mass-driver-md-10': 5,
+            'amour-rocket': 3,
+            'intelli-jet': 4,
+            'amr-extinctor': 6,
+            'fluxed-matter-shield': 5,
+            'tyol': 5,
+            'rhoda-blackhole': enhanced ? 5 : 4,
+            'khador-drive': 8,
+            'gunants-drill': enhanced ? 4 : 5,
+            'yin-co-shadow-ninja': enhanced ? 7 : 6,
+            'particle-shield': 5
+        };
         return ordered.map(function(entry) {
             var row = record(entry, byKey, multiplier);
-            if (entry.id <= counts.items && row.ingredientIds.length !== (slots[entry.id] || 0)) {
+            if (entry.id <= counts.items && row.ingredientIds.length !== (slots[entry.key] || 0)) {
                 throw entry.key + ': keep the original recipe slot count for save compatibility';
             }
             return row;
         });
     }
-    return {read:read, load:load, compile:compile, record:record, variant:variant};
+
+    // Build a display permutation only. Numeric references in items.bin never use it.
+    function displayOrder(rows, order) {
+        var pending = Object.create(null), seen = Object.create(null), ranks = [], next = 0;
+        rows.forEach(function(row) { pending[row.key] = row; });
+        order.forEach(function(section) {
+            var type = section.type;
+            if (seen[type] || (type !== 'beam-laser' && types.indexOf(type) < 0))
+                throw 'Duplicate or unknown display type: ' + type;
+            seen[type] = true;
+            section.items.forEach(function(key) {
+                var row = pending[key];
+                if (!row || row.type !== type) throw 'Duplicate, unknown or misplaced display key: ' + key;
+                ranks[row.itemId] = next++;
+                delete pending[key];
+            });
+            // New items default to the end of their type until explicitly positioned.
+            rows.forEach(function(row) {
+                if (row.type === type && pending[row.key]) {
+                    ranks[row.itemId] = next++;
+                    delete pending[row.key];
+                }
+            });
+        });
+        if (next !== rows.length) throw 'Missing display types for: ' + Object.keys(pending).join(', ');
+        return ranks;
+    }
+    return {read:read, load:load, compile:compile, record:record, variant:variant, displayOrder:displayOrder};
 })();

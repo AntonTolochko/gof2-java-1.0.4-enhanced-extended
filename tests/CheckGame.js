@@ -468,6 +468,33 @@ function checkHangar() {
     print('PASS: trade-in, equipment transfer and shield, drill and bot Info values');
 }
 
+function checkItemOrder() {
+    var items = Globals.getItems(), ids = Java.type('GoF2.ItemIds');
+    var itemArray = Java.type('GoF2.Item[]');
+    var sort = Java.type('Main.HangarList').class.getDeclaredMethod('sortedItems', itemArray.class, java.lang.Boolean.TYPE);
+    sort.setAccessible(true);
+    function sorted(source, display) {
+        return sort.invoke(null, Java.to([source, display], 'java.lang.Object[]'));
+    }
+    var original = Java.from(items).reverse(), input = Java.to(original, 'GoF2.Item[]');
+    var storage = sorted(input, false), display = sorted(storage, true);
+    var expected = original.slice().sort(function(a, b) {
+        return a.getType() - b.getType() || a.getSort() - b.getSort() || a.getIndex() - b.getIndex();
+    });
+    function beam(item) { return [9, 10, 11].indexOf(item.getIndex()) >= 0; }
+    // Default display must match the pre-refactor group/subtype/ID order exactly.
+    expect(ids.GOLD === 154 && ids.TITAN === 155 && ids.PARTICLE_SHIELD === 176, 'Released IDs');
+    for (var i = 0; i < items.length; i++) {
+        expect(input[i] === original[i] && storage[i] === expected[i] && display[i] === expected[i], 'Item order at ' + i);
+        expect(items[i].isBeamLaser() === beam(items[i]), 'Beam family at ' + i);
+        var label = beam(items[i]) ? 'Beam Laser' : String(GlobalStatus.gameText.getText(98 + items[i].getSort()));
+        expect(String(GlobalStatus.gameText.itemTypeName(items[i])) === label, 'Info label at ' + i);
+        var single = [8,9,10,13,14,15,16,17,18,19,21].indexOf(items[i].getSort()) >= 0;
+        expect(items[i].canBeInstalledMultipleTimes() === !single, 'Mounting rule at ' + i);
+    }
+    print('PASS: display order, legacy trade order, beam family and equipment limits');
+}
+
 function checkModelSelection() {
     var generator = Java.type('GoF2.Generator').class;
     var method = generator.getDeclaredMethod('chooseDeliveryItem', Java.type('GoF2.Item[]').class);
@@ -826,6 +853,7 @@ if (enhanced) {
     checkSystemReuse();
     checkShops();
     checkHangar();
+    checkItemOrder();
     checkModelSelection();
     checkRefinery();
     checkMining();

@@ -36,6 +36,6 @@ Moving the body takes a JSON edit. Changing its silhouette requires new geometry
 
 ## Generated files and external dependencies
 
-The build generates `items.bin`, the Stock-only `items.png` atlas, the other binary tables, class files and the final JAR. Enhanced also generates `GoF2.ModConfig`. Edit the inputs above and rebuild.
+The build generates `items.bin`, the Stock-only `items.png` atlas, the other binary tables, class files and the final JAR. Enhanced also generates `ModConfig`, `ItemIds`, `ItemGroup` and `ItemType` in the `GoF2` package. Edit the inputs above and rebuild.
 
 The [build instructions](../README.md) list external requirements including PowerShell 7, JDK 8, Java ME libraries and CLDC tools. The Java code calls the Mascot V3 API. The runtime supplies the implementation of the 3D engine. The repository contains neither that library's source nor KEmulator's source. Saves and custom key bindings are separate from the build.

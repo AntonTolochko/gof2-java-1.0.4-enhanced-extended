@@ -137,7 +137,7 @@ public final class PlayerEgo {
       this.lockedOnAsteroid = false;
       this.isMinig = false;
       this.inWormhole = false;
-      this.cloak = Status.getShip().getFirstEquipmentOfSort(Item.SORT_CLOAK);
+      this.cloak = Status.getShip().getFirstEquipmentOfSort(ItemType.CLOAK);
       this.cloakTime = -1;
       this.cloakDuration = this.cloak == null ? 0 : this.cloak.getAttribute(Item.ATTR_CLOAK_DURATION_MS);
       this.cloakLoadingTime = this.cloak == null ? 0 : this.cloak.getAttribute(Item.ATTR_CLOAK_RECHARGE_MS);
@@ -177,7 +177,7 @@ public final class PlayerEgo {
       }
 
       this.shipGrandGroup_.uniqueAppend_(this.shipGroup);
-      if (Status.getShip().getFirstEquipmentOfSort(Item.SORT_TRACTOR_BEAM) != null) {
+      if (Status.getShip().getFirstEquipmentOfSort(ItemType.TRACTOR_BEAM) != null) {
          this.tractorBeam = new TractorBeam();
       }
    }
@@ -339,9 +339,9 @@ public final class PlayerEgo {
    public final void shoot(int var1, int var2) {
       if (this.turretMode) {
          this.calcMatrix_.set(this.turretGun.getLocalTransform());
-         this.player.playShootSound__(2, var1, false, this.calcMatrix_);
+         this.player.playShootSound__(ItemGroup.TURRET, var1, false, this.calcMatrix_);
       } else {
-         if (var2 == 1) {
+         if (var2 == ItemGroup.SECONDARY) {
             if (!this.player.shoot(var2, this.currentSecondaryId, var1, false)) {
                this.currentSecondaryId = -1;
                return;
@@ -360,25 +360,25 @@ public final class PlayerEgo {
       }
 
       if (!this.hasTurret) {
-         this.hasTurret = this.player.hasGunOfType(2);
+         this.hasTurret = this.player.hasGunOfType(ItemGroup.TURRET);
          if (this.hasTurret) {
-            Item[] var8 = Status.getShip().getEquipment(2);
+            Item[] var8 = Status.getShip().getEquipment(ItemGroup.TURRET);
             short var10 = -1;
             short var4 = -1;
             byte var5 = -1;
-            this.turretRotationSpeed = var8[0].getAttribute(15);
+            this.turretRotationSpeed = var8[0].getAttribute(Item.ATTR_ROTATION_SPEED);
             switch (ModConfig.weaponVisual(var8[0].getIndex())) {
-               case 47:
+               case ItemIds.HAMMERHEAD_D1:
                   var10 = 6770;
                   var4 = 6771;
                   var5 = 91;
                   break;
-               case 48:
+               case ItemIds.HAMMERHEAD_D2A2:
                   var10 = 6772;
                   var4 = 6773;
                   var5 = 75;
                   break;
-               case 49:
+               case ItemIds.LKSAAR:
                   var10 = 6774;
                   var4 = 6775;
                   var5 = 121;
@@ -1043,7 +1043,7 @@ public final class PlayerEgo {
       int ore = AEMath.min(free, this.miningGame.getMiningProgressRounded());
       // A successful core extraction claims cargo space before ordinary ore.
       if (free > 0 && this.miningGame.gotCore()) {
-         int cores = AEMath.min(free, Item.coreYield(ship.getFirstEquipmentOfSort(Item.SORT_DRILL)));
+         int cores = AEMath.min(free, Item.coreYield(ship.getFirstEquipmentOfSort(ItemType.MINING_DRILL)));
          ship.addCargo(Globals.getItems()[coreId].makeItem(cores));
          this.hud.catchCargo(coreId, cores, false, false, false, false);
          Status.minedCores += cores;
@@ -1054,7 +1054,7 @@ public final class PlayerEgo {
          ship.addCargo(Globals.getItems()[oreId].makeItem(ore));
          this.hud.catchCargo(oreId, ore, false, false, true, false);
          Status.minedOre += ore;
-         Status.minedOreTypes[oreId - 154] = true;
+         Status.minedOreTypes[oreId - HangarTransactions.FIRST_ORE] = true;
       }
       if (ship.getFreeCargo() <= 0) {
          this.hud.catchCargo(oreId, free > 0 ? ore : 0, true, false, true, false);

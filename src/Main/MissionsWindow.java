@@ -5,6 +5,7 @@ import AE.GlobalStatus;
 import AE.Math.AEMath;
 import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
+import GoF2.ItemIds;
 import GoF2.Achievements;
 import GoF2.GameText;
 import GoF2.Item;
@@ -233,7 +234,7 @@ public final class MissionsWindow {
                   Item[] var2;
                   if ((var2 = Status.getShip().getCargo()) != null) {
                      for (int var3 = 0; var3 < var2.length; var3++) {
-                        if (var2[var3].setUnsaleable() && var2[var3].getIndex() == 116) {
+                        if (var2[var3].setUnsaleable() && var2[var3].getIndex() == ItemIds.SECURE_CONTAINER) {
                            Status.getShip().removeCargo(var2[var3]);
                            this.hangarNeedsUpdate = true;
                            break;

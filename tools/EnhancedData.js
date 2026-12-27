@@ -134,6 +134,26 @@ function enhance(inputPath, outputPath, config, assets, edits) {
     print('Enhanced shared resources, ' + itemCount + ' item icons, ' + width + ' x 15 cells');
 }
 
+// Values come from the same ordered lists that produced items.bin.
+function writeConstants(directory, name, keys) {
+    var used = Object.create(null);
+    var lines = ['package GoF2;', '', 'public final class ' + name + ' {', '   private ' + name + '() {}'];
+    keys.forEach(function(key, value) {
+        var symbol = key.toUpperCase().replace(/-/g, '_');
+        if (/^[0-9]/.test(symbol)) symbol = 'ITEM_' + symbol;
+        if (!/^[A-Z][A-Z0-9_]*$/.test(symbol) || used[symbol]) throw 'Invalid Java constant: ' + key;
+        used[symbol] = true;
+        lines.push('   public static final int ' + symbol + ' = ' + value + ';');
+    });
+    if (name === 'ItemGroup') {
+        lines.push('   public static final int COUNT = ' + keys.length + ';',
+                   '   public static final int WEAPON_COUNT = TURRET + 1;',
+                   '   public static final int SLOT_COUNT = EQUIPMENT + 1;');
+    }
+    lines.push('}', '');
+    Files.write(directory.resolve(name + '.java'), new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
+}
+
 // Content-derived Java constants keep the build configurable without rewriting class files.
 function writeModConfig(path, config) {
     var seller = config.blueprint.seller, shield = catalog[shieldId];
@@ -146,16 +166,30 @@ function writeModConfig(path, config) {
         var type = typeof value === 'string' ? 'String' : 'int';
         lines.push('   public static final ' + type + ' ' + name + ' = ' + JSON.stringify(value) + ';');
     }
+    constant('FIRST_ITEM_NAME', fixedCounts.firstItemName);
     constant('ITEM_COUNT', itemCount);
     var paths = catalog.map(function(row) { return JSON.stringify('/' + iconPath(row)); });
     lines.push('   private static final String[] ICONS = {' + paths.join(',') + '};',
                '   public static String itemIconPath(int id) { return ICONS[id]; }');
+    var ranks = catalog.map(function(row) { return row.displayRank === undefined ? row.itemId : row.displayRank; });
+    lines.push('   private static final int[] DISPLAY_ORDER = {' + ranks.join(',') + '};',
+               '   public static int displayRank(int id) { return DISPLAY_ORDER[id]; }');
     constant('STOCK_ITEM_COUNT', fixedCounts.items);
     constant('SHIP_COUNT', fixedCounts.ships);
     constant('SYSTEM_COUNT', fixedCounts.systems);
     constant('STATION_COUNT', fixedCounts.stations);
     constant('AGENT_COUNT', fixedCounts.agents);
-    constant('SHIELD_ID', shieldId);
+    var groups = readContent(String(Paths.get(__DIR__, 'item-fields.json'))).groups;
+    var types = [];
+    groups.forEach(function(group) { types = types.concat(group.types); });
+    var directory = path.toAbsolutePath().getParent();
+    writeConstants(directory, 'ItemIds', catalog.map(function(row) { return row.key; }));
+    writeConstants(directory, 'ItemType', types);
+    writeConstants(directory, 'ItemGroup', groups.map(function(group) { return group.name; }));
+    // BluePrint.forItems enumerates recipes in stable item ID order.
+    catalog.filter(function(row) { return row.ingredientIds.length > 0; }).forEach(function(row, slot) {
+        constant('PLAN_' + row.key.toUpperCase().replace(/-/g, '_'), slot);
+    });
     constant('SHIELD_PLAN_PRICE', shield.blueprintPrice);
     constant('SELLER_NAME', seller.name);
     constant('SELLER_OFFER', seller.offer);
@@ -194,7 +228,7 @@ function writeModConfig(path, config) {
             lines.push('         case ' + row.itemId + ': return ' + row.blueprintPrice + ';');
         }
     });
-    lines.push('         case SHIELD_ID: return SHIELD_PLAN_PRICE;',
+    lines.push('         case ItemIds.PARTICLE_SHIELD: return SHIELD_PLAN_PRICE;',
                '         default: return fallback;', '      }', '   }', '}', '');
     Files.write(path, new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
 }
