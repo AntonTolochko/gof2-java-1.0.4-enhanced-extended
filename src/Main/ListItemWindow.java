@@ -18,184 +18,6 @@ import GoF2.TextBox;
 import javax.microedition.lcdui.Image;
 
 public final class ListItemWindow {
-   private final short[] descriptions = new short[]{
-      327,
-      327,
-      327,
-      327,
-      327,
-      327,
-      327,
-      327,
-      328,
-      329,
-      329,
-      330,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      332,
-      332,
-      333,
-      334,
-      335,
-      336,
-      337,
-      337,
-      337,
-      338,
-      338,
-      339,
-      340,
-      340,
-      341,
-      342,
-      341,
-      343,
-      343,
-      344,
-      344,
-      344,
-      345,
-      346,
-      347,
-      348,
-      348,
-      348,
-      349,
-      349,
-      349,
-      349,
-      350,
-      351,
-      351,
-      351,
-      352,
-      353,
-      0,
-      0,
-      0,
-      354,
-      354,
-      354,
-      354,
-      355,
-      356,
-      356,
-      356,
-      357,
-      357,
-      357,
-      358,
-      359,
-      360,
-      360,
-      360,
-      360,
-      361,
-      362,
-      362,
-      362,
-      362,
-      363,
-      364,
-      364,
-      364,
-      364,
-      365,
-      366,
-      366,
-      366,
-      367,
-      367,
-      368,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372
-   };
    private final short[] LISTITEMWINDOW_HIDDEN_ATTRIBUTES = new short[]{0, 1, 4, 5, 6, 7, 8, 35, 36};
    private final String[] _LISTITEMWINDOW_UNITS = new String[]{
       null,
@@ -389,7 +211,7 @@ public final class ListItemWindow {
                this.highPriceSysRow = null;
             }
 
-            String var39 = itemDescription(GlobalStatus.gameText, this.descriptions, var1.getIndex());
+            String var39 = GoF2.ModConfig.description(var1.getIndex(), GlobalStatus.gameText);
             var10 = var10 + "\n\n" + var39;
             if (this.lowPriceSysRow != null) {
                var10 = var10 + "\n\n" + this.lowPriceSysRow;
@@ -399,7 +221,7 @@ public final class ListItemWindow {
                var10 = var10 + "\n\n" + this.highPriceSysRow;
             }
          } else if (var1.isBluePrint() || var1.isPendingProduct()) {
-            String var32 = itemDescription(GlobalStatus.gameText, this.descriptions, var1.getIndex());
+            String var32 = GoF2.ModConfig.description(var1.getIndex(), GlobalStatus.gameText);
             var10 = var10 + "\n\n" + var32;
          }
 
@@ -458,7 +280,7 @@ public final class ListItemWindow {
             27,
             6
          );
-         Font.drawString(GlobalStatus.gameText.particleItemName(569 + var1.getIndex()), 5 + GoF2.ModConfig.CELL_WIDTH + 5, 18, 1);
+         Font.drawString(GlobalStatus.gameText.itemName(var1.getIndex()), 5 + GoF2.ModConfig.CELL_WIDTH + 5, 18, 1);
       }
 
       this.textBox.draw();
@@ -540,16 +362,6 @@ public final class ListItemWindow {
       }
 
       Layout.drawNonFullScreenWindow(GlobalStatus.gameText.getText(212), false);
-   }
-
-   private static String itemDescription(GameText var0, short[] var1, int var2) {
-      if (var2 == GoF2.ModConfig.SHIELD_ID) {
-         return GoF2.ModConfig.SHIELD_DESCRIPTION;
-      } else {
-         return var2 >= 165 && var2 <= 174
-            ? "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
-            : var0.getText(var1[var2]);
-      }
    }
 
    private static String ratePerSecond(int units, int millis) {

@@ -102,6 +102,18 @@ var ItemCatalog = (function() {
             if (!item.recipe) throw key + ': a blueprint price requires a recipe';
             row.blueprintPrice = integer(item.blueprintPrice, 1, 10000000, key + '.blueprintPrice');
         }
+        if (id > counts.items && group <= 2) {
+            var base = byKey[item.visualFrom];
+            if (!base || base.id >= counts.items || base.type !== item.type) {
+                throw key + ': visualFrom must name an original weapon of the same subtype';
+            }
+            row.visualId = base.id;
+        } else if (item.visualFrom !== undefined) {
+            throw key + ': visualFrom is only for additional weapons and turrets';
+        }
+        if (id >= counts.items && (!/^[ -~]+$/.test(item.name) || !/^[ -~]+$/.test(item.description))) {
+            throw key + ': use printable ASCII for additional items';
+        }
         return row;
     }
 
@@ -126,14 +138,19 @@ var ItemCatalog = (function() {
     function compile(records, enhanced, multiplier) {
         var byKey = Object.create(null), ordered = [];
         records.forEach(function(entry) {
-            var id = integer(entry.id, 0, 2147483647, entry.key + '.id');
+            var id = integer(entry.id, 0, Math.floor(65535 / 37) - 1, entry.key + '.id');
             if (!enhanced && id >= counts.items) return;
             if (ordered[id] || byKey[entry.key]) throw 'Duplicate ID or key: ' + id + ', ' + entry.key;
             ordered[id] = byKey[entry.key] = variant(entry, enhanced);
         });
-        if (ordered.length !== counts.items + (enhanced ? 1 : 0)) throw 'Unexpected item count';
+        if (ordered.length < counts.items + (enhanced ? 1 : 0)) throw 'Incomplete item catalog';
         for (var i = 0; i < ordered.length; i++) if (!ordered[i]) throw 'Missing item ID ' + i;
-        if (enhanced && ordered[counts.items].key !== 'particle-shield') throw 'Keep Particle Shield at ID 176';
+        if (enhanced) {
+            var shield = ordered[counts.items];
+            if (shield.key !== 'particle-shield' || shield.type !== 'shield' || shield.blueprintPrice === undefined) {
+                throw 'Keep Particle Shield and its blueprint at ID 176';
+            }
+        }
         // Only the original fourteen plans have fixed positions in existing saves.
         var slots = {11:6, 15:6, 25:5, 27:5, 33:3, 37:4, 46:6, 54:5, 59:5,
                      67:enhanced ? 5 : 4, 85:8, 90:enhanced ? 4 : 5, 96:enhanced ? 7 : 6, 176:5};

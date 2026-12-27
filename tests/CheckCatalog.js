@@ -58,3 +58,38 @@ if (arguments.length === 2) {
     checkItemTable(arguments[0], false);
     checkItemTable(arguments[1], true);
 }
+
+// Prove that extensions are append-only and never enter Stock. No new files or game items.
+(function() {
+    var entries = ItemCatalog.load('data/items');
+    function copy(id) { return JSON.parse(JSON.stringify(entries.filter(function(e) { return e.id === id; })[0])); }
+    var next = entries.length;
+    var fixture = copy(70);
+    fixture.key = 'temporary-item';
+    fixture.id = next;
+    fixture.description = 'In-memory test';
+    function run() { return ItemCatalog.compile(entries.concat(fixture), true, 5); }
+    function invalid(reason) {
+        try { run(); } catch (e) {
+            if (String(e).indexOf(reason) >= 0) return;
+            throw e;
+        }
+        throw 'Expected failure: ' + reason;
+    }
+    if (run()[next].name !== fixture.name || ItemCatalog.compile(entries.concat(fixture), false, 1).length !== 176) {
+        throw 'Extension leaked into stock or failed to compile';
+    }
+    fixture.id++;
+    invalid('Missing item ID');
+    fixture.id = 70;
+    invalid('Duplicate ID');
+    fixture = copy(0);
+    fixture.id = next;
+    fixture.key = 'temporary-weapon';
+    fixture.description = 'Visual check';
+    fixture.visualFrom = copy(70).key;
+    invalid('visualFrom');
+    fixture.visualFrom = copy(0).key;
+    if (run()[next].visualId !== 0) throw 'Visual ID 0 not resolved';
+    print('PASS: append-only slots, stock isolation and weapon templates');
+})();

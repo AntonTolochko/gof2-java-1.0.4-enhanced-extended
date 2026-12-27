@@ -34,3 +34,14 @@ Names use text IDs 569–744 for stock items. Keep these positions fixed. Recipe
 ## Beyond the attributes
 
 [TractorBeam](../src/GoF2/TractorBeam.java) draws a strip with texture 0 and UV bounds (16,13) through (47,19) for all three models. [Radar](../src/GoF2/Radar.java) uses fields 21–22 for acquisition. [Level](../src/GoF2/Level.java) selects gun visuals, [LaserGun](../src/GoF2/LaserGun.java) selects the flash and beam UVs, and [PlayerEgo](../src/GoF2/PlayerEgo.java) positions turret parts and handles repair ticks. Active devices, mining and jump travel have their own input and simulation code. An icon alone does not provide a new ability.
+
+## Editing the catalog
+
+Each [definition](../data/items) has a matching 37 × 15 PNG at the same relative path under [assets/items](../assets/items). The unique filename stem serves as the recipe key. For example, [Particle Shield](../data/items/shields/particle-shield.json) references `fluxed-matter-shield`. The item compiler runs on JDK 8 before the game is compiled. It sorts by numeric ID and resolves keys to integers.
+
+- Keep IDs 0–175 for Stock and 176 for Particle Shield. Append consecutive IDs to Enhanced. Never renumber or reuse a released ID. The current upper bound of the single-row PNG is 1,771 cells. Device memory can impose a lower limit.
+- Set `type` from the [field map](../tools/item-fields.json). Each subtype selects its group and allowed stats. Clone an existing definition of that subtype. Keep the class folder and use a unique lowercase kebab-case filename. The name shown in the game can change independently.
+- For additional equipment give a printable English `name` and `description`. Original descriptions use `descriptionTextId` to share existing strings. Extra names and descriptions are generated in ModConfig and never displace the medal text. Use `visualFrom` for additional weapons or turrets, pointing to an original weapon key of the same subtype.
+- `price` contains both credit anchors and system IDs. The Enhanced core multiplier is still in [content.json](../content.json). `availability.chance` is a percentage. Omit `guaranteedStation` for ordinary random stock.
+- A per-item `enhanced` block overrides just the supplied fields of `stats`, `price` and `availability`. A recipe override replaces the entire ordered array. Every ingredient has an `item` key and `quantity`. Keep the old slots in order. A blueprint and a seller are separate concepts. Recipes do not create NPCs or mission rewards.
+- For a different catalog, pass `-ItemDirectory` and `-IconDirectory` to Build.ps1. Run `jjs.exe tools/ItemCatalog.js tests/CheckCatalog.js -- dist/GOF2-1.0.4-stock.jar dist/GOF2-1.0.4-enhanced.jar` to compare the default catalog against the two finished tables.

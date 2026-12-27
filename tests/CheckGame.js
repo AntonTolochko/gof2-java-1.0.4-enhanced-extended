@@ -703,6 +703,18 @@ if (enhanced) {
     GlobalStatus.gameText = new (Java.type('GoF2.GameText'))();
     GlobalStatus.gameText.setLanguage(6);
     expect(GlobalStatus.gameText.getText(744) !== '<ERROR|LANG>', 'Missing game text');
+    var config = Java.type('GoF2.ModConfig');
+    var text = GlobalStatus.gameText;
+    for (var id = 0; id < config.STOCK_ITEM_COUNT; id++) {
+        expect(String(Globals.getItemName(id)) === String(text.getText(569 + id)), 'Stock name ' + id);
+        expect(config.weaponVisual(id) === id, 'Stock weapon visual ' + id);
+        expect(String(config.description(id, text)) !== '<ERROR|LANG>', 'Stock description ' + id);
+    }
+    expect(String(Globals.getItemName(176)) === 'Particle Shield' && String(text.getText(745)) === 'Veteran',
+           'Extended name must not alias first medal');
+    expect(String(config.description(176, text)).indexOf('antimatter') >= 0 &&
+           String(config.description(165, text)).indexOf('30 tons') >= 0, 'Enhanced descriptions');
+    print('PASS: stock and extended names, descriptions and weapon templates');
     checkSystemReuse();
     checkShops();
     checkHangar();

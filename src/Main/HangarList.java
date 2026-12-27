@@ -669,7 +669,7 @@ public class HangarList extends TabbedWindow_ {
                               Status.getShip().removeCargo(var31.getIndex(), var31.getAmount());
                               this.initShipTab(Status.getShip());
                               String var36 = Status.replaceTokens(
-                                 new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var31.getIndex()), "#N"
+                                 new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.itemName(var31.getIndex()), "#N"
                               );
                               this.popup.setAsWarning(var36);
                               this.popupOpen = true;
@@ -722,7 +722,7 @@ public class HangarList extends TabbedWindow_ {
                      boolean var13 = var8.getType() == 1;
                      if (var1.isSellButton()) {
                         String var4 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(88)), GlobalStatus.gameText.particleItemName(569 + var8.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(88)), GlobalStatus.gameText.itemName(var8.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var4);
                         Item var5 = var8.makeItem(var13 ? var8.getAmount() : 1);
@@ -733,7 +733,7 @@ public class HangarList extends TabbedWindow_ {
                         this.setCurrentTab(0);
                      } else if (var1.isMoveToCargoButton()) {
                         String var18 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(86)), GlobalStatus.gameText.particleItemName(569 + var8.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(86)), GlobalStatus.gameText.itemName(var8.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var18);
                         Item var27 = var8.makeItem(var13 ? var8.getAmount() : 1);
@@ -760,7 +760,7 @@ public class HangarList extends TabbedWindow_ {
                      if (var14.isMedal__()) {
                         boolean var19 = var1.item.getType() == 1;
                         String var28 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var1.item.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.itemName(var1.item.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var28);
                         Item var6 = var1.item.makeItem(var19 ? var1.item.getAmount() : 1);
@@ -772,7 +772,7 @@ public class HangarList extends TabbedWindow_ {
                      } else {
                         boolean var20 = var14.item.getType() == 1;
                         String var29 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var1.item.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.itemName(var1.item.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var29);
                         Item var34 = var14.item.makeItem(var20 ? var14.item.getAmount() : 1);
@@ -798,7 +798,7 @@ public class HangarList extends TabbedWindow_ {
                      if (this.bluePrint.getProductionStationId() != Status.getStation().getId()) {
                         String var22 = Status.replaceTokens(
                            Status.replaceTokens(
-                              new String(GlobalStatus.gameText.getText(89)), GlobalStatus.gameText.particleItemName(569 + this.bluePrint.getIndex()), "#N"
+                              new String(GlobalStatus.gameText.getText(89)), GlobalStatus.gameText.itemName(this.bluePrint.getIndex()), "#N"
                            ),
                            this.bluePrint.getProductionStationName(),
                            "#S"
@@ -808,7 +808,7 @@ public class HangarList extends TabbedWindow_ {
                         this.setCurrentTab(2);
                      } else {
                         String var23 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(90)), GlobalStatus.gameText.particleItemName(569 + this.bluePrint.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(90)), GlobalStatus.gameText.itemName(this.bluePrint.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var23);
                         Item var30 = Globals.getItems()[this.bluePrint.getIndex()].makeItem(this.bluePrint.getTonsPerProduction2());

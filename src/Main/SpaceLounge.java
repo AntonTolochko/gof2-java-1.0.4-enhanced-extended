@@ -461,7 +461,7 @@ public final class SpaceLounge {
                                  var4 = Status.replaceTokens(
                                     Status.replaceTokens(
                                        GlobalStatus.gameText.getText(503),
-                                       GlobalStatus.gameText.particleItemName(569 + Globals.getItems()[var5.getSellBlueprintIndex()].getIndex()),
+                                       GlobalStatus.gameText.itemName(Globals.getItems()[var5.getSellBlueprintIndex()].getIndex()),
                                        "#P"
                                     ),
                                     Layout.formatCredits(var5.getSellItemPrice()),
@@ -480,7 +480,7 @@ public final class SpaceLounge {
                                  var4 = Status.replaceTokens(
                                     Status.replaceTokens(
                                        Status.replaceTokens(GlobalStatus.gameText.getText(502), "" + var5.getSellItemQuantity(), "#Q"),
-                                       GlobalStatus.gameText.particleItemName(569 + var5.getSellItemIndex()),
+                                       GlobalStatus.gameText.itemName(var5.getSellItemIndex()),
                                        "#P"
                                     ),
                                     Layout.formatCredits(var5.getSellItemPrice()),
@@ -782,7 +782,7 @@ public final class SpaceLounge {
                   var10 = Status.replaceTokens(
                      Status.replaceTokens(
                         var10 + " " + GlobalStatus.gameText.getText(507),
-                        GlobalStatus.gameText.particleItemName(569 + Globals.getItems()[var1.getSellBlueprintIndex()].getIndex()),
+                        GlobalStatus.gameText.itemName(Globals.getItems()[var1.getSellBlueprintIndex()].getIndex()),
                         "#N"
                      ),
                      Layout.formatCredits(var1.getSellItemPrice()),
@@ -884,7 +884,7 @@ public final class SpaceLounge {
                         Status.replaceTokens(
                            var5 + "\n" + GlobalStatus.gameText.getText(412 + GlobalStatus.random.nextInt(2)), "" + var1.getSellItemQuantity(), "#Q"
                         ),
-                        GlobalStatus.gameText.particleItemName(569 + var1.getSellItemIndex()),
+                        GlobalStatus.gameText.itemName(var1.getSellItemIndex()),
                         "#P"
                      ),
                      Layout.formatCredits(var1.getSellItemPrice()),
@@ -906,7 +906,7 @@ public final class SpaceLounge {
                         Status.replaceTokens(
                            var5 + GlobalStatus.gameText.getText(416 + GlobalStatus.random.nextInt(2)), "" + var1.getMission().getCommodityAmount_(), "#Q"
                         ),
-                        GlobalStatus.gameText.particleItemName(569 + var1.getMission().getCommodityIndex()),
+                        GlobalStatus.gameText.itemName(var1.getMission().getCommodityIndex()),
                         "#P"
                      ),
                      Layout.formatCredits(var1.getMission().getReward()),

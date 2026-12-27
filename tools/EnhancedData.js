@@ -127,13 +127,12 @@ function writeModConfig(path, config) {
         lines.push('   public static final ' + type + ' ' + name + ' = ' + JSON.stringify(value) + ';');
     }
     constant('ITEM_COUNT', itemCount);
+    constant('STOCK_ITEM_COUNT', fixedCounts.items);
     constant('SHIP_COUNT', fixedCounts.ships);
     constant('SYSTEM_COUNT', fixedCounts.systems);
     constant('STATION_COUNT', fixedCounts.stations);
     constant('AGENT_COUNT', fixedCounts.agents);
     constant('SHIELD_ID', shieldId);
-    constant('SHIELD_NAME', shield.name);
-    constant('SHIELD_DESCRIPTION', shield.description);
     constant('SHIELD_PLAN_PRICE', shield.blueprintPrice);
     constant('SELLER_NAME', seller.name);
     constant('SELLER_OFFER', seller.offer);
@@ -145,6 +144,26 @@ function writeModConfig(path, config) {
     constant('CELL_WIDTH', config.interface.itemCellWidth);
     constant('HANDYMAN_GOLD', config.medals.handymanGold);
     constant('ENGINEER_GOLD', config.medals.engineerGold);
+    // Stock text slots end just before the medal names. Never index past that boundary.
+    lines.push('   public static String extraItemName(int id) {', '      switch (id) {');
+    catalog.slice(fixedCounts.items).forEach(function(row) {
+        lines.push('         case ' + row.itemId + ': return ' + JSON.stringify(row.name) + ';');
+    });
+    lines.push('         default: return "";', '      }', '   }');
+    var indices = catalog.slice(0, fixedCounts.items).map(function(row) { return row.descriptionTextId; });
+    lines.push('   private static final short[] DESCRIPTIONS = {' + indices.join(',') + '};',
+               '   public static String description(int id, GameText text) {', '      switch (id) {');
+    catalog.forEach(function(row) {
+        if (row.description !== undefined) {
+            lines.push('         case ' + row.itemId + ': return ' + JSON.stringify(row.description) + ';');
+        }
+    });
+    lines.push('         default: return text.getText(DESCRIPTIONS[id]);', '      }', '   }');
+    lines.push('   public static int weaponVisual(int id) {');
+    catalog.forEach(function(row) {
+        if (row.visualId !== undefined) lines.push('      if (id == ' + row.itemId + ') return ' + row.visualId + ';');
+    });
+    lines.push('      return id;', '   }');
     lines.push('   public static int blueprintPrice(int productId, int fallback) {',
                '      switch (productId) {');
     catalog.forEach(function(row) {

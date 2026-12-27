@@ -242,8 +242,8 @@ public final class GameText {
       medals = new String[48];
    }
 
-   public String particleItemName(int var1) {
-      return var1 == 569 + ModConfig.SHIELD_ID ? ModConfig.SHIELD_NAME : this.getText(var1);
+   public String itemName(int id) {
+      return id >= ModConfig.STOCK_ITEM_COUNT ? ModConfig.extraItemName(id) : this.getText(569 + id);
    }
 
    public String blueprintSellerLine(int var1) {
