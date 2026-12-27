@@ -307,6 +307,31 @@ public final class Generator {
       return var11;
    }
 
+   private static boolean deliveryCandidate(Item item) {
+      // Particle Shield was already selectable in Enhanced. Preserve that exception.
+      return item.getType() == 4 || item.getIndex() == ModConfig.SHIELD_ID;
+   }
+
+   private static Item chooseDeliveryItem(Item[] items) {
+      // Keep the original RNG order: sample first, then reject restricted goods.
+      int count = 0;
+      for (int i = 0; i < items.length; i++) {
+         if (deliveryCandidate(items[i])) count++;
+      }
+
+      while (true) {
+         int pick = GlobalStatus.random.nextInt(count);
+         for (int i = 0; i < items.length; i++) {
+            Item item = items[i];
+            if (deliveryCandidate(item) && pick-- == 0) {
+               int id = item.getIndex();
+               if (item.getSinglePrice() != 0 && id != 175 && id != 164 && id != 131) return item;
+               break;
+            }
+         }
+      }
+   }
+
    public final Mission createFreelanceMission(Agent var1) {
       SolarSystem[] var2 = Galaxy.getSystems();
       int var3 = this.generateStationIndex(var2, var1.getStationId());
@@ -369,16 +394,10 @@ public final class Generator {
       }
 
       if (var5 == 8) {
-         Item[] var10 = Globals.getItems();
-         int var11 = 0;
-
-         do {
-            var11 = 97 + GlobalStatus.random.nextInt(var10.length - 97);
-         } while (var10[var11].getSinglePrice() == 0 || var11 == 175 || var11 == 164 || var11 == 131);
-
-         var9 = var11;
+         Item delivery = chooseDeliveryItem(Globals.getItems());
+         var9 = delivery.getIndex();
          var8 = 5 + GlobalStatus.random.nextInt(15);
-         var7 = var10[var11].getTecLevel();
+         var7 = delivery.getTecLevel();
       } else if (var5 == 3 || var5 == 5) {
          var8 = 2 + (int)(8.0F * (var7 / 10.0F));
          var9 = var5 == 3 ? 116 : 117;

@@ -178,7 +178,7 @@ public final class PlayerEgo {
 
       this.shipGrandGroup_.uniqueAppend_(this.shipGroup);
       if (Status.getShip().getFirstEquipmentOfSort(Item.SORT_TRACTOR_BEAM) != null) {
-         this.tractorBeam = new TractorBeam(this.shipGrandGroup_, Status.getShip().getFirstEquipmentOfSort(Item.SORT_TRACTOR_BEAM).getIndex() - 68);
+         this.tractorBeam = new TractorBeam();
       }
    }
 
@@ -367,7 +367,7 @@ public final class PlayerEgo {
             short var4 = -1;
             byte var5 = -1;
             this.turretRotationSpeed = var8[0].getAttribute(15);
-            switch (var8[0].getIndex()) {
+            switch (ModConfig.weaponVisual(var8[0].getIndex())) {
                case 47:
                   var10 = 6770;
                   var4 = 6771;
@@ -681,14 +681,14 @@ public final class PlayerEgo {
          if (Status.getShip().hasRepairBot()) {
             this.repairHPTick += var1;
             this.repairArmorTick += var1;
-            if (this.repairHPTick > Item.HULL_REPAIR_MS) {
+            if (this.repairHPTick > Status.getShip().getHullRepairMs()) {
                this.repairHPTick = 0L;
                if (this.player.getHitpoints() < this.player.getMaxHitpoints()) {
                   this.player.regenerateHull();
                }
             }
 
-            if (this.repairArmorTick > Item.ARMOUR_REPAIR_MS) {
+            if (this.repairArmorTick > Status.getShip().getArmorRepairMs()) {
                this.repairArmorTick = 0L;
                if (this.player.getArmorHP() < this.player.getMaxArmorHP()) {
                   this.player.regenerateArmor();

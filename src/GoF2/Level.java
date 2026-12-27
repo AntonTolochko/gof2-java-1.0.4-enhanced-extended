@@ -227,7 +227,7 @@ public final class Level {
                         if (var14[var26].isWeapon()) {
                            int var28 = var14[var26].getType() == 1 ? var14[var26].getAmount() : -1;
                            (var7 = var1.createGun(
-                                 var14[var26].getIndex(),
+                                 ModConfig.weaponVisual(var14[var26].getIndex()),
                                  var26,
                                  var14[var26].getSort(),
                                  var28,
@@ -421,7 +421,7 @@ public final class Level {
       }
    }
 
-   private Gun createGun(int var1, int var2, int var3, int var4, int var5, int var6, int var7, int var8) {
+   private Gun createGun(int visualId, int var2, int var3, int var4, int var5, int var6, int var7, int var8) {
       Gun var9 = null;
       AbstractMesh var10 = null;
       Object var14 = null;
@@ -430,14 +430,14 @@ public final class Level {
          case 0:
          case 1:
          case 3:
-            if (Globals.TYPE_WEAPONS[var1] >= 0) {
+            if (Globals.TYPE_WEAPONS[visualId] >= 0) {
                int var20 = var3 == 0 ? 800 : 400;
                var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, var20), new AEVector3D());
-               var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var1]);
+               var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]);
                if (var3 == 3) {
-                  var3 = 300 + 70 * (var1 - 28);
+                  var3 = 300 + 70 * (visualId - 28);
                   var10.setScale(var3, var3, var3);
-                  var10.setAnimationRangeInTime(var1 - 28 + 10, var1 - 28 + 10);
+                  var10.setAnimationRangeInTime(visualId - 28 + 10, visualId - 28 + 10);
                   var10.setAnimationMode((byte)1);
                   (var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 200), new AEVector3D())).setSpread(20);
                }
@@ -445,17 +445,17 @@ public final class Level {
                var14 = new ObjectGun(var9, var10);
             } else {
                var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(0, 0, 400), new AEVector3D());
-               var14 = new LaserGun(var9, var1, this);
+               var14 = new LaserGun(var9, visualId, this);
             }
             break;
          case 2:
             var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 200), new AEVector3D());
-            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var1]));
+            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]));
             break;
          case 4:
          case 5:
             var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(), new AEVector3D());
-            ((AbstractMesh)(var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var1]))).setRenderLayer(2);
+            ((AbstractMesh)(var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]))).setRenderLayer(2);
             var14 = new RocketGun(var9, (AbstractMesh)var10, var3 == 5);
             var11 = this.missilesSparks;
             break;
@@ -465,11 +465,11 @@ public final class Level {
             AbstractMesh var12 = null;
             if (var3 == 7) {
                var12 = AEResourceManager.getGeometryResource(18);
-               int var15 = var1 - 44 + 1 << 9;
+               int var15 = visualId - 44 + 1 << 9;
                var12.setScale(var15, var15, var15);
             } else {
                var12 = AEResourceManager.getGeometryResource(16);
-               int var16 = var1 - 41 + 1 << 9;
+               int var16 = visualId - 41 + 1 << 9;
                var12.setScale(var16, var16, var16);
             }
 
@@ -479,7 +479,7 @@ public final class Level {
             break;
          case 8:
             var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 0), new AEVector3D());
-            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var1]));
+            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]));
       }
 
       var9.setLevel(this);

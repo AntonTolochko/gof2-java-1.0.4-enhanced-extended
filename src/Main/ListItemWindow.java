@@ -385,7 +385,7 @@ public final class ListItemWindow {
             extra = values ? String.valueOf(Item.coreYield(item)) : "Core Yield";
             break;
          case Item.SORT_REPAIR_BOT:
-            extra = values ? ratePerSecond(1, Item.HULL_REPAIR_MS) + "\n" + ratePerSecond(1, Item.ARMOUR_REPAIR_MS)
+            extra = values ? ratePerSecond(1, item.getHullRepairMs()) + "\n" + ratePerSecond(1, item.getArmorRepairMs())
                            : "Hull repair\nArmor repair";
             break;
          default:

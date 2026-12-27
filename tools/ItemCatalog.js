@@ -75,7 +75,7 @@ var ItemCatalog = (function() {
         fields(stats, keys.map(function(n) { return schema.fields[n]; }), key + '.stats');
         keys.forEach(function(n) {
             var name = schema.fields[n], value = stats[name];
-            if (n === 37 || (n === 10 && sort !== 6 && value === undefined)) return;
+            if (n === 37 || (value === undefined && ((n === 10 && sort !== 6) || n === 38 || n === 39))) return;
             var at = key + '.stats.' + name;
             if (n === 21 || n === 28 || n === 29) add(n, flag(value, at));
             else add(n, integer(value, /Ms$/.test(name) ? 1 : 0, 1000000, at));

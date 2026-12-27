@@ -390,6 +390,36 @@ function checkHangar() {
     print('PASS: trade-in, equipment transfer and shield, drill and bot Info values');
 }
 
+function checkModelSelection() {
+    var generator = Java.type('GoF2.Generator').class;
+    var method = generator.getDeclaredMethod('chooseDeliveryItem', Java.type('GoF2.Item[]').class);
+    method.setAccessible(true);
+    var items = Globals.getItems(), oldRandom = GlobalStatus.random;
+    var copy = Arrays.copyOf(items, items.length + 1);
+    copy[items.length] = items[70]; // An equipment slot outside the original ID range.
+    var expected = new java.util.Random(47);
+    GlobalStatus.random = new java.util.Random(47);
+    try {
+        for (var n = 0; n < 512; n++) {
+            var id;
+            do { id = 97 + expected.nextInt(80); }
+            while (!items[id].getSinglePrice() || id === 175 || id === 164 || id === 131);
+            var actual = method.invoke(null, Java.to([copy], 'java.lang.Object[]'));
+            expect(actual.getIndex() === id, 'Delivery pool or RNG changed at pick ' + n);
+        }
+    } finally { GlobalStatus.random = oldRandom; }
+    var ship = freshShip();
+    ship.setEquipment(items[75].makeItem(), 0);
+    expect(ship.hasRepairBot() && ship.getHullRepairMs() === 600 && ship.getArmorRepairMs() === 1000, 'Bot defaults');
+    var intervals = Java.to([0,75,1,3,2,15,3,4,4,8,5,6,6,80,7,4500,8,4721,35,0,38,333,39,555], 'int[]');
+    var bot = new (Java.type('GoF2.Item'))(null, null, intervals);
+    ship.setEquipment(bot.makeItem(), 0);
+    expect(ship.getHullRepairMs() === 333 && ship.getArmorRepairMs() === 555, 'Bot attributes');
+    ship.setEquipment(items[70].makeItem(), 0);
+    expect(!ship.hasRepairBot() && ship.getFirstEquipmentOfSort(13).getIndex() === 70, 'Equipment reset');
+    print('PASS: 512 original delivery draws, equipment filtering and repair intervals');
+}
+
 function checkRefinery() {
     var Hangar = Java.type('Main.HangarWindow');
     Status.startNewGame();
@@ -718,6 +748,7 @@ if (enhanced) {
     checkSystemReuse();
     checkShops();
     checkHangar();
+    checkModelSelection();
     checkRefinery();
     checkMining();
     checkKhador();

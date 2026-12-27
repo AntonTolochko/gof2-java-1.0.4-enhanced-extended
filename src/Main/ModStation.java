@@ -746,7 +746,7 @@ public final class ModStation extends IApplicationModule {
                            this.starMap.init(false, null, false, -1);
                         }
 
-                        if (Status.getShip().hasEquipment(85)) {
+                        if (Status.getShip().getFirstEquipmentOfSort(Item.SORT_JUMP_DRIVE) != null) {
                            this.starMap.setJumpMapMode(false, true);
                         }
 

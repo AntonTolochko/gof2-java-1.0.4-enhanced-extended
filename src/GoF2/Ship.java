@@ -97,7 +97,8 @@ public final class Ship {
    private int extendedHandlingPercent;
    private int passengersCapacity;
    private int firePower;
-   private boolean repairBot;
+   private int hullRepairMs;
+   private int armorRepairMs;
    private boolean jumpDrive;
    private boolean cloak;
    private int race;
@@ -196,7 +197,15 @@ public final class Ship {
    }
 
    public final boolean hasRepairBot() {
-      return this.repairBot;
+      return this.hullRepairMs > 0;
+   }
+
+   public final int getHullRepairMs() {
+      return this.hullRepairMs;
+   }
+
+   public final int getArmorRepairMs() {
+      return this.armorRepairMs;
    }
 
    public final int getFirePower() {
@@ -238,6 +247,7 @@ public final class Ship {
    }
 
    public final Item getFirstEquipmentOfSort(int var1) {
+      if (this.equipped == null) return null;
       for (int var2 = 0; var2 < this.equipped.length; var2++) {
          if (this.equipped[var2] != null && this.equipped[var2].getSort() == var1) {
             return this.equipped[var2];
@@ -398,7 +408,8 @@ public final class Ship {
    }
 
    private void refreshValue() {
-      this.repairBot = false;
+      this.hullRepairMs = 0;
+      this.armorRepairMs = 0;
       this.jumpDrive = false;
       this.cloak = false;
       this.shield = 0;
@@ -455,7 +466,8 @@ public final class Ship {
             this.boostRegenTime = module.getAttribute(Item.ATTR_BOOST_RECHARGE_MS);
             break;
          case Item.SORT_REPAIR_BOT:
-            this.repairBot = true;
+            this.hullRepairMs = module.getHullRepairMs();
+            this.armorRepairMs = module.getArmorRepairMs();
             break;
          case Item.SORT_NOZZLE:
             this.extendedHandlingPercent = module.getAttribute(Item.ATTR_HANDLING_PERCENT);

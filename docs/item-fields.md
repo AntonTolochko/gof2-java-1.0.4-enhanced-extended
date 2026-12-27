@@ -28,6 +28,7 @@ The [field map](../tools/item-fields.json) lists the 25 subtypes and the attribu
 | 35 | Restrict ordinary sale to systems with race ID 1 |
 | 36 | Optional guaranteed station ID, bypasses the ordinary filters. Zero is a valid station |
 | 37 | Enhanced drill core yield, default 1. Stored after the stock pairs |
+| 38, 39 | Optional Enhanced repair bot intervals `hullRepairMs` and `armorRepairMs`. The original bot omits both and keeps the 600 ms and 1,000 ms intervals |
 
 Names use text IDs 569–744 for stock items. Keep these positions fixed. Recipe slot order, stock item IDs and the first thirteen blueprint positions are part of the save format.
 

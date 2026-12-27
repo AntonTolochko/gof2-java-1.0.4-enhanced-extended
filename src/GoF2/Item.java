@@ -32,9 +32,8 @@ public final class Item {
    public static final int ATTR_CLOAK_RECHARGE_MS = 34;
    public static final int ATTR_STOCK_STATION = 36;
    public static final int ATTR_CORE_YIELD = 37;
-   // Time between single-point repair ticks, also used to format nominal Info rates.
-   public static final int HULL_REPAIR_MS = 600;
-   public static final int ARMOUR_REPAIR_MS = 1000;
+   public static final int ATTR_HULL_REPAIR_MS = 38;
+   public static final int ATTR_ARMOR_REPAIR_MS = 39;
    public static final int NO_ATTRIBUTE = -979797979;
 
 
@@ -179,6 +178,17 @@ public final class Item {
 
    public final int getAttribute(int key) {
       return this.definition.attribute(key);
+   }
+
+   // Stock bots predate interval attributes. Combat and Info share the V3 defaults.
+   public final int getHullRepairMs() {
+      int ms = getAttribute(ATTR_HULL_REPAIR_MS);
+      return ms > 0 ? ms : 600;
+   }
+
+   public final int getArmorRepairMs() {
+      int ms = getAttribute(ATTR_ARMOR_REPAIR_MS);
+      return ms > 0 ? ms : 1000;
    }
 
    public final int transaction(boolean var1) {
