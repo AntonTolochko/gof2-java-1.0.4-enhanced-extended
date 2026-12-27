@@ -2,13 +2,15 @@
 
 **Языки** · [English](README.md) · Русский
 
+[Исходный код, 3D-модели и другие ресурсы](docs/sources.ru.md)
+
 Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и таблиц JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
 ## Сборка в Windows
 
 Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Сборка использует семь файлов из каталога SDK — `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Оба EXE должны лежать рядом. Собирать другие проекты DeepOpen не требуется.
 
-В полном клоне ветки `main` укажите свои пути и запустите команды для нужных вариантов.
+В полном клоне этой ветки укажите свои пути и запустите команды для нужных вариантов.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'

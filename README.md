@@ -2,13 +2,15 @@
 
 **Languages** · English · [Русский](README.ru.md)
 
+[Source code, 3D models and other assets](docs/sources.md)
+
 Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons and JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
 ## Build on Windows
 
 Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required.
 
-From a full checkout of the `main` branch, replace the example paths and run the commands for the variants you need.
+From a full checkout of this branch, replace the example paths and run the commands for the variants you need.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
