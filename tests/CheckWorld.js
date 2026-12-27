@@ -46,5 +46,23 @@
     reject(function(t) { t.systems[0].jumpgate = t.systems[1].stations[0]; }, 'Jumpgate outside');
     reject(function(t) { t.systems[0].connections.push('missing'); }, 'Unknown systems');
     reject(function(t) { t.agents[0].blueprint = 'missing'; }, 'Unknown blueprint');
+    reject(function(t) { t.systems[0].stations = []; }, '1 to 10 orbits');
+    // Simulate appended keys without shipping extra definitions.
+    var firstItem = source.ru[569];
+    ['ships','systems','stations'].forEach(function(kind) {
+        var row = JSON.parse(JSON.stringify(source[kind][0]));
+        row.key = 'temporary-' + kind;
+        if (kind === 'systems') {
+            row.stations = ['temporary-stations'];
+            row.jumpgate = 'temporary-stations';
+            row.connections = [keys.systems[0]];
+        }
+        keys[kind].push(row.key);
+        World.extra[kind].push(row);
+    });
+    var expanded = resolve();
+    check(expanded.ships[37].id === 37 && expanded.ru[569] === firstItem, 'ship text boundary');
+    check(expanded.stations[100].systemId === 22 && expanded.systems[22].jumpgateStationId === 100,
+          'appended world references');
     print('PASS: stable world slots, shuffled rows, original links and invalid references');
 })();

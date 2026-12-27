@@ -203,7 +203,8 @@ function encode(descriptor, rows, stock, location) {
     if (!Array.isArray(rows)) throw location + ' must contain an array';
     var key = descriptor.key;
     var count = fixedCounts[key];
-    if (key === 'items' && catalog) count = catalog.length;
+    if (World.keys[key]) count = World.keys[key].length;
+    else if (key === 'items' && catalog) count = catalog.length;
     else if (stock) count = stock.length;
     else if (descriptor.text) count = 1198;
     else if (groupIds[key]) count = groupIds[key].length;
@@ -329,7 +330,7 @@ function repack(zip, inputPath, overlay, outputPath, create) {
 
 var command = String(arguments[0]);
 var writesJar = command === 'repack' || command === 'create';
-if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || (!(command === 'create' && arguments.length === 5) && arguments.length !== (writesJar ? 4 : 3))) {
+if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || (!(command === 'create' && (arguments.length === 5 || arguments.length === 6)) && arguments.length !== (writesJar ? 4 : 3))) {
     throw 'Usage: jjs tools/tables.js -- export|verify|repack Base.jar TableDirectory [Output.jar]\n' +
           '       jjs tools/tables.js -- create Assets.jar TableDirectory Output.jar';
 }
@@ -337,7 +338,8 @@ var input = Paths.get(arguments[1]).toAbsolutePath().normalize();
 var tableDir = Paths.get(arguments[2]).toAbsolutePath().normalize();
 // Full builds pass the compiler output. Standalone stock checks also accept raw exported tables.
 var catalog = null;
-if (arguments.length === 5) {
+if (arguments.length === 6) World.configure(arguments[5]);
+if (arguments.length >= 5) {
     catalog = JSON.parse(String(new JavaString(Files.readAllBytes(Paths.get(arguments[4])), UTF8)));
 } else if (command !== 'export' && !Files.exists(tableDir.resolve('txt/items.json'))) {
     load(String(Paths.get(__DIR__, 'ItemCatalog.js')));

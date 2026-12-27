@@ -1,4 +1,4 @@
-// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons
+// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world
 // Resource-only input and output. EnhancedData.json lives beside this script.
 var J = Java.type;
 var Files = J('java.nio.file.Files'), Paths = J('java.nio.file.Paths');
@@ -176,9 +176,12 @@ function writeModConfig(path, config) {
     lines.push('   private static final int[] DISPLAY_ORDER = {' + ranks.join(',') + '};',
                '   public static int displayRank(int id) { return DISPLAY_ORDER[id]; }');
     constant('STOCK_ITEM_COUNT', fixedCounts.items);
-    constant('SHIP_COUNT', fixedCounts.ships);
-    constant('SYSTEM_COUNT', fixedCounts.systems);
-    constant('STATION_COUNT', fixedCounts.stations);
+    constant('STOCK_SHIP_COUNT', fixedCounts.ships);
+    constant('STOCK_STATION_COUNT', fixedCounts.stations);
+    constant('STOCK_SYSTEM_COUNT', fixedCounts.systems);
+    constant('SHIP_COUNT', World.keys.ships.length);
+    constant('SYSTEM_COUNT', World.keys.systems.length);
+    constant('STATION_COUNT', World.keys.stations.length);
     constant('AGENT_COUNT', fixedCounts.agents);
     var groups = readContent(String(Paths.get(__DIR__, 'item-fields.json'))).groups;
     var types = [];
@@ -206,6 +209,11 @@ function writeModConfig(path, config) {
     constant('CELL_WIDTH', config.interface.itemCellWidth);
     constant('HANDYMAN_GOLD', config.medals.handymanGold);
     constant('ENGINEER_GOLD', config.medals.engineerGold);
+    lines.push('   public static String extraShipName(int id) {', '      switch (id) {');
+    World.extra.ships.forEach(function(row) {
+        lines.push('         case ' + World.id('ships', row.key) + ': return ' + JSON.stringify(row.name) + ';');
+    });
+    lines.push('         default: return "";', '      }', '   }');
     // Stock text slots end just before the medal names. Never index past that boundary.
     lines.push('   public static String extraItemName(int id) {', '      switch (id) {');
     catalog.slice(fixedCounts.items).forEach(function(row) {
@@ -238,9 +246,10 @@ function writeModConfig(path, config) {
     Files.write(path, new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
 }
 
-if (arguments.length !== 7 || typeof validateContent !== 'function') {
-    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons';
+if (arguments.length !== 8 || typeof validateContent !== 'function') {
+    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world';
 }
+World.configure(arguments[7]);
 var iconRoot = Paths.get(arguments[6]);
 var config = readContent(arguments[2]);
 var catalog = readContent(arguments[5]), itemCount = catalog.length;

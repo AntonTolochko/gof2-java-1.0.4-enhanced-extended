@@ -246,7 +246,7 @@ public final class GameText {
    private static final int PARTICLE_OFFER_TEXT = 532;
 
    public String shipName(int id) {
-      return getText(ModConfig.FIRST_SHIP_NAME + id);
+      return id < ModConfig.STOCK_SHIP_COUNT ? getText(ModConfig.FIRST_SHIP_NAME + id) : ModConfig.extraShipName(id);
    }
 
    public String itemTypeName(Item item) {

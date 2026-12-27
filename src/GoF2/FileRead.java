@@ -8,7 +8,7 @@ import java.io.InputStream;
 public final class FileRead {
    private static Class varClass;
    // Station part groups are one-based. Vossk stations share the group after the station slots.
-   private static final int VOSSK_MODEL_SLOT = ModConfig.STATION_COUNT;
+   private static final int VOSSK_MODEL_SLOT = ModConfig.STOCK_STATION_COUNT;
    private static final int STATION_MODEL_LIMIT = VOSSK_MODEL_SLOT + 1;
 
    public final Station loadStation(int var1) {

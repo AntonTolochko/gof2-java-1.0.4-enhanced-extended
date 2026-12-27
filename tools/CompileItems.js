@@ -1,6 +1,7 @@
 // Emit one temporary catalog for the icons, binary encoder and Java generator.
-if (arguments.length < 2 || arguments.length > 3) throw 'Expected ItemDirectory Output.json [EnhancedContent]';
-var enhanced = arguments.length === 3;
+if (arguments.length < 2 || arguments.length > 4) throw 'Expected ItemDirectory Output.json [EnhancedContent [WorldDirectory]]';
+var enhanced = arguments.length >= 3;
+if (arguments.length === 4) World.configure(arguments[3]);
 var config = enhanced ? ItemCatalog.read(java.nio.file.Paths.get(arguments[2])) : {};
 var multiplier = config.mining ? config.mining.corePriceMultiplier : 1;
 if (typeof multiplier !== 'number' || multiplier !== Math.floor(multiplier) || multiplier < 1 || multiplier > 100) {

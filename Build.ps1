@@ -8,6 +8,7 @@ param(
     [string]$StockSource,
     [string]$ItemDirectory = (Join-Path $PSScriptRoot 'data/items'),
     [string]$IconDirectory = (Join-Path $PSScriptRoot 'assets/items'),
+    [string]$WorldDirectory = (Join-Path $PSScriptRoot 'data/world'),
     [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock'),
     [string]$AssetDirectory = (Join-Path $PSScriptRoot 'assets/stock')
 )
@@ -102,12 +103,17 @@ try {
     $config = if ($Variant -eq 'Enhanced') { (Resolve-Path -LiteralPath $ContentFile).Path }
     $catalog = Join-Path $work 'items.json'
     $options = @()
-    if ($config) { $options += $config }
+    $world = @()
+    if ($config) {
+        $world += (Resolve-Path -LiteralPath $WorldDirectory).Path
+        $options += $config
+        $options += $world
+    }
     & $jjs (Join-Path $PSScriptRoot 'tools/ItemCatalog.js') (Join-Path $PSScriptRoot 'tools/CompileItems.js') -- $ItemDirectory $catalog @options
     if ($LASTEXITCODE) { throw 'Item compilation failed.' }
     & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Create -AssetDirectory $assets -OutputJar $assetJar `
         -ItemCatalog $catalog -IconDirectory $IconDirectory -EnhancedContent $config
-    & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar $catalog
+    & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar $catalog @world
     if ($LASTEXITCODE) { throw 'Table encoding failed.' }
 
     $source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'src')).Path
@@ -118,7 +124,7 @@ try {
         $validate = Join-Path $PSScriptRoot 'tools/content.js'
         $pack = Join-Path $PSScriptRoot 'tools/EnhancedData.js'
         $art = Join-Path $PSScriptRoot 'assets'
-        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory
+        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory @world
         if ($LASTEXITCODE) { throw 'Enhanced data generation failed.' }
         $generated = @($code)
         foreach ($name in 'ItemIds','ItemType','ItemGroup','ShipIds','StationIds','SystemIds','StoryStage') {

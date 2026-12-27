@@ -14,6 +14,29 @@ var World = (function() {
         });
     });
 
+    var kinds = ['ships', 'stations', 'systems'];
+    var extra = {ships:[], stations:[], systems:[]};
+    function configure(dir) {
+        var root = Paths.get(String(dir)), additions = read(root.resolve('ids.json'));
+        Object.keys(additions).forEach(function(kind) {
+            if (kinds.indexOf(kind) < 0) throw 'Unknown world catalog: ' + kind;
+        });
+        kinds.forEach(function(kind) {
+            if (!Array.isArray(additions[kind])) throw 'Expected an array: ' + kind;
+            extra[kind] = additions[kind].map(function(key) {
+                if (typeof key !== 'string' || !/^[a-z][a-z0-9-]*$/.test(key) || keys[kind].indexOf(key) >= 0)
+                    throw 'Invalid or duplicate ' + kind + ' key: ' + key;
+                keys[kind].push(key);
+                var row = read(root.resolve(kind).resolve(key + '.json'));
+                if (row.key !== undefined) throw 'Key is the filename: ' + key;
+                row.key = key;
+                return row;
+            });
+        });
+        // Price history stores signed bytes, station references use signed shorts.
+        if (keys.systems.length > 128 || keys.stations.length > 32768) throw 'World exceeds RMS limits';
+    }
+
     function id(kind, key) {
         var list = keys[kind];
         // Numeric references remain valid for older custom inputs.
@@ -38,16 +61,17 @@ var World = (function() {
         // Raw V3 exports already contain the binary fields.
         if (tables.ships[0].key === undefined) return;
         ['ships', 'stations', 'systems'].forEach(function(kind) {
-            tables[kind] = ordered(kind, tables[kind]);
+            tables[kind] = ordered(kind, tables[kind].concat(extra[kind]));
         });
         tables.ships.forEach(function(row, i) {
             if (typeof row.name !== 'string' || !row.name.length) throw 'Missing ship name: ' + row.key;
             row.id = i;
-            tables.ru[counts.firstShipName + i] = row.name;
+            if (i < counts.ships) tables.ru[counts.firstShipName + i] = row.name;
         });
         tables.stations.forEach(function(row, i) { row.id = i; });
         var owners = [];
         tables.systems.forEach(function(system, i) {
+            if (!system.stations.length || system.stations.length > 10) throw 'Expected 1 to 10 orbits: ' + system.key;
             system.stationIds = system.stations.map(function(key) {
                 var slot = id('stations', key);
                 if (owners[slot] !== undefined) throw 'Station assigned twice: ' + key;
@@ -76,5 +100,5 @@ var World = (function() {
             if (row.station !== undefined) row.modelGroupId = id('stations', row.station) + 1;
         });
     }
-    return {keys:keys, id:id, resolve:resolve};
+    return {keys:keys, id:id, resolve:resolve, configure:configure, extra:extra};
 })();

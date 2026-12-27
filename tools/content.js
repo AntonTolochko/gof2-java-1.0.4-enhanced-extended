@@ -30,15 +30,15 @@ function validateContent(config, basePath) {
     assertText(seller.offer, 250, 'blueprint.seller.offer');
     assertInteger(seller.race, 0, 7, 'blueprint.seller.race');
     if (seller.station !== undefined) seller.stationId = World.id('stations', seller.station);
-    assertInteger(seller.stationId, 0, fixedCounts.stations - 1, 'blueprint.seller.station');
+    assertInteger(seller.stationId, 0, World.keys.stations.length - 1, 'blueprint.seller.station');
 
     assertInteger(config.medals.handymanGold, 7, 14, 'medals.handymanGold');
     assertInteger(config.medals.engineerGold, 7, 14, 'medals.engineerGold');
     var stock = config.shipStock;
     if (stock.ship !== undefined) stock.shipId = World.id('ships', stock.ship);
     if (stock.station !== undefined) stock.stationId = World.id('stations', stock.station);
-    assertInteger(config.shipStock.stationId, 0, fixedCounts.stations - 1, 'shipStock.stationId');
-    assertInteger(config.shipStock.shipId, 0, fixedCounts.ships - 1, 'shipStock.shipId');
+    assertInteger(config.shipStock.stationId, 0, World.keys.stations.length - 1, 'shipStock.stationId');
+    assertInteger(config.shipStock.shipId, 0, World.keys.ships.length - 1, 'shipStock.shipId');
     var width = config.interface.itemCellWidth;
     assertInteger(width, 31, 41, 'interface.itemCellWidth');
     if (width % 2 !== 1) throw 'interface.itemCellWidth must be odd to center the item sprite';
