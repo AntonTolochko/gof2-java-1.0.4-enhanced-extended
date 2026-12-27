@@ -18,7 +18,6 @@ import javax.microedition.lcdui.Image;
 
 public class HangarList extends TabbedWindow_ {
    public Image itemTypes;
-   public Image items;
    public Image ships;
    public Image shipsColor;
    protected String unused_2_;
@@ -54,7 +53,6 @@ public class HangarList extends TabbedWindow_ {
    }
 
    public final void OnRelease() {
-      this.items = null;
       this.itemTypes = null;
       this.ships = null;
       this.stationItems = null;
@@ -62,10 +60,8 @@ public class HangarList extends TabbedWindow_ {
 
    public final void initShipTab(Ship var1) {
       Object var2 = null;
-      if (this.items == null) {
+      if (this.itemTypes == null) {
          try {
-            var2 = "/data/interface/items.png";
-            this.items = AEFile.loadImage("/data/interface/items.png", true);
             var2 = "/data/interface/item_types.png";
             this.itemTypes = AEFile.loadImage("/data/interface/item_types.png", true);
             var2 = "/data/interface/item_types_sel.png";
@@ -1074,7 +1070,6 @@ public class HangarList extends TabbedWindow_ {
                   ImageFactory.drawWideItem(
                      var9.getIndex(),
                      Globals.getItems()[var9.getIndex()].getType(),
-                     this.items,
                      this.itemTypes,
                      this.innerLeftMargin + 1,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
@@ -1196,7 +1191,6 @@ public class HangarList extends TabbedWindow_ {
                   ImageFactory.drawWideItem(
                      var9.item.getIndex(),
                      var9.item.getType(),
-                     this.items,
                      this.itemTypes,
                      this.innerLeftMargin + 3 + 20,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
@@ -1290,7 +1284,6 @@ public class HangarList extends TabbedWindow_ {
                   ImageFactory.drawWideItem(
                      var9.item.getIndex(),
                      var9.item.getType(),
-                     this.items,
                      this.itemTypes,
                      this.innerLeftMargin + 1,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
@@ -1445,7 +1438,7 @@ public class HangarList extends TabbedWindow_ {
          int var6 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight;
          String var10000;
          if (var4 != null) {
-            ImageFactory.drawWideItem(var4.getIndex(), var4.getType(), this.items, this.itemTypes, var5, var6 + this.rowHeight / 2 + 1, 6);
+            ImageFactory.drawWideItem(var4.getIndex(), var4.getType(), this.itemTypes, var5, var6 + this.rowHeight / 2 + 1, 6);
             if (this.selectedEntry == var2) {
                GlobalStatus.graphics.drawImage(this.itemTypesSel, var5, var6 + this.rowHeight / 2 + 1, 6);
             }

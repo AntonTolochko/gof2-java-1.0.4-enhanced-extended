@@ -199,7 +199,7 @@ public final class HangarWindow {
                } else if (this.state__ == 0 && this.selectedItem != null) {
                   if (this.selectedItem.isItem() || this.selectedItem.isShip() || this.selectedItem.isBluePrint() || this.selectedItem.isPendingProduct()) {
                      this.itemInfo
-                        .setup((ListItem)this.list.getSelectedItem(), this.list.items, this.list.itemTypes, this.list.ships, this.list.shipsColor, true);
+                        .setup((ListItem)this.list.getSelectedItem(), this.list.itemTypes, this.list.ships, this.list.shipsColor, true);
                      this.state__ = 1;
                   }
 

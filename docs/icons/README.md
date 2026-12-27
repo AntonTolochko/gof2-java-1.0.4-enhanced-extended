@@ -20,9 +20,9 @@ Coordinates start at **(0, 0) in the top left**. X increases rightwards and Y do
 | [Rhoda Vortex](../../assets/items/time-extenders/rhoda-vortex.png) | 37 × 15 | 6–30 | 0–14 | 25 × 15 |
 | [Particle Shield](../../assets/items/shields/particle-shield.png) | 37 × 15 | 3–33 | 1–13 | 31 × 13 |
 
-All source PNGs are **37 × 15**. The [builder](../../tools/ItemAtlas.ps1) uses a single row in ID order. A source pixel at x in item i goes to `37*i + x` in Enhanced. Stock takes columns 3–33 and writes them at `31*i + x - 3`. Y stays fixed.
+All source PNGs are **37 × 15**. Enhanced uses each PNG directly at its original coordinates. The Stock [builder](../../tools/ItemAtlas.ps1) uses a single row in ID order. For item i it takes columns 3–33 and writes them at `31*i + x - 3`. Y stays fixed.
 
-Particle Shield occupies slot 176 in Enhanced. The other four sprites are reserved for future items. Rhoda Vortex is a time extender. Polytron and Octopus reach X = 34 and need the full Enhanced width.
+Particle Shield has item ID 176 in Enhanced. The other four sprites are reserved for future items. Rhoda Vortex is a time extender. Polytron and Octopus reach X = 34 and need the full Enhanced width.
 
 ## How to compare a design
 

@@ -1,4 +1,4 @@
-// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json
+// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons
 // Resource-only input and output. EnhancedData.json lives beside this script.
 var J = Java.type;
 var Files = J('java.nio.file.Files'), Paths = J('java.nio.file.Paths');
@@ -74,6 +74,25 @@ function fog(bytes, assets) {
     return swap(Files.readAllBytes(assets.resolve('fog-512.png')));
 }
 
+function iconPath(row) {
+    return 'data/items/' + row.icon;
+}
+
+function packIcon(output, row) {
+    var file = iconRoot.resolve(row.icon);
+    if (!/^[a-z0-9-]+\/[a-z0-9-]+\.png$/.test(row.icon) ||
+        !file.toRealPath().endsWith(Paths.get(row.icon))) throw 'Invalid icon path or case: ' + row.icon;
+    var bytes = Files.readAllBytes(file);
+    var image = ImageIO.read(new BytesIn(bytes));
+    if (!image || bytes[0] !== -119 || bytes[1] !== 80 || bytes[2] !== 78 || bytes[3] !== 71 ||
+        image.getWidth() !== 37 || image.getHeight() !== 15) throw 'Expected 37 x 15 PNG: ' + file;
+    var entry = new Entry(iconPath(row));
+    entry.setTime(946684800000);
+    output.putNextEntry(entry);
+    output.write(bytes);
+    output.closeEntry();
+}
+
 function enhance(inputPath, outputPath, config, assets, edits) {
     if (inputPath.equals(outputPath) || (Files.exists(outputPath) && Files.isSameFile(inputPath, outputPath))) {
         throw 'Choose a different output JAR';
@@ -88,7 +107,7 @@ function enhance(inputPath, outputPath, config, assets, edits) {
     };
     var zip = new Zip(inputPath.toFile()), result = new BytesOut();
     try {
-        if (zip.size() !== 634) throw 'Expected a resource-only archive with 634 entries';
+        if (zip.size() !== fixedCounts.sharedAssets + fixedCounts.tables || zip.getEntry('data/interface/items.png')) throw 'Expected shared resources without an atlas';
         var output = new ZipOut(result);
         try {
             var entries = zip.entries();
@@ -106,12 +125,13 @@ function enhance(inputPath, outputPath, config, assets, edits) {
                 output.write(bytes);
                 output.closeEntry();
             }
+            catalog.forEach(function(row) { packIcon(output, row); });
         } finally { output.close(); }
         if (Object.keys(changes).length) throw 'Missing entries: ' + Object.keys(changes).join(', ');
     } finally { zip.close(); }
     Files.createDirectories(outputPath.getParent());
     Files.write(outputPath, result.toByteArray());
-    print('Enhanced 634 data files, ' + itemCount + ' item icons, ' + width + ' x 15 cells');
+    print('Enhanced shared resources, ' + itemCount + ' item icons, ' + width + ' x 15 cells');
 }
 
 // Content-derived Java constants keep the build configurable without rewriting class files.
@@ -127,6 +147,9 @@ function writeModConfig(path, config) {
         lines.push('   public static final ' + type + ' ' + name + ' = ' + JSON.stringify(value) + ';');
     }
     constant('ITEM_COUNT', itemCount);
+    var paths = catalog.map(function(row) { return JSON.stringify('/' + iconPath(row)); });
+    lines.push('   private static final String[] ICONS = {' + paths.join(',') + '};',
+               '   public static String itemIconPath(int id) { return ICONS[id]; }');
     constant('STOCK_ITEM_COUNT', fixedCounts.items);
     constant('SHIP_COUNT', fixedCounts.ships);
     constant('SYSTEM_COUNT', fixedCounts.systems);
@@ -176,9 +199,10 @@ function writeModConfig(path, config) {
     Files.write(path, new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
 }
 
-if (arguments.length !== 6 || typeof validateContent !== 'function') {
-    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java';
+if (arguments.length !== 7 || typeof validateContent !== 'function') {
+    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons';
 }
+var iconRoot = Paths.get(arguments[6]);
 var config = readContent(arguments[2]);
 var catalog = readContent(arguments[5]), itemCount = catalog.length;
 var edits = readContent(String(Paths.get(__DIR__, 'EnhancedData.json')));

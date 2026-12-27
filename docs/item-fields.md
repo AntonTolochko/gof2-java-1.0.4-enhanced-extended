@@ -4,7 +4,7 @@ The [field map](../tools/item-fields.json) lists the 25 subtypes and the attribu
 
 | ID | Meaning |
 | --- | --- |
-| 0 | Permanent item ID, also the inventory reference and atlas slot |
+| 0 | Permanent item ID, also the inventory reference and (Stock only) atlas slot |
 | 1 | Group. Primary 0, secondary 1, turret 2, equipment 3, goods 4 |
 | 2 | Subtype, from laser 0 to ore core 24. In-game type label at text ID 98 + subtype |
 | 3 | Technology level |
@@ -40,7 +40,7 @@ Names use text IDs 569–744 for stock items. Keep these positions fixed. Recipe
 
 Each [definition](../data/items) has a matching 37 × 15 PNG at the same relative path under [assets/items](../assets/items). The unique filename stem serves as the recipe key. For example, [Particle Shield](../data/items/shields/particle-shield.json) references `fluxed-matter-shield`. The item compiler runs on JDK 8 before the game is compiled. It sorts by numeric ID and resolves keys to integers.
 
-- Keep IDs 0–175 for Stock and 176 for Particle Shield. Append consecutive IDs to Enhanced. Never renumber or reuse a released ID. The current upper bound of the single-row PNG is 1,771 cells. Device memory can impose a lower limit.
+- Keep IDs 0–175 for Stock and 176 for Particle Shield. Append consecutive IDs to Enhanced. Never renumber or reuse a released ID. Enhanced resolves the PNG from the JSON path at build time. Its catalog size is independent of the width of a single image. Device memory and Java ME class limits still apply.
 - Set `type` from the [field map](../tools/item-fields.json). Each subtype selects its group and allowed stats. Clone an existing definition of that subtype. Keep the class folder and use a unique lowercase kebab-case filename. The name shown in the game can change independently.
 - For additional equipment give a printable English `name` and `description`. Original descriptions use `descriptionTextId` to share existing strings. Extra names and descriptions are generated in ModConfig and never displace the medal text. Use `visualFrom` for additional weapons or turrets, pointing to an original weapon key of the same subtype.
 - `price` contains both credit anchors and system IDs. The Enhanced core multiplier is still in [content.json](../content.json). `availability.chance` is a percentage. Omit `guaranteedStation` for ordinary random stock.

@@ -1,4 +1,4 @@
-// Emit one temporary catalog for the atlas, binary encoder and Java generator.
+// Emit one temporary catalog for the icons, binary encoder and Java generator.
 if (arguments.length < 2 || arguments.length > 3) throw 'Expected ItemDirectory Output.json [EnhancedContent]';
 var enhanced = arguments.length === 3;
 var config = enhanced ? ItemCatalog.read(java.nio.file.Paths.get(arguments[2])) : {};

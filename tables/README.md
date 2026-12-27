@@ -23,7 +23,7 @@ The [item compiler](../tools/ItemCatalog.js) resolves names, variants, attribute
 
 ## Optional resource checks
 
-Run these commands from the repository root in PowerShell with JDK 8's `jjs.exe` on PATH. The source build uses `create` to combine [613 assets](../assets/README.md) with the serialized tables. The resulting archive contains 634 resources. Use `Build.ps1` for a playable game.
+Run these commands from the repository root in PowerShell with JDK 8's `jjs.exe` on PATH. The source build uses `create` to combine [612 shared assets](../assets/README.md) with 21 serialized tables. Stock includes one atlas (634 resources total). Enhanced adds 177 individual PNGs during packaging (810 resources total). Use `Build.ps1` for a playable game.
 
 ```powershell
 ./tools/StockAssets.ps1 -Mode Create -OutputJar ./assets-only.jar

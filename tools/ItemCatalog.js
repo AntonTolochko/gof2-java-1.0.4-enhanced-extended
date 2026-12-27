@@ -138,7 +138,7 @@ var ItemCatalog = (function() {
     function compile(records, enhanced, multiplier) {
         var byKey = Object.create(null), ordered = [];
         records.forEach(function(entry) {
-            var id = integer(entry.id, 0, Math.floor(65535 / 37) - 1, entry.key + '.id');
+            var id = integer(entry.id, 0, records.length - 1, entry.key + '.id');
             if (!enhanced && id >= counts.items) return;
             if (ordered[id] || byKey[entry.key]) throw 'Duplicate ID or key: ' + id + ', ' + entry.key;
             ordered[id] = byKey[entry.key] = variant(entry, enhanced);

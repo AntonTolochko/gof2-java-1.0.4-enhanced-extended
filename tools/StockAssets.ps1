@@ -50,8 +50,9 @@ function New-StockArchive([string]$Directory, [string]$Destination) {
         }
     }
     if ($names -ccontains $atlasName) { throw "Remove the old $atlasName from the stock directory. Build uses individual icons." }
-    $names += $atlasName
-    if ($names.Count -ne 613) { throw "Expected 613 Mascot V3 assets, found $($names.Count) under $Directory." }
+    $shared = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') | ConvertFrom-Json).sharedAssets
+    if ($names.Count -ne $shared) { throw "Expected $shared shared assets, found $($names.Count) under $Directory." }
+    if (!$EnhancedContent) { $names += $atlasName }
     foreach ($name in $plain) {
         if ($names -cnotcontains $name) { throw "Missing plain PNG: $name" }
     }
@@ -64,7 +65,7 @@ function New-StockArchive([string]$Directory, [string]$Destination) {
         try {
             foreach ($name in $names) {
                 if ($name -ceq $atlasName) {
-                    $bytes = New-ItemAtlasPng $ItemCatalog $IconDirectory $EnhancedContent
+                    $bytes = New-ItemAtlasPng $ItemCatalog $IconDirectory
                 } else {
                     $bytes = [IO.File]::ReadAllBytes((Join-Path $prefix $name))
                 }
@@ -132,7 +133,7 @@ try {
         }
 
         if ($name -ceq $atlasName -and !(Test-Path -LiteralPath $file)) {
-            $bytes = New-ItemAtlasPng $ItemCatalog $IconDirectory $null
+            $bytes = New-ItemAtlasPng $ItemCatalog $IconDirectory
             $decoded = $original.Clone()
             if ($encoded) { Swap-ImageEdges $decoded }
             if (Test-SameAtlasPixels $decoded $bytes) { continue }

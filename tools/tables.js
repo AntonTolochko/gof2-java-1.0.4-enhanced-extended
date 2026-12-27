@@ -285,7 +285,10 @@ function repack(zip, inputPath, overlay, outputPath, create) {
     }
     var entries = zip.entries();
     var changed = create;
-    if (create && zip.size() !== 613) throw 'Expected an archive of 613 stock assets';
+    if (create) {
+        var hasAtlas = zip.getEntry('data/interface/items.png') !== null;
+        if (zip.size() !== fixedCounts.sharedAssets + (hasAtlas ? 1 : 0)) throw 'Incomplete asset archive';
+    }
     while (entries.hasMoreElements()) {
         var entry = entries.nextElement(), name = String(entry.getName());
         if (create) {

@@ -31,7 +31,6 @@ public final class MiningGame {
    private Image greenComplete;
    private Image greenEmpty;
    private Image redArea;
-   private Image items;
    private Hud hud;
    private int minedItemId;
    private int boardPosX;
@@ -56,7 +55,6 @@ public final class MiningGame {
       }
 
       this.hud = var3;
-      this.items = var3.items;
       this.boardPosX = GlobalStatus.screenWidth / 2 - this.background.getWidth() / 2;
       this.boardPosY = GlobalStatus.screenHeight / 2 + this.background.getHeight() / 2;
       this.failedBarPosX = this.background.getWidth();
@@ -181,7 +179,7 @@ public final class MiningGame {
       GlobalStatus.graphics.drawImage(this.cursor, var1, var2 + 2, 33);
       var1 = this.boardPosY - this.background.getHeight();
       if (this.levels == 7) {
-         ImageFactory.drawItemFrameless(this.minedItemId - 154 + 165, this.items, (GlobalStatus.screenWidth >> 1) - 1, var1 + 10, 3);
+         ImageFactory.drawItemFrameless(HangarTransactions.refinedItemId(this.minedItemId), (GlobalStatus.screenWidth >> 1) - 1, var1 + 10, 3);
       }
 
       if ((int)this.miningProgress > (int)this.minedTons) {

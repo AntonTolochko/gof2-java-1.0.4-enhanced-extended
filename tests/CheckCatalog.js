@@ -80,7 +80,7 @@ if (arguments.length === 2) {
         throw 'Extension leaked into stock or failed to compile';
     }
     fixture.id++;
-    invalid('Missing item ID');
+    invalid('temporary-item.id');
     fixture.id = 70;
     invalid('Duplicate ID');
     fixture = copy(0);

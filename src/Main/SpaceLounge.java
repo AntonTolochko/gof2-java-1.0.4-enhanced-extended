@@ -31,7 +31,6 @@ public final class SpaceLounge {
    private Popup popup;
    private ListItemWindow intemInfoWindow;
    private Camera camera;
-   private Image items;
    private Image itemTypes;
    private int chatType_;
    private boolean newSystemWaitingToBeSeen;
@@ -579,7 +578,6 @@ public final class SpaceLounge {
                         } else {
                            if (this.intemInfoWindow == null) {
                               this.intemInfoWindow = new ListItemWindow();
-                              this.items = AEFile.loadCryptedImage("/data/interface/items.png");
                               this.itemTypes = AEFile.loadCryptedImage("/data/interface/item_types.png");
                            }
 
@@ -587,7 +585,6 @@ public final class SpaceLounge {
                               this.intemInfoWindow
                                  .setup(
                                     new ListItem(Globals.getItems()[this.agents[this.selectedAgent].getSellItemIndex()]),
-                                    this.items,
                                     this.itemTypes,
                                     null,
                                     null,
@@ -599,7 +596,6 @@ public final class SpaceLounge {
                                     this.intemInfoWindow
                                        .setup(
                                           new ListItem(Globals.getItems()[Status.getBluePrints()[var14].getIndex()]),
-                                          this.items,
                                           this.itemTypes,
                                           null,
                                           null,

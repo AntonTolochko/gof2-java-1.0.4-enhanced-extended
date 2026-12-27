@@ -10,7 +10,7 @@
 
 | Component | Full control | Location | What you can change |
 | --- | :---: | --- | --- |
-| Enhanced | ✅ Yes | [src](../src) | 128 Java files. [GoF2](../src/GoF2) covers gameplay, the campaign and saves. [Main](../src/Main) contains the MIDlet, menus and screens. [AE](../src/AE) handles graphics, input and audio. The code was reconstructed from V3 with Vineflower and names from DeepOpen. Some names still come from the decompiler. |
+| Enhanced | ✅ Yes | [src](../src) | 129 Java files. [GoF2](../src/GoF2) covers gameplay, the campaign and saves. [Main](../src/Main) contains the MIDlet, menus and screens. [AE](../src/AE) handles graphics, input and audio. The code was reconstructed from V3 with Vineflower and names from DeepOpen. Some names still come from the decompiler. |
 | Stock | ✅ Yes | [Source snapshot 696aac3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191/src) | 125 Java files from Git history or the directory supplied via `-StockSource`. The build reads data and assets from the current checkout. |
 | Items | ✅ Yes | [data/items](../data/items) · [Field guide](item-fields.md) | 176 stock definitions and Particle Shield. JSON controls stats, prices, recipes and Enhanced overrides. Relative paths match items to their icons. |
 | World and text | ✅ Yes | [tables/stock](../tables/stock) · [Table guide](../tables/README.md) | 20 JSON tables for ships, systems, stations, agents, parts, names and text. Story progression lives in [Campaign.java](../src/GoF2/Campaign.java). |
@@ -23,7 +23,7 @@
 | [Geometry and animation](../assets/stock/data/v3d) | ❌ No | 221 Mascot Capsule V3 figures (`.mbac`) and 78 action tables (`.mtra`) | You can substitute compatible V3 files. Editing vertices or keyframes requires external import and export tools. The original 3D scenes, rig projects and export scripts are absent. |
 | [Textures](../assets/stock/data/textures) | ❌ No | Two BMPs, `space.bmp` and `spec.bmp` | Edit pixels directly. Preserve the dimensions and layout referenced by model texture coordinates. |
 | [Interface](../assets/stock/data/interface) and [mod map](../assets/fog-512.png) | ❌ No | 292 stock PNGs including bitmap fonts and sprite sheets, plus the Enhanced map background | Edit PNGs directly. The repository has no layered art or font design projects. |
-| [Item icons](../assets/items) | ✅ Yes | 181 individual 37 × 15 PNGs | These are the inputs for the [atlas builder](../assets/README.md#item-icons). Four drawings have no item definition yet — Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex. |
+| [Item icons](../assets/items) | ✅ Yes | 181 individual 37 × 15 PNGs | Enhanced reads individual PNGs. Stock builds an atlas. See [icon packaging](../assets/README.md#item-icons). Four drawings have no item definition yet — Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex. |
 | [Sound and music](../assets/stock/data/sound) | ❌ No | 14 WAV files and 5 MIDI files | The game uses finished effects and MIDI sequences. Recording sessions and separate audio stems are absent. |
 
 ### Tracing a ship body
@@ -36,6 +36,6 @@ Moving the body takes a JSON edit. Changing its silhouette requires new geometry
 
 ## Generated files and external dependencies
 
-The build generates `items.bin`, the `items.png` atlas, the other binary tables, class files and the final JAR. Enhanced also generates `GoF2.ModConfig`. Edit the inputs above and rebuild.
+The build generates `items.bin`, the Stock-only `items.png` atlas, the other binary tables, class files and the final JAR. Enhanced also generates `GoF2.ModConfig`. Edit the inputs above and rebuild.
 
 The [build instructions](../README.md) list external requirements including PowerShell 7, JDK 8, Java ME libraries and CLDC tools. The Java code calls the Mascot V3 API. The runtime supplies the implementation of the 3D engine. The repository contains neither that library's source nor KEmulator's source. Saves and custom key bindings are separate from the build.

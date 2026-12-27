@@ -31,7 +31,6 @@ public final class Hud {
    private Sprite hullAlarmNumbers;
    private Image hullAlarm;
    private Image hullAlarmShipIcon;
-   public Image items;
    private Image factionLogo;
    private int hullDamageTick;
    private String tempLogMsg;
@@ -69,9 +68,7 @@ public final class Hud {
    private void init() {
       try {
          this.logMessages = new ListItem[20];
-         String var1 = "/data/interface/items.png";
-         this.items = AEFile.loadImage("/data/interface/items.png", true);
-         var1 = "/data/interface/hud_hull_alarm_numbers.png";
+         String var1 = "/data/interface/hud_hull_alarm_numbers.png";
          this.hullAlarmNumbers = new Sprite(AEFile.loadImage("/data/interface/hud_hull_alarm_numbers.png", true), 13, 12);
          var1 = "/data/interface/hud_hull_alarm.png";
          this.hullAlarm = AEFile.loadImage("/data/interface/hud_hull_alarm.png", true);
@@ -222,10 +219,10 @@ public final class Hud {
          ListItem var4;
          if ((var4 = this.logMessages[var3]) != null) {
             boolean var5;
-            if (var5 = var4.items != null) {
+            if (var5 = var4.hasItemIcon) {
                int var10002 = (GlobalStatus.screenWidth >> 1) + ImageFactory.faceWidth / 2;
                String var6 = var4.label;
-               ImageFactory.drawItemFrameless(var4.itemId, var4.items, var10002 - (Font.getTextWidth(var4.label, 0) >> 1) - 5, var1 + var3 * var2 - 2, 24);
+               ImageFactory.drawItemFrameless(var4.itemId, var10002 - (Font.getTextWidth(var4.label, 0) >> 1) - 5, var1 + var3 * var2 - 2, 24);
             }
 
             Font.drawString(
@@ -391,7 +388,8 @@ public final class Hud {
          this.logMsg = GlobalStatus.gameText.getText(261);
          this.logMsg = Status.replaceTokens(this.logMsg, GlobalStatus.gameText.itemName((Status.getMission().getType() == 3 ? 116 : 117)), "#N");
          this.logMsg = Status.replaceTokens(this.logMsg, "1", "#Q");
-         (var7 = new ListItem(this.logMsg)).items = this.items;
+         var7 = new ListItem(this.logMsg);
+         var7.hasItemIcon = true;
          var7.itemId = var1;
       } else {
          if (var3) {
@@ -412,7 +410,8 @@ public final class Hud {
             this.logMsg = var2 + "x " + GlobalStatus.gameText.itemName(var1);
          }
 
-         (var7 = new ListItem(this.logMsg)).items = this.items;
+         var7 = new ListItem(this.logMsg);
+         var7.hasItemIcon = true;
          var7.itemId = var1;
          if (var6) {
             var7.isSelectable = true;
@@ -492,7 +491,7 @@ public final class Hud {
             && drawSecondaryIcon > 0
             && (var7 = var5.getCurrentSecondaryWeaponIndex()) >= 0
             && this.secondaries[drawSecondaryIcon - 1] != null) {
-            ImageFactory.drawItemFrameless(var7, this.items, 0, GlobalStatus.screenHeight - Font.getFontSpacingY(), 36);
+            ImageFactory.drawItemFrameless(var7, 0, GlobalStatus.screenHeight - Font.getFontSpacingY(), 36);
             Font.drawString("x" + this.secondaries[drawSecondaryIcon - 1].getAmount(), 4, GlobalStatus.screenHeight - 2, 1, 33);
          }
 
@@ -580,7 +579,7 @@ public final class Hud {
                this.quickMenu.paint(GlobalStatus.graphics);
                if (this.actionSubMenuOpen == 1) {
                   if ((var7 = var5.getCurrentSecondaryWeaponIndex()) >= 0) {
-                     ImageFactory.drawItemFrameless(var7, this.items, var8, var11, 3);
+                     ImageFactory.drawItemFrameless(var7, var8, var11, 3);
                   }
                } else if (this.actionSubMenuOpen == 3) {
                   this.quickMenu.setRefPixelPosition(var8, var11);
@@ -597,7 +596,7 @@ public final class Hud {
 
          if (var3 > 0L) {
             Font.drawString(Time.timeToHMS(var3), GlobalStatus.screenWidth >> 1, 2, var3 < 10000L ? 2 : 1, 24);
-         } else if (this.logMessages[1] != null && this.logMessages[1].items != null && !this.logMessages[1].isSelectable) {
+         } else if (this.logMessages[1] != null && this.logMessages[1].hasItemIcon && !this.logMessages[1].isSelectable) {
             Font.drawString(Status.getShip().getCurrentLoad() + " / " + Status.getShip().getCargoPlus() + "t", GlobalStatus.screenWidth >> 1, 2, 1, 24);
          } else if (var5.isMining()) {
             int currentLoad = Status.getShip().getCurrentLoad() + var5.getMiningProgress();
@@ -741,7 +740,7 @@ public final class Hud {
                   }
                } else if (this.actionSubMenuOpen == 1) {
                   if (var9 < var8.length && var8[var9] != null && var8[var9].getAmount() > 0) {
-                     ImageFactory.drawItemFrameless(var8[var9].getIndex(), this.items, var5, var6, 3);
+                     ImageFactory.drawItemFrameless(var8[var9].getIndex(), var5, var6, 3);
                      Font.drawString("x" + var8[var9].getAmount(), var5, var6 + (ImageFactory.itemHeight >> 1), 1, 24);
                   }
                } else if (this.actionSubMenuOpen == 3) {

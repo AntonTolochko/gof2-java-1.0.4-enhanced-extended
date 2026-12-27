@@ -85,14 +85,14 @@ Use this section to find the file to edit when making your own build. After edit
 | Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Existing ships, stations, systems, agents and game text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
 | Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
-| Item icons by class, including Particle Shield | [assets/items](assets/items) · [Atlas build](assets/README.md#item-icons) | `-IconDirectory` |
+| Item icons by class, including Particle Shield | [assets/items](assets/items) · [Icon packaging](assets/README.md#item-icons) | `-IconDirectory` |
 | Enhanced map background | [assets/fog-512.png](assets/fog-512.png) | |
 
 Match the class folder and filename for each **37 × 15** PNG and its JSON. For example, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) uses [this icon](assets/items/tractor-beams/ab-3-kingfisher.png). The `enhanced` overrides apply only to the mod. Preserve IDs and recipe slot order for save compatibility.
 
 The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
 
-The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex are artwork for future items. Particle Shield is integrated into the item atlas and the game.
+The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex are artwork for future items. Particle Shield is playable. Enhanced loads separate PNGs on first use and caches them across screens. Stock retains its atlas.
 
 ## Java source and compatibility
 
@@ -103,7 +103,7 @@ The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II a
 
 ### Where to change game rules
 
-- [catalog.json](tools/catalog.json) defines stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
+- [catalog.json](tools/catalog.json) defines shared asset and table counts and stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
 - [Generator](src/GoF2/Generator.java) builds station inventories. [HangarTransactions](src/GoF2/HangarTransactions.java) handles prices, trades and refining. [HangarWindow](src/Main/HangarWindow.java) handles drawing and input.
 - [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage. [RecordHandler](src/GoF2/RecordHandler.java) keeps the RMS layout independent of catalog sizes and reads saves that predate the `RCP1` recipe progress block.
 - Enhanced appends [optional records](docs/item-fields.md#save-compatibility) after `RCP1` for price histories from ID 176 onward and progress on additional blueprints.
@@ -114,7 +114,7 @@ The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming informat
 
 ## Checks
 
-The two builds were tested on KEmulator nnx64 2.22.1 at 640 × 320 with copies of a V3 save. Checks included loading Thynome, entering the Hangar, leaving the station and boosting. In Enhanced, refining 60 t of Titan yielded 2 t of Pure Titanium. All 634 resources and the manifest matched the respective stock and previous enhanced builds byte for byte. Compiled classes differ from the original release. The full campaign has yet to be played through.
+Before the icon change, both builds were tested on KEmulator nnx64 2.22.1 at 640 × 320 with copies of a V3 save. Checks included loading Thynome, entering the Hangar, leaving the station and boosting. In Enhanced, refining 60 t of Titan yielded 2 t of Pure Titanium. The current Stock JAR matches the previous build byte for byte. Enhanced checks cover all 177 PNGs, lazy loading, reuse and pixel placement in a headless KEmulator test. Compiled classes differ from the original release. The full campaign has yet to be played through.
 
 To run [the tests](tests/CheckGame.js) without opening a window, build both variants with their default settings, then set the path to the emulator directory.
 

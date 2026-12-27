@@ -59,7 +59,6 @@ public final class ListItemWindow {
       null
    };
    private ListItem contextItem;
-   private Image items;
    private Image itemTypes;
    private Image ships;
    private Image shipsColor;
@@ -85,9 +84,8 @@ public final class ListItemWindow {
       this.highlightedText.setFont(0);
    }
 
-   public final void setup(ListItem var1, Image var2, Image var3, Image var4, Image var5, boolean var6) {
+   public final void setup(ListItem var1, Image var3, Image var4, Image var5, boolean var6) {
       this.contextItem = var1;
-      this.items = var2;
       this.itemTypes = var3;
       this.ships = var4;
       this.shipsColor = var5;
@@ -274,7 +272,6 @@ public final class ListItemWindow {
                   ))
                .getIndex(),
             var1.getType(),
-            this.items,
             this.itemTypes,
             5,
             27,

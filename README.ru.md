@@ -85,14 +85,14 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | Реплики Хадора | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Штатные корабли, станции, системы, NPC и игровые тексты | [tables/stock](tables/stock) · [Руководство по таблицам](tables/README.md) | `-TableDirectory` |
 | Штатные изображения, звуки, текстуры, модели и анимации | [assets/stock](assets/stock) · [Руководство по ресурсам](assets/README.md) | `-AssetDirectory` |
-| Иконки по классам предметов, включая Particle Shield | [assets/items](assets/items) · [Сборка атласа](assets/README.md#item-icons) | `-IconDirectory` |
+| Иконки по классам предметов, включая Particle Shield | [assets/items](assets/items) · [Упаковка иконок](assets/README.md#item-icons) | `-IconDirectory` |
 | Фон карты мода | [assets/fog-512.png](assets/fog-512.png) | |
 
 У предмета и PNG **37 × 15** совпадают подпапка и имя файла. Например, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) использует [эту иконку](assets/items/tractor-beams/ab-3-kingfisher.png). Поля `enhanced` меняют только версию мода. Исходные ID и порядок ингредиентов определяют совместимость сейвов.
 
 В [руководстве по иконкам оборудования](docs/icons/README.ru.md) показано, как меняется рисунок от уровня к уровню и как проверить Particle Shield покоординатным наложением.
 
-Четыре отдельных PNG для Polytron Boost, AB-4 Octopus, Ketar Repair Bot II и Rhoda Vortex подготовлены для будущих предметов. Particle Shield уже добавлен в атлас и доступен в игре.
+Четыре отдельных PNG для Polytron Boost, AB-4 Octopus, Ketar Repair Bot II и Rhoda Vortex подготовлены для будущих предметов. Particle Shield доступен в игре. Enhanced загружает отдельные PNG по первому запросу и кеширует их для всех экранов. В Stock сохранён атлас.
 
 ## Исходники и совместимость
 
@@ -103,7 +103,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 ### Где менять логику
 
-- [catalog.json](tools/catalog.json) задаёт размеры штатных таблиц для проверки и генерации констант. [ItemDefinition](src/GoF2/ItemDefinition.java) хранит общие характеристики и рецепты. Цена и количество хранятся в экземпляре предмета.
+- [catalog.json](tools/catalog.json) задаёт количество общих ресурсов, число и размеры штатных таблиц для проверки и генерации констант. [ItemDefinition](src/GoF2/ItemDefinition.java) хранит общие характеристики и рецепты. Цена и количество хранятся в экземпляре предмета.
 - [Generator](src/GoF2/Generator.java) формирует ассортимент. [HangarTransactions](src/GoF2/HangarTransactions.java) рассчитывает цены, проводит сделки и перерабатывает руду. В [HangarWindow](src/Main/HangarWindow.java) остаются отрисовка и управление.
 - [Campaign](src/GoF2/Campaign.java) задаёт начальные условия и награды каждого сюжетного этапа. [Status](src/GoF2/Status.java) хранит номер этапа. [RecordHandler](src/GoF2/RecordHandler.java) сохраняет прежнюю разметку RMS независимо от размеров каталогов и читает старые сейвы без блока прогресса рецептов `RCP1`.
 - После `RCP1` игра при необходимости дописывает историю цен с ID 176 и прогресс дополнительных чертежей. [Формат записей](docs/item-fields.md#save-compatibility).
@@ -114,7 +114,7 @@ Java-код восстановлен из V3 1.0.4 с помощью [имён �
 
 ## Проверки
 
-Обе версии проверены в KEmulator nnx64 2.22.1 при 640 × 320 на копиях сейва V3. Проверены загрузка на Thynome, вход в ангар, вылет со станции и ускорение. В Enhanced из 60 т Titan получены 2 т Pure Titanium. Все 634 ресурса и манифест каждой версии побайтно совпали со своим эталоном — оригиналом или предыдущей сборкой мода. Скомпилированные классы отличаются от оригинала. Полное прохождение кампании пока не проверено.
+До перехода на отдельные иконки обе версии проверены в KEmulator nnx64 2.22.1 при 640 × 320 на копиях сейва V3. Проверены загрузка на Thynome, вход в ангар, вылет со станции и ускорение. В Enhanced из 60 т Titan получены 2 т Pure Titanium. Текущий JAR Stock побайтно совпадает с предыдущей сборкой. Для Enhanced тест без окна на библиотеках KEmulator проверяет все 177 PNG, загрузку по запросу, повторное использование и расположение пикселей. Скомпилированные классы отличаются от оригинала. Полное прохождение кампании пока не проверено.
 
 Для запуска [автотестов](tests/CheckGame.js) без открытия окна соберите обе версии со штатными настройками и укажите папку эмулятора.
 

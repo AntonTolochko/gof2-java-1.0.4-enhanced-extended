@@ -43,4 +43,22 @@ function check(path, rows, width) {
 if (arguments.length !== 2) throw 'Supply Stock and Enhanced JAR paths in that order';
 var entries = ItemCatalog.load('data/items');
 check(arguments[0], ItemCatalog.compile(entries, false, 1), 31);
-check(arguments[1], ItemCatalog.compile(entries, true, 1), 37);
+var jar = new java.util.jar.JarFile(String(arguments[1]));
+try {
+    if (jar.getJarEntry('data/interface/items.png')) throw 'Unexpected Enhanced atlas';
+    var rows = ItemCatalog.compile(entries, true, 1), count = 0, files = jar.entries();
+    while (files.hasMoreElements()) {
+        if (String(files.nextElement().getName()).indexOf('data/items/') === 0) count++;
+    }
+    if (count !== rows.length) throw 'Unexpected icon count: ' + count;
+    rows.forEach(function(row) {
+        var entry = jar.getJarEntry('data/items/' + row.icon);
+        if (!entry) throw 'Missing icon: ' + row.icon;
+        var source = Files.readAllBytes(Paths.get('assets/items', row.icon));
+        var bytes = new (Java.type('byte[]'))(entry.getSize());
+        var stream = new java.io.DataInputStream(jar.getInputStream(entry));
+        try { stream.readFully(bytes); } finally { stream.close(); }
+        if (!java.util.Arrays.equals(bytes, source)) throw 'Changed icon: ' + row.icon;
+    });
+    print('PASS: Enhanced includes ' + count + ' unmodified individual PNGs and no atlas');
+} finally { jar.close(); }

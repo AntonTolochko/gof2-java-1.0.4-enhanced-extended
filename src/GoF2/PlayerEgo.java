@@ -1037,7 +1037,7 @@ public final class PlayerEgo {
 
    public final void endMining() {
       int oreId = ((PlayerAsteroid)this.lockedAsteroid).oreItemId;
-      int coreId = oreId - 154 + 165;
+      int coreId = HangarTransactions.refinedItemId(oreId);
       Ship ship = Status.getShip();
       int free = ship.getFreeCargo();
       int ore = AEMath.min(free, this.miningGame.getMiningProgressRounded());
@@ -1047,7 +1047,7 @@ public final class PlayerEgo {
          ship.addCargo(Globals.getItems()[coreId].makeItem(cores));
          this.hud.catchCargo(coreId, cores, false, false, false, false);
          Status.minedCores += cores;
-         Status.minedCoreTypes[coreId - 165] = true;
+         Status.minedCoreTypes[coreId - HangarTransactions.FIRST_CORE] = true;
          ore = AEMath.min(ore, ship.getFreeCargo());
       }
       if (ore > 0) {

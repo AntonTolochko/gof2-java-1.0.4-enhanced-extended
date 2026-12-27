@@ -922,7 +922,7 @@ public final class Radar {
                   : (this.targetedLandmark == this.landmarks[3] ? this.stationaryPlayersNames[3] : this.stationaryPlayersNames[1]);
                if (var3) {
                   ImageFactory.drawItemFrameless(
-                     ((PlayerAsteroid)var7).oreItemId, var1.items, GlobalStatus.screenWidth - 2, GlobalStatus.screenHeight - Font.getFontSpacingY() - 2, 40
+                     ((PlayerAsteroid)var7).oreItemId, GlobalStatus.screenWidth - 2, GlobalStatus.screenHeight - Font.getFontSpacingY() - 2, 40
                   );
                   this.meteorClass.setFrame(((PlayerAsteroid)var7).getQualityFrameIndex());
                   this.meteorClass.setRefPixelPosition(GlobalStatus.screenWidth - 2, GlobalStatus.screenHeight - 2);

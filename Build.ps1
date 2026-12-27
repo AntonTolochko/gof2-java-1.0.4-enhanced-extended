@@ -75,7 +75,11 @@ function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
         }
         $resources = [IO.Compression.ZipFile]::OpenRead($Data)
         try {
-            if ($resources.Entries.Count -ne 634) { throw 'Incomplete resource archive.' }
+            $resourceCount = $resources.Entries.Count
+            $counts = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'tools/catalog.json') | ConvertFrom-Json
+            $iconFiles = if ($Variant -eq 'Stock') { 1 } else { (Get-Content -Raw -LiteralPath $catalog | ConvertFrom-Json).Count }
+            $expected = $counts.sharedAssets + $counts.tables + $iconFiles
+            if ($resourceCount -ne $expected) { throw 'Incomplete resource archive.' }
             foreach ($entry in $resources.Entries) {
                 if (!$entry.FullName.StartsWith('data/')) { throw "Unexpected resource: $($entry.FullName)" }
                 $inputStream = $entry.Open()
@@ -89,7 +93,7 @@ function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
                 }
             }
         } finally { $resources.Dispose() }
-        Write-Host "Packed $($names.Count) verified classes and 634 resources."
+        Write-Host "Packed $($names.Count) verified classes and $resourceCount resources."
     } finally { $archive.Dispose() }
 }
 
@@ -114,7 +118,7 @@ try {
         $validate = Join-Path $PSScriptRoot 'tools/content.js'
         $pack = Join-Path $PSScriptRoot 'tools/EnhancedData.js'
         $art = Join-Path $PSScriptRoot 'assets'
-        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog
+        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory
         if ($LASTEXITCODE) { throw 'Enhanced data generation failed.' }
         $generated = @($code)
         $dataJar = $enhanced

@@ -1,7 +1,7 @@
 # The item table owns the paths. The order of files on disk never assigns a slot.
-function New-ItemAtlasPng([string]$Catalog, [string]$Icons, [string]$EnhancedContent) {
+function New-ItemAtlasPng([string]$Catalog, [string]$Icons) {
     Add-Type -AssemblyName System.Drawing
-    $width = if ($EnhancedContent) { 37 } else { 31 }
+    $width = 31
     if ($Catalog) {
         $rows = Get-Content -LiteralPath $Catalog -Raw -Encoding UTF8 | ConvertFrom-Json
     } else {
