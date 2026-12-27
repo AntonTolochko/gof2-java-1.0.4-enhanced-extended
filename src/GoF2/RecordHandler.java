@@ -25,6 +25,8 @@ public final class RecordHandler {
    private static final int SHIELD_MIN_BYTES = 35; // 5 slots, credits, unlocked, count, station ID and empty UTF name.
    private static final int RECIPE_PROGRESS = 0x52435031; // RCP1
    private static final int RECIPE_PROGRESS_BYTES = 12;
+   private static final int PRICE_RECORD = 0x50524331; // PRC1
+   private static final int PLAN_RECORD = 0x42504C31;  // BPL1
 
    private RecordStore recordStore = null;
    private Mission mission;
@@ -205,9 +207,11 @@ public final class RecordHandler {
          var3.standing.setStanding(var26);
          BluePrint[] plans = Status.getBluePrints();
          var3.blueprints = new BluePrint[plans.length];
-         for (int i = 0; i < LEGACY_BLUEPRINTS; i++) {
+         for (int i = 0; i < plans.length; i++) {
             var3.blueprints[i] = new BluePrint(plans[i].getIndex());
-            readBlueprint(var2, var3.blueprints[i]);
+            if (i < LEGACY_BLUEPRINTS) {
+               readBlueprint(var2, var3.blueprints[i]);
+            }
          }
          int var56;
          if ((var56 = var2.readInt()) <= 0) {
@@ -1037,6 +1041,113 @@ public final class RecordHandler {
       out.writeInt(RECIPE_PROGRESS);
       out.writeInt(plans[9].missingComponentsTons[4]);
       out.writeInt(plans[12].missingComponentsTons[6]);
+      writeCatalogProgress(out, plans);
+   }
+
+   // Extra records after RCP1 use tag, byte length, product ID, payload.
+   // Nothing is appended until there is state beyond the original slots.
+   private static void writeCatalogProgress(DataOutputStream out, BluePrint[] plans) throws IOException {
+      for (int id = LEGACY_ITEMS; id < Status.highestItemPrices.length; id++) {
+         if (Status.highestItemPrices[id] != 0 || Status.lowestItemPrices[id] != 0) {
+            out.writeInt(PRICE_RECORD);
+            out.writeInt(14);
+            out.writeInt(id);
+            out.writeInt(Status.highestItemPrices[id]);
+            out.writeInt(Status.lowestItemPrices[id]);
+            out.writeByte(Status.highestItemPriceSystems[id]);
+            out.writeByte(Status.lowestItemPriceSystems[id]);
+         }
+      }
+      for (int i = LEGACY_BLUEPRINTS + 1; i < plans.length; i++) {
+         BluePrint plan = plans[i];
+         if (!plan.unlocked && plan.timesProduced == 0 && plan.productionStationId < 0 && plan.investedCredits == 0) {
+            continue;
+         }
+         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+         DataOutputStream block = new DataOutputStream(bytes);
+         block.writeInt(plan.getIndex());
+         int[] parts = plan.getIngredientList();
+         block.writeInt(parts.length);
+         for (int j = 0; j < parts.length; j++) {
+            block.writeInt(parts[j]);
+         }
+         writeBlueprint(block, plan);
+         block.close();
+         out.writeInt(PLAN_RECORD);
+         out.writeInt(bytes.size());
+         out.write(bytes.toByteArray());
+      }
+   }
+
+   private static void readCatalogProgress(DataInputStream in, GameRecord record) throws IOException {
+      while (in.available() >= 8) {
+         int tag = in.readInt();
+         int size = in.readInt();
+         if (size < 0 || size > in.available()) {
+            return; // Truncated tail. Keep the last complete record.
+         }
+         if (tag == PRICE_RECORD && size == 14) {
+            int id = in.readInt();
+            int high = in.readInt();
+            int low = in.readInt();
+            int highSystem = in.readUnsignedByte();
+            int lowSystem = in.readUnsignedByte();
+            if (id >= LEGACY_ITEMS && id < record.highestItemPrices.length && high >= 0 && low >= 0
+               && highSystem < ModConfig.SYSTEM_COUNT && lowSystem < ModConfig.SYSTEM_COUNT) {
+               record.highestItemPrices[id] = high;
+               record.lowestItemPrices[id] = low;
+               record.highestItemPriceSystems[id] = (byte)highSystem;
+               record.lowestItemPriceSystems[id] = (byte)lowSystem;
+            }
+         } else if (tag == PLAN_RECORD && size >= 23) {
+            int id = in.readInt();
+            readExtraPlan(in, record.blueprints, id, size - 4);
+         } else {
+            in.skipBytes(size);
+         }
+      }
+   }
+
+   private static void readExtraPlan(DataInputStream in, BluePrint[] plans, int id, int size) throws IOException {
+      int slot = LEGACY_BLUEPRINTS + 1;
+      while (slot < plans.length && plans[slot].getIndex() != id) slot++;
+      if (slot == plans.length) {
+         in.skipBytes(size);
+         return;
+      }
+      // Count, ingredient IDs and quantities, then 15 fixed bytes plus modified UTF.
+      int min = 19 + 8 * plans[slot].missingComponentsTons.length;
+      if (size < min || size > min + 65535) {
+         in.skipBytes(size);
+         return;
+      }
+      byte[] bytes = new byte[size];
+      in.readFully(bytes);
+      try {
+         BluePrint loaded = decodeExtraPlan(new DataInputStream(new ByteArrayInputStream(bytes)), id);
+         if (loaded != null) {
+            plans[slot] = loaded;
+         }
+      } catch (IOException badRecord) {
+         // Ignore a malformed optional record without consuming the next one.
+      }
+   }
+
+   private static BluePrint decodeExtraPlan(DataInputStream in, int id) throws IOException {
+      BluePrint plan = new BluePrint(id);
+      int[] parts = plan.getIngredientList();
+      if (in.readInt() != parts.length) return null;
+      for (int i = 0; i < parts.length; i++) {
+         if (in.readInt() != parts[i]) return null;
+      }
+      readBlueprint(in, plan);
+      if (in.available() != 0 || plan.investedCredits < 0 || plan.timesProduced < 0
+         || plan.productionStationId < -1 || plan.productionStationId >= ModConfig.STATION_COUNT) return null;
+      for (int i = 0; i < parts.length; i++) {
+         int remaining = plan.missingComponentsTons[i];
+         if (remaining < 0 || remaining > plan.getTotalAmount(parts[i])) return null;
+      }
+      return plan;
    }
 
    private static void replaceOutstandingSlot(BluePrint plan, int slot) {
@@ -1047,16 +1158,16 @@ public final class RecordHandler {
 
    private static void readEnhancedProgress(DataInputStream in, GameRecord record) throws IOException {
       BluePrint[] plans = record.blueprints;
-      BluePrint shield = new BluePrint(ModConfig.SHIELD_ID);
+      BluePrint shield = plans[LEGACY_BLUEPRINTS];
       if (in.available() >= SHIELD_MIN_BYTES) {
          readBlueprint(in, shield);
       }
-      plans[LEGACY_BLUEPRINTS] = shield;
 
       // Stock saves end before the shield. Early mod saves end before RCP1.
       if (in.available() >= RECIPE_PROGRESS_BYTES && in.readInt() == RECIPE_PROGRESS) {
          plans[9].missingComponentsTons[4] = in.readInt();  // Rhoda Blackhole
          plans[12].missingComponentsTons[6] = in.readInt(); // Shadow Ninja
+         readCatalogProgress(in, record);
       } else {
          migrateStockRecipes(plans);
       }

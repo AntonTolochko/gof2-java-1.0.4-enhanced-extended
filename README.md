@@ -104,6 +104,7 @@ The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II a
 - [catalog.json](tools/catalog.json) defines stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
 - [Generator](src/GoF2/Generator.java) builds station inventories. [HangarTransactions](src/GoF2/HangarTransactions.java) handles prices, trades and refining. [HangarWindow](src/Main/HangarWindow.java) handles drawing and input.
 - [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage. [RecordHandler](src/GoF2/RecordHandler.java) keeps the RMS layout independent of catalog sizes and reads saves that predate the `RCP1` recipe progress block.
+- Enhanced appends [optional records](docs/item-fields.md#save-compatibility) after `RCP1` for price histories from ID 176 onward and progress on additional blueprints.
 
 Keep Particle Shield ID 176, seller ID 16 and the five blueprint slots stable. Recipe progress is stored by slot. Test recipe edits with a save where production has yet to start. Adding ships, systems or stations requires extending the table encoder and the Java code. Missions are scripted in Java. Changes to IDs or record sizes may require save migration.
 

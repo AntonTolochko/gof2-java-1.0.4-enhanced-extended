@@ -46,3 +46,16 @@ Each [definition](../data/items) has a matching 37 × 15 PNG at the same relativ
 - `price` contains both credit anchors and system IDs. The Enhanced core multiplier is still in [content.json](../content.json). `availability.chance` is a percentage. Omit `guaranteedStation` for ordinary random stock.
 - A per-item `enhanced` block overrides just the supplied fields of `stats`, `price` and `availability`. A recipe override replaces the entire ordered array. Every ingredient has an `item` key and `quantity`. Keep the old slots in order. A blueprint and a seller are separate concepts. Recipes do not create NPCs or mission rewards.
 - For a different catalog, pass `-ItemDirectory` and `-IconDirectory` to Build.ps1. Run `jjs.exe tools/ItemCatalog.js tests/CheckCatalog.js -- dist/GOF2-1.0.4-stock.jar dist/GOF2-1.0.4-enhanced.jar` to compare the default catalog against the two finished tables.
+
+## Save compatibility
+
+The original price histories (0–175), the first 13 plans, the Particle Shield plan and the RCP1 recipe counters retain their existing positions. The reader also accepts original Stock records and Enhanced records without RCP1.
+
+Enhanced can append records after RCP1. Each begins with a four-byte tag and a big-endian byte length. Empty extensions write nothing.
+
+| Tag | Payload |
+| --- | --- |
+| PRC1 | Item ID from 176 onward, high and low prices and their system IDs |
+| BPL1 | Additional product ID, ordered ingredient IDs and blueprint progress |
+
+Unknown tags and unknown optional IDs are skipped. A truncated tail leaves the last complete record intact. A plan with a mismatched ingredient list is ignored. Extra records are not retained by older writers. Use separate RMS copies for Stock and Enhanced. Old builds cannot safely read inventory containing an ID outside their own catalog.

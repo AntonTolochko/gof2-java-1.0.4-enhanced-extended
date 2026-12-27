@@ -179,7 +179,85 @@ function checkSave() {
     expect(Arrays.equals(bytes, write.invoke(handler)), 'RMS serialization is unstable');
     print('PASS: RMS loaded and reserialized in memory, ' + data.length + ' -> ' + bytes.length +
           ' bytes, ' + blueprintCount + ' blueprints, identical to input: ' + Arrays.equals(data, bytes));
-    if (enhanced) checkRecipeProgress(handler, read, write);
+    if (enhanced) checkCatalogProgress(handler, read, write);
+}
+
+// Append a synthetic plan only in memory. Reuse an existing recipe to exercise
+// lookup by ID without adding an item to either shipping catalog.
+function checkCatalogProgress(handler, read, write) {
+    var Plan = Java.type('GoF2.BluePrint');
+    var itemField = Globals.class.getDeclaredField('items');
+    itemField.setAccessible(true);
+    var items = Globals.getItems(), id = items.length, expanded = Arrays.copyOf(items, id + 1);
+    var shield = 176;
+    // Keep the entire optional tail empty to get an unambiguous end-of-RCP1 fixture.
+    for (var i = shield; i < id; i++) {
+        Status.highestItemPrices[i] = Status.lowestItemPrices[i] = 0;
+        Status.highestItemPriceSystems[i] = Status.lowestItemPriceSystems[i] = 0;
+    }
+    checkRecipeProgress(handler, read, write);
+    var prefix = write.invoke(handler);
+    try {
+        expanded[id] = items[shield];
+        itemField.set(null, expanded);
+        var existing = Status.blueprints.length;
+        Status.blueprints = Arrays.copyOf(Status.blueprints, existing + 1);
+        Status.blueprints[existing] = new Plan(id);
+        var original = read.invoke(handler, prefix);
+        expect(!original.blueprints[existing].unlocked && original.blueprints[existing].getIndex() === id,
+               'Older records need empty future plans');
+        expect(Arrays.equals(prefix, write.invoke(handler)), 'Unused catalog extensions must not change the save');
+
+        Status.highestItemPrices[shield] = 300001;
+        Status.lowestItemPrices[shield] = 294000;
+        Status.highestItemPriceSystems[shield] = 8;
+        Status.lowestItemPriceSystems[shield] = 11;
+        var priced = write.invoke(handler);
+        expect(priced.length === prefix.length + 22 && Arrays.equals(prefix, Arrays.copyOf(priced, prefix.length)),
+               'Price history must follow RCP1');
+        var extra = Status.blueprints[existing];
+        extra.unlocked = true;
+        extra.timesProduced = 2;
+        extra.startProduction(items[174].makeItem(4), 4, Status.getStation().getId());
+        var full = write.invoke(handler);
+        var rebuilt = read.invoke(handler, full);
+        var plan = rebuilt.blueprints[existing];
+        expect(rebuilt.highestItemPrices[shield] === 300001 && rebuilt.lowestItemPrices[shield] === 294000 &&
+               rebuilt.highestItemPriceSystems[shield] === 8 && rebuilt.lowestItemPriceSystems[shield] === 11,
+               'Extended price history lost');
+        expect(plan.unlocked && plan.timesProduced === 2 && plan.getIndex() === id &&
+               plan.getRemainingAmount(174) === 6 && plan.investedCredits === extra.investedCredits &&
+               plan.productionStationId === extra.productionStationId, 'Additional plan state lost');
+        restore(rebuilt);
+        expect(Arrays.equals(full, write.invoke(handler)), 'Additional state changed on repeat save');
+
+        var cut = read.invoke(handler, Arrays.copyOf(full, full.length - 1));
+        expect(!cut.blueprints[existing].unlocked && cut.highestItemPrices[shield] === 300001, 'Truncated plan');
+        var bad = Arrays.copyOf(full, full.length);
+        bad[prefix.length] = 0;
+        var unknown = read.invoke(handler, bad);
+        expect(unknown.highestItemPrices[shield] === 0 && unknown.blueprints[existing].unlocked, 'Unknown tag');
+        bad = Arrays.copyOf(full, full.length);
+        bad[prefix.length + 4] = 127;
+        var oversized = read.invoke(handler, bad);
+        expect(oversized.highestItemPrices[shield] === 0 && oversized.credits === original.credits, 'Oversized tail');
+        bad = Arrays.copyOf(full, full.length);
+        bad[priced.length + 8] = 127;
+        expect(!read.invoke(handler, bad).blueprints[existing].unlocked, 'Unknown product ID');
+        bad = Arrays.copyOf(full, full.length);
+        bad[prefix.length + 20] = 127;
+        var badSystem = read.invoke(handler, bad);
+        expect(badSystem.highestItemPrices[shield] === 0 && badSystem.blueprints[existing].unlocked,
+               'Invalid system ID must not corrupt the following plan');
+        bad = Arrays.copyOf(full, full.length);
+        bad[priced.length + 16] = 127;
+        expect(!read.invoke(handler, bad).blueprints[existing].unlocked, 'Mismatched recipe');
+    } finally {
+        itemField.set(null, items);
+        Status.startNewGame();
+        restore(read.invoke(handler, prefix));
+    }
+    print('PASS: optional price and blueprint records, unchanged prefixes, unknown IDs, bad lengths and truncation');
 }
 
 // Exercise the two extra RCP1 slots and the separate Particle Shield record.
