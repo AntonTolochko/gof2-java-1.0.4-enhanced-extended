@@ -1,0 +1,18 @@
+{
+  "id": 124,
+  "name": "Radioactive Goods",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 3,
+  "price": {
+    "min": 90,
+    "max": 220,
+    "minSystem": 7,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

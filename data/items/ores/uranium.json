@@ -1,0 +1,19 @@
+{
+  "id": 157,
+  "name": "Uranium",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 50,
+    "max": 75,
+    "minSystem": 7,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 51
+  },
+  "stats": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": 150,
+  "name": "Pescal Inartu Brew",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 692,
+    "max": 1319,
+    "minSystem": 18,
+    "maxSystem": 6
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

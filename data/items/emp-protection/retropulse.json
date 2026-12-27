@@ -1,0 +1,20 @@
+{
+  "id": 60,
+  "name": "Retropulse",
+  "type": "emp-protection",
+  "descriptionTextId": 0,
+  "techLevel": 11,
+  "price": {
+    "min": 0,
+    "max": 0,
+    "minSystem": 19,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 0,
+    "raceRestricted": false
+  },
+  "stats": {
+    "empDefensePercent": 20
+  }
+}

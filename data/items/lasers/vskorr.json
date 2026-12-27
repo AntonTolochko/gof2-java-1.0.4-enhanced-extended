@@ -1,0 +1,24 @@
+{
+  "id": 3,
+  "name": "V'skorr",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 6,
+  "price": {
+    "min": 7000,
+    "max": 8717,
+    "minSystem": 8,
+    "maxSystem": 7
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": true,
+    "guaranteedStation": 52
+  },
+  "stats": {
+    "damage": 7,
+    "rechargeMs": 500,
+    "lifetimeMs": 2000,
+    "speed": 16
+  }
+}

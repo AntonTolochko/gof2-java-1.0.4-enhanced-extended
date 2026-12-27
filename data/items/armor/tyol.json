@@ -1,0 +1,37 @@
+{
+  "id": 59,
+  "name": "T'yol",
+  "type": "armor",
+  "descriptionTextId": 353,
+  "techLevel": 10,
+  "price": {
+    "min": 107000,
+    "max": 109364,
+    "minSystem": 21,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 10,
+    "raceRestricted": true
+  },
+  "stats": {
+    "armor": 250
+  },
+  "recipe": [
+    { "item": "uranium", "quantity": 40 },
+    { "item": "pure-uranium", "quantity": 15 },
+    { "item": "iron", "quantity": 35 },
+    { "item": "mechanical-supplies", "quantity": 40 },
+    { "item": "plastics", "quantity": 30 }
+  ],
+  "blueprintPrice": 80000,
+  "enhanced": {
+    "recipe": [
+      { "item": "pure-titanium", "quantity": 5 },
+      { "item": "pure-uranium", "quantity": 10 },
+      { "item": "pure-iron", "quantity": 5 },
+      { "item": "nanotech", "quantity": 40 },
+      { "item": "plastics", "quantity": 30 }
+    ]
+  }
+}

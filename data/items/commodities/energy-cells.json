@@ -1,0 +1,18 @@
+{
+  "id": 122,
+  "name": "Energy Cells",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 80,
+    "max": 150,
+    "minSystem": 2,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": 75,
+  "name": "Ketar Repair Bot",
+  "type": "repair-bot",
+  "descriptionTextId": 359,
+  "techLevel": 4,
+  "price": {
+    "min": 4500,
+    "max": 4721,
+    "minSystem": 8,
+    "maxSystem": 6
+  },
+  "availability": {
+    "chance": 80,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

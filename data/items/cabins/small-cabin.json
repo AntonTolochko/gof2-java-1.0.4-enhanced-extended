@@ -1,0 +1,21 @@
+{
+  "id": 91,
+  "name": "Small Cabin",
+  "type": "cabin",
+  "descriptionTextId": 366,
+  "techLevel": 3,
+  "price": {
+    "min": 2600,
+    "max": 3252,
+    "minSystem": 14,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 70,
+    "raceRestricted": false,
+    "guaranteedStation": 14
+  },
+  "stats": {
+    "passengers": 3
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": 176,
+  "name": "Particle Shield",
+  "type": "shield",
+  "description": "A particle shield generator that surrounds the ship with a bubble of antimatter.",
+  "techLevel": 10,
+  "price": {
+    "min": 294000,
+    "max": 310000,
+    "minSystem": 19,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 0,
+    "raceRestricted": false
+  },
+  "stats": {
+    "capacity": 380,
+    "rechargeMs": 55000
+  },
+  "recipe": [
+    { "item": "fluxed-matter-shield", "quantity": 1 },
+    { "item": "pure-wueterion", "quantity": 10 },
+    { "item": "nanotech", "quantity": 30 },
+    { "item": "energy-cells", "quantity": 20 },
+    { "item": "microchips", "quantity": 25 }
+  ],
+  "blueprintPrice": 160000
+}

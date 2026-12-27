@@ -1,0 +1,24 @@
+{
+  "id": 32,
+  "name": "Jet Rocket",
+  "type": "rocket",
+  "descriptionTextId": 338,
+  "techLevel": 3,
+  "price": {
+    "min": 30,
+    "max": 38,
+    "minSystem": 15,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": 34
+  },
+  "stats": {
+    "damage": 70,
+    "rechargeMs": 900,
+    "lifetimeMs": 1200,
+    "speed": 14
+  }
+}

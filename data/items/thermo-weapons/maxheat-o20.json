@@ -1,0 +1,24 @@
+{
+  "id": 30,
+  "name": "MaxHeat o20",
+  "type": "thermo",
+  "descriptionTextId": 337,
+  "techLevel": 9,
+  "price": {
+    "min": 21000,
+    "max": 22371,
+    "minSystem": 2,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 25,
+    "raceRestricted": false,
+    "guaranteedStation": 54
+  },
+  "stats": {
+    "damage": 3,
+    "rechargeMs": 80,
+    "lifetimeMs": 1000,
+    "speed": 14
+  }
+}

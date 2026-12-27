@@ -1,0 +1,22 @@
+{
+  "id": 89,
+  "name": "IMT Extract 4.0X",
+  "type": "mining-drill",
+  "descriptionTextId": 364,
+  "techLevel": 7,
+  "price": {
+    "min": 65400,
+    "max": 75908,
+    "minSystem": 4,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": 8
+  },
+  "stats": {
+    "handlingPercent": 60,
+    "yieldPercent": 80
+  }
+}

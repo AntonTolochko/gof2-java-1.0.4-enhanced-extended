@@ -1,0 +1,31 @@
+{
+  "id": 25,
+  "name": "128MJ Railgun",
+  "type": "autocannon",
+  "descriptionTextId": 334,
+  "techLevel": 5,
+  "price": {
+    "min": 12000,
+    "max": 15651,
+    "minSystem": 16,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false
+  },
+  "stats": {
+    "damage": 8,
+    "rechargeMs": 400,
+    "lifetimeMs": 1400,
+    "speed": 15
+  },
+  "recipe": [
+    { "item": "mechanical-supplies", "quantity": 5 },
+    { "item": "nanotech", "quantity": 8 },
+    { "item": "energy-cells", "quantity": 11 },
+    { "item": "plastics", "quantity": 8 },
+    { "item": "microchips", "quantity": 15 }
+  ],
+  "blueprintPrice": 5000
+}

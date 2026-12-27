@@ -1,0 +1,23 @@
+{
+  "id": 172,
+  "name": "Ueberit Core",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 132,
+    "max": 720,
+    "minSystem": 19,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false,
+    "guaranteedStation": 50
+  },
+  "stats": {},
+  "enhanced": {
+    "name": "Pure Uberite",
+    "description": "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+  }
+}

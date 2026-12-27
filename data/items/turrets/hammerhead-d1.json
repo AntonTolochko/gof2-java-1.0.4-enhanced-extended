@@ -1,0 +1,25 @@
+{
+  "id": 47,
+  "name": "Hammerhead D1",
+  "type": "turret",
+  "descriptionTextId": 348,
+  "techLevel": 5,
+  "price": {
+    "min": 20000,
+    "max": 21687,
+    "minSystem": 0,
+    "maxSystem": 13
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": 0
+  },
+  "stats": {
+    "damage": 6,
+    "rechargeMs": 300,
+    "lifetimeMs": 2000,
+    "speed": 16,
+    "rotationSpeed": 40
+  }
+}

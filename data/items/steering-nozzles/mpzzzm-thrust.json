@@ -1,0 +1,21 @@
+{
+  "id": 79,
+  "name": "Mp'zzzm Thrust",
+  "type": "steering-nozzle",
+  "descriptionTextId": 360,
+  "techLevel": 7,
+  "price": {
+    "min": 6900,
+    "max": 7059,
+    "minSystem": 10,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": true,
+    "guaranteedStation": 13
+  },
+  "stats": {
+    "handlingPercent": 100
+  }
+}

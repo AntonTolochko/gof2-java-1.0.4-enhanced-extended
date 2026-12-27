@@ -1,0 +1,24 @@
+{
+  "id": 26,
+  "name": "Scram Cannon",
+  "type": "autocannon",
+  "descriptionTextId": 335,
+  "techLevel": 6,
+  "price": {
+    "min": 9700,
+    "max": 11603,
+    "minSystem": 16,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false,
+    "guaranteedStation": 54
+  },
+  "stats": {
+    "damage": 5,
+    "rechargeMs": 200,
+    "lifetimeMs": 1000,
+    "speed": 12
+  }
+}

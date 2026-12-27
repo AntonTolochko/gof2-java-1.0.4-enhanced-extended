@@ -1,0 +1,18 @@
+{
+  "id": 110,
+  "name": "Collectible Figure",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 10,
+    "max": 10000,
+    "minSystem": 21,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 2,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

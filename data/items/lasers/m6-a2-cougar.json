@@ -1,0 +1,24 @@
+{
+  "id": 10,
+  "name": "M6 A2 \"Cougar\"",
+  "type": "laser",
+  "descriptionTextId": 329,
+  "techLevel": 8,
+  "price": {
+    "min": 22360,
+    "max": 22693,
+    "minSystem": 8,
+    "maxSystem": 7
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": 52
+  },
+  "stats": {
+    "damage": 34,
+    "rechargeMs": 1400,
+    "lifetimeMs": 2600,
+    "speed": 20
+  }
+}

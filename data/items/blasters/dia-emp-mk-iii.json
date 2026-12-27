@@ -1,0 +1,25 @@
+{
+  "id": 18,
+  "name": "Dia EMP Mk III",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 6,
+  "price": {
+    "min": 34120,
+    "max": 34932,
+    "minSystem": 20,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false,
+    "guaranteedStation": 53
+  },
+  "stats": {
+    "damage": 0,
+    "empDamage": 8,
+    "rechargeMs": 450,
+    "lifetimeMs": 2000,
+    "speed": 17
+  }
+}

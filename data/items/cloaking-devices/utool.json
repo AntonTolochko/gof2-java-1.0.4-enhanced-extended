@@ -1,0 +1,28 @@
+{
+  "id": 95,
+  "name": "U'tool",
+  "type": "cloak",
+  "descriptionTextId": 367,
+  "techLevel": 6,
+  "price": {
+    "min": 38000,
+    "max": 41953,
+    "minSystem": 18,
+    "maxSystem": 15
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": true,
+    "guaranteedStation": 14
+  },
+  "stats": {
+    "durationMs": 28000,
+    "cooldownMs": 32000
+  },
+  "enhanced": {
+    "stats": {
+      "durationMs": 10000,
+      "cooldownMs": 5000
+    }
+  }
+}

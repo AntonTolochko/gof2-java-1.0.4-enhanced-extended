@@ -1,0 +1,28 @@
+{
+  "id": 94,
+  "name": "Sight Suppressor II",
+  "type": "cloak",
+  "descriptionTextId": 367,
+  "techLevel": 4,
+  "price": {
+    "min": 24700,
+    "max": 30105,
+    "minSystem": 18,
+    "maxSystem": 15
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false,
+    "guaranteedStation": 14
+  },
+  "stats": {
+    "durationMs": 15000,
+    "cooldownMs": 18000
+  },
+  "enhanced": {
+    "stats": {
+      "durationMs": 20000,
+      "cooldownMs": 13500
+    }
+  }
+}

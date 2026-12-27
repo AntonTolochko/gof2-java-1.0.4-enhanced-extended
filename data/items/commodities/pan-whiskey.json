@@ -1,0 +1,18 @@
+{
+  "id": 133,
+  "name": "Pan Whiskey",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 489,
+    "max": 636,
+    "minSystem": 1,
+    "maxSystem": 6
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

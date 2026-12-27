@@ -1,0 +1,18 @@
+{
+  "id": 145,
+  "name": "Vulpes Soup",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 398,
+    "max": 537,
+    "minSystem": 13,
+    "maxSystem": 0
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

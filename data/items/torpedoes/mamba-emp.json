@@ -1,0 +1,25 @@
+{
+  "id": 39,
+  "name": "Mamba EMP",
+  "type": "torpedo",
+  "descriptionTextId": 343,
+  "techLevel": 7,
+  "price": {
+    "min": 90,
+    "max": 99,
+    "minSystem": 14,
+    "maxSystem": 18
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": 34
+  },
+  "stats": {
+    "damage": 0,
+    "empDamage": 100,
+    "rechargeMs": 5000,
+    "lifetimeMs": 5000,
+    "speed": 15
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": 158,
+  "name": "Hacekaite",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 40,
+    "max": 65,
+    "minSystem": 4,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 51
+  },
+  "stats": {}
+}

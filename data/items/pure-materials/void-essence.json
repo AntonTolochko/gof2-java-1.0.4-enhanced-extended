@@ -1,0 +1,18 @@
+{
+  "id": 175,
+  "name": "Void Essence",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 5000,
+    "max": 5000,
+    "minSystem": 19,
+    "maxSystem": 19
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

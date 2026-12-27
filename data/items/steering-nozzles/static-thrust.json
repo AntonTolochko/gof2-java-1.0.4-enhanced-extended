@@ -1,0 +1,21 @@
+{
+  "id": 76,
+  "name": "Static Thrust",
+  "type": "steering-nozzle",
+  "descriptionTextId": 360,
+  "techLevel": 1,
+  "price": {
+    "min": 1200,
+    "max": 1501,
+    "minSystem": 10,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 80,
+    "raceRestricted": false,
+    "guaranteedStation": 13
+  },
+  "stats": {
+    "handlingPercent": 20
+  }
+}

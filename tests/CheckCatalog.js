@@ -27,3 +27,34 @@
           ItemCatalog.variant(sample, false).stats.scanTimeMs === 2000, 'variant isolation');
     print('PASS: named item fields, validation and variant isolation');
 })();
+
+function checkItemTable(path, enhanced) {
+    var config = ItemCatalog.read(java.nio.file.Paths.get('content.json'));
+    var entries = ItemCatalog.load('data/items');
+    var rows = ItemCatalog.compile(entries.reverse(), enhanced, enhanced ? config.mining.corePriceMultiplier : 1);
+    var jar = new java.util.jar.JarFile(String(path));
+    try {
+        var input = new java.io.DataInputStream(jar.getInputStream(jar.getJarEntry('data/txt/items.bin')));
+        function array(values, label) {
+            if (input.readInt() !== values.length) throw label + ' length mismatch';
+            values.forEach(function(value, i) {
+                if (input.readInt() !== value) throw label + ' mismatch at offset ' + i;
+            });
+        }
+        rows.forEach(function(row) {
+            if (!java.nio.file.Files.isRegularFile(java.nio.file.Paths.get('assets/items', row.icon))) throw 'Missing ' + row.icon;
+            array(row.ingredientIds, row.name + ' ingredients');
+            array(row.ingredientQuantities, row.name + ' quantities');
+            var pairs = [];
+            row.attributes.forEach(function(a) { pairs.push(a.id, a.value); });
+            array(pairs, row.name + ' attributes');
+        });
+        if (input.read() !== -1) throw 'Extra data after catalog';
+        print('PASS: all ' + rows.length + ' records match items.bin in ' + jar.getName());
+    } finally { jar.close(); }
+}
+
+if (arguments.length === 2) {
+    checkItemTable(arguments[0], false);
+    checkItemTable(arguments[1], true);
+}

@@ -1,0 +1,23 @@
+{
+  "id": 165,
+  "name": "Golden Core",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 240,
+    "max": 900,
+    "minSystem": 9,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false,
+    "guaranteedStation": 50
+  },
+  "stats": {},
+  "enhanced": {
+    "name": "Pure Gold",
+    "description": "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+  }
+}

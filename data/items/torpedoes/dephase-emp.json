@@ -1,0 +1,25 @@
+{
+  "id": 40,
+  "name": "Dephase EMP",
+  "type": "torpedo",
+  "descriptionTextId": 343,
+  "techLevel": 8,
+  "price": {
+    "min": 250,
+    "max": 269,
+    "minSystem": 14,
+    "maxSystem": 18
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": 34
+  },
+  "stats": {
+    "damage": 120,
+    "empDamage": 100,
+    "rechargeMs": 5000,
+    "lifetimeMs": 5000,
+    "speed": 17
+  }
+}

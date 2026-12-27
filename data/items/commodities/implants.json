@@ -1,0 +1,18 @@
+{
+  "id": 113,
+  "name": "Implants",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 8,
+  "price": {
+    "min": 5000,
+    "max": 12000,
+    "minSystem": 6,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 25,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

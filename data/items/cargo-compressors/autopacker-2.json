@@ -1,0 +1,21 @@
+{
+  "id": 64,
+  "name": "Autopacker 2",
+  "type": "cargo-compressor",
+  "descriptionTextId": 354,
+  "techLevel": 3,
+  "price": {
+    "min": 4700,
+    "max": 4935,
+    "minSystem": 16,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": 6
+  },
+  "stats": {
+    "cargoPercent": 25
+  }
+}

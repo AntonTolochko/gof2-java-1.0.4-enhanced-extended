@@ -1,0 +1,18 @@
+{
+  "id": 101,
+  "name": "Rare Animals",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 2400,
+    "max": 6000,
+    "minSystem": 16,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 10,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

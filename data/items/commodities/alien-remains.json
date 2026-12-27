@@ -1,0 +1,18 @@
+{
+  "id": 131,
+  "name": "Alien remains",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 10,
+  "price": {
+    "min": 199,
+    "max": 199,
+    "minSystem": 19,
+    "maxSystem": 19
+  },
+  "availability": {
+    "chance": 0,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

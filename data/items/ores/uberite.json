@@ -1,0 +1,19 @@
+{
+  "id": 161,
+  "name": "Uberite",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 44,
+    "max": 80,
+    "minSystem": 19,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 51
+  },
+  "stats": {}
+}

@@ -1,0 +1,21 @@
+{
+  "id": 77,
+  "name": "Electrodynamic Thrust",
+  "type": "steering-nozzle",
+  "descriptionTextId": 360,
+  "techLevel": 3,
+  "price": {
+    "min": 2800,
+    "max": 2909,
+    "minSystem": 10,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": 13
+  },
+  "stats": {
+    "handlingPercent": 40
+  }
+}

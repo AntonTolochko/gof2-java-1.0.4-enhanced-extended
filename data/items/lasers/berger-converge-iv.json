@@ -1,0 +1,24 @@
+{
+  "id": 8,
+  "name": "Berger Converge IV",
+  "type": "laser",
+  "descriptionTextId": 328,
+  "techLevel": 6,
+  "price": {
+    "min": 13000,
+    "max": 13217,
+    "minSystem": 8,
+    "maxSystem": 7
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": 52
+  },
+  "stats": {
+    "damage": 12,
+    "rechargeMs": 900,
+    "lifetimeMs": 2200,
+    "speed": 20
+  }
+}

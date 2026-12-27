@@ -1,0 +1,23 @@
+{
+  "id": 168,
+  "name": "Uranium Core",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 150,
+    "max": 675,
+    "minSystem": 7,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false,
+    "guaranteedStation": 50
+  },
+  "stats": {},
+  "enhanced": {
+    "name": "Pure Uranium",
+    "description": "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+  }
+}

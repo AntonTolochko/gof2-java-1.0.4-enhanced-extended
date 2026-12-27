@@ -1,0 +1,18 @@
+{
+  "id": 104,
+  "name": "Luxury",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 7,
+  "price": {
+    "min": 450,
+    "max": 2500,
+    "minSystem": 8,
+    "maxSystem": 7
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,31 @@
+{
+  "id": 27,
+  "name": "Mass Driver MD 10",
+  "type": "autocannon",
+  "descriptionTextId": 336,
+  "techLevel": 8,
+  "price": {
+    "min": 30000,
+    "max": 36930,
+    "minSystem": 16,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {
+    "damage": 6,
+    "rechargeMs": 140,
+    "lifetimeMs": 900,
+    "speed": 15
+  },
+  "recipe": [
+    { "item": "gold", "quantity": 35 },
+    { "item": "energy-cells", "quantity": 21 },
+    { "item": "mechanical-supplies", "quantity": 16 },
+    { "item": "microchips", "quantity": 20 },
+    { "item": "hydraulics", "quantity": 27 }
+  ],
+  "blueprintPrice": 15000
+}

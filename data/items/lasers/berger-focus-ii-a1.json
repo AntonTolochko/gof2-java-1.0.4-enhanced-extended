@@ -1,0 +1,24 @@
+{
+  "id": 6,
+  "name": "Berger Focus II A1",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 4,
+  "price": {
+    "min": 9500,
+    "max": 9747,
+    "minSystem": 8,
+    "maxSystem": 7
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 52
+  },
+  "stats": {
+    "damage": 9,
+    "rechargeMs": 850,
+    "lifetimeMs": 2200,
+    "speed": 18
+  }
+}

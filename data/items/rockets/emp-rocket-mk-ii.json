@@ -1,0 +1,25 @@
+{
+  "id": 35,
+  "name": "EMP Rocket Mk II",
+  "type": "rocket",
+  "descriptionTextId": 340,
+  "techLevel": 7,
+  "price": {
+    "min": 65,
+    "max": 81,
+    "minSystem": 15,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": 34
+  },
+  "stats": {
+    "damage": 30,
+    "empDamage": 60,
+    "rechargeMs": 1000,
+    "lifetimeMs": 1000,
+    "speed": 20
+  }
+}

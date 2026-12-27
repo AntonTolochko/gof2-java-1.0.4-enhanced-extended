@@ -1,0 +1,33 @@
+{
+  "id": 46,
+  "name": "AMR Extinctor",
+  "type": "nuke",
+  "descriptionTextId": 347,
+  "techLevel": 9,
+  "price": {
+    "min": 3000,
+    "max": 3795,
+    "minSystem": 11,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false
+  },
+  "stats": {
+    "damage": 950,
+    "rechargeMs": 7000,
+    "lifetimeMs": 7000,
+    "speed": 9,
+    "magnitude": 40000
+  },
+  "recipe": [
+    { "item": "radioactive-goods", "quantity": 40 },
+    { "item": "explosives", "quantity": 20 },
+    { "item": "com-devices", "quantity": 7 },
+    { "item": "microchips", "quantity": 5 },
+    { "item": "mechanical-supplies", "quantity": 5 },
+    { "item": "electronics", "quantity": 10 }
+  ],
+  "blueprintPrice": 6000
+}

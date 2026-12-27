@@ -1,0 +1,22 @@
+{
+  "id": 69,
+  "name": "AB-2 \"Glue Gun\"",
+  "type": "tractor-beam",
+  "descriptionTextId": 356,
+  "techLevel": 5,
+  "price": {
+    "min": 24500,
+    "max": 30592,
+    "minSystem": 7,
+    "maxSystem": 0
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false,
+    "guaranteedStation": 8
+  },
+  "stats": {
+    "automatic": false,
+    "scanTimeMs": 3000
+  }
+}

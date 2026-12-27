@@ -1,0 +1,23 @@
+{
+  "id": 72,
+  "name": "Cyclotron Boost",
+  "type": "booster",
+  "descriptionTextId": 357,
+  "techLevel": 5,
+  "price": {
+    "min": 5400,
+    "max": 7170,
+    "minSystem": 9,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 13
+  },
+  "stats": {
+    "boostPercent": 80,
+    "rechargeMs": 10000,
+    "durationMs": 4400
+  }
+}

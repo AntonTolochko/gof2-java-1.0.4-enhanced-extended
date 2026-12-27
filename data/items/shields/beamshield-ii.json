@@ -1,0 +1,22 @@
+{
+  "id": 53,
+  "name": "Beamshield II",
+  "type": "shield",
+  "descriptionTextId": 349,
+  "techLevel": 7,
+  "price": {
+    "min": 35800,
+    "max": 43903,
+    "minSystem": 19,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": 2
+  },
+  "stats": {
+    "capacity": 150,
+    "rechargeMs": 45000
+  }
+}

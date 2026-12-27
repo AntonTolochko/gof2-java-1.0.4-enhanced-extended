@@ -1,0 +1,24 @@
+{
+  "id": 0,
+  "name": "Nirai Impulse EX 1",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 1,
+  "price": {
+    "min": 2000,
+    "max": 2419,
+    "minSystem": 8,
+    "maxSystem": 7
+  },
+  "availability": {
+    "chance": 90,
+    "raceRestricted": false,
+    "guaranteedStation": 52
+  },
+  "stats": {
+    "damage": 3,
+    "rechargeMs": 400,
+    "lifetimeMs": 2000,
+    "speed": 12
+  }
+}

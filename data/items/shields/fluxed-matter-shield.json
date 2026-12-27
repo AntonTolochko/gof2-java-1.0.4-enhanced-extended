@@ -1,0 +1,38 @@
+{
+  "id": 54,
+  "name": "Fluxed Matter Shield",
+  "type": "shield",
+  "descriptionTextId": 350,
+  "techLevel": 10,
+  "price": {
+    "min": 88000,
+    "max": 105236,
+    "minSystem": 19,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 5,
+    "raceRestricted": false
+  },
+  "stats": {
+    "capacity": 220,
+    "rechargeMs": 60000
+  },
+  "recipe": [
+    { "item": "wueterion", "quantity": 80 },
+    { "item": "electronics", "quantity": 75 },
+    { "item": "mechanical-supplies", "quantity": 20 },
+    { "item": "nanotech", "quantity": 65 },
+    { "item": "microchips", "quantity": 80 }
+  ],
+  "blueprintPrice": 60000,
+  "enhanced": {
+    "recipe": [
+      { "item": "pure-wueterion", "quantity": 5 },
+      { "item": "electronics", "quantity": 75 },
+      { "item": "mechanical-supplies", "quantity": 20 },
+      { "item": "nanotech", "quantity": 65 },
+      { "item": "microchips", "quantity": 80 }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": 162,
+  "name": "Nagelate",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 38,
+    "max": 74,
+    "minSystem": 14,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 51
+  },
+  "stats": {}
+}

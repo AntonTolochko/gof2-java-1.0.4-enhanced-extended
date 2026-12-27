@@ -1,0 +1,23 @@
+{
+  "id": 71,
+  "name": "Linear Boost",
+  "type": "booster",
+  "descriptionTextId": 357,
+  "techLevel": 4,
+  "price": {
+    "min": 2800,
+    "max": 3519,
+    "minSystem": 9,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": 13
+  },
+  "stats": {
+    "boostPercent": 60,
+    "rechargeMs": 8000,
+    "durationMs": 3000
+  }
+}

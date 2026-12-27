@@ -1,0 +1,25 @@
+{
+  "id": 48,
+  "name": "Hammerhead D2A2",
+  "type": "turret",
+  "descriptionTextId": 348,
+  "techLevel": 6,
+  "price": {
+    "min": 68000,
+    "max": 76448,
+    "minSystem": 0,
+    "maxSystem": 13
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 0
+  },
+  "stats": {
+    "damage": 10,
+    "rechargeMs": 180,
+    "lifetimeMs": 2500,
+    "speed": 22,
+    "rotationSpeed": 60
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": 38,
+  "name": "S'koonn",
+  "type": "torpedo",
+  "descriptionTextId": 341,
+  "techLevel": 3,
+  "price": {
+    "min": 170,
+    "max": 172,
+    "minSystem": 14,
+    "maxSystem": 18
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": true,
+    "guaranteedStation": 34
+  },
+  "stats": {
+    "damage": 140,
+    "rechargeMs": 4000,
+    "lifetimeMs": 4000,
+    "speed": 10
+  }
+}

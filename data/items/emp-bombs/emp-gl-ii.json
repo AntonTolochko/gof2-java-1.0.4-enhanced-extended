@@ -1,0 +1,26 @@
+{
+  "id": 42,
+  "name": "EMP GL II",
+  "type": "emp-bomb",
+  "descriptionTextId": 344,
+  "techLevel": 5,
+  "price": {
+    "min": 180,
+    "max": 190,
+    "minSystem": 9,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 11
+  },
+  "stats": {
+    "damage": 2,
+    "empDamage": 150,
+    "rechargeMs": 6500,
+    "lifetimeMs": 6500,
+    "speed": 8,
+    "magnitude": 30000
+  }
+}

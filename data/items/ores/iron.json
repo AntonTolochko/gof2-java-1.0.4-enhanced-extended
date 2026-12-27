@@ -1,0 +1,19 @@
+{
+  "id": 156,
+  "name": "Iron",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 10,
+    "max": 40,
+    "minSystem": 0,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 51
+  },
+  "stats": {}
+}

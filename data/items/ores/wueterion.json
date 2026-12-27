@@ -1,0 +1,19 @@
+{
+  "id": 163,
+  "name": "Wueterion",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 46,
+    "max": 69,
+    "minSystem": 5,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 51
+  },
+  "stats": {}
+}

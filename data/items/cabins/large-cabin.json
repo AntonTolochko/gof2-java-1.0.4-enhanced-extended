@@ -1,0 +1,21 @@
+{
+  "id": 93,
+  "name": "Large Cabin",
+  "type": "cabin",
+  "descriptionTextId": 366,
+  "techLevel": 7,
+  "price": {
+    "min": 12800,
+    "max": 14516,
+    "minSystem": 14,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false,
+    "guaranteedStation": 14
+  },
+  "stats": {
+    "passengers": 10
+  }
+}

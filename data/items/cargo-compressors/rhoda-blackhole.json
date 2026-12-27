@@ -1,0 +1,36 @@
+{
+  "id": 67,
+  "name": "Rhoda Blackhole",
+  "type": "cargo-compressor",
+  "descriptionTextId": 355,
+  "techLevel": 9,
+  "price": {
+    "min": 55900,
+    "max": 74302,
+    "minSystem": 16,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false
+  },
+  "stats": {
+    "cargoPercent": 100
+  },
+  "recipe": [
+    { "item": "electronics", "quantity": 45 },
+    { "item": "energy-cells", "quantity": 17 },
+    { "item": "mechanical-supplies", "quantity": 50 },
+    { "item": "hydraulics", "quantity": 60 }
+  ],
+  "blueprintPrice": 40000,
+  "enhanced": {
+    "recipe": [
+      { "item": "electronics", "quantity": 45 },
+      { "item": "energy-cells", "quantity": 17 },
+      { "item": "mechanical-supplies", "quantity": 50 },
+      { "item": "hydraulics", "quantity": 60 },
+      { "item": "pure-wolperite", "quantity": 3 }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": 21,
+  "name": "Tyrfing Blaster",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 9,
+  "price": {
+    "min": 46510,
+    "max": 47222,
+    "minSystem": 20,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 10,
+    "raceRestricted": false,
+    "guaranteedStation": 53
+  },
+  "stats": {
+    "damage": 14,
+    "rechargeMs": 220,
+    "lifetimeMs": 1000,
+    "speed": 19
+  }
+}

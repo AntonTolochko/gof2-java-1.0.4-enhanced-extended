@@ -1,0 +1,40 @@
+{
+  "id": 90,
+  "name": "Gunant's Drill",
+  "type": "mining-drill",
+  "descriptionTextId": 365,
+  "techLevel": 10,
+  "price": {
+    "min": 168000,
+    "max": 198593,
+    "minSystem": 4,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 5,
+    "raceRestricted": false
+  },
+  "stats": {
+    "handlingPercent": 100,
+    "yieldPercent": 100
+  },
+  "recipe": [
+    { "item": "nanotech", "quantity": 90 },
+    { "item": "mechanical-supplies", "quantity": 80 },
+    { "item": "hydraulics", "quantity": 90 },
+    { "item": "pure-titanium", "quantity": 10 },
+    { "item": "titan", "quantity": 40 }
+  ],
+  "blueprintPrice": 130000,
+  "enhanced": {
+    "recipe": [
+      { "item": "nanotech", "quantity": 90 },
+      { "item": "mechanical-supplies", "quantity": 80 },
+      { "item": "hydraulics", "quantity": 90 },
+      { "item": "pure-titanium", "quantity": 10 }
+    ],
+    "stats": {
+      "coreYield": 3
+    }
+  }
+}

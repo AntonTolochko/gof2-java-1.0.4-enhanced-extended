@@ -1,0 +1,21 @@
+{
+  "id": 92,
+  "name": "Medium Cabin",
+  "type": "cabin",
+  "descriptionTextId": 366,
+  "techLevel": 6,
+  "price": {
+    "min": 5900,
+    "max": 6237,
+    "minSystem": 14,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false,
+    "guaranteedStation": 14
+  },
+  "stats": {
+    "passengers": 5
+  }
+}

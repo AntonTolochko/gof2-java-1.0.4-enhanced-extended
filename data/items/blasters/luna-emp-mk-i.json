@@ -1,0 +1,25 @@
+{
+  "id": 16,
+  "name": "Luna EMP Mk I",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 4,
+  "price": {
+    "min": 20000,
+    "max": 23151,
+    "minSystem": 20,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false,
+    "guaranteedStation": 53
+  },
+  "stats": {
+    "damage": 0,
+    "empDamage": 3,
+    "rechargeMs": 350,
+    "lifetimeMs": 1200,
+    "speed": 17
+  }
+}

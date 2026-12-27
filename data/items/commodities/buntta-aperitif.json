@@ -1,0 +1,18 @@
+{
+  "id": 140,
+  "name": "Buntta Apéritif",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 259,
+    "max": 314,
+    "minSystem": 8,
+    "maxSystem": 6
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

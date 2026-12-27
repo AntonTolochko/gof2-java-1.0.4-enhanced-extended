@@ -1,0 +1,23 @@
+{
+  "id": 169,
+  "name": "Hacekaite Core",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 120,
+    "max": 585,
+    "minSystem": 4,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false,
+    "guaranteedStation": 50
+  },
+  "stats": {},
+  "enhanced": {
+    "name": "Pure Hacekaite",
+    "description": "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+  }
+}

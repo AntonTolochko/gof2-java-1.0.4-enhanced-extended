@@ -1,0 +1,22 @@
+{
+  "id": 87,
+  "name": "IMT Extract 2.7",
+  "type": "mining-drill",
+  "descriptionTextId": 364,
+  "techLevel": 4,
+  "price": {
+    "min": 15600,
+    "max": 19443,
+    "minSystem": 4,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false,
+    "guaranteedStation": 8
+  },
+  "stats": {
+    "handlingPercent": 50,
+    "yieldPercent": 50
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": 128,
+  "name": "Com. Devices",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 75,
+    "max": 230,
+    "minSystem": 17,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

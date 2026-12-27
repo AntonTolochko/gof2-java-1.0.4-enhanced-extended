@@ -1,0 +1,24 @@
+{
+  "id": 36,
+  "name": "Edo",
+  "type": "torpedo",
+  "descriptionTextId": 341,
+  "techLevel": 1,
+  "price": {
+    "min": 90,
+    "max": 98,
+    "minSystem": 14,
+    "maxSystem": 18
+  },
+  "availability": {
+    "chance": 80,
+    "raceRestricted": false,
+    "guaranteedStation": 34
+  },
+  "stats": {
+    "damage": 70,
+    "rechargeMs": 3000,
+    "lifetimeMs": 3000,
+    "speed": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": 111,
+  "name": "Digital Watch",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 2,
+  "price": {
+    "min": 5,
+    "max": 50,
+    "minSystem": 13,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

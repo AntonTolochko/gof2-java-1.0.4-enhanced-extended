@@ -1,0 +1,18 @@
+{
+  "id": 121,
+  "name": "Nanotech",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 7,
+  "price": {
+    "min": 150,
+    "max": 400,
+    "minSystem": 0,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

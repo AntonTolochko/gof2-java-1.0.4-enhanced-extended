@@ -1,0 +1,24 @@
+{
+  "id": 4,
+  "name": "Sh'koom",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 6,
+  "price": {
+    "min": 13000,
+    "max": 16392,
+    "minSystem": 8,
+    "maxSystem": 7
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": true,
+    "guaranteedStation": 52
+  },
+  "stats": {
+    "damage": 10,
+    "rechargeMs": 600,
+    "lifetimeMs": 2000,
+    "speed": 17
+  }
+}

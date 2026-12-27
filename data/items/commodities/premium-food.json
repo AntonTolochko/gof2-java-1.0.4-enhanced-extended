@@ -1,0 +1,18 @@
+{
+  "id": 105,
+  "name": "Premium Food",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 8,
+  "price": {
+    "min": 30,
+    "max": 160,
+    "minSystem": 14,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

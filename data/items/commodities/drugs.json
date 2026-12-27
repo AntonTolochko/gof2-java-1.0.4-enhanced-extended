@@ -1,0 +1,18 @@
+{
+  "id": 103,
+  "name": "Drugs",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 1,
+  "price": {
+    "min": 20,
+    "max": 400,
+    "minSystem": 19,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

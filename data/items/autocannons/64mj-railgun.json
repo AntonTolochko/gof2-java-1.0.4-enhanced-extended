@@ -1,0 +1,24 @@
+{
+  "id": 24,
+  "name": "64MJ Railgun",
+  "type": "autocannon",
+  "descriptionTextId": 333,
+  "techLevel": 3,
+  "price": {
+    "min": 8000,
+    "max": 10418,
+    "minSystem": 16,
+    "maxSystem": 1
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false,
+    "guaranteedStation": 54
+  },
+  "stats": {
+    "damage": 6,
+    "rechargeMs": 300,
+    "lifetimeMs": 1200,
+    "speed": 12
+  }
+}

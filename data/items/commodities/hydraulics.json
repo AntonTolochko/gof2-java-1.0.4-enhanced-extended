@@ -1,0 +1,18 @@
+{
+  "id": 130,
+  "name": "Hydraulics",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 2,
+  "price": {
+    "min": 56,
+    "max": 77,
+    "minSystem": 1,
+    "maxSystem": 6
+  },
+  "availability": {
+    "chance": 70,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

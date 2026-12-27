@@ -1,0 +1,25 @@
+{
+  "id": 17,
+  "name": "Sol EMP Mk II",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 5,
+  "price": {
+    "min": 28000,
+    "max": 30002,
+    "minSystem": 20,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": 53
+  },
+  "stats": {
+    "damage": 0,
+    "empDamage": 5,
+    "rechargeMs": 450,
+    "lifetimeMs": 2000,
+    "speed": 15
+  }
+}

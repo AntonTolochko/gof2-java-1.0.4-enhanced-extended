@@ -1,0 +1,31 @@
+{
+  "id": 37,
+  "name": "Intelli Jet",
+  "type": "torpedo",
+  "descriptionTextId": 342,
+  "techLevel": 5,
+  "price": {
+    "min": 130,
+    "max": 163,
+    "minSystem": 14,
+    "maxSystem": 18
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false
+  },
+  "stats": {
+    "damage": 100,
+    "empDamage": 50,
+    "rechargeMs": 4000,
+    "lifetimeMs": 4000,
+    "speed": 18
+  },
+  "recipe": [
+    { "item": "com-devices", "quantity": 2 },
+    { "item": "optics", "quantity": 2 },
+    { "item": "microchips", "quantity": 2 },
+    { "item": "mechanical-supplies", "quantity": 1 }
+  ],
+  "blueprintPrice": 3000
+}

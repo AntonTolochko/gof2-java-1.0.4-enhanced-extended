@@ -1,0 +1,18 @@
+{
+  "id": 125,
+  "name": "Mechanical Supplies",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 4,
+  "price": {
+    "min": 60,
+    "max": 160,
+    "minSystem": 20,
+    "maxSystem": 4
+  },
+  "availability": {
+    "chance": 70,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

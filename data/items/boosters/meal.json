@@ -1,0 +1,23 @@
+{
+  "id": 74,
+  "name": "Me'al",
+  "type": "booster",
+  "descriptionTextId": 358,
+  "techLevel": 7,
+  "price": {
+    "min": 38700,
+    "max": 42656,
+    "minSystem": 9,
+    "maxSystem": 21
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": true,
+    "guaranteedStation": 13
+  },
+  "stats": {
+    "boostPercent": 200,
+    "rechargeMs": 16000,
+    "durationMs": 6000
+  }
+}
