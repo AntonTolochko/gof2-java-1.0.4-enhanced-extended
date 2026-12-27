@@ -1,0 +1,31 @@
+{
+  "name": "Augmenta",
+  "safety": 3,
+  "visibleByDefault": true,
+  "race": "terran",
+  "position": [
+    44,
+    46,
+    50
+  ],
+  "starTexture": 6,
+  "starRGB": [
+    4,
+    0,
+    40
+  ],
+  "jumpgate": "gome-c",
+  "stations": [
+    "gome-c",
+    "kalun-amir",
+    "nyrand",
+    "alioth",
+    "damarque-i"
+  ],
+  "connections": [
+    "vikka",
+    "buntta",
+    "weymire",
+    "magnetar"
+  ]
+}

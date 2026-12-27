@@ -1,0 +1,28 @@
+{
+  "name": "Ni'mrrod",
+  "safety": 0,
+  "visibleByDefault": false,
+  "race": "vossk",
+  "position": [
+    89,
+    84,
+    10
+  ],
+  "starTexture": 9,
+  "starRGB": [
+    14,
+    10,
+    20
+  ],
+  "jumpgate": "ukka-nima",
+  "stations": [
+    "sporrk",
+    "ukka-nima",
+    "ekrr-urra",
+    "kane",
+    "narsaxa"
+  ],
+  "connections": [
+    "kontrr"
+  ]
+}

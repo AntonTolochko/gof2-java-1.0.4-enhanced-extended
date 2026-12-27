@@ -216,6 +216,7 @@ function writeModConfig(path, config) {
     }
     array('short', 'PREVIEW_DISTANCE', ships.map(function(s) { return s.previewDistance; }));
     array('short', 'HANGAR_OFFSET', ships.map(function(s) { return s.hangarOffset; }));
+    array('short', 'STATION_MODEL', World.modelSlots('stations', World.base('stations').concat(World.extra.stations)));
     array('short', 'SHIP_MODEL', World.modelSlots('ships', ships));
     array('boolean', 'RANDOM_NPC', ships.map(function(s) { return s.randomNpc; }));
     array('boolean', 'RANDOM_SHOP', ships.map(function(s) { return s.randomShop; }));

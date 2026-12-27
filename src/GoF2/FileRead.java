@@ -9,7 +9,6 @@ public final class FileRead {
    private static Class varClass;
    // Station part groups are one-based. Vossk stations share the group after the station slots.
    private static final int VOSSK_MODEL_SLOT = ModConfig.STOCK_STATION_COUNT;
-   private static final int STATION_MODEL_LIMIT = VOSSK_MODEL_SLOT + 1;
 
    public final Station loadStation(int var1) {
       return loadStationsBinary(new short[]{(short)var1})[0];
@@ -88,17 +87,14 @@ public final class FileRead {
 
    public static int[] loadStationParts(int var0, int var1) {
       int[] var2 = null;
-      var0 = var1 == 1 ? VOSSK_MODEL_SLOT : var0;
+      if (var1 == 1) var0 = VOSSK_MODEL_SLOT;
+      else if (var0 >= 0 && var0 < ModConfig.STATION_MODEL.length) var0 = ModConfig.STATION_MODEL[var0];
 
       try {
          InputStream var9 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/stationparts.bin");
          DataInputStream var10 = new DataInputStream(var9);
 
-         for (int var3 = 0; var3 < STATION_MODEL_LIMIT; var3++) {
-            if (var10.available() == 0) {
-               return null;
-            }
-
+         while (var10.available() > 0) {
             byte var4 = var10.readByte();
             short var5 = var10.readShort();
             (var2 = new int[(var10.readByte() + 1) * 7])[0] = var5;
@@ -120,11 +116,13 @@ public final class FileRead {
             }
 
             if (var4 == var0 + 1) {
+               var10.close();
                return var2;
             }
          }
 
          var10.close();
+         return null;
       } catch (IOException var7) {
          var7.printStackTrace();
       }

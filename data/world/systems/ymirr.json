@@ -1,0 +1,26 @@
+{
+  "name": "Y'mirr",
+  "safety": 0,
+  "visibleByDefault": false,
+  "race": "vossk",
+  "position": [
+    81,
+    63,
+    60
+  ],
+  "starTexture": 6,
+  "starRGB": [
+    0,
+    20,
+    21
+  ],
+  "jumpgate": null,
+  "stations": [
+    "parrenkk",
+    "rrostam",
+    "gukkion",
+    "barrtu",
+    "kmirkk"
+  ],
+  "connections": []
+}

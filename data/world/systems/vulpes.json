@@ -1,0 +1,29 @@
+{
+  "name": "Vulpes",
+  "safety": 1,
+  "visibleByDefault": true,
+  "race": "terran",
+  "position": [
+    78,
+    47,
+    55
+  ],
+  "starTexture": 4,
+  "starRGB": [
+    18,
+    21,
+    10
+  ],
+  "jumpgate": "lopat",
+  "stations": [
+    "lopat",
+    "inari-onu",
+    "orcon",
+    "sorox",
+    "oni"
+  ],
+  "connections": [
+    "oombak",
+    "prospero"
+  ]
+}

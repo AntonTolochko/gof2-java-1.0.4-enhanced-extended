@@ -72,6 +72,7 @@ var World = (function() {
         return rows.map(function(row) {
             var model = row.model;
             if (typeof model === 'string') {
+                if (!ships && model === 'vossk') return counts.stations;
                 var slot = id(kind, model);
                 if (slot >= counts[kind]) throw 'Expected a base model: ' + model;
                 return slot;
@@ -111,6 +112,26 @@ var World = (function() {
         if (!npc || shop < 5) throw 'Too few ships for random selection';
     }
 
+    function systemFields(row) {
+        integer(row.safety, 0, 3, 'safety');
+        integer(row.starTexture, 0, 9, 'starTexture');
+        if (typeof row.visibleByDefault !== 'boolean') throw 'Expected visibleByDefault: ' + row.key;
+        if (!Array.isArray(row.position) || row.position.length !== 3 ||
+            !Array.isArray(row.starRGB) || row.starRGB.length !== 3) throw 'Expected XYZ and RGB: ' + row.key;
+        row.position.forEach(function(n) { integer(n, 0, 100, 'position'); });
+        row.starRGB.forEach(function(n) { integer(n, 0, 255, 'starRGB'); });
+        row.race = ['terran','vossk','nivelian','midorian'].indexOf(row.race);
+        if (row.race < 0) throw 'Unknown race: ' + row.key;
+        row.field1 = row.safety;
+        row.flag2 = row.visibleByDefault ? 1 : 0;
+        row.field4 = row.position[0];
+        row.field5 = row.position[1];
+        row.field6 = row.position[2];
+        row.field8 = row.starTexture;
+        row.coordinates = row.starRGB;
+        row.field12 = [0,1,2]; // Unused V3 trailer.
+    }
+
     function resolve(tables, items) {
         // Raw V3 exports already contain the binary fields.
         if (tables.ships[0].key === undefined) return;
@@ -123,9 +144,18 @@ var World = (function() {
             if (i < counts.ships) tables.ru[counts.firstShipName + i] = row.name;
         });
         validateShips(tables.ships);
-        tables.stations.forEach(function(row, i) { row.id = i; });
+        tables.stations.forEach(function(row, i) {
+            row.id = i;
+            integer(row.techLevel, 1, 10, 'techLevel');
+            integer(row.planetTexture, 0, 19, 'planetTexture');
+            row.field4 = row.planetTexture;
+            // Attach a new orbit without putting an Enhanced-only key in a stock definition.
+            if (i >= counts.stations && row.system !== undefined)
+                tables.systems[id('systems', row.system)].stations.push(row.key);
+        });
         var owners = [];
         tables.systems.forEach(function(system, i) {
+            systemFields(system);
             if (!system.stations.length || system.stations.length > 10) throw 'Expected 1 to 10 orbits: ' + system.key;
             system.stationIds = system.stations.map(function(key) {
                 var slot = id('stations', key);
@@ -136,7 +166,22 @@ var World = (function() {
             system.jumpgateStationId = system.jumpgate === null ? -1 : id('stations', system.jumpgate);
             if (system.jumpgateStationId >= 0 && system.stationIds.indexOf(system.jumpgateStationId) < 0)
                 throw 'Jumpgate outside ' + system.key;
-            system.connectedSystemIds = system.connections.map(function(key) { return id('systems', key); });
+            system.connectedSystemIds = system.connections.map(function(key, j) {
+                var target = id('systems', key);
+                if (target === i || system.connections.indexOf(key) !== j) throw 'Invalid connection: ' + key;
+                return target;
+            });
+        });
+        tables.systems.forEach(function(system, i) {
+            system.connectedSystemIds.forEach(function(j) {
+                var other = tables.systems[j];
+                if (system.jumpgateStationId < 0 || other.jumpgateStationId < 0)
+                    throw 'Missing jumpgate: ' + system.key + ' / ' + other.key;
+                if (other.connectedSystemIds.indexOf(i) < 0) {
+                    if (i < counts.systems && j < counts.systems) throw 'Missing return route: ' + other.key;
+                    other.connectedSystemIds.push(i);
+                }
+            });
         });
         tables.stations.forEach(function(row, i) {
             if (owners[i] === undefined) throw 'Unassigned station: ' + row.key;
@@ -154,6 +199,12 @@ var World = (function() {
         modelSlots('ships', tables.ships, tables.shipparts);
         tables.stationparts.forEach(function(row) {
             if (row.station !== undefined) row.modelGroupId = id('stations', row.station) + 1;
+        });
+        var stationModels = modelSlots('stations', tables.stations, tables.stationparts);
+        var available = {};
+        tables.stationparts.forEach(function(row) { available[row.modelGroupId] = true; });
+        stationModels.forEach(function(slot, i) {
+            if (!available[slot + 1]) throw 'Missing station model: ' + tables.stations[i].model;
         });
     }
     return {keys:keys, id:id, resolve:resolve, configure:configure, extra:extra, base:base, modelSlots:modelSlots};

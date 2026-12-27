@@ -1,0 +1,29 @@
+{
+  "name": "Suteo",
+  "safety": 1,
+  "visibleByDefault": false,
+  "race": "nivelian",
+  "position": [
+    22,
+    55,
+    55
+  ],
+  "starTexture": 4,
+  "starRGB": [
+    18,
+    21,
+    10
+  ],
+  "jumpgate": "nehebru",
+  "stations": [
+    "nehebru",
+    "mahasa",
+    "anesa",
+    "gehlon",
+    "poseho"
+  ],
+  "connections": [
+    "behen",
+    "buntta"
+  ]
+}

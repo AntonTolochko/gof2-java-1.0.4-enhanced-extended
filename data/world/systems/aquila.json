@@ -1,0 +1,29 @@
+{
+  "name": "Aquila",
+  "safety": 1,
+  "visibleByDefault": true,
+  "race": "terran",
+  "position": [
+    66,
+    15,
+    47
+  ],
+  "starTexture": 7,
+  "starRGB": [
+    3,
+    9,
+    14
+  ],
+  "jumpgate": "io-ombak",
+  "stations": [
+    "io-ombak",
+    "dendra-ekta",
+    "carme",
+    "nepis",
+    "tsoj-delev"
+  ],
+  "connections": [
+    "wolf-reiser",
+    "union"
+  ]
+}

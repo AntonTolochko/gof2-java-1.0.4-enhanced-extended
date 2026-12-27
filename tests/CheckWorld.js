@@ -12,7 +12,7 @@
         'f2495b3def6819a4f0bfedd64030e0cf942cbf0a44570bb44cc6a656da5e1f93', 'released slot order');
     var source = {ru:read('tables/stock/lang/ru/ru.json')};
     ['ships','systems','stations','agents','shipparts','stationparts'].forEach(function(kind) {
-        source[kind] = kind === 'ships' ? World.base(kind) : read('tables/stock/txt/' + kind + '.json');
+        source[kind] = keys[kind] ? World.base(kind) : read('tables/stock/txt/' + kind + '.json');
     });
     var items = read('data/items/ids.json');
     function resolve(change) {
@@ -51,6 +51,12 @@
     reject(function(t) { t.ships[0].previewDistance = -1; }, 'previewDistance');
     reject(function(t) { t.ships.forEach(function(s) { s.randomShop = false; }); }, 'Too few ships');
     check(World.modelSlots('ships', [{model:'phantom'}])[0] === 10, 'reused ship model');
+    reject(function(t) { t.systems[1].race = 'unknown'; }, 'Unknown race');
+    reject(function(t) { t.systems[1].connections.push(t.systems[1].key); }, 'Invalid connection');
+    reject(function(t) { t.stations[0].model = t.systems[3].stations[0]; }, 'Missing station model');
+    reject(function(t) { t.stations[0].planetTexture = 20; }, 'planetTexture');
+    check(tables.systems[0].race === 2 && tables.systems[0].flag2 === 0 &&
+          tables.systems[0].field5 === 55 && tables.stations[0].field4 === 0, 'V3 fields');
     // Simulate appended keys without shipping extra definitions.
     var firstItem = source.ru[569];
     ['ships','systems','stations'].forEach(function(kind) {
@@ -68,5 +74,6 @@
     check(expanded.ships[37].id === 37 && expanded.ru[569] === firstItem, 'ship text boundary');
     check(expanded.stations[100].systemId === 22 && expanded.systems[22].jumpgateStationId === 100,
           'appended world references');
+    check(expanded.systems[0].connectedSystemIds.indexOf(22) >= 0, 'return route');
     print('PASS: stable world slots, shuffled rows, original links and invalid references');
 })();

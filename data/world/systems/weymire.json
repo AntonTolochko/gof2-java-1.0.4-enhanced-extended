@@ -1,0 +1,31 @@
+{
+  "name": "Weymire",
+  "safety": 2,
+  "visibleByDefault": true,
+  "race": "nivelian",
+  "position": [
+    39,
+    29,
+    63
+  ],
+  "starTexture": 7,
+  "starRGB": [
+    10,
+    10,
+    10
+  ],
+  "jumpgate": "ehna",
+  "stations": [
+    "ehna",
+    "himo",
+    "bosmeh",
+    "sahi",
+    "siameh"
+  ],
+  "connections": [
+    "behen",
+    "union",
+    "nesla",
+    "augmenta"
+  ]
+}

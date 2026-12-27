@@ -1,0 +1,29 @@
+{
+  "name": "Union",
+  "safety": 2,
+  "visibleByDefault": true,
+  "race": "terran",
+  "position": [
+    55,
+    27,
+    59
+  ],
+  "starTexture": 3,
+  "starRGB": [
+    20,
+    10,
+    11
+  ],
+  "jumpgate": "kappa",
+  "stations": [
+    "kappa",
+    "suttnar",
+    "tornard"
+  ],
+  "connections": [
+    "aquila",
+    "weymire",
+    "magnetar",
+    "prospero"
+  ]
+}
