@@ -208,8 +208,19 @@ function writeModConfig(path, config) {
     constant('SELLER_RACE', seller.race);
     constant('SELLER_STATION', seller.stationId);
     constant('SELLER_SYSTEM', seller.systemId);
-    constant('STOCK_STATION', config.shipStock.stationId);
-    constant('STOCK_SHIP', config.shipStock.shipId);
+    var ships = World.base('ships').concat(World.extra.ships);
+    function array(type, name, values) {
+        lines.push('   static final ' + type + '[] ' + name + ' = {' + values.join(',') + '};');
+    }
+    array('short', 'PREVIEW_DISTANCE', ships.map(function(s) { return s.previewDistance; }));
+    array('short', 'HANGAR_OFFSET', ships.map(function(s) { return s.hangarOffset; }));
+    array('short', 'SHIP_MODEL', World.modelSlots('ships', ships));
+    array('boolean', 'RANDOM_NPC', ships.map(function(s) { return s.randomNpc; }));
+    array('boolean', 'RANDOM_SHOP', ships.map(function(s) { return s.randomShop; }));
+    array('int', 'SHIP_STATION', ships.map(function(s, i) {
+        if (i === config.shipStock.shipId) return config.shipStock.stationId;
+        return s.guaranteedStation === undefined ? -1 : World.id('stations', s.guaranteedStation);
+    }));
     constant('CELL_WIDTH', config.interface.itemCellWidth);
     constant('HANDYMAN_GOLD', config.medals.handymanGold);
     constant('ENGINEER_GOLD', config.medals.engineerGold);

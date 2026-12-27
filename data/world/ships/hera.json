@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 7,
-  "handlingHundredths": 108
+  "handlingHundredths": 108,
+  "model": "hera",
+  "previewDistance": 1110,
+  "hangarOffset": -316,
+  "randomShop": true,
+  "randomNpc": true
 }

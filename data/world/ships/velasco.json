@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 1,
   "equipmentSlots": 8,
-  "handlingHundredths": 125
+  "handlingHundredths": 125,
+  "model": "velasco",
+  "previewDistance": 1370,
+  "hangarOffset": -116,
+  "randomShop": true,
+  "randomNpc": true
 }

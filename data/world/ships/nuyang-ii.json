@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 9,
-  "handlingHundredths": 90
+  "handlingHundredths": 90,
+  "model": "nuyang-ii",
+  "previewDistance": 1205,
+  "hangarOffset": 0,
+  "randomShop": true,
+  "randomNpc": true
 }

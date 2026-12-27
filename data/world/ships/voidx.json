@@ -7,5 +7,10 @@
   "secondarySlots": 4,
   "turretSlots": 0,
   "equipmentSlots": 15,
-  "handlingHundredths": 155
+  "handlingHundredths": 155,
+  "model": "voidx",
+  "previewDistance": 1199,
+  "hangarOffset": -104,
+  "randomShop": false,
+  "randomNpc": false
 }

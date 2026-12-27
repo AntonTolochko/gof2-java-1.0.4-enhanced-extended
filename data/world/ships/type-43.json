@@ -7,5 +7,10 @@
   "secondarySlots": 3,
   "turretSlots": 0,
   "equipmentSlots": 6,
-  "handlingHundredths": 132
+  "handlingHundredths": 132,
+  "model": "type-43",
+  "previewDistance": 1103,
+  "hangarOffset": -132,
+  "randomShop": true,
+  "randomNpc": true
 }

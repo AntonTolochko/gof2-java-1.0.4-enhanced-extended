@@ -160,26 +160,25 @@ public final class Globals {
       return new FileRead().loadStation(GlobalStatus.random.nextInt(ModConfig.STATION_COUNT)).getName();
    }
 
-   public static int getRandomEnemyFighter(int var0) {
-      int var1 = 0;
-      if (var0 == 9) {
-         var1 = ShipIds.VOIDX;
-      } else if (var0 == 1) {
-         var1 = ShipIds.HSOC;
-      } else {
-         do {
-            while ((var1 = GlobalStatus.random.nextInt(ModConfig.SHIP_COUNT)) == ShipIds.BETTY) {
-            }
-         } while (var1 == ShipIds.HSOC || var1 == ShipIds.VOIDX || var1 == ShipIds.PHANTOM
-               || var1 == ShipIds.VOSSK_TRANSPORT || var1 == ShipIds.TERRAN_BATTLESHIP || var1 == ShipIds.TERRAN_TRANSPORT);
-      }
+   public static int getRandomEnemyFighter(int race) {
+      return randomFighter(race, ModConfig.RANDOM_NPC);
+   }
 
-      return var1;
+   static int randomFighter(int race, boolean[] allowed) {
+      if (race == 9) return ShipIds.VOIDX;
+      if (race == 1) return ShipIds.HSOC;
+      // Preserve the original rejection sampling and seeded random sequence.
+      int id;
+      do {
+         id = GlobalStatus.random.nextInt(allowed.length);
+      } while (!allowed[id]);
+      return id;
    }
 
    public static Group getShipGroup(int var0, int var1) {
       Group var2 = new Group();
       int[] var3 = FileRead.loadShipParts(var0);
+      var0 = ModConfig.SHIP_MODEL[var0];
       int[] var6 = getRaceUVkeyframeId_(var1);
 
       for (int var4 = 0; var4 < var3.length; var4 += 10) {

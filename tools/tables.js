@@ -207,7 +207,10 @@ function encode(descriptor, rows, stock, location) {
     else if (key === 'items' && catalog) count = catalog.length;
     else if (stock) count = stock.length;
     else if (descriptor.text) count = 1198;
-    else if (groupIds[key]) count = groupIds[key].length;
+    else if (groupIds[key]) {
+        count = groupIds[key].length;
+        if (command === 'create' && enhancedWorld && rows.length > count) count = rows.length;
+    }
     if (!descriptor.names && rows.length !== count) {
         throw location + ' must keep ' + count + ' records in their original order';
     }
@@ -224,7 +227,9 @@ function encode(descriptor, rows, stock, location) {
                 if (key === 'agents' || key === 'ships' || key === 'stations') {
                     if (row.id !== (original ? original.id : i)) throw at + ' must keep its original ID';
                 }
-                if (groupIds[key] && row.modelGroupId !== (original ? original.modelGroupId : groupIds[key][i])) {
+                if (groupIds[key] && row.modelGroupId !== (original ? original.modelGroupId :
+                    i < groupIds[key].length ? groupIds[key][i] :
+                    (key === 'shipparts' ? fixedCounts.ships : fixedCounts.stations + 2) + 1 + i - groupIds[key].length)) {
                     throw at + ' must keep its original modelGroupId';
                 }
                 if (key === 'items') {
@@ -339,7 +344,8 @@ var input = Paths.get(arguments[1]).toAbsolutePath().normalize();
 var tableDir = Paths.get(arguments[2]).toAbsolutePath().normalize();
 // Full builds pass the compiler output. Standalone stock checks also accept raw exported tables.
 var catalog = null;
-if (arguments.length === 6) World.configure(arguments[5]);
+var enhancedWorld = arguments.length === 6;
+if (enhancedWorld) World.configure(arguments[5]);
 if (arguments.length >= 5) {
     catalog = JSON.parse(String(new JavaString(Files.readAllBytes(Paths.get(arguments[4])), UTF8)));
 } else if (command !== 'export' && !Files.exists(tableDir.resolve('txt/items.json'))) {

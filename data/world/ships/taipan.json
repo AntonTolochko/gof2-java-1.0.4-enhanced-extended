@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 6,
-  "handlingHundredths": 113
+  "handlingHundredths": 113,
+  "model": "taipan",
+  "previewDistance": 1276,
+  "hangarOffset": -40,
+  "randomShop": true,
+  "randomNpc": true
 }

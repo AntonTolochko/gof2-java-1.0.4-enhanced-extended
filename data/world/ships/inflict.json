@@ -7,5 +7,10 @@
   "secondarySlots": 1,
   "turretSlots": 0,
   "equipmentSlots": 4,
-  "handlingHundredths": 115
+  "handlingHundredths": 115,
+  "model": "inflict",
+  "previewDistance": 912,
+  "hangarOffset": 8,
+  "randomShop": true,
+  "randomNpc": true
 }

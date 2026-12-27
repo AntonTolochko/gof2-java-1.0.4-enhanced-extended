@@ -7,5 +7,10 @@
   "secondarySlots": 1,
   "turretSlots": 0,
   "equipmentSlots": 5,
-  "handlingHundredths": 148
+  "handlingHundredths": 148,
+  "model": "hector",
+  "previewDistance": 939,
+  "hangarOffset": -14,
+  "randomShop": true,
+  "randomNpc": true
 }

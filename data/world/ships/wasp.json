@@ -7,5 +7,10 @@
   "secondarySlots": 1,
   "turretSlots": 0,
   "equipmentSlots": 3,
-  "handlingHundredths": 160
+  "handlingHundredths": 160,
+  "model": "wasp",
+  "previewDistance": 627,
+  "hangarOffset": -142,
+  "randomShop": true,
+  "randomNpc": true
 }

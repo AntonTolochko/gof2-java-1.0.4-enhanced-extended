@@ -79,7 +79,7 @@ public final class Generator {
                boolean var5 = false;
 
                while (!var5) {
-                  var4 = var7 ? ShipIds.VOIDX : Globals.getRandomEnemyFighter(var2);
+                  var4 = var7 ? ShipIds.VOIDX : Globals.randomFighter(var2, ModConfig.RANDOM_SHOP);
                   var5 = true;
 
                   for (int var6 = 0; var6 < var1.length; var6++) {
@@ -450,34 +450,26 @@ public final class Generator {
    }
 
    public static Ship[] getShipBuyList(Station var0) {
-      return appendKoonPhantom(originalShipStock(var0), var0);
+      Ship[] offers = originalShipStock(var0);
+      for (int id = 0; id < ModConfig.SHIP_STATION.length; id++) {
+         if (ModConfig.SHIP_STATION[id] == var0.getId()) {
+            offers = appendOffer(offers, id);
+         }
+      }
+      return offers;
    }
 
-   private static Ship[] appendKoonPhantom(Ship[] var0, Station var1) {
-      if (var1.getId() == ModConfig.STOCK_STATION) {
-         int var2 = 0;
-         if (var0 != null) {
-            var2 = var0.length;
-
-            for (int var3 = 0; var3 < var2; var3++) {
-               if (var0[var3].getIndex() == ModConfig.STOCK_SHIP) {
-                  return var0;
-               }
-            }
-         }
-
-         Ship[] var5 = new Ship[var2 + 1];
-         if (var0 != null) {
-            System.arraycopy(var0, 0, var5, 0, var2);
-         }
-
-         Ship var4 = Globals.getShips()[ModConfig.STOCK_SHIP].cloneBase();
-         var4.setRace(Status.getSystem().getRace());
-         var4.adjustPrice();
-         var5[var2] = var4;
-         return var5;
-      } else {
-         return var0;
+   private static Ship[] appendOffer(Ship[] offers, int id) {
+      int count = offers == null ? 0 : offers.length;
+      for (int i = 0; i < count; i++) {
+         if (offers[i].getIndex() == id) return offers;
       }
+      Ship[] result = new Ship[count + 1];
+      if (count > 0) System.arraycopy(offers, 0, result, 0, count);
+      Ship ship = Globals.getShips()[id].cloneBase();
+      ship.setRace(Status.getSystem().getRace());
+      ship.adjustPrice();
+      result[count] = ship;
+      return result;
    }
 }

@@ -7,5 +7,10 @@
   "secondarySlots": 1,
   "turretSlots": 1,
   "equipmentSlots": 6,
-  "handlingHundredths": 102
+  "handlingHundredths": 102,
+  "model": "salvehn",
+  "previewDistance": 1175,
+  "hangarOffset": -160,
+  "randomShop": true,
+  "randomNpc": true
 }

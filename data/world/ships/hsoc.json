@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 7,
-  "handlingHundredths": 152
+  "handlingHundredths": 152,
+  "model": "hsoc",
+  "previewDistance": 1192,
+  "hangarOffset": 121,
+  "randomShop": false,
+  "randomNpc": false
 }

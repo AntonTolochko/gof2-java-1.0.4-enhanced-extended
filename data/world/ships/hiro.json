@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 4,
-  "handlingHundredths": 150
+  "handlingHundredths": 150,
+  "model": "hiro",
+  "previewDistance": 1066,
+  "hangarOffset": -37,
+  "randomShop": true,
+  "randomNpc": true
 }

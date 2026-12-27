@@ -7,5 +7,10 @@
   "secondarySlots": 1,
   "turretSlots": 0,
   "equipmentSlots": 6,
-  "handlingHundredths": 130
+  "handlingHundredths": 130,
+  "model": "razor-6",
+  "previewDistance": 916,
+  "hangarOffset": -102,
+  "randomShop": true,
+  "randomNpc": true
 }

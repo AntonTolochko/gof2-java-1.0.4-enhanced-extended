@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 5,
-  "handlingHundredths": 50
+  "handlingHundredths": 50,
+  "model": "terran-transport",
+  "previewDistance": 2000,
+  "hangarOffset": 0,
+  "randomShop": false,
+  "randomNpc": false
 }

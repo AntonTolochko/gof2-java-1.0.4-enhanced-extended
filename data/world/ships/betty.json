@@ -7,5 +7,10 @@
   "secondarySlots": 1,
   "turretSlots": 0,
   "equipmentSlots": 3,
-  "handlingHundredths": 140
+  "handlingHundredths": 140,
+  "model": "betty",
+  "previewDistance": 622,
+  "hangarOffset": 24,
+  "randomShop": false,
+  "randomNpc": false
 }

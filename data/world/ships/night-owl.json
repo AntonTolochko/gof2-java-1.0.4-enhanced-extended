@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 4,
-  "handlingHundredths": 150
+  "handlingHundredths": 150,
+  "model": "night-owl",
+  "previewDistance": 767,
+  "hangarOffset": -72,
+  "randomShop": true,
+  "randomNpc": true
 }

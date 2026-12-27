@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 6,
-  "handlingHundredths": 128
+  "handlingHundredths": 128,
+  "model": "berger-crossxt",
+  "previewDistance": 975,
+  "hangarOffset": -68,
+  "randomShop": true,
+  "randomNpc": true
 }

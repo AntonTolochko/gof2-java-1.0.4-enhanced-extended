@@ -7,5 +7,10 @@
   "secondarySlots": 4,
   "turretSlots": 0,
   "equipmentSlots": 5,
-  "handlingHundredths": 150
+  "handlingHundredths": 150,
+  "model": "phantom",
+  "previewDistance": 763,
+  "hangarOffset": -100,
+  "randomShop": false,
+  "randomNpc": false
 }

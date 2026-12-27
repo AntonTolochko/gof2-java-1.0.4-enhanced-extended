@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 0,
   "equipmentSlots": 8,
-  "handlingHundredths": 145
+  "handlingHundredths": 145,
+  "model": "hatsuyuki",
+  "previewDistance": 1590,
+  "hangarOffset": -206,
+  "randomShop": true,
+  "randomNpc": true
 }

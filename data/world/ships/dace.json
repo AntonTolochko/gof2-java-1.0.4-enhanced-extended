@@ -7,5 +7,10 @@
   "secondarySlots": 1,
   "turretSlots": 0,
   "equipmentSlots": 5,
-  "handlingHundredths": 162
+  "handlingHundredths": 162,
+  "model": "dace",
+  "previewDistance": 1181,
+  "hangarOffset": -197,
+  "randomShop": true,
+  "randomNpc": true
 }

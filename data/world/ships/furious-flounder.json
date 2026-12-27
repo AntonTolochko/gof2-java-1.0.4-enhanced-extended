@@ -7,5 +7,10 @@
   "secondarySlots": 2,
   "turretSlots": 1,
   "equipmentSlots": 6,
-  "handlingHundredths": 112
+  "handlingHundredths": 112,
+  "model": "furious-flounder",
+  "previewDistance": 1185,
+  "hangarOffset": 131,
+  "randomShop": true,
+  "randomNpc": true
 }

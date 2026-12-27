@@ -7,5 +7,10 @@
   "secondarySlots": 3,
   "turretSlots": 0,
   "equipmentSlots": 9,
-  "handlingHundredths": 118
+  "handlingHundredths": 118,
+  "model": "groza",
+  "previewDistance": 1266,
+  "hangarOffset": 2,
+  "randomShop": true,
+  "randomNpc": true
 }

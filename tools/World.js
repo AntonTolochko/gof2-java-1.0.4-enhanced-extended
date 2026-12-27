@@ -65,6 +65,52 @@ var World = (function() {
         return result;
     }
 
+    // Only custom assemblies consume a physical V3 group. Aliases cost no groups.
+    function modelSlots(kind, rows, groups) {
+        var ships = kind === 'ships', first = ships ? counts.ships : counts.stations + 2;
+        var next = first;
+        return rows.map(function(row) {
+            var model = row.model;
+            if (typeof model === 'string') {
+                var slot = id(kind, model);
+                if (slot >= counts[kind]) throw 'Expected a base model: ' + model;
+                return slot;
+            }
+            if (!model || !Array.isArray(model.parts) || (ships && !model.parts.length) || model.parts.length > 127)
+                throw 'Invalid model parts: ' + row.key;
+            if (++next > 127) throw 'Out of V3 model groups: ' + kind;
+            if (groups) {
+                model.modelGroupId = next;
+                groups.push(model);
+            }
+            return next - 1;
+        });
+    }
+
+    function integer(n, low, high, field) {
+        if (typeof n !== 'number' || Math.floor(n) !== n || n < low || n > high)
+            throw 'Invalid ' + field + ': ' + n;
+    }
+
+    function validateShips(rows) {
+        var npc = 0, shop = 0;
+        rows.forEach(function(row) {
+            integer(row.previewDistance, 1, 32767, 'previewDistance');
+            integer(row.hangarOffset, -32768, 32767, 'hangarOffset');
+            integer(row.primarySlots, 0, 4, 'primarySlots');
+            integer(row.secondarySlots, 0, 4, 'secondarySlots');
+            integer(row.turretSlots, 0, 1, 'turretSlots');
+            integer(row.equipmentSlots, 0, 15, 'equipmentSlots');
+            if (row.guaranteedStation !== undefined) id('stations', row.guaranteedStation);
+            if (typeof row.randomNpc !== 'boolean' || typeof row.randomShop !== 'boolean')
+                throw 'Expected randomNpc and randomShop flags: ' + row.key;
+            if (row.randomNpc) npc++;
+            if (row.randomShop) shop++;
+        });
+        // V3 draws up to five different ships per store.
+        if (!npc || shop < 5) throw 'Too few ships for random selection';
+    }
+
     function resolve(tables, items) {
         // Raw V3 exports already contain the binary fields.
         if (tables.ships[0].key === undefined) return;
@@ -76,6 +122,7 @@ var World = (function() {
             row.id = i;
             if (i < counts.ships) tables.ru[counts.firstShipName + i] = row.name;
         });
+        validateShips(tables.ships);
         tables.stations.forEach(function(row, i) { row.id = i; });
         var owners = [];
         tables.systems.forEach(function(system, i) {
@@ -104,9 +151,10 @@ var World = (function() {
             if (row.blueprintItemId < 0 && row.blueprint !== null) throw 'Unknown blueprint: ' + row.blueprint;
         });
         tables.shipparts.forEach(function(row) { row.modelGroupId = id('ships', row.ship) + 1; });
+        modelSlots('ships', tables.ships, tables.shipparts);
         tables.stationparts.forEach(function(row) {
             if (row.station !== undefined) row.modelGroupId = id('stations', row.station) + 1;
         });
     }
-    return {keys:keys, id:id, resolve:resolve, configure:configure, extra:extra, base:base};
+    return {keys:keys, id:id, resolve:resolve, configure:configure, extra:extra, base:base, modelSlots:modelSlots};
 })();

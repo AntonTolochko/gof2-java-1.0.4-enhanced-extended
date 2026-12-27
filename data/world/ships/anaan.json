@@ -7,5 +7,10 @@
   "secondarySlots": 1,
   "turretSlots": 1,
   "equipmentSlots": 7,
-  "handlingHundredths": 65
+  "handlingHundredths": 65,
+  "model": "anaan",
+  "previewDistance": 1471,
+  "hangarOffset": 37,
+  "randomShop": true,
+  "randomNpc": true
 }

@@ -47,6 +47,10 @@
     reject(function(t) { t.systems[0].connections.push('missing'); }, 'Unknown systems');
     reject(function(t) { t.agents[0].blueprint = 'missing'; }, 'Unknown blueprint');
     reject(function(t) { t.systems[0].stations = []; }, '1 to 10 orbits');
+    reject(function(t) { t.ships[0].model = 'absent'; }, 'Unknown ships');
+    reject(function(t) { t.ships[0].previewDistance = -1; }, 'previewDistance');
+    reject(function(t) { t.ships.forEach(function(s) { s.randomShop = false; }); }, 'Too few ships');
+    check(World.modelSlots('ships', [{model:'phantom'}])[0] === 10, 'reused ship model');
     // Simulate appended keys without shipping extra definitions.
     var firstItem = source.ru[569];
     ['ships','systems','stations'].forEach(function(kind) {

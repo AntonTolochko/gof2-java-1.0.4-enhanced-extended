@@ -47,17 +47,14 @@ public final class FileRead {
    }
 
    public static int[] loadShipParts(int var0) {
+      var0 = ModConfig.SHIP_MODEL[var0];
       int[] var1 = null;
 
       try {
          InputStream var2 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/shipparts.bin");
          DataInputStream var7 = new DataInputStream(var2);
 
-         for (int var3 = 0; var3 < ModConfig.SHIP_COUNT; var3++) {
-            if (var7.available() == 0) {
-               return null;
-            }
-
+         while (var7.available() > 0) {
             byte var4 = var7.readByte();
             var1 = new int[var7.readByte() * 10];
 
@@ -75,11 +72,13 @@ public final class FileRead {
             }
 
             if (var4 == var0 + 1) {
+               var7.close();
                return var1;
             }
          }
 
          var7.close();
+         return null;
       } catch (IOException var6) {
          var6.printStackTrace();
       }

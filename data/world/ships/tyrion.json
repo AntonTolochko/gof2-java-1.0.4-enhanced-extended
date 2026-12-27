@@ -7,5 +7,10 @@
   "secondarySlots": 4,
   "turretSlots": 0,
   "equipmentSlots": 8,
-  "handlingHundredths": 130
+  "handlingHundredths": 130,
+  "model": "tyrion",
+  "previewDistance": 1370,
+  "hangarOffset": -254,
+  "randomShop": true,
+  "randomNpc": true
 }

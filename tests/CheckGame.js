@@ -905,6 +905,17 @@ if (enhanced) {
     checkHangar();
     checkItemOrder();
     checkModelSelection();
+    var savedRandom = GlobalStatus.random, reference = new java.util.Random(47);
+    GlobalStatus.random = new java.util.Random(47);
+    for (var draw = 0; draw < 500; draw++) {
+        var candidate;
+        do { candidate = reference.nextInt(37); } while ([0,8,9,10,13,14,15].indexOf(candidate) >= 0);
+        expect(Globals.getRandomEnemyFighter(0) === candidate, 'Random ship ' + draw);
+    }
+    expect(Globals.getRandomEnemyFighter(1) === 9 && Globals.getRandomEnemyFighter(9) === 8 &&
+           GlobalStatus.random.nextInt() === reference.nextInt(), 'Special race selection');
+    GlobalStatus.random = savedRandom;
+    print('PASS: 500 stock fighter draws and unchanged RNG state');
     checkRefinery();
     checkMining();
     checkKhador();

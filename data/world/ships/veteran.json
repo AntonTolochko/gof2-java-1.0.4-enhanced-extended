@@ -7,5 +7,10 @@
   "secondarySlots": 4,
   "turretSlots": 1,
   "equipmentSlots": 12,
-  "handlingHundredths": 92
+  "handlingHundredths": 92,
+  "model": "veteran",
+  "previewDistance": 1722,
+  "hangarOffset": -182,
+  "randomShop": true,
+  "randomNpc": true
 }

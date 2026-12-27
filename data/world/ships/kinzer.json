@@ -7,5 +7,10 @@
   "secondarySlots": 4,
   "turretSlots": 0,
   "equipmentSlots": 10,
-  "handlingHundredths": 120
+  "handlingHundredths": 120,
+  "model": "kinzer",
+  "previewDistance": 1802,
+  "hangarOffset": -520,
+  "randomShop": true,
+  "randomNpc": true
 }

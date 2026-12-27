@@ -7,5 +7,10 @@
   "secondarySlots": 4,
   "turretSlots": 0,
   "equipmentSlots": 12,
-  "handlingHundredths": 118
+  "handlingHundredths": 118,
+  "model": "mantis",
+  "previewDistance": 1553,
+  "hangarOffset": -372,
+  "randomShop": true,
+  "randomNpc": true
 }
