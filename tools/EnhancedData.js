@@ -1,4 +1,4 @@
-// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world shipIcons
+// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world models shipIcons
 // Resource-only input and output. EnhancedData.json lives beside this script.
 var J = Java.type;
 var Files = J('java.nio.file.Files'), Paths = J('java.nio.file.Paths');
@@ -127,6 +127,7 @@ function enhance(inputPath, outputPath, config, assets, edits) {
                 output.closeEntry();
             }
             catalog.forEach(function(row) { packIcon(output, iconRoot, row.icon, iconPath(row), 37); });
+            ModelAssets.pack(models, output);
             World.keys.ships.forEach(function(key) {
                 packIcon(output, shipIcons, key + '.png', 'data/ships/' + key + '.png', 31);
             });
@@ -208,6 +209,7 @@ function writeModConfig(path, config) {
     constant('SELLER_RACE', seller.race);
     constant('SELLER_STATION', seller.stationId);
     constant('SELLER_SYSTEM', seller.systemId);
+    ModelAssets.java(models, lines);
     var ships = World.base('ships').concat(World.extra.ships);
     function array(type, name, values) {
         lines.push('   static final ' + type + '[] ' + name + ' = {' + values.join(',') + '};');
@@ -264,11 +266,13 @@ function writeModConfig(path, config) {
     Files.write(path, new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
 }
 
-if (arguments.length !== 9 || typeof validateContent !== 'function') {
-    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world shipIcons';
+if (arguments.length !== 10 || typeof validateContent !== 'function') {
+    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world models shipIcons';
 }
 World.configure(arguments[7]);
-var shipIcons = Paths.get(arguments[8]);
+load(String(Paths.get(__DIR__, 'ModelAssets.js')));
+var models = ModelAssets.scan(Paths.get(arguments[8]));
+var shipIcons = Paths.get(arguments[9]);
 var iconRoot = Paths.get(arguments[6]);
 var config = readContent(arguments[2]);
 var catalog = readContent(arguments[5]), itemCount = catalog.length;

@@ -8,6 +8,7 @@ param(
     [string]$StockSource,
     [string]$ItemDirectory = (Join-Path $PSScriptRoot 'data/items'),
     [string]$IconDirectory = (Join-Path $PSScriptRoot 'assets/items'),
+    [string]$ModelDirectory = (Join-Path $PSScriptRoot 'assets/models'),
     [string]$ShipIconDirectory = (Join-Path $PSScriptRoot 'assets/ships'),
     [string]$WorldDirectory = (Join-Path $PSScriptRoot 'data/world'),
     [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock'),
@@ -84,6 +85,12 @@ function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
             if ($Variant -eq 'Enhanced') {
                 $ids = Get-Content -Raw -LiteralPath (Join-Path $WorldDirectory 'ids.json') | ConvertFrom-Json
                 $expected += $counts.ships + $ids.ships.Count - 1
+                foreach ($kind in 'ships','stations') {
+                    $dir = Join-Path $ModelDirectory $kind
+                    if (Test-Path -LiteralPath $dir) {
+                        $expected += @(Get-ChildItem -LiteralPath $dir -File | Where-Object Extension -In '.mbac','.mtra','.bmp').Count
+                    }
+                }
             }
             if ($resourceCount -ne $expected) { throw 'Incomplete resource archive.' }
             foreach ($entry in $resources.Entries) {
@@ -118,6 +125,7 @@ try {
     if ($LASTEXITCODE) { throw 'Item compilation failed.' }
     & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Create -AssetDirectory $assets -OutputJar $assetJar `
         -ItemCatalog $catalog -IconDirectory $IconDirectory -EnhancedContent $config
+    if ($config) { $world += $ModelDirectory }
     & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar $catalog @world
     if ($LASTEXITCODE) { throw 'Table encoding failed.' }
 

@@ -448,6 +448,7 @@ public final class Globals {
       AEResourceManager.addGeometryResource(6801, PATH_MESHES + "cannon3", 2000, 0);
       AEResourceManager.addGeometryResource(6802, PATH_MESHES + "cannon4", 2000, 0);
       AEResourceManager.addGeometryResource(6803, PATH_MESHES + "cannon5", 2000, 0);
+      ModConfig.registerModels();
    }
 
    public static void OnRelease() {

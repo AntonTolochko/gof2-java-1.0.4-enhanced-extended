@@ -263,6 +263,7 @@ function buildOverlay(zip, tableDir, command) {
         });
         var itemKeys = catalog ? catalog.map(function(item) { return item.key; }) : [];
         World.resolve(source, itemKeys);
+        if (enhancedWorld) ModelAssets.resolve(models, source);
     }
     var tables = [];
     Object.keys(descriptors).sort().forEach(function(path) {
@@ -336,7 +337,7 @@ function repack(zip, inputPath, overlay, outputPath, create) {
 
 var command = String(arguments[0]);
 var writesJar = command === 'repack' || command === 'create';
-if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || (!(command === 'create' && (arguments.length === 5 || arguments.length === 6)) && arguments.length !== (writesJar ? 4 : 3))) {
+if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || (!(command === 'create' && (arguments.length === 5 || arguments.length === 7)) && arguments.length !== (writesJar ? 4 : 3))) {
     throw 'Usage: jjs tools/tables.js -- export|verify|repack Base.jar TableDirectory [Output.jar]\n' +
           '       jjs tools/tables.js -- create Assets.jar TableDirectory Output.jar';
 }
@@ -344,7 +345,9 @@ var input = Paths.get(arguments[1]).toAbsolutePath().normalize();
 var tableDir = Paths.get(arguments[2]).toAbsolutePath().normalize();
 // Full builds pass the compiler output. Standalone stock checks also accept raw exported tables.
 var catalog = null;
-var enhancedWorld = arguments.length === 6;
+var enhancedWorld = arguments.length === 7;
+load(String(Paths.get(__DIR__, 'ModelAssets.js')));
+var models = enhancedWorld ? ModelAssets.scan(Paths.get(arguments[6])) : [];
 if (enhancedWorld) World.configure(arguments[5]);
 if (arguments.length >= 5) {
     catalog = JSON.parse(String(new JavaString(Files.readAllBytes(Paths.get(arguments[4])), UTF8)));
