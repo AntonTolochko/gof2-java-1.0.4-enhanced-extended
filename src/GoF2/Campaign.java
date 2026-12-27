@@ -1,6 +1,6 @@
 package GoF2;
 
-/** Enter a story stage. Stage numbers also identify save progress, scenes and dialogue. */
+/** Enter a story stage. Stage IDs identify save slots, scenes and dialogue. */
 final class Campaign {
    // Mission types are stored separately from stage numbers in RMS.
    private static final int COMBAT = 4;

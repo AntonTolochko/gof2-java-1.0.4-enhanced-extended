@@ -675,7 +675,7 @@ public final class ModStation extends IApplicationModule {
                if (var1 == 256 && !this.missionMsgOpen && !this.medalMsgOpen) {
                   switch (this.selectedMenuItem) {
                      case 0:
-                        if (Status.getCurrentCampaignMission() < StoryStage.RETURN_TO_VAR_HASTRA) {
+                        if (Status.getStoryProgress() < StoryStage.RETURN_TO_VAR_HASTRA) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(257));
                            this.helpMsgOpen = true;
                            return;
@@ -713,7 +713,7 @@ public final class ModStation extends IApplicationModule {
 
                         return;
                      case 1:
-                        if (Status.getCurrentCampaignMission() < StoryStage.TAKE_FREELANCE_JOBS) {
+                        if (Status.getStoryProgress() < StoryStage.TAKE_FREELANCE_JOBS) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(257));
                            this.helpMsgOpen = true;
                            return;
@@ -736,7 +736,7 @@ public final class ModStation extends IApplicationModule {
 
                         return;
                      case 2:
-                        if (Status.getCurrentCampaignMission() < StoryStage.FINISH_TUTORIAL) {
+                        if (Status.getStoryProgress() < StoryStage.FINISH_TUTORIAL) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(257));
                            this.helpMsgOpen = true;
                            return;
@@ -759,14 +759,14 @@ public final class ModStation extends IApplicationModule {
                         }
 
                         this.mapOpen = true;
-                        if (this.help == null && !GlobalStatus.galaxyMapHelpShown && Status.getCurrentCampaignMission() >= StoryStage.DEFEND_ALIOTH) {
+                        if (this.help == null && !GlobalStatus.galaxyMapHelpShown && Status.getStoryProgress() >= StoryStage.DEFEND_ALIOTH) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(315));
                            GlobalStatus.galaxyMapHelpShown = true;
                            this.helpMsgOpen = true;
                            return;
                         }
 
-                        if (this.help == null && !GlobalStatus.systemMapHelpShown && Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
+                        if (this.help == null && !GlobalStatus.systemMapHelpShown && Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(316));
                            GlobalStatus.systemMapHelpShown = true;
                            this.helpMsgOpen = true;
@@ -774,7 +774,7 @@ public final class ModStation extends IApplicationModule {
 
                         return;
                      case 3:
-                        if (Status.getCurrentCampaignMission() < StoryStage.TAKE_FREELANCE_JOBS) {
+                        if (Status.getStoryProgress() < StoryStage.TAKE_FREELANCE_JOBS) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(257));
                            this.helpMsgOpen = true;
                            return;

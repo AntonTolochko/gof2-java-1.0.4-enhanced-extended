@@ -109,7 +109,7 @@ public final class Level {
 
          if (this.currentMod != 23 && this.currentMod != 4) {
             boolean var2 = comingFromAlienWorld || Status.getStation().isAttackedByAliens() || Status.inAlienOrbit();
-            if (Status.getCurrentCampaignMission() > StoryStage.ESCAPE_VOID) {
+            if (Status.getStoryProgress() > StoryStage.ESCAPE_VOID) {
                var2 = false;
             }
 
@@ -568,7 +568,7 @@ public final class Level {
             this.currentMod = 0;
             this.createScene();
             this.currentMod = 3;
-            boolean var19 = Status.getSystem().getId() == SystemIds.MIDO && Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH;
+            boolean var19 = Status.getSystem().getId() == SystemIds.MIDO && Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH;
             boolean var28 = Status.getStation().getId() == StationIds.VAR_HASTRA;
             int var38 = GlobalStatus.random.nextInt(100);
             int var40 = 0;
@@ -827,7 +827,7 @@ public final class Level {
                         this.ships[var32].player.setAlwaysEnemy(true);
                      } else {
                         this.ships[var32] = this.createShip(var11, 1, var11 == 1 ? ShipIds.VOSSK_TRANSPORT : ShipIds.TERRAN_TRANSPORT, null);
-                        this.ships[var32].player.setMaxHP(100 + (AEMath.min(Status.getLevel(), 20) << 1) + (Status.getCurrentCampaignMission() << 1));
+                        this.ships[var32].player.setMaxHP(100 + (AEMath.min(Status.getLevel(), 20) << 1) + (Status.getStoryProgress() << 1));
                         ((PlayerFixedObject)this.ships[var32]).setMoving(true);
                         this.ships[var32].player.setAlwaysFriend(true);
                         this.ships[var32].hasCargo = false;
@@ -1307,7 +1307,7 @@ public final class Level {
 
    private void assignGuns() {
       this.enemyGuns = null;
-      int var1 = (int)(AEMath.min(Status.getLevel(), 20) / 1.8F) + (int)(Status.getCurrentCampaignMission() / 5.0F);
+      int var1 = (int)(AEMath.min(Status.getLevel(), 20) / 1.8F) + (int)(Status.getStoryProgress() / 5.0F);
       int var2 = 0;
       if (this.ships != null) {
          for (int var3 = 0; var3 < this.ships.length; var3++) {
@@ -1332,7 +1332,7 @@ public final class Level {
                }
 
                Gun var8;
-               (var8 = new Gun(0, var4, 4, -1, 3000, 600 - (Status.getCurrentCampaignMission() << 1), 16.0F, null, null)).setFriendGun(true);
+               (var8 = new Gun(0, var4, 4, -1, 3000, 600 - (Status.getStoryProgress() << 1), 16.0F, null, null)).setFriendGun(true);
                var8.setLevel(this);
                var8.setSparks(this.gunSparks);
                int var5 = this.ships[var6].race == 9 ? 7 : (this.ships[var6].race == 0 ? 1 : (this.ships[var6].race == 1 ? 3 : 4));
@@ -1464,7 +1464,7 @@ public final class Level {
       Object var20 = null;
       Explosion var21 = null;
       Object var16 = null;
-      int var17 = 20 + AEMath.min(Status.getLevel(), 20) * 15 + (Status.getCurrentCampaignMission() << 2);
+      int var17 = 20 + AEMath.min(Status.getLevel(), 20) * 15 + (Status.getStoryProgress() << 2);
       int var10 = 40 + AEMath.min(Status.getLevel(), 20) * 5;
       int var11 = 15000;
       if (var2 == 1) {

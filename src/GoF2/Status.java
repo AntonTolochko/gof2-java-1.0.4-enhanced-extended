@@ -16,7 +16,7 @@ public final class Status {
    private static int jumpgatesUsed;
    private static int cargoSalvaged;
    private static int unused_;
-   private static int currentCampaignMissionIndex;
+   private static int storyId;
    public static Standing standing;
    private static Ship playersShip;
    private static Mission mission;
@@ -171,7 +171,7 @@ public final class Status {
 
          if (var1 == null) {
             Generator var5 = new Generator();
-            var0.setShopItems(Generator.createShopItems(var0, currentCampaignMissionIndex));
+            var0.setShopItems(Generator.createShopItems(var0, getStoryProgress()));
             var0.setShopShips(Generator.getShipBuyList(var0));
             var0.setBarAgents(var5.createAgents(var0));
          }
@@ -203,7 +203,7 @@ public final class Status {
          }
       }
 
-      if (!gameWon() && currentCampaignMissionIndex >= StoryStage.RETURN_TO_THYNOME && var0.getId() != currentMissions[0].getTargetStation()) {
+      if (!gameWon() && getStoryProgress() >= StoryStage.RETURN_TO_THYNOME && var0.getId() != currentMissions[0].getTargetStation()) {
          if (++wormHoleTick > 10) {
             wormHoleTick = 0;
             relocateWormhole();
@@ -266,23 +266,33 @@ public final class Status {
    }
 
    public static void setCurrentCampaignMission(int var0) {
-      currentCampaignMissionIndex = var0;
+      storyId = var0;
    }
 
    public static int getCurrentCampaignMission() {
-      return currentCampaignMissionIndex;
+      return storyId;
+   }
+
+   // Extra missions inherit the last V3 milestone for unlocks and difficulty.
+   // Scenes, mission data and saves always use the permanent ID instead.
+   public static int getStoryProgress() {
+      return storyId >= 0 && storyId < StoryData.PROGRESS.length ? StoryData.PROGRESS[storyId] : storyId;
    }
 
    public static void nextCampaignMission() {
-      Campaign.enter(++currentCampaignMissionIndex);
+      if (storyId < 0 || storyId >= StoryData.NEXT.length) return;
+      int next = StoryData.NEXT[storyId];
+      if (next < 0) return;
+      storyId = next;
+      Campaign.enter(storyId);
    }
 
    public static boolean gameWon() {
-      return currentCampaignMissionIndex > StoryStage.EPILOGUE;
+      return getStoryProgress() >= StoryStage.COMPLETE;
    }
 
    public static boolean inEmptyOrbit() {
-      return currentCampaignMissionIndex < StoryStage.MINE_FIRST_LOAD && currentStation.getId() == StationIds.VAR_HASTRA || inAlienOrbit() && currentCampaignMissionIndex > StoryStage.ESCAPE_VOID;
+      return getStoryProgress() < StoryStage.MINE_FIRST_LOAD && currentStation.getId() == StationIds.VAR_HASTRA || inAlienOrbit() && getStoryProgress() > StoryStage.ESCAPE_VOID;
    }
 
    public static boolean inAlienOrbit() {
@@ -491,7 +501,7 @@ public final class Status {
          for (int var1 = 0; var1 < currentSolarSystem.getStations().length; var1++) {
             for (int var2 = 0; var2 < var3.length; var2++) {
                if (currentSolarSystem.getStations()[var1] == var3[var2].getId()) {
-                  if (currentCampaignMissionIndex == StoryStage.INTRO) {
+                  if (storyId == StoryStage.INTRO) {
                      currSysPlanetNames[var1] = "";
                   } else {
                      currSysPlanetNames[var1] = var3[var2].getName();
@@ -733,7 +743,7 @@ public final class Status {
       Mission var8 = Mission.emptyMission_;
       currentMissions[1] = var8;
       boolean var9 = false;
-      currentCampaignMissionIndex = StoryStage.INTRO;
+      storyId = StoryStage.INTRO;
       startStoryMission(new Mission(4, 0, StationIds.VAR_HASTRA));
       Mission var10;
       mission = var10 = currentMissions[0];

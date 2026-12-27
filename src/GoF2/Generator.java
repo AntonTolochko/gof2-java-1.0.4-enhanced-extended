@@ -64,7 +64,7 @@ public final class Generator {
    }
 
    private static Ship[] originalShipStock(Station var0) {
-      if (var0.getSystemIndex() == SystemIds.MIDO && Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
+      if (var0.getSystemIndex() == SystemIds.MIDO && Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
          return null;
       } else {
          Ship[] var1 = null;
@@ -185,7 +185,7 @@ public final class Generator {
    public final Agent[] createAgents(Station var1) {
       Agent[] var2 = Status.getSpecialAgents();
       int var3 = 0;
-      boolean var4 = Status.getCurrentCampaignMission() > StoryStage.DEFEND_ALIOTH;
+      boolean var4 = Status.getStoryProgress() > StoryStage.DEFEND_ALIOTH;
 
       for (int var5 = 0; var5 < var2.length; var5++) {
          if (var2[var5].getStationId() == var1.getId() && var4) {
@@ -221,7 +221,7 @@ public final class Generator {
             }
          }
 
-         if (GlobalStatus.random.nextInt(100) < 33 || (var8 == 5 || var8 == 6) && Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
+         if (GlobalStatus.random.nextInt(100) < 33 || (var8 == 5 || var8 == 6) && Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
             var8 = 0;
          }
 
@@ -343,7 +343,7 @@ public final class Generator {
          }
       }
 
-      if (Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
+      if (Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
          switch (GlobalStatus.random.nextInt(5)) {
             case 0:
                var5 = 11;
@@ -386,7 +386,7 @@ public final class Generator {
       int var7 = 0;
       int var8 = 0;
       int var9 = 0;
-      if (Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
+      if (Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
          var7 = 1 + GlobalStatus.random.nextInt(2);
       } else {
          var7 = 1 + GlobalStatus.random.nextInt(9);

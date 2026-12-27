@@ -728,7 +728,7 @@ function checkCampaign() {
         var threshold = {2:10, 4:25, 13:7, 20:6}[stage] || 0;
         var reward = {23:20000, 31:30000}[stage] || 0;
         var visible = stage !== 13 && stage !== 37 && stage !== 45;
-        expect(Status.getCurrentCampaignMission() === stage && m.isCampaignMission() &&
+        expect(Status.getCurrentCampaignMission() === stage && Status.getStoryProgress() === stage && m.isCampaignMission() &&
                m.getType() === types[stage] && m.getTargetStation() === stations[stage] &&
                m.getReward() === reward && m.getStatusValue_() === threshold && m.isVisible() === visible &&
                Status.getFreelanceMission() === freelance, 'Campaign mission at stage ' + stage);
@@ -753,7 +753,8 @@ function checkCampaign() {
         if (stage === 34) expect(cargo(175) === 1 && Status.getBluePrints()[10].unlocked, 'Khador hand-in');
     }
     Status.nextCampaignMission();
-    expect(Status.getCredits() === 40000 && Status.getCampaignMission().isEmpty(), 'Duplicate ending reward');
+    expect(Status.getCredits() === 40000 && Status.getCampaignMission().isEmpty() &&
+           Status.getCurrentCampaignMission() === 45, 'Duplicate ending reward or invalid terminal ID');
     print('PASS: campaign setup and saves for stages 0-45, tutorial, map, cargo, wormholes, rewards and free mission slot');
 }
 

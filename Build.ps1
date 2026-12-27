@@ -8,6 +8,7 @@ param(
     [string]$StockSource,
     [string]$ItemDirectory = (Join-Path $PSScriptRoot 'data/items'),
     [string]$IconDirectory = (Join-Path $PSScriptRoot 'assets/items'),
+    [string]$MissionDirectory = (Join-Path $PSScriptRoot 'data/missions'),
     [string]$ModelDirectory = (Join-Path $PSScriptRoot 'assets/models'),
     [string]$ShipIconDirectory = (Join-Path $PSScriptRoot 'assets/ships'),
     [string]$WorldDirectory = (Join-Path $PSScriptRoot 'data/world'),
@@ -142,10 +143,10 @@ try {
         $validate = Join-Path $PSScriptRoot 'tools/content.js'
         $pack = Join-Path $PSScriptRoot 'tools/EnhancedData.js'
         $art = Join-Path $PSScriptRoot 'assets'
-        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory @world $ShipIconDirectory
+        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory @world $ShipIconDirectory $MissionDirectory
         if ($LASTEXITCODE) { throw 'Enhanced data generation failed.' }
         $generated = @($code)
-        foreach ($name in 'ItemIds','ItemType','ItemGroup','ShipIds','StationIds','SystemIds','StoryStage') {
+        foreach ($name in 'ItemIds','ItemType','ItemGroup','ShipIds','StationIds','SystemIds','StoryStage','StoryData') {
             $generated += Join-Path $work "$name.java"
         }
         $dataJar = $enhanced

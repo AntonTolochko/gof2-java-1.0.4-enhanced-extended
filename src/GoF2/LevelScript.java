@@ -97,7 +97,7 @@ public final class LevelScript {
          var1.setCameraPosition(this.approachStationCamPos);
          var2.setOrientationLock(var3.getPlayer().shipGrandGroup_.getUp(), 2);
          if (Status.inAlienOrbit() || Level.comingFromAlienWorld) {
-            if (Status.getCurrentCampaignMission() < StoryStage.RETURN_TO_ALIOTH) {
+            if (Status.getStoryProgress() < StoryStage.RETURN_TO_ALIOTH) {
                this.tempVec2 = var3.getPlayer().shipGrandGroup_.getDirection(this.tempVec2);
                this.tempVec2.scale(8192);
                this.tempVec.subtract(this.tempVec2);
@@ -265,7 +265,7 @@ public final class LevelScript {
             }
          }
 
-         if (this.level.getPlayer() != null && Status.getCurrentCampaignMission() > StoryStage.DOCK_VAR_HASTRA && this.passedTime > 7000) {
+         if (this.level.getPlayer() != null && Status.getStoryProgress() > StoryStage.DOCK_VAR_HASTRA && this.passedTime > 7000) {
             this.passedTime = 0;
             this.active = false;
             this.startSequenceIsOver = true;
@@ -446,7 +446,7 @@ public final class LevelScript {
    }
 
    public final void skipSequence() {
-      if (Status.getCurrentCampaignMission() > StoryStage.INTRO) {
+      if (Status.getStoryProgress() > StoryStage.INTRO) {
          this.passedTime = 7001;
       }
    }

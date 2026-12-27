@@ -1,4 +1,4 @@
-// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world models shipIcons
+// Java 8 Nashorn: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world models shipIcons missions
 // Resource-only input and output. EnhancedData.json lives beside this script.
 var J = Java.type;
 var Files = J('java.nio.file.Files'), Paths = J('java.nio.file.Paths');
@@ -200,7 +200,7 @@ function writeModConfig(path, config) {
     writeConstants(directory, 'ShipIds', World.keys.ships, true);
     writeConstants(directory, 'StationIds', World.keys.stations, true);
     writeConstants(directory, 'SystemIds', World.keys.systems, true);
-    writeConstants(directory, 'StoryStage', World.keys.stages, true);
+    writeConstants(directory, 'StoryStage', storyKeys, true);
     writeConstants(directory, 'ItemIds', catalog.map(function(row) { return row.key; }), true);
     writeConstants(directory, 'ItemType', types);
     writeConstants(directory, 'ItemGroup', groups.map(function(group) { return group.name; }));
@@ -280,10 +280,11 @@ function writeModConfig(path, config) {
     Files.write(path, new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
 }
 
-if (arguments.length !== 10 || typeof validateContent !== 'function') {
-    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world models shipIcons';
+if (arguments.length !== 11 || typeof validateContent !== 'function') {
+    throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world models shipIcons missions';
 }
 World.configure(arguments[7]);
+load(String(Paths.get(__DIR__, 'Story.js')));
 load(String(Paths.get(__DIR__, 'ModelAssets.js')));
 var models = ModelAssets.scan(Paths.get(arguments[8]));
 var shipIcons = Paths.get(arguments[9]);
@@ -293,4 +294,5 @@ var catalog = readContent(arguments[5]), itemCount = catalog.length;
 var edits = readContent(String(Paths.get(__DIR__, 'EnhancedData.json')));
 enhance(Paths.get(arguments[0]).toAbsolutePath().normalize(), Paths.get(arguments[1]).toAbsolutePath().normalize(),
         config, Paths.get(arguments[3]), edits);
+var storyKeys = Story.write(Paths.get(arguments[4]).getParent(), Paths.get(arguments[10]));
 writeModConfig(Paths.get(arguments[4]), config);

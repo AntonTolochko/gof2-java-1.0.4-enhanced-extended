@@ -177,7 +177,7 @@ public final class StarMap {
          this.galaxyMapGroup.uniqueAppend_(this.stars[var19]);
       }
 
-      if (Status.getCurrentCampaignMission() >= StoryStage.RETURN_TO_THYNOME && Status.wormholeSystem >= 0) {
+      if (Status.getStoryProgress() >= StoryStage.RETURN_TO_THYNOME && Status.wormholeSystem >= 0) {
          this.wormhole = AEResourceManager.getGeometryResource(6805);
          this.wormhole.setDraw(true);
          this.wormhole.setAnimationSpeed(30);
@@ -214,7 +214,7 @@ public final class StarMap {
       }
 
       GlobalStatus.renderer.setActiveCamera(this.starNetCamera_);
-      this.galaxyMapUnlocked = Status.getCurrentCampaignMission() >= StoryStage.DEFEND_ALIOTH;
+      this.galaxyMapUnlocked = Status.getStoryProgress() >= StoryStage.DEFEND_ALIOTH;
       this.state = this.galaxyMapUnlocked ? 0 : 3;
       this.selectedSystem = Status.getSystem().getId();
       if (this.state == 3) {
@@ -1075,7 +1075,7 @@ public final class StarMap {
          && (
             var2 && this.selectedSystemStations[var1].getId() == var7.getTargetStation()
                || !var2 && this.systems[var1].getStationEnumIndex(var7.getTargetStation()) >= 0
-               || Status.getCurrentCampaignMission() > StoryStage.RETURN_TO_THYNOME
+               || Status.getStoryProgress() > StoryStage.RETURN_TO_THYNOME
                   && (
                      var2 && this.selectedSystemStations[var1].getId() == Status.wormholeStation && var7.getTargetStation() == -1
                         || !var2 && this.systems[var1].getStationEnumIndex(Status.wormholeStation) >= 0 && var7.getTargetStation() == -1

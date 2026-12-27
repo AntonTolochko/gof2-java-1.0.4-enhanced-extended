@@ -57,7 +57,7 @@ abstract class SaveFields {
 
    static void validate(GameRecord r) throws IOException {
       require(r.currentStation != null && r.egoShip != null && r.playTime >= 0);
-      index(r.currentCampaignMissionIndex, StoryStage.COMPLETE + 1);
+      index(r.currentCampaignMissionIndex, StoryStage.keys.length);
       require(r.wormholeSystem == Status.WORMHOLES_DISABLED ||
             (r.wormholeSystem >= Status.NO_WORMHOLE && r.wormholeSystem < ModConfig.SYSTEM_COUNT));
       require(r.wormholeStation == Status.WORMHOLES_DISABLED ||

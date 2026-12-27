@@ -360,7 +360,7 @@ public final class MGame extends IApplicationModule {
                      return;
                   }
 
-                  if (!GlobalStatus.interplanetHelpShown && !this.playerEgo.isAutoPilot() && Status.getCurrentCampaignMission() > StoryStage.FINISH_TUTORIAL) {
+                  if (!GlobalStatus.interplanetHelpShown && !this.playerEgo.isAutoPilot() && Status.getStoryProgress() > StoryStage.FINISH_TUTORIAL) {
                      this.interuptDialogue = new Dialogue(GlobalStatus.gameText.getText(300));
                      this.interruptedByDialogue = true;
                      this.paused = true;
@@ -402,7 +402,7 @@ public final class MGame extends IApplicationModule {
                      return;
                   }
 
-                  if (!GlobalStatus.asteroidHelpShown && this.playerEgo.isMining() && Status.getCurrentCampaignMission() > StoryStage.DELIVER_FIRST_LOAD) {
+                  if (!GlobalStatus.asteroidHelpShown && this.playerEgo.isMining() && Status.getStoryProgress() > StoryStage.DELIVER_FIRST_LOAD) {
                      this.paused = true;
                      this.interuptDialogue = new Dialogue(GlobalStatus.gameText.getText(308));
                      this.interruptedByDialogue = true;
@@ -410,7 +410,7 @@ public final class MGame extends IApplicationModule {
                      return;
                   }
 
-                  if (!GlobalStatus.cargoFullHelpShown && this.hud.cargoFull() && Status.getCurrentCampaignMission() > StoryStage.EQUIP_SHIP) {
+                  if (!GlobalStatus.cargoFullHelpShown && this.hud.cargoFull() && Status.getStoryProgress() > StoryStage.EQUIP_SHIP) {
                      this.paused = true;
                      this.interuptDialogue = new Dialogue(GlobalStatus.gameText.getText(319));
                      this.interruptedByDialogue = true;
@@ -503,11 +503,11 @@ public final class MGame extends IApplicationModule {
                            return;
                         }
 
-                        if (var6 != 42) {
+                        if (var6 != StoryStage.ESCAPE_VOID) {
                            Status.nextCampaignMission();
                         }
 
-                        if (var6 == 40) {
+                        if (var6 == StoryStage.FIND_WORMHOLE) {
                            Level.lastMissionFreighterHitpoints = this.level.getEnemies()[0].player.getHitpoints();
                         }
 
@@ -563,7 +563,7 @@ public final class MGame extends IApplicationModule {
    private void OnRender2D() {
       this.level.renderRockets_();
       if (this.cinematicBreak_) {
-         if (Status.getCurrentCampaignMission() > StoryStage.DOCK_VAR_HASTRA) {
+         if (Status.getStoryProgress() > StoryStage.DOCK_VAR_HASTRA) {
             GlobalStatus.loadingScreen.draw();
             this.hud.drawOrbitInformation();
          }
@@ -1175,7 +1175,7 @@ public final class MGame extends IApplicationModule {
                }
             }
 
-            if (!this.cinematicBreak_ && Status.getCurrentCampaignMission() > StoryStage.DOCK_VAR_HASTRA) {
+            if (!this.cinematicBreak_ && Status.getStoryProgress() > StoryStage.DOCK_VAR_HASTRA) {
                if (!this.playerEgo.isMining()) {
                   this.actionMenuOpen = this.hud.handleActionMenuKeypress(var1, this.level, this.radar);
                   this.paused = this.actionMenuOpen;
@@ -1225,7 +1225,7 @@ public final class MGame extends IApplicationModule {
                      }
                   } else {
                      if (this.radar.targetedPlanet != null && !this.playerEgo.isDockingToPlanet()) {
-                        if (Status.getCurrentCampaignMission() < StoryStage.TRAVEL_TO_KERNSTAL) {
+                        if (Status.getStoryProgress() < StoryStage.TRAVEL_TO_KERNSTAL) {
                            this.hud.hudEvent(21, this.playerEgo);
                            return;
                         }
@@ -1263,7 +1263,7 @@ public final class MGame extends IApplicationModule {
                   this.playerEgo.shoot((int)this.frameTime, 1);
                }
 
-               if (var1 == 512 && Status.getCurrentCampaignMission() > StoryStage.INTRO) {
+               if (var1 == 512 && Status.getStoryProgress() > StoryStage.INTRO) {
                   GlobalStatus.soundManager.playSfx(4);
                   this.isIntro = !this.isIntro;
                   this.hud.hudEvent(this.isIntro ? 1 : 2, this.playerEgo);
@@ -1302,7 +1302,7 @@ public final class MGame extends IApplicationModule {
                   }
                }
             } else {
-               if ((var1 == 4096 || var1 == 2048) && Status.getCurrentCampaignMission() < StoryStage.MINE_FIRST_LOAD) {
+               if ((var1 == 4096 || var1 == 2048) && Status.getStoryProgress() < StoryStage.MINE_FIRST_LOAD) {
                   Status.nextCampaignMission();
                   GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[1]);
                   return;

@@ -201,7 +201,7 @@ public final class Radar {
             this.tractorBeamAutomatic = false;
          }
 
-         this.pastIntro = Status.getCurrentCampaignMission() > StoryStage.INTRO;
+         this.pastIntro = Status.getStoryProgress() > StoryStage.INTRO;
          this.activeEnemyEnemiesCount = 0;
          this.draw = true;
          this.asteroidsInFront = new int[5];
