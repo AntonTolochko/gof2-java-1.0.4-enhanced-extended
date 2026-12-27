@@ -6,8 +6,8 @@
   "price": {
     "min": 400,
     "max": 200,
-    "minSystem": 19,
-    "maxSystem": 19
+    "minSystem": "augmenta",
+    "maxSystem": "augmenta"
   },
   "availability": {
     "chance": 40,

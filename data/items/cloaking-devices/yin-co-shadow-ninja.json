@@ -6,8 +6,8 @@
   "price": {
     "min": 59800,
     "max": 71699,
-    "minSystem": 18,
-    "maxSystem": 15
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
   },
   "availability": {
     "chance": 10,

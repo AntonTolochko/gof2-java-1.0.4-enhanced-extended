@@ -1,6 +1,7 @@
 [
   {
-    "id": 0,
+    "key": "betty",
+    "name": "Betty",
     "hull": 95,
     "cargoCapacity": 25,
     "price": 17200,
@@ -11,7 +12,8 @@
     "handlingHundredths": 140
   },
   {
-    "id": 1,
+    "key": "teneta",
+    "name": "Teneta",
     "hull": 192,
     "cargoCapacity": 65,
     "price": 145000,
@@ -22,7 +24,8 @@
     "handlingHundredths": 106
   },
   {
-    "id": 2,
+    "key": "hiro",
+    "name": "Hiro",
     "hull": 155,
     "cargoCapacity": 52,
     "price": 32200,
@@ -33,7 +36,8 @@
     "handlingHundredths": 150
   },
   {
-    "id": 3,
+    "key": "badger",
+    "name": "Badger",
     "hull": 135,
     "cargoCapacity": 55,
     "price": 38900,
@@ -44,7 +48,8 @@
     "handlingHundredths": 112
   },
   {
-    "id": 4,
+    "key": "dace",
+    "name": "Dace",
     "hull": 170,
     "cargoCapacity": 38,
     "price": 63400,
@@ -55,7 +60,8 @@
     "handlingHundredths": 162
   },
   {
-    "id": 5,
+    "key": "inflict",
+    "name": "Inflict",
     "hull": 170,
     "cargoCapacity": 60,
     "price": 31100,
@@ -66,7 +72,8 @@
     "handlingHundredths": 115
   },
   {
-    "id": 6,
+    "key": "hector",
+    "name": "Hector",
     "hull": 105,
     "cargoCapacity": 42,
     "price": 38200,
@@ -77,7 +84,8 @@
     "handlingHundredths": 148
   },
   {
-    "id": 7,
+    "key": "anaan",
+    "name": "Anaan",
     "hull": 220,
     "cargoCapacity": 240,
     "price": 176300,
@@ -88,7 +96,8 @@
     "handlingHundredths": 65
   },
   {
-    "id": 8,
+    "key": "voidx",
+    "name": "VoidX",
     "hull": 450,
     "cargoCapacity": 30,
     "price": 8115000,
@@ -99,7 +108,8 @@
     "handlingHundredths": 155
   },
   {
-    "id": 9,
+    "key": "hsoc",
+    "name": "H'Soc",
     "hull": 250,
     "cargoCapacity": 65,
     "price": 150000,
@@ -110,7 +120,8 @@
     "handlingHundredths": 152
   },
   {
-    "id": 10,
+    "key": "phantom",
+    "name": "Phantom",
     "hull": 200,
     "cargoCapacity": 100,
     "price": 332200,
@@ -121,7 +132,8 @@
     "handlingHundredths": 150
   },
   {
-    "id": 11,
+    "key": "hernstein",
+    "name": "Hernstein",
     "hull": 210,
     "cargoCapacity": 180,
     "price": 327200,
@@ -132,7 +144,8 @@
     "handlingHundredths": 75
   },
   {
-    "id": 12,
+    "key": "type-43",
+    "name": "Type 43",
     "hull": 175,
     "cargoCapacity": 30,
     "price": 72300,
@@ -143,7 +156,8 @@
     "handlingHundredths": 132
   },
   {
-    "id": 13,
+    "key": "vossk-transport",
+    "name": "-",
     "hull": 100,
     "cargoCapacity": 50,
     "price": 19600,
@@ -154,7 +168,8 @@
     "handlingHundredths": 50
   },
   {
-    "id": 14,
+    "key": "terran-battleship",
+    "name": "-",
     "hull": 100,
     "cargoCapacity": 50,
     "price": 19600,
@@ -165,7 +180,8 @@
     "handlingHundredths": 50
   },
   {
-    "id": 15,
+    "key": "terran-transport",
+    "name": "-",
     "hull": 100,
     "cargoCapacity": 50,
     "price": 19600,
@@ -176,7 +192,8 @@
     "handlingHundredths": 50
   },
   {
-    "id": 16,
+    "key": "kinzer",
+    "name": "Kinzer",
     "hull": 180,
     "cargoCapacity": 45,
     "price": 2127800,
@@ -187,7 +204,8 @@
     "handlingHundredths": 120
   },
   {
-    "id": 17,
+    "key": "ward",
+    "name": "Ward",
     "hull": 145,
     "cargoCapacity": 65,
     "price": 1654500,
@@ -198,7 +216,8 @@
     "handlingHundredths": 95
   },
   {
-    "id": 18,
+    "key": "hatsuyuki",
+    "name": "Hatsuyuki",
     "hull": 115,
     "cargoCapacity": 28,
     "price": 186700,
@@ -209,7 +228,8 @@
     "handlingHundredths": 145
   },
   {
-    "id": 19,
+    "key": "nuyang-ii",
+    "name": "Nuyang II",
     "hull": 225,
     "cargoCapacity": 105,
     "price": 939200,
@@ -220,7 +240,8 @@
     "handlingHundredths": 90
   },
   {
-    "id": 20,
+    "key": "cicero",
+    "name": "Cicero",
     "hull": 125,
     "cargoCapacity": 25,
     "price": 52300,
@@ -231,7 +252,8 @@
     "handlingHundredths": 155
   },
   {
-    "id": 21,
+    "key": "aegir",
+    "name": "Aegir",
     "hull": 195,
     "cargoCapacity": 70,
     "price": 2712900,
@@ -242,7 +264,8 @@
     "handlingHundredths": 100
   },
   {
-    "id": 22,
+    "key": "groza",
+    "name": "Groza",
     "hull": 160,
     "cargoCapacity": 130,
     "price": 1262400,
@@ -253,7 +276,8 @@
     "handlingHundredths": 118
   },
   {
-    "id": 23,
+    "key": "azov",
+    "name": "Azov",
     "hull": 205,
     "cargoCapacity": 55,
     "price": 65200,
@@ -264,7 +288,8 @@
     "handlingHundredths": 128
   },
   {
-    "id": 24,
+    "key": "velasco",
+    "name": "Velasco",
     "hull": 170,
     "cargoCapacity": 95,
     "price": 683900,
@@ -275,7 +300,8 @@
     "handlingHundredths": 125
   },
   {
-    "id": 25,
+    "key": "tyrion",
+    "name": "Tyrion",
     "hull": 124,
     "cargoCapacity": 52,
     "price": 451600,
@@ -286,7 +312,8 @@
     "handlingHundredths": 130
   },
   {
-    "id": 26,
+    "key": "hera",
+    "name": "Hera",
     "hull": 152,
     "cargoCapacity": 64,
     "price": 106800,
@@ -297,7 +324,8 @@
     "handlingHundredths": 108
   },
   {
-    "id": 27,
+    "key": "taipan",
+    "name": "Taipan",
     "hull": 176,
     "cargoCapacity": 50,
     "price": 102100,
@@ -308,7 +336,8 @@
     "handlingHundredths": 113
   },
   {
-    "id": 28,
+    "key": "veteran",
+    "name": "Veteran",
     "hull": 195,
     "cargoCapacity": 110,
     "price": 3387400,
@@ -319,7 +348,8 @@
     "handlingHundredths": 92
   },
   {
-    "id": 29,
+    "key": "mantis",
+    "name": "Mantis",
     "hull": 240,
     "cargoCapacity": 75,
     "price": 4136300,
@@ -330,7 +360,8 @@
     "handlingHundredths": 118
   },
   {
-    "id": 30,
+    "key": "berger-crossxt",
+    "name": "Berger CrossXT",
     "hull": 165,
     "cargoCapacity": 45,
     "price": 87900,
@@ -341,7 +372,8 @@
     "handlingHundredths": 128
   },
   {
-    "id": 31,
+    "key": "salvehn",
+    "name": "Salvéhn",
     "hull": 156,
     "cargoCapacity": 110,
     "price": 94200,
@@ -352,7 +384,8 @@
     "handlingHundredths": 102
   },
   {
-    "id": 32,
+    "key": "wasp",
+    "name": "Wasp",
     "hull": 100,
     "cargoCapacity": 30,
     "price": 19400,
@@ -363,7 +396,8 @@
     "handlingHundredths": 160
   },
   {
-    "id": 33,
+    "key": "furious-flounder",
+    "name": "Furious Flounder",
     "hull": 176,
     "cargoCapacity": 108,
     "price": 75400,
@@ -374,7 +408,8 @@
     "handlingHundredths": 112
   },
   {
-    "id": 34,
+    "key": "razor-6",
+    "name": "Razor 6",
     "hull": 135,
     "cargoCapacity": 60,
     "price": 83700,
@@ -385,7 +420,8 @@
     "handlingHundredths": 130
   },
   {
-    "id": 35,
+    "key": "night-owl",
+    "name": "Night Owl",
     "hull": 155,
     "cargoCapacity": 40,
     "price": 27800,
@@ -396,7 +432,8 @@
     "handlingHundredths": 150
   },
   {
-    "id": 36,
+    "key": "cormorant",
+    "name": "Cormorant",
     "hull": 200,
     "cargoCapacity": 350,
     "price": 165000,

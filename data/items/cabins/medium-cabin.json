@@ -6,13 +6,13 @@
   "price": {
     "min": 5900,
     "max": 6237,
-    "minSystem": 14,
-    "maxSystem": 1
+    "minSystem": "magnetar",
+    "maxSystem": "pan"
   },
   "availability": {
     "chance": 50,
     "raceRestricted": false,
-    "guaranteedStation": 14
+    "guaranteedStation": "kane"
   },
   "stats": {
     "passengers": 5

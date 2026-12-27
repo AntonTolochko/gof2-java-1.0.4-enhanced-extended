@@ -28,7 +28,7 @@
 
 ### Tracing a ship body
 
-1. Group 1 in [shipparts.json](../tables/stock/txt/shipparts.json) includes a part with `modelId: 13002`. Edit its position and rotation here. [Station assemblies](../tables/stock/txt/stationparts.json) follow the same principle.
+1. The `betty` entry (group 1) in [shipparts.json](../tables/stock/txt/shipparts.json) includes a part with `modelId: 13002`. Edit its position and rotation here. [Station assemblies](../tables/stock/txt/stationparts.json) follow the same principle.
 2. [Globals.java](../src/GoF2/Globals.java) maps 13002 to `ship_00_body`. Its geometry lives in [ship_00_body.mbac](../assets/stock/data/v3d/ship_00_body.mbac). A single ship can use several model files.
 3. [V3Mesh.java](../src/AE/V3Mesh.java) loads the figure and looks for an animation file with the same base name. Static parts can omit it. [PlayerStation.java](../src/GoF2/PlayerStation.java) loads a shared `stat_all.mtra` animation for some station parts.
 
@@ -36,6 +36,6 @@ Moving the body takes a JSON edit. Changing its silhouette requires new geometry
 
 ## Generated files and external dependencies
 
-The build generates `items.bin`, the Stock-only `items.png` atlas, the other binary tables, class files and the final JAR. Enhanced also generates `ModConfig`, `ItemIds`, `ItemGroup` and `ItemType` in the `GoF2` package. Edit the inputs above and rebuild.
+The build generates `items.bin`, the Stock-only `items.png` atlas, the other binary tables, class files and the final JAR. Enhanced also generates `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` and `StoryStage` in the `GoF2` package. Edit the inputs above and rebuild.
 
 The [build instructions](../README.md) list external requirements including PowerShell 7, JDK 8, Java ME libraries and CLDC tools. The Java code calls the Mascot V3 API. The runtime supplies the implementation of the 3D engine. The repository contains neither that library's source nor KEmulator's source. Saves and custom key bindings are separate from the build.

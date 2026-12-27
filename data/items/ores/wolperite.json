@@ -6,13 +6,13 @@
   "price": {
     "min": 35,
     "max": 60,
-    "minSystem": 13,
-    "maxSystem": 4
+    "minSystem": "vulpes",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 40,
     "raceRestricted": false,
-    "guaranteedStation": 51
+    "guaranteedStation": "rrostam"
   },
   "stats": {}
 }

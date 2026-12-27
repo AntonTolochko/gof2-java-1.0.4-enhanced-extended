@@ -166,6 +166,7 @@ function writeModConfig(path, config) {
         var type = typeof value === 'string' ? 'String' : 'int';
         lines.push('   public static final ' + type + ' ' + name + ' = ' + JSON.stringify(value) + ';');
     }
+    constant('FIRST_SHIP_NAME', fixedCounts.firstShipName);
     constant('FIRST_ITEM_NAME', fixedCounts.firstItemName);
     constant('ITEM_COUNT', itemCount);
     var paths = catalog.map(function(row) { return JSON.stringify('/' + iconPath(row)); });
@@ -183,6 +184,10 @@ function writeModConfig(path, config) {
     var types = [];
     groups.forEach(function(group) { types = types.concat(group.types); });
     var directory = path.toAbsolutePath().getParent();
+    writeConstants(directory, 'ShipIds', World.keys.ships);
+    writeConstants(directory, 'StationIds', World.keys.stations);
+    writeConstants(directory, 'SystemIds', World.keys.systems);
+    writeConstants(directory, 'StoryStage', World.keys.stages);
     writeConstants(directory, 'ItemIds', catalog.map(function(row) { return row.key; }));
     writeConstants(directory, 'ItemType', types);
     writeConstants(directory, 'ItemGroup', groups.map(function(group) { return group.name; }));

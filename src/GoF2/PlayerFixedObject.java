@@ -32,12 +32,12 @@ public final class PlayerFixedObject extends KIPlayer {
       this.posY = var6;
       this.posZ = var7;
       this.moving = false;
-      if (!Status.getMission().isCampaignMission() || Status.getCurrentCampaignMission() != 40 && Status.getCurrentCampaignMission() != 41) {
+      if (!Status.getMission().isCampaignMission() || Status.getCurrentCampaignMission() != StoryStage.FIND_WORMHOLE && Status.getCurrentCampaignMission() != StoryStage.ATTACK_MOTHERSHIP) {
          Generator var8 = new Generator();
          this.cargo = var8.getLootList();
          if (this.cargo != null) {
             for (int var9 = 0; var9 < this.cargo.length; var9 += 2) {
-               if (var1 == 14) {
+               if (var1 == ShipIds.TERRAN_BATTLESHIP) {
                   this.cargo[var9 + 1] = this.cargo[var9 + 1] * (5 + GlobalStatus.random.nextInt(8));
                } else {
                   this.cargo[var9 + 1] = this.cargo[var9 + 1] * (1 + GlobalStatus.random.nextInt(4));

@@ -6,13 +6,13 @@
   "price": {
     "min": 15600,
     "max": 19443,
-    "minSystem": 4,
-    "maxSystem": 21
+    "minSystem": "eanya",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 50,
     "raceRestricted": false,
-    "guaranteedStation": 8
+    "guaranteedStation": "taygete"
   },
   "stats": {
     "handlingPercent": 50,

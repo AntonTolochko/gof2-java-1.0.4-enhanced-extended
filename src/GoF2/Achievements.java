@@ -58,7 +58,7 @@ public final class Achievements {
    public static void checkForNewMedal(PlayerEgo var0) {
       int var1 = 0;
       int var2 = 0;
-      if (Status.getCurrentCampaignMission() > 7) {
+      if (Status.getCurrentCampaignMission() > StoryStage.DEFEND_VAR_HASTRA) {
          Item[] var3;
          if ((var3 = Status.getShip().getEquipment()) != null) {
             for (int var4 = 0; var4 < var3.length; var4++) {

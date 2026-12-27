@@ -6,8 +6,8 @@
   "price": {
     "min": 150,
     "max": 200,
-    "minSystem": 15,
-    "maxSystem": 21
+    "minSystem": "mido",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 50,

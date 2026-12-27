@@ -44,6 +44,8 @@ public final class Status {
    public static int baseArmour;
    public static long lastLoadingTime;
    public static Station voidStation = new Station();
+   static final int NO_WORMHOLE = -1;
+   static final int WORMHOLES_DISABLED = -10;
    public static int wormholeSystem;
    public static int wormholeStation;
    public static int lastVisitedNonVoidOrbit;
@@ -201,7 +203,7 @@ public final class Status {
          }
       }
 
-      if (!gameWon() && currentCampaignMissionIndex >= 32 && var0.getId() != currentMissions[0].getTargetStation()) {
+      if (!gameWon() && currentCampaignMissionIndex >= StoryStage.RETURN_TO_THYNOME && var0.getId() != currentMissions[0].getTargetStation()) {
          if (++wormHoleTick > 10) {
             wormHoleTick = 0;
             boolean var19 = false;
@@ -209,8 +211,8 @@ public final class Status {
             while (!var19) {
                wormholeSystem = GlobalStatus.random.nextInt(ModConfig.SYSTEM_COUNT);
                if (visibleSystems[wormholeSystem]
-                  && wormholeSystem != 10
-                  && wormholeSystem != 15
+                  && wormholeSystem != SystemIds.YMIRR
+                  && wormholeSystem != SystemIds.MIDO
                   && (!mission.isCampaignMission() || mission.getTargetStation() != wormholeStation)) {
                   var19 = true;
                   SolarSystem var24;
@@ -221,8 +223,8 @@ public final class Status {
             return;
          }
       } else if (gameWon()) {
-         wormholeStation = -10;
-         wormholeSystem = -10;
+         wormholeStation = WORMHOLES_DISABLED;
+         wormholeSystem = WORMHOLES_DISABLED;
       }
    }
 
@@ -272,11 +274,11 @@ public final class Status {
    }
 
    public static boolean gameWon() {
-      return currentCampaignMissionIndex > 44;
+      return currentCampaignMissionIndex > StoryStage.EPILOGUE;
    }
 
    public static boolean inEmptyOrbit() {
-      return currentCampaignMissionIndex < 2 && currentStation.getId() == 78 || inAlienOrbit() && currentCampaignMissionIndex > 42;
+      return currentCampaignMissionIndex < StoryStage.MINE_FIRST_LOAD && currentStation.getId() == StationIds.VAR_HASTRA || inAlienOrbit() && currentCampaignMissionIndex > StoryStage.ESCAPE_VOID;
    }
 
    public static boolean inAlienOrbit() {
@@ -485,7 +487,7 @@ public final class Status {
          for (int var1 = 0; var1 < currentSolarSystem.getStations().length; var1++) {
             for (int var2 = 0; var2 < var3.length; var2++) {
                if (currentSolarSystem.getStations()[var1] == var3[var2].getId()) {
-                  if (currentCampaignMissionIndex == 0) {
+                  if (currentCampaignMissionIndex == StoryStage.INTRO) {
                      currSysPlanetNames[var1] = "";
                   } else {
                      currSysPlanetNames[var1] = var3[var2].getName();
@@ -720,20 +722,20 @@ public final class Status {
       waitingGoods = null;
       specialAgents = FileRead.loadAgents();
       standing = new Standing();
-      wormholeStation = -1;
-      wormholeSystem = -1;
-      lastVisitedNonVoidOrbit = 0;
+      wormholeStation = NO_WORMHOLE;
+      wormholeSystem = NO_WORMHOLE;
+      lastVisitedNonVoidOrbit = StationIds.NEHEBRU;
       GlobalStatus.resetHints();
       Mission var8 = Mission.emptyMission_;
       currentMissions[1] = var8;
       boolean var9 = false;
-      currentCampaignMissionIndex = 0;
-      startStoryMission(new Mission(4, 0, 78));
+      currentCampaignMissionIndex = StoryStage.INTRO;
+      startStoryMission(new Mission(4, 0, StationIds.VAR_HASTRA));
       Mission var10;
       mission = var10 = currentMissions[0];
-      (playersShip = Globals.getShips()[10].cloneBase()).setRace(0);
+      (playersShip = Globals.getShips()[ShipIds.PHANTOM].cloneBase()).setRace(0);
       playersShip.setSellingPrice();
-      setCurrentStation_andInitSystem_(Galaxy.getStation(78));
+      setCurrentStation_andInitSystem_(Galaxy.getStation(StationIds.VAR_HASTRA));
       playersShip.setCargo(null);
       Item var18 = Globals.getItems()[ItemIds.VSKORR].makeItem();
       playersShip.setEquipment(var18, 0);

@@ -15,165 +15,168 @@ final class Campaign {
    private static final int DOCK_OR_LEAVE = 24;
    private static final int FIND_WORMHOLE = 25;
 
+   // The hidden freelance counter retains the original target field.
+   private static final int JOBS_PLACEHOLDER = 0;
+   private static final int NO_TARGET = -1;
    private static final int ESSENCE_REQUIRED = 5;
 
    private Campaign() {}
 
    static void enter(int stage) {
       switch (stage) {
-         case 1:
-            start(DOCK, 78);
+         case StoryStage.DOCK_VAR_HASTRA:
+            start(DOCK, StationIds.VAR_HASTRA);
             return;
-         case 2:
-            start(FILL_CARGO, 78).setTasksTreshold_(10);
+         case StoryStage.MINE_FIRST_LOAD:
+            start(FILL_CARGO, StationIds.VAR_HASTRA).setTasksTreshold_(10);
             return;
-         case 3:
-            start(DOCK, 78);
+         case StoryStage.DELIVER_FIRST_LOAD:
+            start(DOCK, StationIds.VAR_HASTRA);
             return;
-         case 4:
+         case StoryStage.FILL_CARGO_HOLD:
             Status.getShip().setCargo(null);
-            start(FILL_CARGO, 78).setTasksTreshold_(25);
+            start(FILL_CARGO, StationIds.VAR_HASTRA).setTasksTreshold_(25);
             return;
-         case 5:
-            start(DOCK, 78);
+         case StoryStage.RETURN_TO_VAR_HASTRA:
+            start(DOCK, StationIds.VAR_HASTRA);
             return;
-         case 6:
+         case StoryStage.EQUIP_SHIP:
             Status.getShip().removeAllCargo();
-            start(EQUIP_WEAPON_AND_ARMOR, 78);
+            start(EQUIP_WEAPON_AND_ARMOR, StationIds.VAR_HASTRA);
             return;
-         case 7:
-            start(COMBAT, 78);
+         case StoryStage.DEFEND_VAR_HASTRA:
+            start(COMBAT, StationIds.VAR_HASTRA);
             return;
-         case 8:
+         case StoryStage.DOCK_AFTER_DEFENSE:
             allowTutorialSales(Status.getShip().getEquipment());
             allowTutorialSales(Status.getShip().getCargo());
-            start(DOCK, 78);
+            start(DOCK, StationIds.VAR_HASTRA);
             return;
-         case 9:
-            start(DOCK, 78);
+         case StoryStage.FINISH_TUTORIAL:
+            start(DOCK, StationIds.VAR_HASTRA);
             return;
-         case 10:
+         case StoryStage.TRAVEL_TO_KERNSTAL:
             Ship ship = Status.getShip();
             ship.removeEquipment(ship.getFirstEquipmentOfSort(ItemType.MINING_DRILL));
-            start(DOCK, 79);
+            start(DOCK, StationIds.KERNSTAL);
             return;
-         case 11:
-            start(DOCK, 76);
+         case StoryStage.VISIT_YRDAL_GEDAL:
+            start(DOCK, StationIds.YRDAL_GEDAL);
             return;
-         case 12:
-            start(DOCK, 79);
+         case StoryStage.RETURN_TO_KERNSTAL:
+            start(DOCK, StationIds.KERNSTAL);
             return;
-         case 13:
-            Mission jobs = start(COMPLETE_JOBS, 0);
+         case StoryStage.TAKE_FREELANCE_JOBS:
+            Mission jobs = start(COMPLETE_JOBS, JOBS_PLACEHOLDER);
             jobs.setTasksTreshold_(Status.getMissionCount() + 2);
             jobs.setVisible(false);
             return;
-         case 14:
-            start(COMBAT, 79);
+         case StoryStage.MEET_TERRAN_CONVOY:
+            start(COMBAT, StationIds.KERNSTAL);
             return;
-         case 15:
-            start(DOCK, 98);
+         case StoryStage.TRAVEL_TO_ALIOTH:
+            start(DOCK, StationIds.ALIOTH);
             return;
-         case 16:
-            start(COMBAT, 98);
+         case StoryStage.DEFEND_ALIOTH:
+            start(COMBAT, StationIds.ALIOTH);
             return;
-         case 17:
-            start(DOCK, 98);
+         case StoryStage.DOCK_AT_ALIOTH:
+            start(DOCK, StationIds.ALIOTH);
             return;
-         case 18:
+         case StoryStage.REACH_SUTTNAR:
             Status.getShip().setRace(0);
-            start(WAIT_IN_ORBIT, 56);
+            start(WAIT_IN_ORBIT, StationIds.SUTTNAR);
             return;
-         case 19:
-            start(WAIT_IN_ORBIT, 55);
+         case StoryStage.REACH_KAPPA:
+            start(WAIT_IN_ORBIT, StationIds.KAPPA);
             return;
-         case 20:
-            start(EQUIP_SUBTYPE, 55).setTasksTreshold_(ItemType.EMP_BOMB);
+         case StoryStage.EQUIP_EMP_BOMB:
+            start(EQUIP_SUBTYPE, StationIds.KAPPA).setTasksTreshold_(ItemType.EMP_BOMB);
             return;
-         case 21:
-            start(COMBAT, 55);
+         case StoryStage.RESCUE_BOYLE:
+            start(COMBAT, StationIds.KAPPA);
             return;
-         case 22:
-            start(DOCK, 55);
+         case StoryStage.DOCK_AT_KAPPA:
+            start(DOCK, StationIds.KAPPA);
             return;
-         case 23:
-            Status.setSystemVisibility(6, true);
-            Status.startStoryMission(new Mission(DOCK, 20000, 10));
+         case StoryStage.TRAVEL_TO_THYNOME:
+            Status.setSystemVisibility(SystemIds.WOLF_REISER, true);
+            Status.startStoryMission(new Mission(DOCK, 20000, StationIds.THYNOME));
             return;
-         case 24:
-            Status.wormholeStation = 48;
-            Status.wormholeSystem = 9;
-            start(COMBAT, 48);
+         case StoryStage.SALVAGE_AT_SAHI:
+            Status.wormholeStation = StationIds.SAHI;
+            Status.wormholeSystem = SystemIds.WEYMIRE;
+            start(COMBAT, StationIds.SAHI);
             return;
-         case 25:
+         case StoryStage.WAIT_IN_VOID:
             protectAlienRemains(Status.getShip().getCargo());
-            start(WAIT_IN_ORBIT, -1);
+            start(WAIT_IN_ORBIT, NO_TARGET);
             return;
-         case 26:
-            Status.wormholeStation = -1;
-            Status.wormholeSystem = -1;
-            start(COMBAT, 48);
+         case StoryStage.RETURN_TO_SAHI:
+            Status.wormholeStation = Status.NO_WORMHOLE;
+            Status.wormholeSystem = Status.NO_WORMHOLE;
+            start(COMBAT, StationIds.SAHI);
             return;
-         case 27:
-            start(DOCK, 10);
+         case StoryStage.DELIVER_REMAINS:
+            start(DOCK, StationIds.THYNOME);
             return;
-         case 28:
-            Status.wormholeStation = 91;
-            Status.wormholeSystem = 18;
-            start(COMBAT, 91);
+         case StoryStage.ENTER_DIMA_WORMHOLE:
+            Status.wormholeStation = StationIds.DIMA;
+            Status.wormholeSystem = SystemIds.PESCAL_INARTU;
+            start(COMBAT, StationIds.DIMA);
             return;
-         case 29:
-            start(COMBAT, -1);
+         case StoryStage.SURVIVE_VOID_SCAN:
+            start(COMBAT, NO_TARGET);
             return;
-         case 30:
-            start(WAIT_IN_ORBIT, 91);
+         case StoryStage.RETURN_TO_DIMA:
+            start(WAIT_IN_ORBIT, StationIds.DIMA);
             return;
-         case 31:
-            Status.startStoryMission(new Mission(DOCK, 30000, 98));
+         case StoryStage.REPORT_TO_ALIOTH:
+            Status.startStoryMission(new Mission(DOCK, 30000, StationIds.ALIOTH));
             return;
-         case 32:
-            start(DOCK, 10);
+         case StoryStage.RETURN_TO_THYNOME:
+            start(DOCK, StationIds.THYNOME);
             return;
-         case 33:
-            start(DELIVER_GOODS, 10).setCommodity(ItemIds.VOID_ESSENCE, ESSENCE_REQUIRED);
+         case StoryStage.COLLECT_VOID_ESSENCE:
+            start(DELIVER_GOODS, StationIds.THYNOME).setCommodity(ItemIds.VOID_ESSENCE, ESSENCE_REQUIRED);
             return;
-         case 34:
+         case StoryStage.MEET_BRENT_AT_NEHMA:
             unlockKhadorDrive();
-            start(DOCK, 30);
+            start(DOCK, StationIds.NEHMA);
             return;
-         case 35:
-            start(DOCK, 29);
+         case StoryStage.TRAVEL_TO_GAKKRR:
+            start(DOCK, StationIds.GAKKRR);
             return;
-         case 36:
-            start(KILL_CONTEST, 27);
+         case StoryStage.BAKKA_KILL_CONTEST:
+            start(KILL_CONTEST, StationIds.BAKKA);
             return;
-         case 37:
-            start(DOCK_OR_LEAVE, 27).setVisible(false);
+         case StoryStage.LEAVE_BAKKA:
+            start(DOCK_OR_LEAVE, StationIds.BAKKA).setVisible(false);
             return;
-         case 38:
-            start(COMBAT, 22);
+         case StoryStage.INTERCEPT_CONVOY:
+            start(COMBAT, StationIds.DEKATO);
             return;
-         case 39:
-            start(DOCK, 30);
+         case StoryStage.RETURN_TO_NEHMA:
+            start(DOCK, StationIds.NEHMA);
             return;
-         case 40:
-            start(FIND_WORMHOLE, -1);
+         case StoryStage.FIND_WORMHOLE:
+            start(FIND_WORMHOLE, NO_TARGET);
             return;
-         case 41:
-            start(COMBAT, -1);
+         case StoryStage.ATTACK_MOTHERSHIP:
+            start(COMBAT, NO_TARGET);
             return;
-         case 42:
-            Status.wormholeStation = -10;
-            Status.wormholeSystem = -10;
-            start(DOCK_OR_LEAVE, -1);
+         case StoryStage.ESCAPE_VOID:
+            Status.wormholeStation = Status.WORMHOLES_DISABLED;
+            Status.wormholeSystem = Status.WORMHOLES_DISABLED;
+            start(DOCK_OR_LEAVE, NO_TARGET);
             return;
-         case 43:
-         case 44:
-            start(DOCK, 98);
+         case StoryStage.RETURN_TO_ALIOTH:
+         case StoryStage.EPILOGUE:
+            start(DOCK, StationIds.ALIOTH);
             return;
-         case 45:
-            Status.wormholeStation = -10;
-            Status.wormholeSystem = -10;
+         case StoryStage.COMPLETE:
+            Status.wormholeStation = Status.WORMHOLES_DISABLED;
+            Status.wormholeSystem = Status.WORMHOLES_DISABLED;
             Status.startStoryMission(Mission.emptyMission_);
             Status.getCampaignMission().setVisible(false);
             Status.changeCredits(40000);

@@ -47,7 +47,7 @@ public final class LevelScript {
          this.active = false;
       }
 
-      if (Status.getCurrentCampaignMission() == 0) {
+      if (Status.getCurrentCampaignMission() == StoryStage.INTRO) {
          var4.drawUI = false;
          var5.draw = false;
          var3.getPlayer().setFreeze(true);
@@ -58,7 +58,7 @@ public final class LevelScript {
          var1.setLookAtCam(false);
          var2.setLookAt(false);
          var3.getPlayer().setPosition_(0, 0, 120000);
-      } else if (Status.getCurrentCampaignMission() == 1) {
+      } else if (Status.getCurrentCampaignMission() == StoryStage.DOCK_VAR_HASTRA) {
          var4.drawUI = false;
          var5.draw = false;
          var3.getPlayer().shipGrandGroup_.setRotation(300, 300, 1000);
@@ -97,7 +97,7 @@ public final class LevelScript {
          var1.setCameraPosition(this.approachStationCamPos);
          var2.setOrientationLock(var3.getPlayer().shipGrandGroup_.getUp(), 2);
          if (Status.inAlienOrbit() || Level.comingFromAlienWorld) {
-            if (Status.getCurrentCampaignMission() < 43) {
+            if (Status.getCurrentCampaignMission() < StoryStage.RETURN_TO_ALIOTH) {
                this.tempVec2 = var3.getPlayer().shipGrandGroup_.getDirection(this.tempVec2);
                this.tempVec2.scale(8192);
                this.tempVec.subtract(this.tempVec2);
@@ -120,7 +120,7 @@ public final class LevelScript {
       KIPlayer[] var6 = this.level.getEnemies();
       if (this.active) {
          this.passedTime += var1;
-         if (Status.getCurrentCampaignMission() == 0) {
+         if (Status.getCurrentCampaignMission() == StoryStage.INTRO) {
             try {
                DeviceControl.setLights(0, 100);
             } catch (Exception var9) {
@@ -250,7 +250,7 @@ public final class LevelScript {
                   return false;
                }
             }
-         } else if (Status.getCurrentCampaignMission() == 1) {
+         } else if (Status.getCurrentCampaignMission() == StoryStage.DOCK_VAR_HASTRA) {
             var4.shipGrandGroup_.rotateEuler(0, var1 >> 3, 0);
             if (var6[0].getPosition(this.tempVec).z < -1800) {
                var6[0].geometry.moveForward(var1 >> 1);
@@ -265,7 +265,7 @@ public final class LevelScript {
             }
          }
 
-         if (this.level.getPlayer() != null && Status.getCurrentCampaignMission() > 1 && this.passedTime > 7000) {
+         if (this.level.getPlayer() != null && Status.getCurrentCampaignMission() > StoryStage.DOCK_VAR_HASTRA && this.passedTime > 7000) {
             this.passedTime = 0;
             this.active = false;
             this.startSequenceIsOver = true;
@@ -286,7 +286,7 @@ public final class LevelScript {
          }
       }
 
-      if (Status.getCurrentCampaignMission() == 5 && this.step == 0) {
+      if (Status.getCurrentCampaignMission() == StoryStage.RETURN_TO_VAR_HASTRA && this.step == 0) {
          this.tempVec = var4.getPosition();
          var6[0].setPosition(this.tempVec.x + 5000, this.tempVec.y, this.tempVec.z + 30000);
          var6[0].geometry.rotateEuler(0, 2048, 0);
@@ -296,7 +296,7 @@ public final class LevelScript {
 
       if (Status.getMission().isCampaignMission() && !Status.getMission().isEmpty()) {
          switch (Status.getCurrentCampaignMission()) {
-            case 14:
+            case StoryStage.MEET_TERRAN_CONVOY:
                if (var3[1].isOver() && this.step == 0) {
                   this.hud.drawUI = false;
                   this.radar.draw = false;
@@ -322,8 +322,8 @@ public final class LevelScript {
                   var5.translate(0, 0, var1);
                }
                break;
-            case 16:
-            case 21:
+            case StoryStage.DEFEND_ALIOTH:
+            case StoryStage.RESCUE_BOYLE:
                if (var3[0].isTriggered() && this.step == 0) {
                   this.hud.drawUI = false;
                   this.radar.draw = false;
@@ -334,7 +334,7 @@ public final class LevelScript {
                   this.tempVec.set(0, 0, 0);
                   var2.setTargetOffset(this.tempVec);
                   this.step = 1;
-               } else if (var3[Status.getCurrentCampaignMission() == 16 ? 1 : 0].isOver() && this.step == 1) {
+               } else if (var3[Status.getCurrentCampaignMission() == StoryStage.DEFEND_ALIOTH ? 1 : 0].isOver() && this.step == 1) {
                   var4.setComputerControlled(false);
                   this.hud.drawUI = true;
                   this.radar.draw = true;
@@ -342,7 +342,7 @@ public final class LevelScript {
                   this.step = 2;
                }
                break;
-            case 24:
+            case StoryStage.SALVAGE_AT_SAHI:
                if (var3[0].isTriggered() && this.step == 0) {
                   this.hud.drawUI = false;
                   this.radar.draw = false;
@@ -372,7 +372,7 @@ public final class LevelScript {
                   this.step = 2;
                }
                break;
-            case 29:
+            case StoryStage.SURVIVE_VOID_SCAN:
                if (var3[0].isTriggered() && this.step == 0) {
                   this.step = 1;
                   var4.player.setVulnerable_(false);
@@ -411,7 +411,7 @@ public final class LevelScript {
                   this.probe.moveForward(var1 * 3);
                }
                break;
-            case 40:
+            case StoryStage.FIND_WORMHOLE:
                if (this.step == 0) {
                   var6[0].race = 1;
                   this.step = 1;
@@ -426,7 +426,7 @@ public final class LevelScript {
                   }
                }
                break;
-            case 41:
+            case StoryStage.ATTACK_MOTHERSHIP:
                if (this.step == 0 && var6[0].geometry.getPosZ() > -10000) {
                   this.step = 1;
                   var6[0].setSpeed(0);
@@ -446,7 +446,7 @@ public final class LevelScript {
    }
 
    public final void skipSequence() {
-      if (Status.getCurrentCampaignMission() > 0) {
+      if (Status.getCurrentCampaignMission() > StoryStage.INTRO) {
          this.passedTime = 7001;
       }
    }

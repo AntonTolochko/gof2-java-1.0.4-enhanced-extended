@@ -260,7 +260,7 @@ public final class Dialogue {
 
    private void loadContent_() {
       short var1 = -1;
-      if (this.mission.isCampaignMission() || this.type == 2 && Status.getCurrentCampaignMission() == 42) {
+      if (this.mission.isCampaignMission() || this.type == 2 && Status.getCurrentCampaignMission() == StoryStage.ESCAPE_VOID) {
          var1 = this.type == 0
             ? CAMPAIGN_BRIEFING[Status.getCurrentCampaignMission()][2 * this.page]
             : (this.type == 1 ? CAMPAIGN_SUCCESS[Status.getCurrentCampaignMission()][2 * this.page] : 16);
@@ -272,7 +272,7 @@ public final class Dialogue {
             this.message = GlobalStatus.gameText.getText(CAMPAIGN_SUCCESS[Status.getCurrentCampaignMission()][2 * this.page + 1]);
          } else {
             int var5;
-            String var6 = (var5 = Status.getCurrentCampaignMission()) != 38 && var5 != 40 && var5 != 41 ? "" : GlobalStatus.gameText.getText(256);
+            String var6 = (var5 = Status.getCurrentCampaignMission()) != StoryStage.INTERCEPT_CONVOY && var5 != StoryStage.FIND_WORMHOLE && var5 != StoryStage.ATTACK_MOTHERSHIP ? "" : GlobalStatus.gameText.getText(256);
             this.message = GlobalStatus.gameText.getText(213) + "\n" + var6 + "\n\n" + GlobalStatus.gameText.getText(156);
          }
       } else {

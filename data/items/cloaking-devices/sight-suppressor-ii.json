@@ -6,13 +6,13 @@
   "price": {
     "min": 24700,
     "max": 30105,
-    "minSystem": 18,
-    "maxSystem": 15
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
   },
   "availability": {
     "chance": 30,
     "raceRestricted": false,
-    "guaranteedStation": 14
+    "guaranteedStation": "kane"
   },
   "stats": {
     "durationMs": 15000,

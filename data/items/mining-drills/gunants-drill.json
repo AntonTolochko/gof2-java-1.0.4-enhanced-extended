@@ -6,8 +6,8 @@
   "price": {
     "min": 168000,
     "max": 198593,
-    "minSystem": 4,
-    "maxSystem": 21
+    "minSystem": "eanya",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 5,

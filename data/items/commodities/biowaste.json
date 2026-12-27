@@ -6,8 +6,8 @@
   "price": {
     "min": 4,
     "max": 16,
-    "minSystem": 3,
-    "maxSystem": 4
+    "minSystem": "vikka",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 50,

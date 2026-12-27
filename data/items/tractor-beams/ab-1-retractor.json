@@ -6,13 +6,13 @@
   "price": {
     "min": 8400,
     "max": 11067,
-    "minSystem": 7,
-    "maxSystem": 0
+    "minSystem": "aquila",
+    "maxSystem": "suteo"
   },
   "availability": {
     "chance": 80,
     "raceRestricted": false,
-    "guaranteedStation": 8
+    "guaranteedStation": "taygete"
   },
   "stats": {
     "automatic": false,

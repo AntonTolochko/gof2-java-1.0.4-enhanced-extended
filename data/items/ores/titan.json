@@ -6,13 +6,13 @@
   "price": {
     "min": 40,
     "max": 90,
-    "minSystem": 21,
-    "maxSystem": 4
+    "minSystem": "nimrrod",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 30,
     "raceRestricted": false,
-    "guaranteedStation": 51
+    "guaranteedStation": "rrostam"
   },
   "stats": {}
 }

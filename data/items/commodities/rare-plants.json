@@ -6,8 +6,8 @@
   "price": {
     "min": 1800,
     "max": 7000,
-    "minSystem": 11,
-    "maxSystem": 21
+    "minSystem": "union",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 15,

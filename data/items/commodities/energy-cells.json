@@ -6,8 +6,8 @@
   "price": {
     "min": 80,
     "max": 150,
-    "minSystem": 2,
-    "maxSystem": 21
+    "minSystem": "behen",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 60,

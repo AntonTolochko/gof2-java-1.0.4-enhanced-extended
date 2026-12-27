@@ -6,13 +6,13 @@
   "price": {
     "min": 8000,
     "max": 10418,
-    "minSystem": 16,
-    "maxSystem": 1
+    "minSystem": "prospero",
+    "maxSystem": "pan"
   },
   "availability": {
     "chance": 50,
     "raceRestricted": false,
-    "guaranteedStation": 54
+    "guaranteedStation": "kmirkk"
   },
   "stats": {
     "damage": 6,

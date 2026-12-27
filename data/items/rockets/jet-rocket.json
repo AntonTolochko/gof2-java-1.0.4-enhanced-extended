@@ -6,13 +6,13 @@
   "price": {
     "min": 30,
     "max": 38,
-    "minSystem": 15,
-    "maxSystem": 21
+    "minSystem": "mido",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 60,
     "raceRestricted": false,
-    "guaranteedStation": 34
+    "guaranteedStation": "narsaxa"
   },
   "stats": {
     "damage": 70,

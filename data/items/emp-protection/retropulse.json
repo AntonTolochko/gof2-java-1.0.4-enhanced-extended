@@ -6,8 +6,8 @@
   "price": {
     "min": 0,
     "max": 0,
-    "minSystem": 19,
-    "maxSystem": 21
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 0,

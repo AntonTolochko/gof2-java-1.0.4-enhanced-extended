@@ -28,7 +28,7 @@
 
 ### Пример с корпусом корабля
 
-1. В [shipparts.json](../tables/stock/txt/shipparts.json) у группы 1 есть деталь `modelId: 13002`. Здесь можно изменить положение и поворот детали. Аналогично устроена [сборка станций](../tables/stock/txt/stationparts.json).
+1. В [shipparts.json](../tables/stock/txt/shipparts.json) у корабля `betty` (группа 1) есть деталь `modelId: 13002`. Здесь можно изменить положение и поворот детали. Аналогично устроена [сборка станций](../tables/stock/txt/stationparts.json).
 2. [Globals.java](../src/GoF2/Globals.java) связывает 13002 с именем `ship_00_body`. Геометрия корпуса хранится в [ship_00_body.mbac](../assets/stock/data/v3d/ship_00_body.mbac). Поэтому число файлов моделей не равно числу кораблей.
 3. [V3Mesh.java](../src/AE/V3Mesh.java) загружает фигуру и ищет одноимённый файл анимации. Статические детали могут обходиться без него. Для некоторых деталей станций [PlayerStation.java](../src/GoF2/PlayerStation.java) загружает общую анимацию `stat_all.mtra`.
 
@@ -36,6 +36,6 @@
 
 ## Что создаётся при сборке и что нужно извне
 
-Сборщик генерирует `items.bin`, атлас `items.png` только для Stock, остальные двоичные таблицы, классы и итоговый JAR. Для Enhanced он также генерирует `ModConfig`, `ItemIds`, `ItemGroup` и `ItemType` в пакете `GoF2`. Правьте файлы выше и пересобирайте игру.
+Сборщик генерирует `items.bin`, атлас `items.png` только для Stock, остальные двоичные таблицы, классы и итоговый JAR. Для Enhanced он также генерирует `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` и `StoryStage` в пакете `GoF2`. Правьте файлы выше и пересобирайте игру.
 
 [Инструкция по сборке](../README.ru.md) перечисляет внешние зависимости — PowerShell 7, JDK 8, библиотеки Java ME и утилиты CLDC. В Java-коде проекта есть вызовы Mascot V3. Реализацию самого 3D-движка предоставляет среда запуска. Исходники этой библиотеки и KEmulator в репозиторий не входят. Сохранения и пользовательская раскладка клавиш в сборке не участвуют.

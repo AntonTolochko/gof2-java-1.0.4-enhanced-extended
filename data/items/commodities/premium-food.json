@@ -6,8 +6,8 @@
   "price": {
     "min": 30,
     "max": 160,
-    "minSystem": 14,
-    "maxSystem": 21
+    "minSystem": "magnetar",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 20,

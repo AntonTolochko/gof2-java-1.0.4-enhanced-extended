@@ -6,8 +6,8 @@
   "price": {
     "min": 139,
     "max": 195,
-    "minSystem": 0,
-    "maxSystem": 6
+    "minSystem": "suteo",
+    "maxSystem": "wolf-reiser"
   },
   "availability": {
     "chance": 30,

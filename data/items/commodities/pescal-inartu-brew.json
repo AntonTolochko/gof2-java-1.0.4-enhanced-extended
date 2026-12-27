@@ -6,8 +6,8 @@
   "price": {
     "min": 692,
     "max": 1319,
-    "minSystem": 18,
-    "maxSystem": 6
+    "minSystem": "pescal-inartu",
+    "maxSystem": "wolf-reiser"
   },
   "availability": {
     "chance": 30,

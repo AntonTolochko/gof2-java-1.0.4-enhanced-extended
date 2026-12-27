@@ -6,13 +6,13 @@
   "price": {
     "min": 170,
     "max": 172,
-    "minSystem": 14,
-    "maxSystem": 18
+    "minSystem": "magnetar",
+    "maxSystem": "pescal-inartu"
   },
   "availability": {
     "chance": 50,
     "raceRestricted": true,
-    "guaranteedStation": 34
+    "guaranteedStation": "narsaxa"
   },
   "stats": {
     "damage": 140,

@@ -6,13 +6,13 @@
   "price": {
     "min": 2000,
     "max": 2419,
-    "minSystem": 8,
-    "maxSystem": 7
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
   },
   "availability": {
     "chance": 90,
     "raceRestricted": false,
-    "guaranteedStation": 52
+    "guaranteedStation": "gukkion"
   },
   "stats": {
     "damage": 3,

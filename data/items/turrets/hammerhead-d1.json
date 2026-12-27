@@ -6,13 +6,13 @@
   "price": {
     "min": 20000,
     "max": 21687,
-    "minSystem": 0,
-    "maxSystem": 13
+    "minSystem": "suteo",
+    "maxSystem": "vulpes"
   },
   "availability": {
     "chance": 60,
     "raceRestricted": false,
-    "guaranteedStation": 0
+    "guaranteedStation": "nehebru"
   },
   "stats": {
     "damage": 6,

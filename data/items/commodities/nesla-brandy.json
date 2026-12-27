@@ -6,8 +6,8 @@
   "price": {
     "min": 258,
     "max": 337,
-    "minSystem": 17,
-    "maxSystem": 21
+    "minSystem": "nesla",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 30,

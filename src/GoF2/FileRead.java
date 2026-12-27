@@ -7,6 +7,9 @@ import java.io.InputStream;
 
 public final class FileRead {
    private static Class varClass;
+   // Station part groups are one-based. Vossk stations share the group after the station slots.
+   private static final int VOSSK_MODEL_SLOT = ModConfig.STATION_COUNT;
+   private static final int STATION_MODEL_LIMIT = VOSSK_MODEL_SLOT + 1;
 
    public final Station loadStation(int var1) {
       return loadStationsBinary(new short[]{(short)var1})[0];
@@ -86,13 +89,13 @@ public final class FileRead {
 
    public static int[] loadStationParts(int var0, int var1) {
       int[] var2 = null;
-      var0 = var1 == 1 ? 100 : var0;
+      var0 = var1 == 1 ? VOSSK_MODEL_SLOT : var0;
 
       try {
          InputStream var9 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/stationparts.bin");
          DataInputStream var10 = new DataInputStream(var9);
 
-         for (int var3 = 0; var3 < 101; var3++) {
+         for (int var3 = 0; var3 < STATION_MODEL_LIMIT; var3++) {
             if (var10.available() == 0) {
                return null;
             }

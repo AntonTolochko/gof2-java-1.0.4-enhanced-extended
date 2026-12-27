@@ -1,0 +1,50 @@
+// JDK 8 from the repository root: jjs tools/World.js tests/CheckWorld.js
+(function() {
+    var Files = java.nio.file.Files, Paths = java.nio.file.Paths;
+    function read(file) {
+        return JSON.parse(String(new java.lang.String(Files.readAllBytes(Paths.get(file)), 'UTF-8')));
+    }
+    function check(ok, label) { if (!ok) throw 'World: ' + label; }
+    var keys = World.keys;
+    var stable = keys.ships.concat(keys.systems, keys.stations, keys.stages);
+    var digest = java.security.MessageDigest.getInstance('SHA-256').digest(new java.lang.String(stable.join('\n')).getBytes('UTF-8'));
+    check(String(new java.math.BigInteger(1, digest).toString(16)) ===
+        'f2495b3def6819a4f0bfedd64030e0cf942cbf0a44570bb44cc6a656da5e1f93', 'released slot order');
+    var source = {ru:read('tables/stock/lang/ru/ru.json')};
+    ['ships','systems','stations','agents','shipparts','stationparts'].forEach(function(kind) {
+        source[kind] = read('tables/stock/txt/' + kind + '.json');
+    });
+    var items = read('data/items/ids.json');
+    function resolve(change) {
+        var tables = JSON.parse(JSON.stringify(source));
+        if (change) change(tables);
+        World.resolve(tables, items);
+        return tables;
+    }
+    function reject(change, reason) {
+        try { resolve(change); } catch (e) {
+            if (String(e).indexOf(reason) >= 0) return;
+            throw e;
+        }
+        throw 'Accepted invalid world: ' + reason;
+    }
+    var tables = resolve();
+    check(tables.stations[14].systemId === 21 && tables.stations[41].systemId === 8, 'station ownership');
+    check(tables.agents[1].systemId === 2 && tables.stations[tables.agents[1].stationId].systemId === 1,
+          'original Tulant Kheont system');
+    check(tables.systems[15].jumpgateStationId === -1 && tables.systems[6].jumpgateStationId === 10, 'jumpgates');
+    check(JSON.stringify(tables) === JSON.stringify(resolve(function(t) {
+        t.ships.reverse(); t.stations.reverse(); t.systems.reverse();
+    })), 'file order must not assign IDs');
+    var renamed = resolve(function(t) {
+        t.ships.filter(function(s) { return s.key === 'phantom'; })[0].name = 'Test';
+    });
+    check(renamed.ru[542] === 'Test' && renamed.ships[10].id === 10, 'ship name independent of slot');
+    reject(function(t) { t.ships[0].key = t.ships[1].key; }, 'Duplicate ships');
+    reject(function(t) { t.systems[0].stations.pop(); }, 'Unassigned station');
+    reject(function(t) { t.systems[0].stations.push(t.systems[1].stations[0]); }, 'Station assigned twice');
+    reject(function(t) { t.systems[0].jumpgate = t.systems[1].stations[0]; }, 'Jumpgate outside');
+    reject(function(t) { t.systems[0].connections.push('missing'); }, 'Unknown systems');
+    reject(function(t) { t.agents[0].blueprint = 'missing'; }, 'Unknown blueprint');
+    print('PASS: stable world slots, shuffled rows, original links and invalid references');
+})();

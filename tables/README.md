@@ -13,9 +13,21 @@
 
 In a string table the array index is the text ID. In the stock language table, ship names start at 532 and item names at 569. In the item table, attribute IDs 3, 7 and 8 are tech level, minimum price and maximum price. For shields, 16 and 17 are capacity and recharge time in milliseconds. Other attribute values depend on item type. Fields such as `field4` retain their position and signed value where the codec does not assign a gameplay meaning.
 
-The null entries at text IDs 569–744 reserve space for names supplied by the [item catalog](../data/items). Preserve the placeholders. See the [field guide](../docs/item-fields.md) for the item format.
+The null entries at 532–568 and 569–744 reserve space for names from [ships.json](stock/txt/ships.json) and the [item catalog](../data/items). Preserve the placeholders. See the [field guide](../docs/item-fields.md) for the item format.
 
-Keep record order, IDs and fixed table sizes. A stock recipe must retain its existing number of ingredient slots because save files store progress by slot. Name dictionaries can grow. Adding ships, systems or stations requires changes to [the table encoder](../tools/tables.js) and game code, and may require [save migration](../src/GoF2/RecordHandler.java). [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. There is no standalone mission table.
+## World keys
+
+[World.js](../tools/World.js) resolves stable keys from [world-keys.json](../tools/world-keys.json) to the original zero-based slots during the build. Enhanced also generates Java constants such as `ShipIds.PHANTOM`, `StationIds.KANE`, `SystemIds.NIMRROD` and `StoryStage.COLLECT_VOID_ESSENCE`. The registry stays outside the JAR. Keep its order fixed.
+
+- Ship, system and station records can be reordered. Edit their display names independently. The three unnamed NPC hulls have descriptive internal keys based on the V3 model families VT, TB and TT. Their displayed names remain unchanged.
+- Each station must appear once in a system's ordered `stations` array. Use a member station for `jumpgate` or `null` for no gate. Preserve the order of orbit and connection lists when reproducing stock data.
+- Ship and station parts use the corresponding key. The encoder converts it to a one-based model group. Special groups 101 and 102 retain the original numbers and positions.
+- Keep both `station` and `system` for original agents. Agent 1, Tulant Kheont, has Taygete and Behén in V3 even though Taygete belongs to Pan. Use `null` for absent coordinate or blueprint offers. Mashon's system is derived from his station in the compiled tables.
+- Story slots run from intro (0) through completion (45). Stage order also controls [encounters and radio](../src/GoF2/Level.java), [scripts](../src/GoF2/LevelScript.java) and [dialogue](../src/GoF2/Dialogue.java). The separate legacy check for 127 in MGame is outside this sequence.
+
+Run `jjs.exe tools/World.js tests/CheckWorld.js` at the repository root. This checks released slots, shuffled rows, names, station membership and invalid links. Raw exports keep the numeric V3 format for round-trip checks.
+
+Keep part and agent record order and fixed table sizes. A stock recipe must retain its existing number of ingredient slots because save files store progress by slot. Name dictionaries can grow. Adding ships, systems or stations requires changes to [the table encoder](../tools/tables.js) and game code, and may require [save migration](../src/GoF2/RecordHandler.java). [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. There is no standalone mission table.
 
 ## Enhanced overrides
 

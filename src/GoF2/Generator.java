@@ -6,12 +6,18 @@ import AE.PaintCanvas.ImageFactory;
 import java.util.Vector;
 
 public final class Generator {
-   private final int[] GENERATOR_CAMPAIGN_STATIONS = new int[]{10, 22, 27, 29, 30, 48, 55, 56, 76, 79, 91, 98};
+   // Stock Mido jobs use the first four orbits, excluding Kernstal.
+   private static final int MIDO_JOB_ORBITS = StationIds.KERNSTAL - StationIds.DEUTER_IV;
+   private final int[] GENERATOR_CAMPAIGN_STATIONS = new int[]{
+      StationIds.THYNOME, StationIds.DEKATO, StationIds.BAKKA, StationIds.GAKKRR,
+      StationIds.NEHMA, StationIds.SAHI, StationIds.KAPPA, StationIds.SUTTNAR,
+      StationIds.YRDAL_GEDAL, StationIds.KERNSTAL, StationIds.DIMA, StationIds.ALIOTH
+   };
    private final int[] GENERATOR_TYPE_PROBS = new int[]{5, 20, 2, 5, 100};
 
    static Item[] createShopItems(Station station, int campaignStage) {
       Item[] catalog = Globals.getItems();
-      if (station.getId() == 78 && campaignStage < 7) {
+      if (station.getId() == StationIds.VAR_HASTRA && campaignStage < StoryStage.DEFEND_VAR_HASTRA) {
          return new Item[]{
             catalog[ItemIds.NIRAI_IMPULSE_EX_1].getCopyInAmmount(1, 0), catalog[ItemIds.MICRO_GUN_MK_I].getCopyInAmmount(1, 0), catalog[ItemIds.E2_EXOCLAD].getCopyInAmmount(1, 0)
          };
@@ -22,7 +28,7 @@ public final class Generator {
       SolarSystem here = systems[station.getSystemIndex()];
       int tech = station.getTecLevel();
       int minimum = tech < 4 ? 1 : tech / 2;
-      if (campaignStage > 16 && campaignStage < 25 && GlobalStatus.random.nextInt(100) < 40) {
+      if (campaignStage > StoryStage.DEFEND_ALIOTH && campaignStage < StoryStage.WAIT_IN_VOID && GlobalStatus.random.nextInt(100) < 40) {
          stock.addElement(catalog[ItemIds.AB_1_RETRACTOR].makeItem());
       }
 
@@ -56,12 +62,12 @@ public final class Generator {
    }
 
    private static Ship[] originalShipStock(Station var0) {
-      if (var0.getSystemIndex() == 15 && Status.getCurrentCampaignMission() < 16) {
+      if (var0.getSystemIndex() == SystemIds.MIDO && Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
          return null;
       } else {
          Ship[] var1 = null;
          int var2 = Status.getSystem().getRace();
-         boolean var7 = var0.getId() == 10 && Achievements.gotAllGoldMedals();
+         boolean var7 = var0.getId() == StationIds.THYNOME && Achievements.gotAllGoldMedals();
          int var8;
          if ((var8 = var2 != 1 && !var7 ? GlobalStatus.random.nextInt(6) : 1) == 0) {
             return null;
@@ -73,7 +79,7 @@ public final class Generator {
                boolean var5 = false;
 
                while (!var5) {
-                  var4 = var7 ? 8 : Globals.getRandomEnemyFighter(var2);
+                  var4 = var7 ? ShipIds.VOIDX : Globals.getRandomEnemyFighter(var2);
                   var5 = true;
 
                   for (int var6 = 0; var6 < var1.length; var6++) {
@@ -153,7 +159,7 @@ public final class Generator {
             var3 = GlobalStatus.random.nextInt(ModConfig.STATION_COUNT);
          }
 
-         if (Status.getSystem().getId() == 15) {
+         if (Status.getSystem().getId() == SystemIds.MIDO) {
             var3 = Status.getSystem().getStations()[GlobalStatus.random.nextInt(Status.getSystem().getStations().length)];
          }
 
@@ -190,7 +196,7 @@ public final class Generator {
    public final Agent[] createAgents(Station var1) {
       Agent[] var2 = Status.getSpecialAgents();
       int var3 = 0;
-      boolean var4 = Status.getCurrentCampaignMission() > 16;
+      boolean var4 = Status.getCurrentCampaignMission() > StoryStage.DEFEND_ALIOTH;
 
       for (int var5 = 0; var5 < var2.length; var5++) {
          if (var2[var5].getStationId() == var1.getId() && var4) {
@@ -226,7 +232,7 @@ public final class Generator {
             }
          }
 
-         if (GlobalStatus.random.nextInt(100) < 33 || (var8 == 5 || var8 == 6) && Status.getCurrentCampaignMission() < 16) {
+         if (GlobalStatus.random.nextInt(100) < 33 || (var8 == 5 || var8 == 6) && Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
             var8 = 0;
          }
 
@@ -335,8 +341,8 @@ public final class Generator {
    public final Mission createFreelanceMission(Agent var1) {
       SolarSystem[] var2 = Galaxy.getSystems();
       int var3 = this.generateStationIndex(var2, var1.getStationId());
-      if (Status.getSystem().getId() == 15) {
-         var3 = Status.getSystem().getStations()[0] + GlobalStatus.random.nextInt(4);
+      if (Status.getSystem().getId() == SystemIds.MIDO) {
+         var3 = Status.getSystem().getStations()[0] + GlobalStatus.random.nextInt(MIDO_JOB_ORBITS);
       }
 
       boolean validType = false;
@@ -348,7 +354,7 @@ public final class Generator {
          }
       }
 
-      if (Status.getCurrentCampaignMission() < 16) {
+      if (Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
          switch (GlobalStatus.random.nextInt(5)) {
             case 0:
                var5 = 11;
@@ -387,7 +393,7 @@ public final class Generator {
       int var7 = 0;
       int var8 = 0;
       int var9 = 0;
-      if (Status.getCurrentCampaignMission() < 16) {
+      if (Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
          var7 = 1 + GlobalStatus.random.nextInt(2);
       } else {
          var7 = 1 + GlobalStatus.random.nextInt(9);

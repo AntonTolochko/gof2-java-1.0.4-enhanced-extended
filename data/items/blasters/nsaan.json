@@ -6,13 +6,13 @@
   "price": {
     "min": 10580,
     "max": 12872,
-    "minSystem": 20,
-    "maxSystem": 4
+    "minSystem": "kontrr",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 60,
     "raceRestricted": true,
-    "guaranteedStation": 53
+    "guaranteedStation": "barrtu"
   },
   "stats": {
     "damage": 11,

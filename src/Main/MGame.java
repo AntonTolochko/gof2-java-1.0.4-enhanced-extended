@@ -10,6 +10,8 @@ import AE.LookAtCamera;
 import AE.TargetFollowCamera;
 import AE.Math.AEVector3D;
 import AE.PaintCanvas.Font;
+import GoF2.StationIds;
+import GoF2.StoryStage;
 import GoF2.ItemGroup;
 import GoF2.ItemIds;
 import GoF2.Achievements;
@@ -156,7 +158,7 @@ public final class MGame extends IApplicationModule {
          this.levelScript = new LevelScript(this.targetFollowCamera, this.lookAtCamera, this.level, this.hud, this.radar);
          LevelScript.resetCamera(this.targetFollowCamera, this.level);
          this.playerEgo.setCamControllers(this.targetFollowCamera, this.lookAtCamera);
-         this.isIntro = Status.getCurrentCampaignMission() == 0;
+         this.isIntro = Status.getCurrentCampaignMission() == StoryStage.INTRO;
          this.egoDead = false;
          this.lookingBack = 0;
          this.paused = false;
@@ -208,7 +210,7 @@ public final class MGame extends IApplicationModule {
             this.level.getPlayer().setCurrentSecondaryWeaponIndex(GlobalStatus.displayedSecondary);
          }
 
-         if (Status.getCurrentCampaignMission() == 0 || Status.getCurrentCampaignMission() == 1) {
+         if (Status.getCurrentCampaignMission() == StoryStage.INTRO || Status.getCurrentCampaignMission() == StoryStage.DOCK_VAR_HASTRA) {
             GlobalStatus.soundManager.playMusic(4);
          } else if (GlobalStatus.random.nextInt(2) == 0) {
             GlobalStatus.soundManager.playMusic(4);
@@ -358,7 +360,7 @@ public final class MGame extends IApplicationModule {
                      return;
                   }
 
-                  if (!GlobalStatus.interplanetHelpShown && !this.playerEgo.isAutoPilot() && Status.getCurrentCampaignMission() > 9) {
+                  if (!GlobalStatus.interplanetHelpShown && !this.playerEgo.isAutoPilot() && Status.getCurrentCampaignMission() > StoryStage.FINISH_TUTORIAL) {
                      this.interuptDialogue = new Dialogue(GlobalStatus.gameText.getText(300));
                      this.interruptedByDialogue = true;
                      this.paused = true;
@@ -400,7 +402,7 @@ public final class MGame extends IApplicationModule {
                      return;
                   }
 
-                  if (!GlobalStatus.asteroidHelpShown && this.playerEgo.isMining() && Status.getCurrentCampaignMission() > 3) {
+                  if (!GlobalStatus.asteroidHelpShown && this.playerEgo.isMining() && Status.getCurrentCampaignMission() > StoryStage.DELIVER_FIRST_LOAD) {
                      this.paused = true;
                      this.interuptDialogue = new Dialogue(GlobalStatus.gameText.getText(308));
                      this.interruptedByDialogue = true;
@@ -408,7 +410,7 @@ public final class MGame extends IApplicationModule {
                      return;
                   }
 
-                  if (!GlobalStatus.cargoFullHelpShown && this.hud.cargoFull() && Status.getCurrentCampaignMission() > 6) {
+                  if (!GlobalStatus.cargoFullHelpShown && this.hud.cargoFull() && Status.getCurrentCampaignMission() > StoryStage.EQUIP_SHIP) {
                      this.paused = true;
                      this.interuptDialogue = new Dialogue(GlobalStatus.gameText.getText(319));
                      this.interruptedByDialogue = true;
@@ -496,7 +498,7 @@ public final class MGame extends IApplicationModule {
                   if (this.playerEgo.isInWormhole()) {
                      if (Status.getMission().isCampaignMission()) {
                         int var6;
-                        if ((var6 = Status.getCurrentCampaignMission()) == 29 || var6 == 41 || var6 == 40 && this.level.getEnemies()[0].player.isActive()) {
+                        if ((var6 = Status.getCurrentCampaignMission()) == StoryStage.SURVIVE_VOID_SCAN || var6 == StoryStage.ATTACK_MOTHERSHIP || var6 == StoryStage.FIND_WORMHOLE && this.level.getEnemies()[0].player.isActive()) {
                            this.playerEgo.player.setHitPoints(0);
                            return;
                         }
@@ -561,7 +563,7 @@ public final class MGame extends IApplicationModule {
    private void OnRender2D() {
       this.level.renderRockets_();
       if (this.cinematicBreak_) {
-         if (Status.getCurrentCampaignMission() > 1) {
+         if (Status.getCurrentCampaignMission() > StoryStage.DOCK_VAR_HASTRA) {
             GlobalStatus.loadingScreen.draw();
             this.hud.drawOrbitInformation();
          }
@@ -608,7 +610,7 @@ public final class MGame extends IApplicationModule {
          this.fiveSecTick = 0L;
          if (this.levelScript.timeLimit > 0
             && this.levelScript.timePassed > this.levelScript.timeLimit
-            && (Status.getCurrentCampaignMission() == 42 || this.level.successObjective != null && !this.level.successObjective.isSurvivalObjective())) {
+            && (Status.getCurrentCampaignMission() == StoryStage.ESCAPE_VOID || this.level.successObjective != null && !this.level.successObjective.isSurvivalObjective())) {
             if (this.sequentialDialogue_ == null) {
                this.sequentialDialogue_ = new Dialogue();
             }
@@ -631,12 +633,15 @@ public final class MGame extends IApplicationModule {
       }
    }
 
+   // Original V3 also checks this value outside the playable stage range.
+   private static final int LEGACY_AUTO_ADVANCE_STAGE = 127;
+
    private boolean successCheck_() {
       if (this.fiveSecTick > 5000L) {
          Mission var1 = Status.missionCompleted_(false, this.levelScript.timePassed);
          if (this.level.checkObjective((int)this.levelScript.timePassed) || var1 != null) {
             if (Status.getMission().getType() != 5 && Status.getMission().getType() != 3) {
-               if (Status.getMission().isCampaignMission() && Status.getCurrentCampaignMission() == 127) {
+               if (Status.getMission().isCampaignMission() && Status.getCurrentCampaignMission() == LEGACY_AUTO_ADVANCE_STAGE) {
                   Status.nextCampaignMission();
                   this.level.removeObjectives();
                   Status.setMission(Mission.emptyMission_);
@@ -943,7 +948,7 @@ public final class MGame extends IApplicationModule {
                   this.paused = false;
                   this.dialogueOpen_ = false;
                   if (Status.getMission().hasFailed()) {
-                     if (Status.getMission().isCampaignMission() || Status.getCurrentCampaignMission() == 42) {
+                     if (Status.getMission().isCampaignMission() || Status.getCurrentCampaignMission() == StoryStage.ESCAPE_VOID) {
                         GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[0]);
                         GlobalStatus.soundManager.playMusic(0);
                         Status.startNewGame();
@@ -998,18 +1003,18 @@ public final class MGame extends IApplicationModule {
 
                      Status.changeCredits(var5.getReward());
                      this.levelScript.timeLimit = 0;
-                     if (var5.isCampaignMission() && Status.getCurrentCampaignMission() == 15) {
-                        Status.setCurrentStation_andInitSystem_(new FileRead().loadStation(98));
+                     if (var5.isCampaignMission() && Status.getCurrentCampaignMission() == StoryStage.TRAVEL_TO_ALIOTH) {
+                        Status.setCurrentStation_andInitSystem_(new FileRead().loadStation(StationIds.ALIOTH));
                         GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[1]);
                         return;
                      }
 
-                     if (var5.isCampaignMission() && Status.getCurrentCampaignMission() == 22) {
+                     if (var5.isCampaignMission() && Status.getCurrentCampaignMission() == StoryStage.DOCK_AT_KAPPA) {
                         GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[1]);
                         return;
                      }
 
-                     if (var5.isCampaignMission() && Status.getCurrentCampaignMission() == 42) {
+                     if (var5.isCampaignMission() && Status.getCurrentCampaignMission() == StoryStage.ESCAPE_VOID) {
                         this.levelScript.timeLimit = 60000;
                         this.levelScript.timePassed = 0L;
                         this.level.failObjective_ = new Objective(3, this.levelScript.timeLimit, this.level);
@@ -1171,7 +1176,7 @@ public final class MGame extends IApplicationModule {
                }
             }
 
-            if (!this.cinematicBreak_ && Status.getCurrentCampaignMission() > 1) {
+            if (!this.cinematicBreak_ && Status.getCurrentCampaignMission() > StoryStage.DOCK_VAR_HASTRA) {
                if (!this.playerEgo.isMining()) {
                   this.actionMenuOpen = this.hud.handleActionMenuKeypress(var1, this.level, this.radar);
                   this.paused = this.actionMenuOpen;
@@ -1221,7 +1226,7 @@ public final class MGame extends IApplicationModule {
                      }
                   } else {
                      if (this.radar.targetedPlanet != null && !this.playerEgo.isDockingToPlanet()) {
-                        if (Status.getCurrentCampaignMission() < 10) {
+                        if (Status.getCurrentCampaignMission() < StoryStage.TRAVEL_TO_KERNSTAL) {
                            this.hud.hudEvent(21, this.playerEgo);
                            return;
                         }
@@ -1259,7 +1264,7 @@ public final class MGame extends IApplicationModule {
                   this.playerEgo.shoot((int)this.frameTime, 1);
                }
 
-               if (var1 == 512 && Status.getCurrentCampaignMission() > 0) {
+               if (var1 == 512 && Status.getCurrentCampaignMission() > StoryStage.INTRO) {
                   GlobalStatus.soundManager.playSfx(4);
                   this.isIntro = !this.isIntro;
                   this.hud.hudEvent(this.isIntro ? 1 : 2, this.playerEgo);
@@ -1298,7 +1303,7 @@ public final class MGame extends IApplicationModule {
                   }
                }
             } else {
-               if ((var1 == 4096 || var1 == 2048) && Status.getCurrentCampaignMission() < 2) {
+               if ((var1 == 4096 || var1 == 2048) && Status.getCurrentCampaignMission() < StoryStage.MINE_FIRST_LOAD) {
                   Status.nextCampaignMission();
                   GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[1]);
                   return;

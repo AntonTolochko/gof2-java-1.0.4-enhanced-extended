@@ -6,8 +6,8 @@
   "price": {
     "min": 294000,
     "max": 310000,
-    "minSystem": 19,
-    "maxSystem": 21
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 0,

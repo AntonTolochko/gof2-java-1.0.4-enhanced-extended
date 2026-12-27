@@ -6,8 +6,8 @@
   "price": {
     "min": 50,
     "max": 90,
-    "minSystem": 5,
-    "maxSystem": 4
+    "minSystem": "skloptorr",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 60,

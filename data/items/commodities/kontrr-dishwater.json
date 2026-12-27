@@ -6,8 +6,8 @@
   "price": {
     "min": 578,
     "max": 931,
-    "minSystem": 20,
-    "maxSystem": 4
+    "minSystem": "kontrr",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 30,

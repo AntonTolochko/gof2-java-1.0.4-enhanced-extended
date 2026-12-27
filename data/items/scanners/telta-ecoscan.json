@@ -6,13 +6,13 @@
   "price": {
     "min": 7900,
     "max": 8166,
-    "minSystem": 12,
-    "maxSystem": 4
+    "minSystem": "oombak",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 40,
     "raceRestricted": false,
-    "guaranteedStation": 11
+    "guaranteedStation": "sporrk"
   },
   "stats": {
     "scanTimeMs": 3000,

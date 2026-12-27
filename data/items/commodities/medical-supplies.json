@@ -6,8 +6,8 @@
   "price": {
     "min": 50,
     "max": 180,
-    "minSystem": 0,
-    "maxSystem": 21
+    "minSystem": "suteo",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 50,

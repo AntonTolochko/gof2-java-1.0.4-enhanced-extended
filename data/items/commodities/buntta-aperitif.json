@@ -6,8 +6,8 @@
   "price": {
     "min": 259,
     "max": 314,
-    "minSystem": 8,
-    "maxSystem": 6
+    "minSystem": "buntta",
+    "maxSystem": "wolf-reiser"
   },
   "availability": {
     "chance": 30,

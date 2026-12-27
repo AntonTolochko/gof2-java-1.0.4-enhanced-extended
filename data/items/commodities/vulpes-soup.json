@@ -6,8 +6,8 @@
   "price": {
     "min": 398,
     "max": 537,
-    "minSystem": 13,
-    "maxSystem": 0
+    "minSystem": "vulpes",
+    "maxSystem": "suteo"
   },
   "availability": {
     "chance": 30,

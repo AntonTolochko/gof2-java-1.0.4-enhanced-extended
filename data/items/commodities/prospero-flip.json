@@ -6,8 +6,8 @@
   "price": {
     "min": 262,
     "max": 374,
-    "minSystem": 16,
-    "maxSystem": 1
+    "minSystem": "prospero",
+    "maxSystem": "pan"
   },
   "availability": {
     "chance": 30,

@@ -6,13 +6,13 @@
   "price": {
     "min": 2800,
     "max": 3519,
-    "minSystem": 9,
-    "maxSystem": 21
+    "minSystem": "weymire",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 60,
     "raceRestricted": false,
-    "guaranteedStation": 13
+    "guaranteedStation": "ekrr-urra"
   },
   "stats": {
     "boostPercent": 60,

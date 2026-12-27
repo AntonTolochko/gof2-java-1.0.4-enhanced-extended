@@ -6,8 +6,8 @@
   "price": {
     "min": 750,
     "max": 3000,
-    "minSystem": 10,
-    "maxSystem": 4
+    "minSystem": "ymirr",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 10,

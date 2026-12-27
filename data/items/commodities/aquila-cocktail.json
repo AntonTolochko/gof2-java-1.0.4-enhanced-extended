@@ -6,8 +6,8 @@
   "price": {
     "min": 320,
     "max": 648,
-    "minSystem": 7,
-    "maxSystem": 1
+    "minSystem": "aquila",
+    "maxSystem": "pan"
   },
   "availability": {
     "chance": 30,

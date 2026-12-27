@@ -1,701 +1,601 @@
 [
   {
+    "key": "nehebru",
     "name": "Nehébru",
-    "id": 0,
-    "systemId": 0,
     "techLevel": 8,
     "field4": 0
   },
   {
+    "key": "mahasa",
     "name": "Mahasa",
-    "id": 1,
-    "systemId": 0,
     "techLevel": 7,
     "field4": 15
   },
   {
+    "key": "anesa",
     "name": "Anesa",
-    "id": 2,
-    "systemId": 0,
     "techLevel": 10,
     "field4": 11
   },
   {
+    "key": "gehlon",
     "name": "Géhlon",
-    "id": 3,
-    "systemId": 0,
     "techLevel": 9,
     "field4": 19
   },
   {
+    "key": "poseho",
     "name": "Posého",
-    "id": 4,
-    "systemId": 0,
     "techLevel": 10,
     "field4": 8
   },
   {
+    "key": "decimus",
     "name": "Decimus",
-    "id": 5,
-    "systemId": 1,
     "techLevel": 9,
     "field4": 3
   },
   {
+    "key": "emisto",
     "name": "Emisto",
-    "id": 6,
-    "systemId": 1,
     "techLevel": 9,
     "field4": 10
   },
   {
+    "key": "binon",
     "name": "Binon",
-    "id": 7,
-    "systemId": 1,
     "techLevel": 10,
     "field4": 14
   },
   {
+    "key": "taygete",
     "name": "Taygete",
-    "id": 8,
-    "systemId": 1,
     "techLevel": 9,
     "field4": 13
   },
   {
+    "key": "coppolite",
     "name": "Coppolite",
-    "id": 9,
-    "systemId": 1,
     "techLevel": 8,
     "field4": 17
   },
   {
+    "key": "thynome",
     "name": "Thynome",
-    "id": 10,
-    "systemId": 6,
     "techLevel": 10,
     "field4": 9
   },
   {
+    "key": "sporrk",
     "name": "S'porrk",
-    "id": 11,
-    "systemId": 21,
     "techLevel": 3,
     "field4": 16
   },
   {
+    "key": "ukka-nima",
     "name": "Ukka N'ima",
-    "id": 12,
-    "systemId": 21,
     "techLevel": 2,
     "field4": 7
   },
   {
+    "key": "ekrr-urra",
     "name": "Ekrr U'rra",
-    "id": 13,
-    "systemId": 21,
     "techLevel": 1,
     "field4": 12
   },
   {
+    "key": "kane",
     "name": "K'ane",
-    "id": 14,
-    "systemId": 21,
     "techLevel": 3,
     "field4": 2
   },
   {
+    "key": "trry-trry",
     "name": "T'rry T'rry",
-    "id": 15,
-    "systemId": 3,
     "techLevel": 3,
     "field4": 17
   },
   {
+    "key": "narrki",
     "name": "N'arrki",
-    "id": 16,
-    "systemId": 3,
     "techLevel": 9,
     "field4": 4
   },
   {
+    "key": "metokka",
     "name": "Me'tokka",
-    "id": 17,
-    "systemId": 3,
     "techLevel": 7,
     "field4": 18
   },
   {
+    "key": "perrka",
     "name": "P'errka",
-    "id": 18,
-    "systemId": 3,
     "techLevel": 4,
     "field4": 5
   },
   {
+    "key": "marrkka",
     "name": "Ma'rrkka",
-    "id": 19,
-    "systemId": 3,
     "techLevel": 4,
     "field4": 6
   },
   {
+    "key": "kallsta-omba",
     "name": "Kallsta Omba",
-    "id": 20,
-    "systemId": 4,
     "techLevel": 5,
     "field4": 11
   },
   {
+    "key": "euclades",
     "name": "Euclades",
-    "id": 21,
-    "systemId": 4,
     "techLevel": 1,
     "field4": 14
   },
   {
+    "key": "dekato",
     "name": "Dekato",
-    "id": 22,
-    "systemId": 4,
     "techLevel": 9,
     "field4": 3
   },
   {
+    "key": "psa-tori",
     "name": "Psa Tori",
-    "id": 23,
-    "systemId": 4,
     "techLevel": 8,
     "field4": 5
   },
   {
+    "key": "sao-noma",
     "name": "Sao Noma",
-    "id": 24,
-    "systemId": 4,
     "techLevel": 8,
     "field4": 7
   },
   {
+    "key": "sinokk",
     "name": "S'inokk",
-    "id": 25,
-    "systemId": 5,
     "techLevel": 5,
     "field4": 0
   },
   {
+    "key": "ferr",
     "name": "F'err",
-    "id": 26,
-    "systemId": 5,
     "techLevel": 10,
     "field4": 17
   },
   {
+    "key": "bakka",
     "name": "B'akka",
-    "id": 27,
-    "systemId": 5,
     "techLevel": 4,
     "field4": 4
   },
   {
+    "key": "berrokk",
     "name": "B'errokk",
-    "id": 28,
-    "systemId": 5,
     "techLevel": 9,
     "field4": 10
   },
   {
+    "key": "gakkrr",
     "name": "Ga'kkrr",
-    "id": 29,
-    "systemId": 5,
     "techLevel": 6,
     "field4": 18
   },
   {
+    "key": "nehma",
     "name": "Néhma",
-    "id": 30,
-    "systemId": 2,
     "techLevel": 6,
     "field4": 1
   },
   {
+    "key": "neso-aehma",
     "name": "Neso Aehma",
-    "id": 31,
-    "systemId": 2,
     "techLevel": 4,
     "field4": 8
   },
   {
+    "key": "duhnu",
     "name": "Duhnu",
-    "id": 32,
-    "systemId": 2,
     "techLevel": 6,
     "field4": 13
   },
   {
+    "key": "neh-suhnu",
     "name": "Néh Suhnu",
-    "id": 33,
-    "systemId": 2,
     "techLevel": 4,
     "field4": 9
   },
   {
+    "key": "narsaxa",
     "name": "Narsaxa",
-    "id": 34,
-    "systemId": 21,
     "techLevel": 3,
     "field4": 1
   },
   {
+    "key": "io-ombak",
     "name": "Io Ombak",
-    "id": 35,
-    "systemId": 7,
     "techLevel": 8,
     "field4": 6
   },
   {
+    "key": "dendra-ekta",
     "name": "Dendra Ekta",
-    "id": 36,
-    "systemId": 7,
     "techLevel": 3,
     "field4": 16
   },
   {
+    "key": "carme",
     "name": "Carme",
-    "id": 37,
-    "systemId": 7,
     "techLevel": 10,
     "field4": 11
   },
   {
+    "key": "nepis",
     "name": "Nepis",
-    "id": 38,
-    "systemId": 7,
     "techLevel": 7,
     "field4": 9
   },
   {
+    "key": "tsoj-delev",
     "name": "Tsoj Delev",
-    "id": 39,
-    "systemId": 7,
     "techLevel": 7,
     "field4": 18
   },
   {
+    "key": "valadon",
     "name": "Valadon",
-    "id": 40,
-    "systemId": 8,
     "techLevel": 3,
     "field4": 16
   },
   {
+    "key": "ko-on",
     "name": "Ko-on",
-    "id": 41,
-    "systemId": 8,
     "techLevel": 5,
     "field4": 2
   },
   {
+    "key": "epigome",
     "name": "Epigome",
-    "id": 42,
-    "systemId": 8,
     "techLevel": 8,
     "field4": 13
   },
   {
+    "key": "arpalys",
     "name": "Arpalys",
-    "id": 43,
-    "systemId": 8,
     "techLevel": 4,
     "field4": 19
   },
   {
+    "key": "isonoma",
     "name": "Isonoma",
-    "id": 44,
-    "systemId": 8,
     "techLevel": 9,
     "field4": 10
   },
   {
+    "key": "ehna",
     "name": "Éhna",
-    "id": 45,
-    "systemId": 9,
     "techLevel": 3,
     "field4": 3
   },
   {
+    "key": "himo",
     "name": "Himo",
-    "id": 46,
-    "systemId": 9,
     "techLevel": 6,
     "field4": 12
   },
   {
+    "key": "bosmeh",
     "name": "Bosméh",
-    "id": 47,
-    "systemId": 9,
     "techLevel": 7,
     "field4": 17
   },
   {
+    "key": "sahi",
     "name": "Sahi",
-    "id": 48,
-    "systemId": 9,
     "techLevel": 8,
     "field4": 0
   },
   {
+    "key": "siameh",
     "name": "Siaméh",
-    "id": 49,
-    "systemId": 9,
     "techLevel": 1,
     "field4": 14
   },
   {
+    "key": "parrenkk",
     "name": "P'arrenkk",
-    "id": 50,
-    "systemId": 10,
     "techLevel": 10,
     "field4": 1
   },
   {
+    "key": "rrostam",
     "name": "Rr'ostam",
-    "id": 51,
-    "systemId": 10,
     "techLevel": 10,
     "field4": 15
   },
   {
+    "key": "gukkion",
     "name": "G'ukkion",
-    "id": 52,
-    "systemId": 10,
     "techLevel": 10,
     "field4": 5
   },
   {
+    "key": "barrtu",
     "name": "Ba'rrtu",
-    "id": 53,
-    "systemId": 10,
     "techLevel": 9,
     "field4": 7
   },
   {
+    "key": "kmirkk",
     "name": "K'mirkk",
-    "id": 54,
-    "systemId": 10,
     "techLevel": 10,
     "field4": 8
   },
   {
+    "key": "kappa",
     "name": "Kappa",
-    "id": 55,
-    "systemId": 11,
     "techLevel": 5,
     "field4": 4
   },
   {
+    "key": "suttnar",
     "name": "Suttnar",
-    "id": 56,
-    "systemId": 11,
     "techLevel": 2,
     "field4": 15
   },
   {
+    "key": "tornard",
     "name": "Tornard",
-    "id": 57,
-    "systemId": 11,
     "techLevel": 2,
     "field4": 6
   },
   {
+    "key": "bakrram",
     "name": "B'akrram",
-    "id": 58,
-    "systemId": 20,
     "techLevel": 10,
     "field4": 1
   },
   {
+    "key": "ekkide",
     "name": "E'kkide",
-    "id": 59,
-    "systemId": 20,
     "techLevel": 3,
     "field4": 11
   },
   {
+    "key": "kkit-sukk",
     "name": "Kkit S'ukk",
-    "id": 60,
-    "systemId": 12,
     "techLevel": 6,
     "field4": 6
   },
   {
+    "key": "likirr",
     "name": "L'ikirr",
-    "id": 61,
-    "systemId": 12,
     "techLevel": 6,
     "field4": 18
   },
   {
+    "key": "makke-sik",
     "name": "Makke S'ik",
-    "id": 62,
-    "systemId": 20,
     "techLevel": 9,
     "field4": 14
   },
   {
+    "key": "ark-oomk",
     "name": "A'rk Oomk",
-    "id": 63,
-    "systemId": 20,
     "techLevel": 6,
     "field4": 3
   },
   {
+    "key": "bak-wok",
     "name": "Bak W'ok",
-    "id": 64,
-    "systemId": 20,
     "techLevel": 8,
     "field4": 12
   },
   {
+    "key": "lopat",
     "name": "Lopat",
-    "id": 65,
-    "systemId": 13,
     "techLevel": 7,
     "field4": 2
   },
   {
+    "key": "inari-onu",
     "name": "Inari Onu",
-    "id": 66,
-    "systemId": 13,
     "techLevel": 9,
     "field4": 8
   },
   {
+    "key": "orcon",
     "name": "Orcon",
-    "id": 67,
-    "systemId": 13,
     "techLevel": 4,
     "field4": 10
   },
   {
+    "key": "sorox",
     "name": "Sorox",
-    "id": 68,
-    "systemId": 13,
     "techLevel": 5,
     "field4": 17
   },
   {
+    "key": "oni",
     "name": "Oni",
-    "id": 69,
-    "systemId": 13,
     "techLevel": 6,
     "field4": 19
   },
   {
+    "key": "dis",
     "name": "Dis",
-    "id": 70,
-    "systemId": 14,
     "techLevel": 7,
     "field4": 13
   },
   {
+    "key": "unotok",
     "name": "Unotok",
-    "id": 71,
-    "systemId": 14,
     "techLevel": 2,
     "field4": 7
   },
   {
+    "key": "zepar",
     "name": "Zepar",
-    "id": 72,
-    "systemId": 14,
     "techLevel": 4,
     "field4": 5
   },
   {
+    "key": "lon-nion",
     "name": "Lon Nion",
-    "id": 73,
-    "systemId": 14,
     "techLevel": 4,
     "field4": 9
   },
   {
+    "key": "kanado",
     "name": "Kanado",
-    "id": 74,
-    "systemId": 14,
     "techLevel": 1,
     "field4": 16
   },
   {
+    "key": "deuter-iv",
     "name": "Deuter IV",
-    "id": 75,
-    "systemId": 15,
     "techLevel": 3,
     "field4": 4
   },
   {
+    "key": "yrdal-gedal",
     "name": "Yrdal Gedal",
-    "id": 76,
-    "systemId": 15,
     "techLevel": 3,
     "field4": 10
   },
   {
+    "key": "heinsten",
     "name": "Heinsten",
-    "id": 77,
-    "systemId": 15,
     "techLevel": 2,
     "field4": 18
   },
   {
+    "key": "var-hastra",
     "name": "Var Hastra",
-    "id": 78,
-    "systemId": 15,
     "techLevel": 2,
     "field4": 0
   },
   {
+    "key": "kernstal",
     "name": "Kernstal",
-    "id": 79,
-    "systemId": 15,
     "techLevel": 3,
     "field4": 11
   },
   {
+    "key": "kumppa",
     "name": "Kumppa",
-    "id": 80,
-    "systemId": 16,
     "techLevel": 1,
     "field4": 6
   },
   {
+    "key": "teres",
     "name": "Teres",
-    "id": 81,
-    "systemId": 16,
     "techLevel": 4,
     "field4": 19
   },
   {
+    "key": "plural-z",
     "name": "Plural Z",
-    "id": 82,
-    "systemId": 16,
     "techLevel": 8,
     "field4": 12
   },
   {
+    "key": "marktesh",
     "name": "Marktesh",
-    "id": 83,
-    "systemId": 16,
     "techLevel": 7,
     "field4": 15
   },
   {
+    "key": "urda-arcturius",
     "name": "Urda Arcturius",
-    "id": 84,
-    "systemId": 16,
     "techLevel": 7,
     "field4": 2
   },
   {
+    "key": "genoh",
     "name": "Genoh",
-    "id": 85,
-    "systemId": 17,
     "techLevel": 10,
     "field4": 13
   },
   {
+    "key": "hamina",
     "name": "Hamina",
-    "id": 86,
-    "systemId": 17,
     "techLevel": 8,
     "field4": 9
   },
   {
+    "key": "gesehn",
     "name": "Geséhn",
-    "id": 87,
-    "systemId": 17,
     "techLevel": 3,
     "field4": 8
   },
   {
+    "key": "aoeh",
     "name": "Aoéh",
-    "id": 88,
-    "systemId": 17,
     "techLevel": 2,
     "field4": 7
   },
   {
+    "key": "ahma-esoh",
     "name": "Ahma Ésoh",
-    "id": 89,
-    "systemId": 17,
     "techLevel": 5,
     "field4": 16
   },
   {
+    "key": "festus",
     "name": "Festus",
-    "id": 90,
-    "systemId": 18,
     "techLevel": 7,
     "field4": 1
   },
   {
+    "key": "dima",
     "name": "Dima",
-    "id": 91,
-    "systemId": 18,
     "techLevel": 4,
     "field4": 4
   },
   {
+    "key": "fejar",
     "name": "Fejar",
-    "id": 92,
-    "systemId": 18,
     "techLevel": 2,
     "field4": 14
   },
   {
+    "key": "maissa",
     "name": "Maissa",
-    "id": 93,
-    "systemId": 18,
     "techLevel": 2,
     "field4": 17
   },
   {
+    "key": "sobotnik",
     "name": "Sobotnik",
-    "id": 94,
-    "systemId": 18,
     "techLevel": 5,
     "field4": 5
   },
   {
+    "key": "gome-c",
     "name": "Gome C",
-    "id": 95,
-    "systemId": 19,
     "techLevel": 1,
     "field4": 3
   },
   {
+    "key": "kalun-amir",
     "name": "Kalun Amir",
-    "id": 96,
-    "systemId": 19,
     "techLevel": 8,
     "field4": 8
   },
   {
+    "key": "nyrand",
     "name": "Nyrand",
-    "id": 97,
-    "systemId": 19,
     "techLevel": 6,
     "field4": 14
   },
   {
+    "key": "alioth",
     "name": "Alioth",
-    "id": 98,
-    "systemId": 19,
     "techLevel": 6,
     "field4": 12
   },
   {
+    "key": "damarque-i",
     "name": "Damarque I",
-    "id": 99,
-    "systemId": 19,
     "techLevel": 5,
     "field4": 6
   }

@@ -6,8 +6,8 @@
   "price": {
     "min": 450,
     "max": 2500,
-    "minSystem": 8,
-    "maxSystem": 7
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
   },
   "availability": {
     "chance": 20,

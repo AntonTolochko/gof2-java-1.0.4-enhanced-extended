@@ -242,12 +242,11 @@ public final class GameText {
       medals = new String[48];
    }
 
-   private static final int FIRST_SHIP_NAME = 532;
    private static final int FIRST_ITEM_TYPE = 98;
    private static final int PARTICLE_OFFER_TEXT = 532;
 
    public String shipName(int id) {
-      return getText(FIRST_SHIP_NAME + id);
+      return getText(ModConfig.FIRST_SHIP_NAME + id);
    }
 
    public String itemTypeName(Item item) {

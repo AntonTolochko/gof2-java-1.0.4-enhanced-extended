@@ -6,8 +6,8 @@
   "price": {
     "min": 237,
     "max": 322,
-    "minSystem": 3,
-    "maxSystem": 15
+    "minSystem": "vikka",
+    "maxSystem": "mido"
   },
   "availability": {
     "chance": 30,

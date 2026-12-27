@@ -163,14 +163,15 @@ public final class Globals {
    public static int getRandomEnemyFighter(int var0) {
       int var1 = 0;
       if (var0 == 9) {
-         var1 = 8;
+         var1 = ShipIds.VOIDX;
       } else if (var0 == 1) {
-         var1 = 9;
+         var1 = ShipIds.HSOC;
       } else {
          do {
-            while ((var1 = GlobalStatus.random.nextInt(ModConfig.SHIP_COUNT)) == 0) {
+            while ((var1 = GlobalStatus.random.nextInt(ModConfig.SHIP_COUNT)) == ShipIds.BETTY) {
             }
-         } while (var1 == 9 || var1 == 8 || var1 == 10 || var1 == 13 || var1 == 14 || var1 == 15);
+         } while (var1 == ShipIds.HSOC || var1 == ShipIds.VOIDX || var1 == ShipIds.PHANTOM
+               || var1 == ShipIds.VOSSK_TRANSPORT || var1 == ShipIds.TERRAN_BATTLESHIP || var1 == ShipIds.TERRAN_TRANSPORT);
       }
 
       return var1;
@@ -190,14 +191,14 @@ public final class Globals {
             var5.disableAnimation();
          }
 
-         if (var0 == 28 && var5.getID() == 13041 && var3[var4 + 4] == 0 && var3[var4 + 5] == 638 && var3[var4 + 6] == 1023) {
+         if (var0 == ShipIds.VETERAN && var5.getID() == 13041 && var3[var4 + 4] == 0 && var3[var4 + 5] == 638 && var3[var4 + 6] == 1023) {
             var3[var4 + 5] = -1024;
             var3[var4 + 6] = -1024;
-         } else if (var0 == 16 && var5.getID() == 13021 && var3[var4 + 4] == 2048 && var3[var4 + 5] == 552 && var3[var4 + 6] == -2048) {
+         } else if (var0 == ShipIds.KINZER && var5.getID() == 13021 && var3[var4 + 4] == 2048 && var3[var4 + 5] == 552 && var3[var4 + 6] == -2048) {
             var3[var4 + 4] = 0;
             var3[var4 + 5] = 1024;
             var3[var4 + 6] = 0;
-         } else if (var0 == 16 && var5.getID() == 13019 && var3[var4 + 4] == 2048 && var3[var4 + 5] == -552 && var3[var4 + 6] == -2048) {
+         } else if (var0 == ShipIds.KINZER && var5.getID() == 13019 && var3[var4 + 4] == 2048 && var3[var4 + 5] == -552 && var3[var4 + 6] == -2048) {
             var3[var4 + 4] = 0;
             var3[var4 + 5] = -1024;
             var3[var4 + 6] = 0;

@@ -1,4 +1,5 @@
 // JDK 8 Nashorn. Keep source-only fields out of the three V3 integer arrays.
+if (typeof World === 'undefined') load(String(java.nio.file.Paths.get(__DIR__, 'World.js')));
 var ItemCatalog = (function() {
     var Files = Java.type('java.nio.file.Files'), Paths = Java.type('java.nio.file.Paths');
     function read(path) {
@@ -77,8 +78,8 @@ var ItemCatalog = (function() {
         add(1, group);
         add(2, sort);
         add(3, integer(item.techLevel, 1, 11, key + '.techLevel'));
-        add(4, integer(p.minSystem, 0, counts.systems - 1, key + '.minSystem'));
-        add(5, integer(p.maxSystem, 0, counts.systems - 1, key + '.maxSystem'));
+        add(4, World.id('systems', p.minSystem));
+        add(5, World.id('systems', p.maxSystem));
         add(6, integer(shop.chance, 0, 100, key + '.chance'));
         add(7, integer(p.min, 0, 10000000, key + '.min') * factor);
         // Original Void Crystals use reversed price anchors.
@@ -93,7 +94,7 @@ var ItemCatalog = (function() {
             else add(n, integer(value, /Ms$/.test(name) ? 1 : 0, 1000000, at));
         });
         add(35, flag(shop.raceRestricted, key + '.raceRestricted'));
-        if (shop.guaranteedStation !== undefined) add(36, integer(shop.guaranteedStation, 0, counts.stations - 1, key + '.guaranteedStation'));
+        if (shop.guaranteedStation !== undefined) add(36, World.id('stations', shop.guaranteedStation));
         if (stats.coreYield !== undefined) add(37, integer(stats.coreYield, 1, 100, key + '.coreYield'));
 
         var row = {key:key, type:item.type, itemId:id, icon:item.icon, name:item.name, descriptionTextId:item.descriptionTextId,

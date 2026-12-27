@@ -6,13 +6,13 @@
   "price": {
     "min": 8800,
     "max": 10356,
-    "minSystem": 10,
-    "maxSystem": 4
+    "minSystem": "ymirr",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 10,
     "raceRestricted": false,
-    "guaranteedStation": 13
+    "guaranteedStation": "ekrr-urra"
   },
   "stats": {
     "handlingPercent": 130

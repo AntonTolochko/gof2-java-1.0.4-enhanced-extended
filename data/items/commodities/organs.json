@@ -6,8 +6,8 @@
   "price": {
     "min": 4100,
     "max": 7000,
-    "minSystem": 1,
-    "maxSystem": 6
+    "minSystem": "pan",
+    "maxSystem": "wolf-reiser"
   },
   "availability": {
     "chance": 30,

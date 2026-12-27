@@ -6,8 +6,8 @@
   "price": {
     "min": 3000,
     "max": 3795,
-    "minSystem": 11,
-    "maxSystem": 1
+    "minSystem": "union",
+    "maxSystem": "pan"
   },
   "availability": {
     "chance": 20,

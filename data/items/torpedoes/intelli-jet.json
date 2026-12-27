@@ -6,8 +6,8 @@
   "price": {
     "min": 130,
     "max": 163,
-    "minSystem": 14,
-    "maxSystem": 18
+    "minSystem": "magnetar",
+    "maxSystem": "pescal-inartu"
   },
   "availability": {
     "chance": 50,

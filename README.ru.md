@@ -21,7 +21,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Команда | Результат | Классы Java |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 129 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup` и `ItemType` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 129 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` и `StoryStage` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 исходников из [коммита чистой V3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP или неполный клон.** Enhanced собирается прямо из распакованного архива ветки. Для Stock скрипт извлекает чистые Java-файлы из локальной истории командой `git archive`. Если этого коммита нет, распакуйте [архив чистых исходников](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) и передайте путь к его каталогу `src` текущему скрипту.
@@ -99,6 +99,22 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 - В [beam-lasers](data/items/beam-lasers) вынесены Wulf, Cougar и Wolverine. В Info они подписаны **Beam Laser**. У всех трёх сохранены тип лазера V3 и исходная боевая модель.
 
 Четыре отдельных PNG для Polytron Boost, AB-4 Octopus, Ketar Repair Bot II и Rhoda Vortex подготовлены для будущих предметов. Particle Shield доступен в игре. Enhanced загружает отдельные PNG по первому запросу и кеширует их для всех экранов. В Stock сохранён атлас.
+
+### Корабли, системы, станции и сюжет
+
+В [реестре ключей](tools/world-keys.json) закреплены номера 37 кораблей, 22 систем, 100 станций и 46 состояний кампании. Порядок в реестре важен для сейвов и диалогов. Для переименования меняйте поле `name` в таблице, оставляя `key` прежним.
+
+| Что изменить | Где править |
+| --- | --- |
+| Название, слоты или цену Phantom | Запись `phantom` в [ships.json](tables/stock/txt/ships.json) |
+| Продажу корабля на Ko-on | В [content.json](content.json) у `shipStock` указаны `ship` и `station` |
+| Техуровень K’ane | Запись `kane` в [stations.json](tables/stock/txt/stations.json) |
+| Состав системы, соседей и станцию с вратами | Поля `stations`, `connections` и `jumpgate` в [systems.json](tables/stock/txt/systems.json) |
+| Этап сдачи эссенции | Ветка `StoryStage.COLLECT_VOID_ESSENCE` в [Campaign.java](src/GoF2/Campaign.java) |
+
+Сборщик определяет систему станции по списку `stations`. Для Mashon достаточно указать станцию. У штатных агентов сохранены отдельные ссылки на систему и станцию. Например, у Tulant Kheont указаны Behén и Taygete, хотя Taygete находится в Pan. Это исходные данные V3.
+
+Порядок записей кораблей, систем и станций в таблицах можно менять. Порядок орбит внутри системы влияет на игру. Сюжетные переходы, сцены и радиопереговоры остаются в Java. [Описание таблиц и проверок](tables/README.md#world-keys).
 
 ## Исходники и совместимость
 

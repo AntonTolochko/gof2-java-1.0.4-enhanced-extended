@@ -5,6 +5,7 @@ import AE.GlobalStatus;
 import AE.Math.AEMath;
 import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
+import GoF2.ShipIds;
 import GoF2.ItemIds;
 import GoF2.Achievements;
 import GoF2.GameText;
@@ -63,7 +64,7 @@ public final class MissionsWindow {
             "#"
          );
          this.storyMissionRows = Font.splitToLines(var3, GlobalStatus.screenWidth - 2 * this.innerWindowOffsetX - 4);
-      } else if (Achievements.gotAllGoldMedals() && Status.getShip().getIndex() != 8) {
+      } else if (Achievements.gotAllGoldMedals() && Status.getShip().getIndex() != ShipIds.VOIDX) {
          this.alienShipMission = true;
          String var4 = GlobalStatus.gameText.getText(326);
          this.storyMissionRows = Font.splitToLines(var4, GlobalStatus.screenWidth - 2 * this.innerWindowOffsetX - 4);

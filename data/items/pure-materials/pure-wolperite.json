@@ -6,13 +6,13 @@
   "price": {
     "min": 105,
     "max": 540,
-    "minSystem": 13,
-    "maxSystem": 4
+    "minSystem": "vulpes",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 15,
     "raceRestricted": false,
-    "guaranteedStation": 50
+    "guaranteedStation": "parrenkk"
   },
   "stats": {},
   "enhanced": {

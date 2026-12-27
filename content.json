@@ -3,9 +3,8 @@
     "seller": {
       "name": "Mashon Redal",
       "race": 2,
-      "stationId": 14,
-      "systemId": 21,
-      "offer": "I've got the plans for a new plasma shield prototype. How I got them is extra."
+      "offer": "I've got the plans for a new plasma shield prototype. How I got them is extra.",
+      "station": "kane"
     }
   },
   "medals": {
@@ -13,8 +12,8 @@
     "engineerGold": 14
   },
   "shipStock": {
-    "stationId": 41,
-    "shipId": 10
+    "station": "ko-on",
+    "ship": "phantom"
   },
   "mining": {
     "corePriceMultiplier": 5

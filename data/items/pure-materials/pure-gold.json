@@ -6,13 +6,13 @@
   "price": {
     "min": 240,
     "max": 900,
-    "minSystem": 9,
-    "maxSystem": 21
+    "minSystem": "weymire",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 15,
     "raceRestricted": false,
-    "guaranteedStation": 50
+    "guaranteedStation": "parrenkk"
   },
   "stats": {},
   "enhanced": {

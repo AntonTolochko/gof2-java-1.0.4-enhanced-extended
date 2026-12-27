@@ -5,6 +5,8 @@ import AE.GlobalStatus;
 import AE.IApplicationModule;
 import AE.Math.AEMath;
 import AE.PaintCanvas.Font;
+import GoF2.ShipIds;
+import GoF2.StoryStage;
 import GoF2.ItemGroup;
 import GoF2.ItemIds;
 import GoF2.ItemType;
@@ -205,7 +207,7 @@ public final class ModStation extends IApplicationModule {
                this.popupOpen = true;
             }
 
-            if (Status.getCurrentCampaignMission() == 20 && Status.getCampaignMission().getTargetStation() == Status.getStation().getId()) {
+            if (Status.getCurrentCampaignMission() == StoryStage.EQUIP_EMP_BOMB && Status.getCampaignMission().getTargetStation() == Status.getStation().getId()) {
                Item[] var14 = Status.getStation().getShopItems();
 
                for (int var18 = 0; var18 < var14.length; var18++) {
@@ -217,7 +219,7 @@ public final class ModStation extends IApplicationModule {
                Status.getStation().addItem(Globals.getItems()[ItemIds.EMP_GL_I].getCopyInAmmount(10, 0));
             }
 
-            if (Status.getCurrentCampaignMission() == 27 && Status.getCampaignMission().getTargetStation() == Status.getStation().getId()) {
+            if (Status.getCurrentCampaignMission() == StoryStage.DELIVER_REMAINS && Status.getCampaignMission().getTargetStation() == Status.getStation().getId()) {
                Status.getShip().removeCargo(ItemIds.ALIEN_REMAINS);
             }
          }
@@ -228,8 +230,8 @@ public final class ModStation extends IApplicationModule {
          }
 
          Level.programmedStation = null;
-         if (Status.getCurrentCampaignMission() == 1) {
-            Status.setShip(Globals.getShips()[0]);
+         if (Status.getCurrentCampaignMission() == StoryStage.DOCK_VAR_HASTRA) {
+            Status.setShip(Globals.getShips()[ShipIds.BETTY]);
             Status.getShip().setRace(8);
             Item var15;
             (var15 = Globals.getItems()[ItemIds.GUNANTS_DRILL].makeItem()).setUnsaleable(true);
@@ -448,7 +450,7 @@ public final class ModStation extends IApplicationModule {
                } else {
                   Layout.drawFooter(
                      GlobalStatus.gameText.getText(67),
-                     Status.getCurrentCampaignMission() == 2 && Layout.quickClockHigh_() ? "" : GlobalStatus.gameText.getText(239)
+                     Status.getCurrentCampaignMission() == StoryStage.MINE_FIRST_LOAD && Layout.quickClockHigh_() ? "" : GlobalStatus.gameText.getText(239)
                   );
                }
             }
@@ -524,7 +526,7 @@ public final class ModStation extends IApplicationModule {
 
                if (this.activeMission__.isCampaignMission()) {
                   Status.nextCampaignMission();
-                  if (Status.getCurrentCampaignMission() == 9 || Status.getCurrentCampaignMission() == 44) {
+                  if (Status.getCurrentCampaignMission() == StoryStage.FINISH_TUTORIAL || Status.getCurrentCampaignMission() == StoryStage.EPILOGUE) {
                      Status.removeMission_(this.activeMission__);
                      Status.setMission(Mission.emptyMission_);
                      this.missionMsgOpen = false;
@@ -532,7 +534,7 @@ public final class ModStation extends IApplicationModule {
                      return;
                   }
 
-                  if (Status.getCurrentCampaignMission() == 18) {
+                  if (Status.getCurrentCampaignMission() == StoryStage.REACH_SUTTNAR) {
                      this.cutScene.replacePlayerShip(Status.getShip().getIndex(), 0);
                      Status.removeMission_(this.activeMission__);
                      this.missionMsgOpen = false;
@@ -670,7 +672,7 @@ public final class ModStation extends IApplicationModule {
                if (var1 == 256 && !this.missionMsgOpen && !this.medalMsgOpen) {
                   switch (this.selectedMenuItem) {
                      case 0:
-                        if (Status.getCurrentCampaignMission() < 5) {
+                        if (Status.getCurrentCampaignMission() < StoryStage.RETURN_TO_VAR_HASTRA) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(257));
                            this.helpMsgOpen = true;
                            return;
@@ -708,7 +710,7 @@ public final class ModStation extends IApplicationModule {
 
                         return;
                      case 1:
-                        if (Status.getCurrentCampaignMission() < 13) {
+                        if (Status.getCurrentCampaignMission() < StoryStage.TAKE_FREELANCE_JOBS) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(257));
                            this.helpMsgOpen = true;
                            return;
@@ -731,7 +733,7 @@ public final class ModStation extends IApplicationModule {
 
                         return;
                      case 2:
-                        if (Status.getCurrentCampaignMission() < 9) {
+                        if (Status.getCurrentCampaignMission() < StoryStage.FINISH_TUTORIAL) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(257));
                            this.helpMsgOpen = true;
                            return;
@@ -754,14 +756,14 @@ public final class ModStation extends IApplicationModule {
                         }
 
                         this.mapOpen = true;
-                        if (this.help == null && !GlobalStatus.galaxyMapHelpShown && Status.getCurrentCampaignMission() >= 16) {
+                        if (this.help == null && !GlobalStatus.galaxyMapHelpShown && Status.getCurrentCampaignMission() >= StoryStage.DEFEND_ALIOTH) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(315));
                            GlobalStatus.galaxyMapHelpShown = true;
                            this.helpMsgOpen = true;
                            return;
                         }
 
-                        if (this.help == null && !GlobalStatus.systemMapHelpShown && Status.getCurrentCampaignMission() < 16) {
+                        if (this.help == null && !GlobalStatus.systemMapHelpShown && Status.getCurrentCampaignMission() < StoryStage.DEFEND_ALIOTH) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(316));
                            GlobalStatus.systemMapHelpShown = true;
                            this.helpMsgOpen = true;
@@ -769,7 +771,7 @@ public final class ModStation extends IApplicationModule {
 
                         return;
                      case 3:
-                        if (Status.getCurrentCampaignMission() < 13) {
+                        if (Status.getCurrentCampaignMission() < StoryStage.TAKE_FREELANCE_JOBS) {
                            this.help = new Dialogue(GlobalStatus.gameText.getText(257));
                            this.helpMsgOpen = true;
                            return;
@@ -891,8 +893,8 @@ public final class ModStation extends IApplicationModule {
          String var1 = GlobalStatus.gameText.getText(84);
          var10000.set(var1, false);
          this.popupOpen = true;
-      } else if (Status.getCurrentCampaignMission() == 6
-         || Status.getCurrentCampaignMission() == 7 && Status.getShip().getFirePower() == 0 && Status.getShip().getCombinedHP() == Status.getShip().getBaseHP()
+      } else if (Status.getCurrentCampaignMission() == StoryStage.EQUIP_SHIP
+         || Status.getCurrentCampaignMission() == StoryStage.DEFEND_VAR_HASTRA && Status.getShip().getFirePower() == 0 && Status.getShip().getCombinedHP() == Status.getShip().getBaseHP()
          )
        {
          if (!Status.getShip().hasCargoType_FIX_ME_() && !Status.getShip().hasCargoType_FIX_ME_()) {
@@ -902,11 +904,11 @@ public final class ModStation extends IApplicationModule {
          }
 
          this.helpMsgOpen = true;
-      } else if (Status.getCurrentCampaignMission() == 20 && Status.getStation().getId() == Status.getCampaignMission().getTargetStation()) {
+      } else if (Status.getCurrentCampaignMission() == StoryStage.EQUIP_EMP_BOMB && Status.getStation().getId() == Status.getCampaignMission().getTargetStation()) {
          this.help = new Dialogue(GlobalStatus.gameText.getText(260));
          this.helpMsgOpen = true;
       } else {
-         if (Status.getCurrentCampaignMission() == 21 && Status.getStation().getId() == Status.getCampaignMission().getTargetStation()) {
+         if (Status.getCurrentCampaignMission() == StoryStage.RESCUE_BOYLE && Status.getStation().getId() == Status.getCampaignMission().getTargetStation()) {
             Status.getShip().getEquipment(ItemGroup.SECONDARY);
             if (Status.getShip().hasEquipment(41)) {
                if (!this.popupOpen && !this.missionMsgOpen && !this.medalMsgOpen) {

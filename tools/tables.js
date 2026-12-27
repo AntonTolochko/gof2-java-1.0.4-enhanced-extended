@@ -1,6 +1,7 @@
 var J = Java.type;
 var Files = J('java.nio.file.Files');
 var Paths = J('java.nio.file.Paths');
+load(String(Paths.get(__DIR__, 'World.js')));
 var UTF8 = J('java.nio.charset.StandardCharsets').UTF_8;
 var JavaString = J('java.lang.String');
 var Zip = J('java.util.zip.ZipFile');
@@ -246,6 +247,16 @@ function buildOverlay(zip, tableDir, command) {
     var create = command === 'create';
     var descriptors = create ? createTableEntries() : tableEntries(zip);
     var rebuilt = {};
+    var source = {};
+    if (command !== 'export') {
+        Object.keys(descriptors).forEach(function(path) {
+            var key = descriptors[path].key;
+            source[key] = catalog && key === 'items' ? catalog :
+                JSON.parse(String(new JavaString(Files.readAllBytes(tableDir.resolve(path)), UTF8)));
+        });
+        var itemKeys = catalog ? catalog.map(function(item) { return item.key; }) : [];
+        World.resolve(source, itemKeys);
+    }
     var tables = [];
     Object.keys(descriptors).sort().forEach(function(path) {
         var descriptor = descriptors[path];
@@ -256,8 +267,7 @@ function buildOverlay(zip, tableDir, command) {
             Files.write(file, new JavaString(JSON.stringify(stock, null, 2) + '\n').getBytes(UTF8));
             print(path + ': ' + stock.length);
         } else {
-            var rows = catalog && descriptor.key === 'items' ? catalog :
-                JSON.parse(String(new JavaString(Files.readAllBytes(file), UTF8)));
+            var rows = source[descriptor.key];
             if (catalog && descriptor.text) {
                 for (var i = 0; i < fixedCounts.items; i++) rows[fixedCounts.firstItemName + i] = catalog[i].name;
             }

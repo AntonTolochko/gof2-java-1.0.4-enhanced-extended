@@ -6,13 +6,13 @@
   "price": {
     "min": 21000,
     "max": 22371,
-    "minSystem": 2,
-    "maxSystem": 21
+    "minSystem": "behen",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 25,
     "raceRestricted": false,
-    "guaranteedStation": 54
+    "guaranteedStation": "kmirkk"
   },
   "stats": {
     "damage": 3,

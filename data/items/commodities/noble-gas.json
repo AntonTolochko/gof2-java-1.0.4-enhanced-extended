@@ -6,8 +6,8 @@
   "price": {
     "min": 180,
     "max": 200,
-    "minSystem": 13,
-    "maxSystem": 4
+    "minSystem": "vulpes",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 50,

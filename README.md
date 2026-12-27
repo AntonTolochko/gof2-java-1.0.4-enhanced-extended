@@ -21,7 +21,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Command | Output | Java classes |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 129 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup` and `ItemType` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 129 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` and `StoryStage` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 sources from the [clean V3 snapshot](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP or shallow clone.** Enhanced works directly from the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
@@ -99,6 +99,20 @@ Match the class folder and filename for each **37 × 15** PNG and its JSON. For 
 The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
 
 The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex are artwork for future items. Particle Shield is playable. Enhanced loads separate PNGs on first use and caches them across screens. Stock retains its atlas.
+
+### Ships, systems, stations and story
+
+The [key registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep its order for saves and dialogue. Rename a ship or location by editing its `name` while keeping its `key`.
+
+| Change | Edit |
+| --- | --- |
+| Phantom's name, slots or price | The `phantom` row in [ships.json](tables/stock/txt/ships.json) |
+| Ship availability at Ko-on | The `ship` and `station` keys under `shipStock` in [content.json](content.json) |
+| K’ane's tech level | The `kane` row in [stations.json](tables/stock/txt/stations.json) |
+| Orbits, neighbors and jumpgate | `stations`, `connections` and `jumpgate` in [systems.json](tables/stock/txt/systems.json) |
+| Void Essence delivery | `StoryStage.COLLECT_VOID_ESSENCE` in [Campaign.java](src/GoF2/Campaign.java) |
+
+The build derives Mashon's system from his station. Stock agents retain independent system and station references. Ship, station and system rows can move freely. Orbit order within a system affects gameplay. Story transitions, scenes and radio messages remain in Java. See [world keys and checks](tables/README.md#world-keys).
 
 ## Java source and compatibility
 

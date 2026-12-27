@@ -6,8 +6,8 @@
   "price": {
     "min": 105,
     "max": 178,
-    "minSystem": 11,
-    "maxSystem": 18
+    "minSystem": "union",
+    "maxSystem": "pescal-inartu"
   },
   "availability": {
     "chance": 30,

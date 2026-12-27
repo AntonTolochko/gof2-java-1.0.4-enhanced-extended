@@ -6,13 +6,13 @@
   "price": {
     "min": 43,
     "max": 75,
-    "minSystem": 18,
-    "maxSystem": 15
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
   },
   "availability": {
     "chance": 40,
     "raceRestricted": false,
-    "guaranteedStation": 51
+    "guaranteedStation": "rrostam"
   },
   "stats": {}
 }

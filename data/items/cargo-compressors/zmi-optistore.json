@@ -6,13 +6,13 @@
   "price": {
     "min": 2100,
     "max": 2448,
-    "minSystem": 16,
-    "maxSystem": 1
+    "minSystem": "prospero",
+    "maxSystem": "pan"
   },
   "availability": {
     "chance": 80,
     "raceRestricted": false,
-    "guaranteedStation": 6
+    "guaranteedStation": "emisto"
   },
   "stats": {
     "cargoPercent": 15

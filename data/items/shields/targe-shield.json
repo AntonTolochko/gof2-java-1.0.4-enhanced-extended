@@ -6,13 +6,13 @@
   "price": {
     "min": 1500,
     "max": 1828,
-    "minSystem": 19,
-    "maxSystem": 21
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
   },
   "availability": {
     "chance": 80,
     "raceRestricted": false,
-    "guaranteedStation": 2
+    "guaranteedStation": "anesa"
   },
   "stats": {
     "capacity": 50,

@@ -6,8 +6,8 @@
   "price": {
     "min": 245,
     "max": 480,
-    "minSystem": 5,
-    "maxSystem": 15
+    "minSystem": "skloptorr",
+    "maxSystem": "mido"
   },
   "availability": {
     "chance": 30,

@@ -6,8 +6,8 @@
   "price": {
     "min": 113,
     "max": 208,
-    "minSystem": 12,
-    "maxSystem": 4
+    "minSystem": "oombak",
+    "maxSystem": "eanya"
   },
   "availability": {
     "chance": 30,
