@@ -197,6 +197,7 @@ function checkCatalogProgress(handler, read, write) {
     }
     checkRecipeProgress(handler, read, write);
     var prefix = write.invoke(handler);
+    checkWorldProgress(handler, read, write, prefix);
     try {
         expanded[id] = items[shield];
         itemField.set(null, expanded);
@@ -258,6 +259,55 @@ function checkCatalogProgress(handler, read, write) {
         restore(read.invoke(handler, prefix));
     }
     print('PASS: optional price and blueprint records, unchanged prefixes, unknown IDs, bad lengths and truncation');
+}
+
+// Simulate added slots without shipping any test locations. Exercise the full
+// writer, then decode its optional tail with both smaller and larger catalogs.
+function checkWorldProgress(handler, read, write, prefix) {
+    var GameRecord = Java.type('GoF2.GameRecord');
+    var DataInput = Java.type('java.io.DataInputStream');
+    var parse = RecordHandler.class.getDeclaredMethod('readCatalogProgress', DataInput.class, GameRecord.class);
+    parse.setAccessible(true);
+    var systems = Status.systemsVisited, visible = Status.visibleSystems, stations = Galaxy.getVisitedStations();
+    function decode(data) {
+        var result = new GameRecord();
+        result.systemsVisited = Arrays.copyOf(systems, 24);
+        result.visibleSystems = Arrays.copyOf(visible, 24);
+        result.visitedStations = Arrays.copyOf(stations, 102);
+        result.visibleSystems[22] = true;
+        parse.invoke(null, new DataInput(new java.io.ByteArrayInputStream(data)), result);
+        return result;
+    }
+    try {
+        Status.systemsVisited = Arrays.copyOf(systems, 24);
+        Status.visibleSystems = Arrays.copyOf(visible, 24);
+        Galaxy.setVisitedStations(Arrays.copyOf(stations, 102));
+        Status.systemsVisited[22] = true;
+        Status.visibleSystems[23] = true;
+        Galaxy.visitStation(101);
+        var full = write.invoke(handler);
+        expect(full.length === prefix.length + 41 && Arrays.equals(prefix, Arrays.copyOf(full, prefix.length)),
+               'SYS1/STN1 must follow the unchanged RMS prefix');
+        var small = read.invoke(handler, full);
+        expect(Arrays.equals(small.systemsVisited, systems) && Arrays.equals(small.visibleSystems, visible) &&
+               Arrays.equals(small.visitedStations, stations), 'Unknown world slots changed existing flags');
+        var tail = Arrays.copyOfRange(full, prefix.length, full.length);
+        var loaded = decode(tail);
+        expect(Arrays.equals(loaded.systemsVisited, Status.systemsVisited) && Arrays.equals(loaded.visibleSystems, Status.visibleSystems) &&
+               Arrays.equals(loaded.visitedStations, Galaxy.getVisitedStations()), 'World flag round trip');
+        var cut = decode(Arrays.copyOf(tail, tail.length - 1));
+        expect(cut.systemsVisited[22] && cut.visibleSystems[23] && !cut.visitedStations[101], 'Truncated STN1');
+        tail[11] = 0;
+        var bad = decode(tail);
+        expect(bad.systemsVisited[0] === systems[0] && bad.visibleSystems[0] === visible[0] &&
+               bad.visibleSystems[22] && bad.visitedStations[101], 'SYS1 must not overwrite legacy systems');
+    } finally {
+        Status.systemsVisited = systems;
+        Status.visibleSystems = visible;
+        Galaxy.setVisitedStations(stations);
+    }
+    expect(Arrays.equals(prefix, write.invoke(handler)), 'Base world save changed');
+    print('PASS: SYS1/STN1 round trip, untouched legacy slots, unknown locations and truncated station');
 }
 
 // Exercise the two extra RCP1 slots and the separate Particle Shield record.

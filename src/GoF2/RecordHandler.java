@@ -27,6 +27,8 @@ public final class RecordHandler {
    private static final int RECIPE_PROGRESS_BYTES = 12;
    private static final int PRICE_RECORD = 0x50524331; // PRC1
    private static final int PLAN_RECORD = 0x42504C31;  // BPL1
+   private static final int SYSTEM_RECORD = 0x53595331;  // SYS1
+   private static final int STATION_RECORD = 0x53544E31; // STN1
 
    private RecordStore recordStore = null;
    private Mission mission;
@@ -255,6 +257,10 @@ public final class RecordHandler {
          var3.passengerCount = var2.readInt();
          var3.visibleSystems = new boolean[ModConfig.SYSTEM_COUNT];
          readFlags(var2, var3.visibleSystems, LEGACY_SYSTEMS);
+         // Old saves have no discovery flags for systems added since they were written.
+         for (int id = LEGACY_SYSTEMS; id < var3.visibleSystems.length; id++) {
+            var3.visibleSystems[id] = Galaxy.getSystems()[id].isVisibleByDeafult();
+         }
          readPriceHistory(var2, var3);
 
          var3.specialAgents = new Agent[ModConfig.AGENT_COUNT];
@@ -1044,7 +1050,7 @@ public final class RecordHandler {
       writeCatalogProgress(out, plans);
    }
 
-   // Extra records after RCP1 use tag, byte length, product ID, payload.
+   // Extra records after RCP1 use tag, byte length, catalog ID, payload.
    // Nothing is appended until there is state beyond the original slots.
    private static void writeCatalogProgress(DataOutputStream out, BluePrint[] plans) throws IOException {
       for (int id = LEGACY_ITEMS; id < Status.highestItemPrices.length; id++) {
@@ -1077,6 +1083,22 @@ public final class RecordHandler {
          out.writeInt(bytes.size());
          out.write(bytes.toByteArray());
       }
+      for (int id = LEGACY_SYSTEMS; id < Status.systemsVisited.length; id++) {
+         out.writeInt(SYSTEM_RECORD);
+         out.writeInt(6);
+         out.writeInt(id);
+         out.writeBoolean(Status.systemsVisited[id]);
+         out.writeBoolean(Status.visibleSystems[id]);
+      }
+      boolean[] stations = Galaxy.getVisitedStations();
+      for (int id = LEGACY_STATIONS; id < stations.length; id++) {
+         if (stations[id]) {
+            out.writeInt(STATION_RECORD);
+            out.writeInt(5);
+            out.writeInt(id);
+            out.writeBoolean(true);
+         }
+      }
    }
 
    private static void readCatalogProgress(DataInputStream in, GameRecord record) throws IOException {
@@ -1102,6 +1124,20 @@ public final class RecordHandler {
          } else if (tag == PLAN_RECORD && size >= 23) {
             int id = in.readInt();
             readExtraPlan(in, record.blueprints, id, size - 4);
+         } else if (tag == SYSTEM_RECORD && size == 6) {
+            int id = in.readInt();
+            boolean visited = in.readBoolean();
+            boolean visible = in.readBoolean();
+            if (id >= LEGACY_SYSTEMS && id < record.systemsVisited.length) {
+               record.systemsVisited[id] = visited;
+               record.visibleSystems[id] = visible;
+            }
+         } else if (tag == STATION_RECORD && size == 5) {
+            int id = in.readInt();
+            boolean visited = in.readBoolean();
+            if (id >= LEGACY_STATIONS && id < record.visitedStations.length) {
+               record.visitedStations[id] = visited;
+            }
          } else {
             in.skipBytes(size);
          }
