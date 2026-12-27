@@ -149,10 +149,14 @@ public final class FileRead {
 
             for (int var10 = 0; var10 < var12.length; var10++) {
                if (var12[var10] == var4) {
-                  var1[var3++] = new Station(var5, var6, var7, var8, var9);
+                  // Preserve V3's file order (including K'ontrr). New systems use their orbit list.
+                  int orbit = var0.getId() < ModConfig.STOCK_SYSTEM_COUNT ? var3 : var10;
+                  var1[orbit] = new Station(var5, var6, var7, var8, var9);
+                  var3++;
                }
 
                if (var3 == var12.length) {
+                  var13.close();
                   return var1;
                }
             }

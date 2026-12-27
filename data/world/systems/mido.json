@@ -22,5 +22,6 @@
     "var-hastra",
     "kernstal"
   ],
-  "connections": []
+  "connections": [],
+  "drink": "mido-distillate"
 }

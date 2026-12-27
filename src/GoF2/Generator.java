@@ -6,8 +6,10 @@ import AE.PaintCanvas.ImageFactory;
 import java.util.Vector;
 
 public final class Generator {
-   // Stock Mido jobs use the first four orbits, excluding Kernstal.
-   private static final int MIDO_JOB_ORBITS = StationIds.KERNSTAL - StationIds.DEUTER_IV;
+   // The introductory Mido jobs have their own target list, including Yrdal Gedal.
+   private static final int[] MIDO_JOB_STATIONS = {
+      StationIds.DEUTER_IV, StationIds.YRDAL_GEDAL, StationIds.HEINSTEN, StationIds.VAR_HASTRA
+   };
    private final int[] GENERATOR_CAMPAIGN_STATIONS = new int[]{
       StationIds.THYNOME, StationIds.DEKATO, StationIds.BAKKA, StationIds.GAKKRR,
       StationIds.NEHMA, StationIds.SAHI, StationIds.KAPPA, StationIds.SUTTNAR,
@@ -40,7 +42,7 @@ public final class Generator {
             if (item.getBluePrintComponentsIds() != null || id == ItemIds.VOID_ESSENCE || id == ItemIds.VOID_CRYSTALS
                || item.getTecLevel() > tech || item.getOccurance() == 0 || item.getSinglePrice() == 0
                || (item.getAttribute(Item.ATTR_RACE_RESTRICTED) == 1 && here.getRace() != 1)
-               || (drink ? id != Item.FIRST_DRINK + station.getSystemIndex() : item.getTecLevel() < minimum)
+               || (drink ? id != ModConfig.SYSTEM_DRINK[station.getSystemIndex()] : item.getTecLevel() < minimum)
                || GlobalStatus.random.nextInt(100) >= item.getOccurance()) {
                continue;
             }
@@ -145,52 +147,39 @@ public final class Generator {
       }
    }
 
-   private int generateStationIndex(SolarSystem[] var1, int var2) {
-      int var3 = 0;
-      boolean var4 = false;
-
-      while (!var4) {
-         if (GlobalStatus.random.nextInt(100) < 20) {
-            var3 = var2;
-         } else if (GlobalStatus.random.nextInt(100) < 40) {
-            int[] var5;
-            var3 = (var5 = var1[Status.getSystem().getId()].getStations())[GlobalStatus.random.nextInt(var5.length)];
-         } else {
-            var3 = GlobalStatus.random.nextInt(ModConfig.STATION_COUNT);
-         }
-
-         if (Status.getSystem().getId() == SystemIds.MIDO) {
-            var3 = Status.getSystem().getStations()[GlobalStatus.random.nextInt(Status.getSystem().getStations().length)];
-         }
-
-         var4 = true;
-
-         for (int var7 = 0; var7 < this.GENERATOR_CAMPAIGN_STATIONS.length; var7++) {
-            if (var3 == this.GENERATOR_CAMPAIGN_STATIONS[var7]) {
-               var4 = false;
-               break;
-            }
-         }
-
-         int var8 = 0;
-
-         for (int var6 = 0; var6 < var1.length; var6++) {
-            if (var1[var6].stationIsInSystem(var3)) {
-               var8 = var6;
-               break;
-            }
-         }
-
-         if (!Status.getVisibleSystems()[var8]) {
-            var4 = false;
-         }
-
-         if (var1[var8].getNeighbourSystems() == null && var8 != Status.getSystem().getId()) {
-            var4 = false;
-         }
+   private int generateStationIndex(SolarSystem[] systems, int origin, int excluded) {
+      SolarSystem here = Status.getSystem();
+      boolean mido = here.getId() == SystemIds.MIDO;
+      boolean[] eligible = new boolean[ModConfig.STATION_COUNT];
+      for (int i = 0; i < systems.length; i++) {
+         if (!Status.getVisibleSystems()[i]) continue;
+         if (i != here.getId() && (mido || systems[i].getNeighbourSystems() == null)) continue;
+         int[] stations = systems[i].getStations();
+         for (int j = 0; j < stations.length; j++) eligible[stations[j]] = true;
       }
+      for (int i = 0; i < GENERATOR_CAMPAIGN_STATIONS.length; i++) {
+         eligible[GENERATOR_CAMPAIGN_STATIONS[i]] = false;
+      }
+      if (excluded >= 0) eligible[excluded] = false;
+      int first = 0;
+      while (first < eligible.length && !eligible[first]) first++;
+      if (first == eligible.length) return -1;
 
-      return var3;
+      // Preserve the original weighted draws and rejection order, including
+      // the extra draw in Mido. Never retry an empty set of destinations.
+      int[] local = here.getStations();
+      int target;
+      do {
+         if (GlobalStatus.random.nextInt(100) < 20) {
+            target = origin;
+         } else if (GlobalStatus.random.nextInt(100) < 40) {
+            target = local[GlobalStatus.random.nextInt(local.length)];
+         } else {
+            target = GlobalStatus.random.nextInt(ModConfig.STATION_COUNT);
+         }
+         if (mido) target = local[GlobalStatus.random.nextInt(local.length)];
+      } while (!eligible[target]);
+      return target;
    }
 
    public final Agent[] createAgents(Station var1) {
@@ -340,9 +329,9 @@ public final class Generator {
 
    public final Mission createFreelanceMission(Agent var1) {
       SolarSystem[] var2 = Galaxy.getSystems();
-      int var3 = this.generateStationIndex(var2, var1.getStationId());
+      int var3 = this.generateStationIndex(var2, var1.getStationId(), -1);
       if (Status.getSystem().getId() == SystemIds.MIDO) {
-         var3 = Status.getSystem().getStations()[0] + GlobalStatus.random.nextInt(MIDO_JOB_ORBITS);
+         var3 = MIDO_JOB_STATIONS[GlobalStatus.random.nextInt(MIDO_JOB_STATIONS.length)];
       }
 
       boolean validType = false;
@@ -382,10 +371,14 @@ public final class Generator {
          var3 = var1.getStationId();
       }
 
-      if (var5 == 11 || var5 == 0) {
-         while (var3 == Status.getStation().getId()) {
-            var3 = this.generateStationIndex(var2, var1.getStationId());
-         }
+      if ((var5 == 11 || var5 == 0) && var3 == Status.getStation().getId()) {
+         var3 = this.generateStationIndex(var2, var1.getStationId(), Status.getStation().getId());
+      }
+      if (var3 < 0) {
+         // No eligible destination, e.g. only one visible station. Offer
+         // the same local assignment as an ordinary type 12 roll.
+         var5 = 12;
+         var3 = var1.getStationId();
       }
 
       int var4 = var1.getRace();

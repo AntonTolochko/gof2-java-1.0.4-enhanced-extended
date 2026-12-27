@@ -216,6 +216,14 @@ function writeModConfig(path, config) {
     }
     array('short', 'PREVIEW_DISTANCE', ships.map(function(s) { return s.previewDistance; }));
     array('short', 'HANGAR_OFFSET', ships.map(function(s) { return s.hangarOffset; }));
+    var itemKeys = catalog.map(function(item) { return item.key; });
+    array('int', 'SYSTEM_DRINK', World.base('systems').concat(World.extra.systems).map(function(system) {
+        if (system.drink === undefined || system.drink === null) return -1;
+        var drink = itemKeys.indexOf(system.drink);
+        if (drink < itemKeys.indexOf('suteo-liqueur') || drink > itemKeys.indexOf('nimrrod-muck'))
+            throw 'Invalid regional drink: ' + system.drink;
+        return drink;
+    }));
     array('short', 'STATION_MODEL', World.modelSlots('stations', World.base('stations').concat(World.extra.stations)));
     array('short', 'SHIP_MODEL', World.modelSlots('ships', ships));
     array('boolean', 'RANDOM_NPC', ships.map(function(s) { return s.randomNpc; }));

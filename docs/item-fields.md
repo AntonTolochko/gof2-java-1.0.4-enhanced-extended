@@ -59,7 +59,7 @@ The source type `beam-laser` has its own [folder](../data/items/beam-lasers), di
 - Keep IDs 0–175 for Stock and 176 for Particle Shield. Append new keys to the registry for Enhanced. Never renumber or reuse a released ID. Enhanced resolves the PNG from the JSON path at build time. Its catalog size is independent of the width of a single image. Device memory and Java ME class limits still apply.
 - Set `type` from the [field map](../tools/item-fields.json). Each subtype selects its group and allowed stats. Clone an existing definition of that subtype. Keep the class folder and use a unique lowercase kebab-case filename. The name shown in the game can change independently.
 - For additional equipment give a printable English `name` and `description`. Original descriptions use `descriptionTextId` to share existing strings. Extra names and descriptions are generated in ModConfig and never displace the medal text. Use `visualFrom` for additional weapons or turrets, pointing to an original weapon key of the same subtype.
-- `price.minSystem` and `price.maxSystem` take system keys. `availability.guaranteedStation` takes a station key. See the [world registry](../tools/world-keys.json). The Enhanced core multiplier is still in [content.json](../content.json). `availability.chance` is a percentage. Omit `guaranteedStation` for ordinary random stock.
+- `price.minSystem` and `price.maxSystem` take system keys. `availability.guaranteedStation` takes a station key. See the [base registry](../tools/world-keys.json) and [world additions](world.md). The Enhanced core multiplier is still in [content.json](../content.json). `availability.chance` is a percentage. Omit `guaranteedStation` for ordinary random stock.
 - A per-item `enhanced` block overrides just the supplied fields of `stats`, `price` and `availability`. A recipe override replaces the entire ordered array. Every ingredient has an `item` key and `quantity`. Keep the old slots in order. A blueprint and a seller are separate concepts. Recipes do not create NPCs or mission rewards.
 - For a different catalog, pass `-ItemDirectory` and `-IconDirectory` to Build.ps1. Run `jjs.exe tools/ItemCatalog.js tests/CheckCatalog.js -- dist/GOF2-1.0.4-stock.jar dist/GOF2-1.0.4-enhanced.jar` to compare the default catalog against the two finished tables.
 
@@ -73,5 +73,7 @@ Enhanced can append records after RCP1. Each begins with a four-byte tag and a b
 | --- | --- |
 | PRC1 | Item ID from 176 onward, high and low prices and their system IDs |
 | BPL1 | Additional product ID, ordered ingredient IDs and blueprint progress |
+| SYS1 | System ID from 22 onward, visited and visible flags (6 bytes) |
+| STN1 | Visited station ID from 100 onward and visited flag (5 bytes) |
 
 Unknown tags and unknown optional IDs are skipped. A truncated tail leaves the last complete record intact. A plan with a mismatched ingredient list is ignored. Extra records are not retained by older writers. Use separate RMS copies for Stock and Enhanced. Old builds cannot safely read inventory containing an ID outside their own catalog.

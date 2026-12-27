@@ -83,7 +83,10 @@ Use this section to find the file to edit when making your own build. After edit
 | Items, stats, recipes and blueprint prices | [data/items](data/items) · [Format](docs/item-fields.md) | `-ItemDirectory` |
 | Particle Shield seller, core price multiplier, medals, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
 | Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
-| Existing ships, stations, systems, agents and game text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
+| Ships, systems and stations | [data/world](data/world) · [Editing guide](docs/world.md) | `-WorldDirectory` for Enhanced |
+| Ship icons in Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
+| Extra Mascot models in Enhanced | `assets/models/` · [File formats](docs/world.md#custom-assemblies-and-models) | `-ModelDirectory` |
+| Agents, stock assemblies and text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
 | Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
 | Item icons by class, including Particle Shield | [assets/items](assets/items) · [Icon packaging](assets/README.md#item-icons) | `-IconDirectory` |
 | Enhanced map background | [assets/fog-512.png](assets/fog-512.png) | |
@@ -102,17 +105,17 @@ The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II a
 
 ### Ships, systems, stations and story
 
-The [key registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep its order for saves and dialogue. Rename a ship or location by editing its `name` while keeping its `key`.
+The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep this order for saves and dialogue. Each ship, system and station has its own JSON file. Edit `name` to change the displayed name. The filename is its permanent key.
 
 | Change | Edit |
 | --- | --- |
-| Phantom's name, slots or price | The `phantom` row in [ships.json](tables/stock/txt/ships.json) |
+| Phantom's name, slots, price and preview | [phantom.json](data/world/ships/phantom.json) · [31 × 15 icon](assets/ships/phantom.png) |
 | Ship availability at Ko-on | The `ship` and `station` keys under `shipStock` in [content.json](content.json) |
-| K’ane's tech level | The `kane` row in [stations.json](tables/stock/txt/stations.json) |
-| Orbits, neighbors and jumpgate | `stations`, `connections` and `jumpgate` in [systems.json](tables/stock/txt/systems.json) |
+| K’ane's tech level and planet | [kane.json](data/world/stations/kane.json) |
+| Orbits, neighbors, jumpgate and regional drink | [union.json](data/world/systems/union.json) |
 | Void Essence delivery | `StoryStage.COLLECT_VOID_ESSENCE` in [Campaign.java](src/GoF2/Campaign.java) |
 
-The build derives Mashon's system from his station. Stock agents retain independent system and station references. Ship, station and system rows can move freely. Orbit order within a system affects gameplay. Story transitions, scenes and radio messages remain in Java. See [world keys and checks](tables/README.md#world-keys).
+To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids.json) and supply its definition and assets. The [world guide](docs/world.md) covers model reuse, new Mascot files, availability, routes, pricing and freelance jobs. Mashon's system comes from his station. Stock agents retain independent system and station references. Story transitions, scenes and radio messages remain in Java.
 
 ## Java source and compatibility
 
@@ -128,13 +131,13 @@ The build derives Mashon's system from his station. Stock agents retain independ
 - [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage. [RecordHandler](src/GoF2/RecordHandler.java) keeps the RMS layout independent of catalog sizes and reads saves that predate the `RCP1` recipe progress block.
 - Enhanced appends [optional records](docs/item-fields.md#save-compatibility) after `RCP1` for price histories from ID 176 onward and progress on additional blueprints.
 
-Keep Particle Shield ID 176, seller ID 16 and the five blueprint slots stable. Recipe progress is stored by slot. Test recipe edits with a save where production has yet to start. Adding ships, systems or stations requires extending the table encoder and the Java code. Missions are scripted in Java. Changes to IDs or record sizes may require save migration.
+Keep Particle Shield ID 176, seller ID 16 and the five blueprint slots stable. Recipe progress is stored by slot. Test recipe edits with a save where production has yet to start. World extensions use `SYS1` and `STN1` after the legacy RMS data. Older builds cannot load entities outside their own catalogs. Use separate test slots.
 
 The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming information](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) and Vineflower 1.11.2. Some variable names still come from the decompiler. The compiler targets Java 1.3 source and 1.1 class files with an empty application classpath. CLDC preverification and packaging produce a MIDP 2.0 JAR with fixed timestamps. For repeatable hashes use the same tool versions.
 
 ## Checks
 
-Before the icon change, both builds were tested on KEmulator nnx64 2.22.1 at 640 × 320 with copies of a V3 save. Checks included loading Thynome, entering the Hangar, leaving the station and boosting. In Enhanced, refining 60 t of Titan yielded 2 t of Pure Titanium. The current Stock JAR matches the previous build byte for byte. Enhanced checks cover all 177 PNGs, lazy loading, reuse and pixel placement in a headless KEmulator test. Compiled classes differ from the original release. The full campaign has yet to be played through.
+Stock matches the prior build byte for byte. Headless checks with KEmulator nnx64 2.22.1 cover all 177 item icons, 37 ship icons, ship models, 22 local maps and the scenes at 100 stations. See the [world checks](docs/world.md#checks). The full campaign has yet to be played through.
 
 To run [the tests](tests/CheckGame.js) without opening a window, build both variants with their default settings, then set the path to the emulator directory.
 

@@ -6,6 +6,12 @@
 
 Replace a file at its existing path, keeping its format, dimensions and layout. [StockAssets.ps1](../tools/StockAssets.ps1) packs 287 shared PNGs plus the Stock atlas when applicable for the game loader and leaves the four fonts and MIDlet icon in standard PNG format. To use a separate copy of the tree, pass `-AssetDirectory` to `Build.ps1` with the directory containing `data/`. The build also reads [data tables](../tables/README.md).
 
+## Ship icons and models
+
+Enhanced reads **31 × 15** transparent icons from [ships/](ships/) on demand. Each filename matches a [ship definition](../data/world/ships). The stock `ships_color.png` supplies the background. Stock uses the original [ship atlas](stock/data/interface/ships.png). [CheckItemIcons.js](../tests/CheckItemIcons.js) compares all 37 ships on four frames against the original atlas.
+
+The optional `models/ships/` and `models/stations/` folders accept additional compiled Mascot files for Enhanced. Keep them separate from the 612 stock files. See [custom assemblies and models](../docs/world.md#custom-assemblies-and-models) for naming, textures, animation and station bounds.
+
 ## Item icons
 
 Edit a **37 × 15** PNG in [items/](items/). Use a transparent background and the full English item name in kebab-case. The 25 stock classes come from attribute 2. M6 weapons use the separate [beam-lasers](items/beam-lasers) directory within the laser family. Rhoda Vortex has a separate [time-extenders](items/time-extenders) folder.

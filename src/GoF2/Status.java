@@ -206,26 +206,30 @@ public final class Status {
       if (!gameWon() && currentCampaignMissionIndex >= StoryStage.RETURN_TO_THYNOME && var0.getId() != currentMissions[0].getTargetStation()) {
          if (++wormHoleTick > 10) {
             wormHoleTick = 0;
-            boolean var19 = false;
-
-            while (!var19) {
-               wormholeSystem = GlobalStatus.random.nextInt(ModConfig.SYSTEM_COUNT);
-               if (visibleSystems[wormholeSystem]
-                  && wormholeSystem != SystemIds.YMIRR
-                  && wormholeSystem != SystemIds.MIDO
-                  && (!mission.isCampaignMission() || mission.getTargetStation() != wormholeStation)) {
-                  var19 = true;
-                  SolarSystem var24;
-                  wormholeStation = (var24 = Galaxy.loadSystem_(wormholeSystem)).getStations()[GlobalStatus.random.nextInt(var24.getStations().length)];
-               }
-            }
-
-            return;
+            relocateWormhole();
          }
       } else if (gameWon()) {
          wormholeStation = WORMHOLES_DISABLED;
          wormholeSystem = WORMHOLES_DISABLED;
       }
+   }
+
+   private static boolean wormholeCandidate(int system) {
+      return visibleSystems[system] && system != SystemIds.YMIRR && system != SystemIds.MIDO;
+   }
+
+   private static void relocateWormhole() {
+      // Neither a mission lock nor an empty pool can change during a reroll.
+      if (mission.isCampaignMission() && mission.getTargetStation() == wormholeStation) return;
+      int first = 0;
+      while (first < visibleSystems.length && !wormholeCandidate(first)) first++;
+      if (first == visibleSystems.length) return;
+
+      do {
+         wormholeSystem = GlobalStatus.random.nextInt(ModConfig.SYSTEM_COUNT);
+      } while (!wormholeCandidate(wormholeSystem));
+      int[] stations = Galaxy.loadSystem_(wormholeSystem).getStations();
+      wormholeStation = stations[GlobalStatus.random.nextInt(stations.length)];
    }
 
    public static void setPassengers(int var0) {

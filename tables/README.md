@@ -1,33 +1,33 @@
 # Stock Mascot V3 data tables
 
-[Build.ps1](../Build.ps1) reads 20 JSON tables in [stock/](stock/) and generates the item table from [data/items](../data/items) for both Stock and Enhanced. The source build needs no original game JAR. To use a separate copy, pass `-TableDirectory` with the directory containing `txt/` and `lang/`.
+[Build.ps1](../Build.ps1) reads 17 JSON tables in [stock/](stock/), definitions from [data/world](../data/world) and items from [data/items](../data/items). Both variants produce 21 serialized tables without an original JAR. Use `-TableDirectory` for a copy of the `txt/` and `lang/` tree. Use `-WorldDirectory` for a separate Enhanced world.
 
-| Files under `stock/` | Rows or contents |
+| Table source | Rows or contents |
 | --- | --- |
 | Generated `items.bin` | 176 stock records or the Enhanced catalog, ordered by permanent ID |
-| `txt/ships.json`, `txt/shipparts.json` | 37 ships and 37 groups of model parts. |
-| `txt/systems.json`, `txt/stations.json`, `txt/stationparts.json` | 22 systems, 100 stations and 82 groups of model parts. |
+| [Ship definitions](../data/world/ships), `txt/shipparts.json` | 37 original ships and 37 base assemblies. |
+| [Systems](../data/world/systems), [stations](../data/world/stations), `txt/stationparts.json` | 22 original systems, 100 stations and 82 groups of model parts. |
 | `txt/agents.json` | 16 fixed agents, including blueprint and system coordinate sellers. |
 | `txt/names_*.json` | 13 name dictionaries for randomly generated characters. |
 | `lang/ru/ru.json` | 1,198 strings, including menus, item and ship names, and story dialogue. The path is named `ru` in this JAR and its strings are in English. |
 
 In a string table the array index is the text ID. In the stock language table, ship names start at 532 and item names at 569. In the item table, attribute IDs 3, 7 and 8 are tech level, minimum price and maximum price. For shields, 16 and 17 are capacity and recharge time in milliseconds. Other attribute values depend on item type. Fields such as `field4` retain their position and signed value where the codec does not assign a gameplay meaning.
 
-The null entries at 532–568 and 569–744 reserve space for names from [ships.json](stock/txt/ships.json) and the [item catalog](../data/items). Preserve the placeholders. See the [field guide](../docs/item-fields.md) for the item format.
+The null entries at 532–568 and 569–744 reserve space for names from [ship files](../data/world/ships) and the [item catalog](../data/items). Preserve the placeholders. Additional names use generated lookups. See the [field guide](../docs/item-fields.md) for the item format.
 
 ## World keys
 
 [World.js](../tools/World.js) resolves stable keys from [world-keys.json](../tools/world-keys.json) to the original zero-based slots during the build. Enhanced also generates Java constants such as `ShipIds.PHANTOM`, `StationIds.KANE`, `SystemIds.NIMRROD` and `StoryStage.COLLECT_VOID_ESSENCE`. The registry stays outside the JAR. Keep its order fixed.
 
-- Ship, system and station records can be reordered. Edit their display names independently. The three unnamed NPC hulls have descriptive internal keys based on the V3 model families VT, TB and TT. Their displayed names remain unchanged.
-- Each station must appear once in a system's ordered `stations` array. Use a member station for `jumpgate` or `null` for no gate. Preserve the order of orbit and connection lists when reproducing stock data.
+- The filename determines a ship, system or station key. Edit the display name independently. The three unnamed NPC hulls use internal keys based on the V3 model families VT, TB and TT. Their displayed names stay unchanged.
+- Each station belongs to one system. An added station can name its parent via `system` or be listed in a new system's `stations` array. Use a member station for `jumpgate` or `null` for no gate. Preserve stock orbit and connection order.
 - Ship and station parts use the corresponding key. The encoder converts it to a one-based model group. Special groups 101 and 102 retain the original numbers and positions.
 - Keep both `station` and `system` for original agents. Agent 1, Tulant Kheont, has Taygete and Behén in V3 even though Taygete belongs to Pan. Use `null` for absent coordinate or blueprint offers. Mashon's system is derived from his station in the compiled tables.
 - Story slots run from intro (0) through completion (45). Stage order also controls [encounters and radio](../src/GoF2/Level.java), [scripts](../src/GoF2/LevelScript.java) and [dialogue](../src/GoF2/Dialogue.java). The separate legacy check for 127 in MGame is outside this sequence.
 
 Run `jjs.exe tools/World.js tests/CheckWorld.js` at the repository root. This checks released slots, shuffled rows, names, station membership and invalid links. Raw exports keep the numeric V3 format for round-trip checks.
 
-Keep part and agent record order and fixed table sizes. A stock recipe must retain its existing number of ingredient slots because save files store progress by slot. Name dictionaries can grow. Adding ships, systems or stations requires changes to [the table encoder](../tools/tables.js) and game code, and may require [save migration](../src/GoF2/RecordHandler.java). [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. There is no standalone mission table.
+Keep the base part and agent records in their original order. A stock recipe must retain its number of ingredient slots because saves store progress by slot. Name dictionaries can grow. See [extending the world](../docs/world.md) for ships, systems, stations, resources and freelance jobs. [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. Story scripts remain in Java.
 
 ## Enhanced overrides
 
@@ -35,7 +35,7 @@ The [item compiler](../tools/ItemCatalog.js) resolves names, variants, attribute
 
 ## Optional resource checks
 
-Run these commands from the repository root in PowerShell with JDK 8's `jjs.exe` on PATH. The source build uses `create` to combine [612 shared assets](../assets/README.md) with 21 serialized tables. Stock includes one atlas (634 resources total). Enhanced adds 177 individual PNGs during packaging (810 resources total). Use `Build.ps1` for a playable game.
+Run these commands from the repository root in PowerShell with JDK 8's `jjs.exe` on PATH. The source build combines [612 stock assets](../assets/README.md) with 21 serialized tables. Stock adds the item atlas (634 resources total). Enhanced omits the stock ship atlas and packs 177 item PNGs and 37 ship PNGs (846 resources total before additions). Use `Build.ps1` for a playable game.
 
 ```powershell
 ./tools/StockAssets.ps1 -Mode Create -OutputJar ./assets-only.jar
