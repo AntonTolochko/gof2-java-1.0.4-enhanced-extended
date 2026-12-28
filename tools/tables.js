@@ -261,6 +261,13 @@ function buildOverlay(zip, tableDir, command) {
                 World.keys[key] && !Files.exists(tableDir.resolve(path)) ? World.base(key) :
                 JSON.parse(String(new JavaString(Files.readAllBytes(tableDir.resolve(path)), UTF8)));
         });
+        // Keyless numeric exports are for standalone round trips only.
+        if (create && catalog) {
+            ['ships', 'systems', 'stations'].forEach(function(kind) {
+                if (!source[kind].length || source[kind][0].key === undefined)
+                    throw kind + ' slot 0: expected ' + World.keys[kind][0] + ', got <missing> (keyless table)';
+            });
+        }
         var itemKeys = catalog ? catalog.map(function(item) { return item.key; }) : [];
         World.resolve(source, itemKeys);
         if (enhancedWorld) ModelAssets.resolve(models, source);

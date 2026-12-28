@@ -10,6 +10,8 @@ The default catalogs still contain 37 ships, 22 systems and 100 stations. The ch
 2. Append the key to the matching array in [ids.json](../data/world/ids.json). All three arrays start empty. The [base registry](../tools/world-keys.json) already reserves all V3 slots. Keep every published key in its current position. Change `name` for display.
 3. Build with `./Build.ps1`. For an isolated experiment, copy the complete world folder and pass `-WorldDirectory`. The equivalents for ship icons and extra models are `-ShipIconDirectory` and `-ModelDirectory`.
 
+Before publishing new IDs, append their keys to [released-ids.json](../tools/released-ids.json) in the same slot order. Keep the existing prefix intact. Normal builds check this independent snapshot against item, ship, station, system and story keys, including custom catalog directories. Stock checks only its own slots.
+
 [G2SV saves](saves.md) store visited station, visited system and system visibility flags with counts in `WRLD`. Appended systems start with their configured visibility. The legacy RMS importer reads the original 100 stations and 22 systems plus optional `SYS1` and `STN1` records. Test new catalogs on a copy. Keep equipment slot counts stable on released hulls.
 
 ## Ships

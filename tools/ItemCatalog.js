@@ -130,13 +130,14 @@ var ItemCatalog = (function() {
         return row;
     }
 
-    function load(directory) {
+    function load(directory, enhanced) {
         var root = Paths.get(directory), records = [], registry = root.resolve('ids.json');
         // Existing custom trees may still carry the ID in each definition.
         var ids = Files.exists(registry) ? read(registry) : null;
         var index = Object.create(null);
         if (ids !== null) {
             if (!Array.isArray(ids)) throw 'ids.json must be an ordered array of item keys';
+            World.checkSlots('items', ids, !enhanced);
             ids.forEach(function(key, id) {
                 if (typeof key !== 'string' || !/^[a-z0-9-]+$/.test(key) || index[key] !== undefined)
                     throw 'Invalid or duplicate key in ids.json: ' + key;
@@ -164,10 +165,16 @@ var ItemCatalog = (function() {
                 records.push(entry);
             }
         } finally { files.close(); }
-        if (Object.keys(index).length) throw 'Missing item definitions: ' + Object.keys(index).join(', ');
+        var missing = Object.keys(index)[0];
+        if (missing !== undefined) throw 'items slot ' + index[missing] +
+            ': expected ' + missing + ', got <missing> (definition)';
         return records;
     }
     function compile(records, enhanced, multiplier) {
+        // Older custom directories assign IDs inside the definitions.
+        var keys = [];
+        records.forEach(function(entry) { if (keys[entry.id] === undefined) keys[entry.id] = entry.key; });
+        World.checkSlots('items', keys, !enhanced);
         var byKey = Object.create(null), ordered = [];
         records.forEach(function(entry) {
             var id = integer(entry.id, 0, records.length - 1, entry.key + '.id');

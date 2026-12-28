@@ -4,8 +4,25 @@ var World = (function() {
     function read(path) {
         return JSON.parse(String(new java.lang.String(Files.readAllBytes(path), 'UTF-8')));
     }
-    var keys = read(Paths.get(__DIR__, 'world-keys.json'));
     var counts = read(Paths.get(__DIR__, 'catalog.json'));
+    // Kept outside user-supplied catalogs. Only extend this snapshot at release time.
+    var released = read(Paths.get(__DIR__, 'released-ids.json'));
+    function checkSlots(kind, actual, baseOnly) {
+        var expected = released[kind];
+        if (!Array.isArray(expected) || expected.length < (counts[kind] || 1))
+            throw 'Incomplete release record for ' + kind;
+        var count = baseOnly && counts[kind] ? counts[kind] : expected.length;
+        for (var i = 0; i < count; i++) {
+            var key = actual && actual[i];
+            if (key !== expected[i]) throw kind + ' slot ' + i + ': expected ' + expected[i] +
+                ', got ' + (key === undefined ? '<missing>' : key);
+        }
+    }
+
+    var keys = read(Paths.get(__DIR__, 'world-keys.json'));
+    ['ships', 'stations', 'systems', 'stages'].forEach(function(kind) {
+        checkSlots(kind, keys[kind], true);
+    });
     Object.keys(keys).forEach(function(kind) {
         var list = keys[kind];
         if (counts[kind] && list.length !== counts[kind]) throw 'Unexpected slot count for ' + kind;
@@ -18,7 +35,10 @@ var World = (function() {
     var extra = {ships:[], stations:[], systems:[]};
     var root = Paths.get(__DIR__, '../data/world');
     function definition(kind, key) {
-        var row = read(root.resolve(kind).resolve(key + '.json'));
+        var path = root.resolve(kind).resolve(key + '.json');
+        if (!Files.isRegularFile(path)) throw kind + ' slot ' + keys[kind].indexOf(key) +
+            ': expected ' + key + ', got <missing> (' + path + ')';
+        var row = read(path);
         if (row.key !== undefined) throw 'Key is the filename: ' + key;
         row.key = key;
         return row;
@@ -33,7 +53,10 @@ var World = (function() {
             if (kinds.indexOf(kind) < 0) throw 'Unknown world catalog: ' + kind;
         });
         kinds.forEach(function(kind) {
+            checkSlots(kind, keys[kind].concat(additions[kind] || []));
             if (!Array.isArray(additions[kind])) throw 'Expected an array: ' + kind;
+        });
+        kinds.forEach(function(kind) {
             extra[kind] = additions[kind].map(function(key) {
                 if (typeof key !== 'string' || !/^[a-z][a-z0-9-]*$/.test(key) || keys[kind].indexOf(key) >= 0)
                     throw 'Invalid or duplicate ' + kind + ' key: ' + key;
@@ -42,7 +65,7 @@ var World = (function() {
             });
         });
         // Price history stores signed bytes, station references use signed shorts.
-        if (keys.systems.length > 128 || keys.stations.length > 32768) throw 'World exceeds RMS limits';
+        if (keys.systems.length > 128 || keys.stations.length > 32768) throw 'World exceeds save format limits';
     }
 
     function id(kind, key) {
@@ -54,14 +77,21 @@ var World = (function() {
     }
 
     function ordered(kind, rows) {
-        var result = [];
+        var result = [], unknown = [];
         rows.forEach(function(row) {
-            if (typeof row.key !== 'string') throw 'Expected a ' + kind + ' key';
-            var slot = id(kind, row.key);
+            var slot = keys[kind].indexOf(row.key);
+            if (slot < 0) {
+                unknown.push(row.key);
+                return;
+            }
             if (result[slot]) throw 'Duplicate ' + kind + ' key: ' + row.key;
             result[slot] = row;
         });
-        if (rows.length !== keys[kind].length) throw 'Incomplete ' + kind + ' table';
+        keys[kind].forEach(function(key, slot) {
+            if (!result[slot]) throw kind + ' slot ' + slot + ': expected ' + key +
+                ', got ' + (unknown.length ? unknown.join(', ') : '<missing>');
+        });
+        if (unknown.length) throw 'Unknown ' + kind + ' keys: ' + unknown.join(', ');
         return result;
     }
 
@@ -207,5 +237,5 @@ var World = (function() {
             if (!available[slot + 1]) throw 'Missing station model: ' + tables.stations[i].model;
         });
     }
-    return {keys:keys, id:id, resolve:resolve, configure:configure, extra:extra, base:base, modelSlots:modelSlots};
+    return {keys:keys, checkSlots:checkSlots, id:id, resolve:resolve, configure:configure, extra:extra, base:base, modelSlots:modelSlots};
 })();

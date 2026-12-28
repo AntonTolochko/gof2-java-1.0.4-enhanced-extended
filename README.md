@@ -95,7 +95,7 @@ Match the class folder and filename for each **37 × 15** PNG and its JSON. For 
 
 ### Item keys and Hangar order
 
-- Use the filename stem as a stable key in recipes and `visualFrom`. The English name is independent. Add the key of a new item once at the end of [ids.json](data/items/ids.json). The build uses its position for binary tables and saves. Never reorder this file.
+- Use the filename stem as a stable key in recipes and `visualFrom`. The English name is independent. Add the key of a new item once at the end of [ids.json](data/items/ids.json). The build uses its position for binary tables and saves. Never reorder this file. When publishing new slots, append the same keys to [released-ids.json](tools/released-ids.json).
 - Edit [order.json](data/items/order.json) to move a type within its group or an item within its type. New items default to the end of their type. Technology level has no effect on order. Display changes leave slot order, trading and saves intact.
 - [Beam lasers](data/items/beam-lasers) group the Wulf, Cougar and Wolverine separately. Enhanced shows **Beam Laser** in Info. All three still use the V3 laser slot and their original combat visuals.
 

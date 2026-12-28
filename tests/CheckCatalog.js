@@ -70,6 +70,27 @@ if (arguments.length === 2) {
     var order = ItemCatalog.read(java.nio.file.Paths.get('data/items/order.json'));
     var catalog = ItemCatalog.compile(entries, true, 5);
     var original = JSON.stringify(catalog);
+    function expectSlotFailure(rows, enhanced, message) {
+        try { ItemCatalog.compile(rows, enhanced, 1); } catch (e) {
+            if (String(e).indexOf(message) >= 0) return;
+            throw e;
+        }
+        throw 'Accepted changed ID: ' + message;
+    }
+    var swapped = JSON.parse(JSON.stringify(entries));
+    swapped.forEach(function(entry) { if (entry.id < 2) entry.id = 1 - entry.id; });
+    [false, true].forEach(function(enhanced) {
+        expectSlotFailure(swapped, enhanced, 'items slot 0: expected nirai-impulse-ex-1, got nirai-impulse-ex-2');
+        expectSlotFailure(entries.filter(function(e) { return e.id !== 1; }), enhanced,
+                          'items slot 1: expected nirai-impulse-ex-2, got <missing>');
+    });
+    var stock = entries.filter(function(e) { return e.id < 176; });
+    ItemCatalog.compile(stock, false, 1);
+    expectSlotFailure(stock, true, 'items slot 176: expected particle-shield, got <missing>');
+    var renamed = JSON.parse(JSON.stringify(entries));
+    renamed.forEach(function(e) { if (e.id === 0) e.name = 'Renamed'; });
+    if (ItemCatalog.compile(renamed, true, 5)[0].name !== 'Renamed') throw 'Display name is bound to the ID';
+    print('PASS: item swaps, missing keys, variant-specific IDs and editable names');
     var ranks = ItemCatalog.displayOrder(catalog, order);
     var first = order[0].items;
     var a = first[0], b = first[1];

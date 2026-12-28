@@ -6,10 +6,55 @@
     }
     function check(ok, label) { if (!ok) throw 'World: ' + label; }
     var keys = World.keys;
-    var stable = keys.ships.concat(keys.systems, keys.stations, keys.stages);
+    var stable = keys.ships.concat(keys.systems, keys.stations, keys.stages.slice(0, 46));
     var digest = java.security.MessageDigest.getInstance('SHA-256').digest(new java.lang.String(stable.join('\n')).getBytes('UTF-8'));
     check(String(new java.math.BigInteger(1, digest).toString(16)) ===
         'f2495b3def6819a4f0bfedd64030e0cf942cbf0a44570bb44cc6a656da5e1f93', 'released slot order');
+    ['ships','systems','stations','stages'].forEach(function(kind) {
+        var changed = keys[kind].slice();
+        changed[0] = 'replacement';
+        try { World.checkSlots(kind, changed, true); } catch (e) {
+            if (String(e).indexOf(kind + ' slot 0: expected ' + keys[kind][0] + ', got replacement') >= 0) return;
+            throw e;
+        }
+        throw 'Accepted replacement ' + kind;
+    });
+    // Model a later release without editing the project's own snapshot or catalogs.
+    var dir = Files.createTempDirectory('gof2-slots-');
+    dir.toFile().deleteOnExit();
+    function fixture(name) {
+        var path = dir.resolve(name);
+        path.toFile().deleteOnExit();
+        return path;
+    }
+    function write(name, data) {
+        Files.write(fixture(name), new java.lang.String(JSON.stringify(data)).getBytes('UTF-8'));
+    }
+    ['World.js','catalog.json','world-keys.json'].forEach(function(name) {
+        Files.copy(Paths.get('tools', name), fixture(name));
+    });
+    var released = read('tools/released-ids.json'), offset = keys.systems.length;
+    released.ships = keys.ships;
+    released.stations = keys.stations;
+    released.systems = keys.systems.concat('outpost-a', 'outpost-b');
+    write('released-ids.json', released);
+    write('ids.json', {ships:[], stations:[], systems:['outpost-b','outpost-a']});
+    var future = loadWithNewGlobal({name:'future-world', script:'load(arguments[0]); World;'},
+                                   String(dir.resolve('World.js')));
+    var changedSlot = 'systems slot ' + offset + ': expected outpost-a, got outpost-b';
+    var rejected = false;
+    try { future.configure(String(dir)); } catch (e) {
+        if (String(e).indexOf(changedSlot) < 0) throw e;
+        rejected = true;
+    }
+    check(rejected, 'accepted reordered released systems');
+    Files.createDirectory(fixture('systems'));
+    var additions = ['outpost-a', 'outpost-b', 'new-system'];
+    additions.forEach(function(key) { write('systems/' + key + '.json', {name:'Renamed'}); });
+    write('ids.json', {ships:[], stations:[], systems:additions});
+    future.configure(String(dir));
+    check(future.id('systems', 'new-system') === offset + 2, 'new slot after published systems');
+    print('PASS: released world and story slots, including appended systems');
     var source = {ru:read('tables/stock/lang/ru/ru.json')};
     ['ships','systems','stations','agents','shipparts','stationparts'].forEach(function(kind) {
         source[kind] = keys[kind] ? World.base(kind) : read('tables/stock/txt/' + kind + '.json');
@@ -41,6 +86,8 @@
     });
     check(renamed.ru[542] === 'Test' && renamed.ships[10].id === 10, 'ship name independent of slot');
     reject(function(t) { t.ships[0].key = t.ships[1].key; }, 'Duplicate ships');
+    reject(function(t) { t.ships.shift(); }, 'ships slot 0: expected betty, got <missing>');
+    reject(function(t) { t.stations[0].key = 'new'; }, 'stations slot 0: expected ' + keys.stations[0] + ', got new');
     reject(function(t) { t.systems[0].stations.pop(); }, 'Unassigned station');
     reject(function(t) { t.systems[0].stations.push(t.systems[1].stations[0]); }, 'Station assigned twice');
     reject(function(t) { t.systems[0].jumpgate = t.systems[1].stations[0]; }, 'Jumpgate outside');
