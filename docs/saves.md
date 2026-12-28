@@ -10,7 +10,9 @@ In KEmulator nnx64 2.22.1, open the emulator profile. Portable installs normally
 | --- | --- |
 | `saves/slot_1.sav`, `saves/slot_2.sav`, `saves/slot_3.sav` | Manual slots 1–3 |
 | `saves/autosave.sav` | Autosave on arrival at a station |
-| `settings.dat` | Shared sound, vibration and control preferences |
+| `settings.dat` | Shared audio settings and vertical inversion |
+
+**Invert Y-axis** defaults to Off for new profiles. Existing 12-byte settings retain their audio and inversion values. Saving the options or importing RMS writes 11 bytes and drops the obsolete vibration flag.
 
 Close the game and copy the desired `.sav` to the same directory on the other computer. Back up an existing destination first. The slot number comes from the filename, so you can rename the copy to use another manual slot.
 

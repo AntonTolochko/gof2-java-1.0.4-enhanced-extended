@@ -60,14 +60,22 @@ public final class RecordHandler {
       }
    }
 
+   // The old layout had an extra flag between music and vertical inversion.
+   static byte[] normalizeOptions(byte[] data) throws IOException {
+      if (data.length == 11) return data;
+      SaveFields.require(data.length == 12);
+      byte[] current = new byte[11];
+      current[0] = data[0];
+      System.arraycopy(data, 2, current, 1, 10);
+      return current;
+   }
+
    public void readOptions() {
       try {
          byte[] data = storage.read(SaveStorage.SETTINGS);
          if (data == null) return;
-         SaveFields.require(data.length == 12);
-         DataInputStream in = new DataInputStream(new ByteArrayInputStream(data));
+         DataInputStream in = new DataInputStream(new ByteArrayInputStream(normalizeOptions(data)));
          GlobalStatus.musicOn = in.readBoolean();
-         GlobalStatus.vibrationOn = in.readBoolean();
          GlobalStatus.invertedControlsOn = in.readBoolean();
          GlobalStatus.musicVolume = in.readInt();
          GlobalStatus.sfxVolume = in.readInt();
@@ -82,7 +90,6 @@ public final class RecordHandler {
          ByteArrayOutputStream bytes = new ByteArrayOutputStream();
          DataOutputStream out = new DataOutputStream(bytes);
          out.writeBoolean(GlobalStatus.musicOn);
-         out.writeBoolean(GlobalStatus.vibrationOn);
          out.writeBoolean(GlobalStatus.invertedControlsOn);
          out.writeInt(GlobalStatus.musicVolume);
          out.writeInt(GlobalStatus.sfxVolume);

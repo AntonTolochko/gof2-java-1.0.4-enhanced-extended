@@ -21,7 +21,7 @@ public final class OptionsWindow {
    private static int posX;
    private static int headerHeight;
    private static int windowWidth;
-   private static int[] menuItemCounts = new int[]{6, 4, 3, 4, 3, 3, 11, 0, 0, 2, 12, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+   private static int[] menuItemCounts = new int[]{6, 4, 3, 3, 3, 3, 11, 0, 0, 2, 12, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
    private Image gameLogo;
    private int fontSpacingY;
    private int saveGameItemHeight;
@@ -566,9 +566,6 @@ public final class OptionsWindow {
                   return;
                case 2:
                   this.optionsRight();
-                  return;
-               case 3:
-                  this.optionsRight();
             }
          }
       }
@@ -654,12 +651,6 @@ public final class OptionsWindow {
                   this.updateSoundLevel();
                   return;
                case 2:
-                  if (GlobalStatus.vibrationOn = !GlobalStatus.vibrationOn) {
-                     GlobalStatus.vibrate(150);
-                     return;
-                  }
-                  break;
-               case 3:
                   GlobalStatus.invertedControlsOn = !GlobalStatus.invertedControlsOn;
             }
          }
@@ -823,18 +814,11 @@ public final class OptionsWindow {
                this.selectedRow == 1
             );
             Layout.drawTextItem(
-               GlobalStatus.gameText.getText(11) + "  " + GlobalStatus.gameText.getText(GlobalStatus.vibrationOn ? 15 : 16),
+               GlobalStatus.gameText.getText(14) + "  " + GlobalStatus.gameText.getText(GlobalStatus.invertedControlsOn ? 15 : 16),
                posX,
                this.optionsListPosY + 2 * this.fontSpacingY,
                windowWidth,
                this.selectedRow == 2
-            );
-            Layout.drawTextItem(
-               GlobalStatus.gameText.getText(14) + "  " + GlobalStatus.gameText.getText(GlobalStatus.invertedControlsOn ? 15 : 16),
-               posX,
-               this.optionsListPosY + 3 * this.fontSpacingY,
-               windowWidth,
-               this.selectedRow == 3
             );
             break;
          case 4:

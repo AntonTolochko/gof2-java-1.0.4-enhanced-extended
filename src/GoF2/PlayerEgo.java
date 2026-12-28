@@ -718,7 +718,6 @@ public final class PlayerEgo {
          }
 
          if (this.totalHP > this.player.getCombinedHP()) {
-            GlobalStatus.vibrate(110);
             var3.playerHit();
             this.totalHP = this.player.getCombinedHP();
          }

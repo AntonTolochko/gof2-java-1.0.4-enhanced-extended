@@ -624,7 +624,6 @@ public final class MGame extends IApplicationModule {
       if (this.egoDead) {
          this.fiveSecTick = 0L;
          this.targetFollowCamera.lockPosition();
-         GlobalStatus.vibrate(0);
          if (this.popup == null) {
             this.popup = new Popup();
          }

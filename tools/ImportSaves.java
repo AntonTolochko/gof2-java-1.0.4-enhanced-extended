@@ -55,7 +55,7 @@ public final class ImportSaves {
             data = new SaveSerializer().encode();
          }
       }
-      if (settings) SaveFields.require(data.length == 12);
+      if (settings) data = RecordHandler.normalizeOptions(data);
       else new SaveSerializer().decode(data);
       Files.createDirectories(target.getParent());
       Path temp = Files.createTempFile(target.getParent(), "import-", ".tmp");

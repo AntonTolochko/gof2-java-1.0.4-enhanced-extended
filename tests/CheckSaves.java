@@ -125,6 +125,35 @@ public final class CheckSaves {
       check(log.toString().contains(reason), "unexpected error: " + log);
    }
 
+   private static void checkOptions(RecordHandler handler, SaveStorage storage) throws Exception {
+      Field counts = Main.OptionsWindow.class.getDeclaredField("menuItemCounts");
+      counts.setAccessible(true);
+      check(((int[])counts.get(null))[3] == 3, "options row count");
+      try (DataInputStream in = new DataInputStream(FileRead.class.getResourceAsStream("/data/lang/ru/ru.lang"))) {
+         for (int id = 0; id <= 14; id++) {
+            String text = in.readUTF();
+            if (id == 11) check(text.isEmpty(), "obsolete option label");
+            if (id == 14) check(text.equals("Invert Y-axis"), "vertical control label");
+         }
+      }
+      for (int flag = 0; flag <= 1; flag++) {
+         byte[] legacy = ByteBuffer.allocate(12).put((byte)1).put((byte)(1 - flag))
+               .put((byte)flag).putInt(2).putInt(1).put((byte)0).array();
+         storage.write(SaveStorage.SETTINGS, legacy);
+         GlobalStatus.invertedControlsOn = flag == 0;
+         handler.readOptions();
+         check(GlobalStatus.invertedControlsOn == (flag == 1) && GlobalStatus.musicOn &&
+               !GlobalStatus.sfxOn && GlobalStatus.musicVolume == 2 && GlobalStatus.sfxVolume == 1, "old settings");
+         check(handler.writeOptions(), "rewrite settings");
+         byte[] expected = ByteBuffer.allocate(11).put((byte)1).put((byte)flag).putInt(2).putInt(1).put((byte)0).array();
+         check(Arrays.equals(expected, storage.read(SaveStorage.SETTINGS)), "compact settings");
+         GlobalStatus.invertedControlsOn = flag == 0;
+         handler.readOptions();
+         check(GlobalStatus.invertedControlsOn == (flag == 1), "reload inversion");
+      }
+      System.out.println("PASS: options labels, both legacy inversion values and 11-byte settings");
+   }
+
    public static void main(String[] args) throws Exception {
       Path dir = Paths.get("").toRealPath();
       init(dir);
@@ -155,7 +184,7 @@ public final class CheckSaves {
       Method writer = LegacyWriter.class.getDeclaredMethod("recordStoreToByteArray");
       writer.setAccessible(true);
       byte[] legacy = (byte[])writer.invoke(new LegacyWriter());
-      putRms("GOF2_Options", ByteBuffer.allocate(12).putInt(3, 35).array());
+      putRms("GOF2_Options", ByteBuffer.allocate(12).put(2, (byte)1).putInt(3, 35).array());
       putRms("GOF2_0", legacy);
       putRms("GOF2_Preview_1", new byte[]{1,2});
       putRms("GOF2_2", Arrays.copyOf(legacy, 120));
@@ -164,10 +193,13 @@ public final class CheckSaves {
       GlobalStatus.musicVolume = 20;
       handler.readOptions();
       check(GlobalStatus.musicVolume == 20, "settings read from RMS");
+      check(!GlobalStatus.invertedControlsOn, "inversion must default to off");
       String[] migration = {dir.toString(), dir.resolve("rms").toString()};
       ImportSaves.main(migration);
       handler.readOptions();
-      check(GlobalStatus.musicVolume == 35, "import settings");
+      check(GlobalStatus.musicVolume == 35 && GlobalStatus.invertedControlsOn &&
+            backend.read(SaveStorage.SETTINGS).length == 11, "import settings");
+      checkOptions(handler, backend);
       check(handler.loadGame(2).credits == 137421, "G2 import");
       Status.setCredits(5);
       Status.maxFreeCargo = 0;
