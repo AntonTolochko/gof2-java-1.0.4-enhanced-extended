@@ -6,20 +6,22 @@ import java.io.OutputStream;
 import javax.microedition.io.Connector;
 import javax.microedition.io.file.FileConnection;
 
-// Optional JSR-75 provider. Never use a host-specific drive or absolute path.
-public final class FileStorage extends SaveStorage {
-   private final String root;
+// KEmulator JSR-75 storage. Never use a host-specific drive or absolute path.
+final class FileStorage extends SaveStorage {
+   private String root;
    private static final String[] NAMES = {
       "slot_1.sav", "slot_2.sav", "slot_3.sav", "autosave.sav", "settings.dat"
    };
 
-   public FileStorage() {
+   private String root() throws IOException {
+      if (root != null) return root;
       String path = System.getProperty("fileconn.dir.private");
-      root = path.endsWith("/") ? path : path + "/";
+      if (path == null || !path.startsWith("file://")) throw new IOException("Missing private directory");
+      return root = path.endsWith("/") ? path : path + "/";
    }
 
-   private String directory(int slot) {
-      return slot == SETTINGS ? root : root + "saves/";
+   private String directory(int slot) throws IOException {
+      return slot == SETTINGS ? root() : root() + "saves/";
    }
 
    private FileConnection file(String path) throws IOException {
@@ -97,7 +99,7 @@ public final class FileStorage extends SaveStorage {
       checkSize(data.length);
       String dir = directory(slot);
       String name = NAMES[slot], staging = name + ".tmp", previous = name + ".bak";
-      ensureDirectory(root);
+      ensureDirectory(root());
       if (slot != SETTINGS) ensureDirectory(dir);
       if (!exists(dir + name) && exists(dir + previous)) move(dir, previous, name);
       remove(dir + staging);

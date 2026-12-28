@@ -10,7 +10,7 @@
 
 | Component | Full control | Location | What you can change |
 | --- | :---: | --- | --- |
-| Enhanced | ✅ Yes | [src](../src) | 137 Java files including the optional JSR-75 provider. [GoF2](../src/GoF2) covers gameplay, the campaign and saves. [Main](../src/Main) contains the MIDlet, menus and screens. [AE](../src/AE) handles graphics, input and audio. The code was reconstructed from V3 with Vineflower and names from DeepOpen. Some names still come from the decompiler. |
+| Enhanced | ✅ Yes | [src](../src) | 135 Java files including JSR-75 storage. [GoF2](../src/GoF2) covers gameplay, the campaign and saves. [Main](../src/Main) contains the MIDlet, menus and screens. [AE](../src/AE) handles graphics, input and audio. The code was reconstructed from V3 with Vineflower and names from DeepOpen. Some names still come from the decompiler. |
 | Stock | ✅ Yes | [Source snapshot 696aac3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191/src) | 125 Java files from Git history or the directory supplied via `-StockSource`. The build reads data and assets from the current checkout. |
 | Items | ✅ Yes | [data/items](../data/items) · [Field guide](item-fields.md) | 176 stock definitions and Particle Shield. JSON controls stats, prices, recipes and Enhanced overrides. Relative paths match items to their icons. |
 | World and text | ✅ Yes | [data/world](../data/world) · [tables/stock](../tables/stock) · [Guide](world.md) | Individual ship, system and station definitions plus 17 tables for agents, parts, names and text. Story progression lives in [Campaign.java](../src/GoF2/Campaign.java). |

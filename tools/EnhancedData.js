@@ -171,7 +171,6 @@ function writeModConfig(path, config) {
         var type = typeof value === 'string' ? 'String' : 'int';
         lines.push('   public static final ' + type + ' ' + name + ' = ' + JSON.stringify(value) + ';');
     }
-    lines.push('   static final boolean FILE_SAVES = ' + java.lang.Boolean.getBoolean('gof2.fileSaves') + ';');
     constant('FIRST_SHIP_NAME', fixedCounts.firstShipName);
     constant('FIRST_ITEM_NAME', fixedCounts.firstItemName);
     constant('ITEM_COUNT', itemCount);

@@ -3,7 +3,6 @@ param(
     [string]$JavaHome = $env:JAVA_HOME,
     [string]$SdkDirectory = $env:GOF2_J2ME_SDK,
     [ValidateSet('Stock','Enhanced')][string]$Variant = 'Enhanced',
-    [ValidateSet('Auto','Rms')][string]$SaveStorage = 'Auto',
     [string]$OutputJar,
     [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json'),
     [string]$StockSource,
@@ -42,12 +41,7 @@ if ([IO.Path]::GetExtension($output) -ine '.jar') { throw 'The output must be a 
 
 # Only API stubs are on the boot class path. No game classes are on either path.
 $api = 'cldc11.jar', 'midp21.jar', 'jsr135.jar', 'mascotv3.jar', 'nokiaui.jar'
-$fileSaves = $Variant -eq 'Enhanced' -and $SaveStorage -eq 'Auto' -and
-    (Test-Path -LiteralPath (Join-Path $sdk 'libs/jsr75_file.jar') -PathType Leaf)
-if ($fileSaves) { $api += 'jsr75_file.jar' }
-elseif ($Variant -eq 'Enhanced' -and $SaveStorage -eq 'Auto') {
-    Write-Warning 'Missing libs/jsr75_file.jar. Building Enhanced with RMS storage only.'
-}
+if ($Variant -eq 'Enhanced') { $api += 'jsr75_file.jar' }
 $libs = foreach ($name in $api) { (Resolve-Path -LiteralPath (Join-Path $sdk "libs/$name")).Path }
 $boot = $libs -join ';'
 $work = Join-Path ([IO.Path]::GetTempPath()) ('gof2-src-' + [Guid]::NewGuid().ToString('N'))
@@ -70,8 +64,8 @@ function Write-GameEntry([IO.Compression.ZipArchive]$Archive, [string]$Name, [by
 
 function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
     $manifest = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'MANIFEST.MF'))
-    if ($fileSaves) {
-        $manifest = $manifest.TrimEnd() + "`r`nMIDlet-Permissions-Opt: javax.microedition.io.Connector.file.read," +
+    if ($Variant -eq 'Enhanced') {
+        $manifest = $manifest.TrimEnd() + "`r`nMIDlet-Permissions: javax.microedition.io.Connector.file.read," +
             "`r`n javax.microedition.io.Connector.file.write"
     }
     $manifest = ($manifest.TrimEnd() -replace '\r?\n', "`r`n") + "`r`n`r`n"
@@ -148,8 +142,7 @@ try {
         $validate = Join-Path $PSScriptRoot 'tools/content.js'
         $pack = Join-Path $PSScriptRoot 'tools/EnhancedData.js'
         $art = Join-Path $PSScriptRoot 'assets'
-        $useFiles = if ($fileSaves) { 'true' } else { 'false' }
-        & $jjs "-J-Dgof2.fileSaves=$useFiles" '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory @world $ShipIconDirectory
+        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory @world $ShipIconDirectory
         if ($LASTEXITCODE) { throw 'Enhanced data generation failed.' }
         $generated = @($code)
         foreach ($name in 'ItemIds','ItemType','ItemGroup','ShipIds','StationIds','SystemIds','StoryStage') {
@@ -172,9 +165,7 @@ try {
         $source = Join-Path $work 'src'
     }
     [string[]]$sources = @(Get-ChildItem -LiteralPath $source -Recurse -Filter '*.java' -File | ForEach-Object {
-        if ($fileSaves -or $_.Name -ne 'FileStorage.java') {
-            $_.FullName.Substring($source.Length + 1).Replace('\','/')
-        }
+        $_.FullName.Substring($source.Length + 1).Replace('\','/')
     })
     [Array]::Sort($sources, [StringComparer]::Ordinal)
     [IO.File]::WriteAllLines($files, $sources, [Text.Encoding]::ASCII)

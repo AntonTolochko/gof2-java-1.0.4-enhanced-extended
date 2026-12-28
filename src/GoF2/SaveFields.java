@@ -5,7 +5,7 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
-// Wire fields shared by the V3 importer and the sectioned Enhanced format.
+// Shared wire fields for Enhanced and the desktop V3 importer.
 // Each operation owns its own mission/agent recursion guard.
 abstract class SaveFields {
    static final int RECENT_STATIONS = 3;

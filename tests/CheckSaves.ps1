@@ -4,8 +4,7 @@ param(
     [Parameter(Mandatory)][string]$EmulatorDirectory,
     [string]$Jar = (Join-Path $PSScriptRoot '../dist/GOF2-1.0.4-enhanced.jar'),
     [string]$JavaHome = $env:JAVA_HOME,
-    [string]$LegacySave,
-    [switch]$RmsOnly
+    [string]$LegacySave
 )
 $ErrorActionPreference = 'Stop'
 $kem = (Resolve-Path -LiteralPath $EmulatorDirectory).Path
@@ -20,25 +19,21 @@ $scratch = Join-Path $temp ('gof2-test-' + [Guid]::NewGuid().ToString('N'))
 $paths = "$scratch;$game;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_64.jar"
 [void](New-Item -ItemType Directory -Path $scratch)
 try {
-    & $javac -encoding UTF-8 -cp $paths -d $scratch "$PSScriptRoot/CheckSaves.java" "$PSScriptRoot/LegacyWriter.java"
+    & $javac -encoding UTF-8 -cp $paths -d $scratch "$PSScriptRoot/CheckSaves.java" "$PSScriptRoot/LegacyWriter.java" "$PSScriptRoot/../tools/LegacySaveReader.java" "$PSScriptRoot/../tools/ImportSaves.java"
     if ($LASTEXITCODE) { throw 'Save test compilation failed.' }
 
     & $java @vm '-Dgof2.checkLegacy=true' -cp $paths jdk.nashorn.tools.Shell "$PSScriptRoot/CheckGame.js" -- enhanced @fixture
     if ($LASTEXITCODE) { throw 'Save compatibility check failed.' }
 
-    $providers = if ($RmsOnly) { 'forced' } else { 'files', 'rms' }
-    foreach ($provider in $providers) {
-        # KEmulator uses the working directory as its portable profile when this JAR exists.
-        $profile = Join-Path $scratch "gof2-test-$provider"
-        [void](New-Item -ItemType Directory -Path $profile)
-        Copy-Item -LiteralPath "$kem/KEmulator.jar" -Destination $profile
-        Push-Location -LiteralPath $profile
-        try {
-            & $java @vm -cp $paths GoF2.CheckSaves $provider
-            if ($LASTEXITCODE) { throw "Storage check failed for $provider." }
-        } finally {
-            Pop-Location
-        }
+    $profile = Join-Path $scratch 'gof2-test-files'
+    [void](New-Item -ItemType Directory -Path $profile)
+    Copy-Item -LiteralPath "$kem/KEmulator.jar" -Destination $profile
+    Push-Location -LiteralPath $profile
+    try {
+        & $java @vm -cp $paths GoF2.CheckSaves
+        if ($LASTEXITCODE) { throw 'Save checks failed.' }
+    } finally {
+        Pop-Location
     }
 } finally {
     $target = [IO.Path]::GetFullPath((Resolve-Path -LiteralPath $scratch).Path)

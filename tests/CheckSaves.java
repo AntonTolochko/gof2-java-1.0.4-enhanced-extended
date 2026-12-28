@@ -20,15 +20,15 @@ public final class CheckSaves {
       if (!ok) throw new AssertionError(reason);
    }
 
-   private static void init(Path dir, boolean files) throws Exception {
+   private static void init(Path dir) throws Exception {
       check(dir.getFileName().toString().startsWith("gof2-test-") &&
             Files.isSameFile(dir, Paths.get(Emulator.getUserPath())), "Refusing a shared emulator profile");
       Path rms = Files.createDirectory(dir.resolve("rms"));
       check(!Files.exists(dir.resolve("file")), "Use a fresh scratch directory");
       String folder = rms.toString() + File.separator;
       Properties props = new Properties();
-      props.setProperty("MIDlet-Vendor", "test");
-      props.setProperty("MIDlet-Name", "SaveChecks");
+      props.setProperty("MIDlet-Vendor", "www.fishlabs.net");
+      props.setProperty("MIDlet-Name", "Galaxy on Fire 2");
       ILogStream log = proxy(ILogStream.class, (p, method, args) -> null);
       IProperty property = proxy(IProperty.class, (p, method, args) -> folder);
       IEmulatorFrontend frontend = proxy(IEmulatorFrontend.class, (p, method, args) -> {
@@ -46,8 +46,6 @@ public final class CheckSaves {
             f.set(null, frontend);
          }
       }
-      if (files) System.setProperty("fileconn.dir.private", "file://root/private_Main_GOF2MIDlet/");
-      else System.clearProperty("fileconn.dir.private");
       Field resource = FileRead.class.getDeclaredField("varClass");
       resource.setAccessible(true);
       resource.set(null, FileRead.class);
@@ -128,16 +126,12 @@ public final class CheckSaves {
    }
 
    public static void main(String[] args) throws Exception {
-      boolean files = args[0].equals("files");
       Path dir = Paths.get("").toRealPath();
-      init(dir, files);
-      // A forced RMS build must also ignore an available file provider.
-      if (args[0].equals("forced")) {
-         check(!ModConfig.FILE_SAVES, "expected RMS-only build");
-         System.setProperty("fileconn.dir.private", "file://root/private_Main_GOF2MIDlet/");
-      }
-      SaveStorage backend = SaveStorage.open();
-      check((backend instanceof RmsStorage) != files, "storage selection");
+      init(dir);
+      System.clearProperty("fileconn.dir.private");
+      check(new RecordHandler().readSummaries()[0] == SaveSummary.UNREADABLE, "missing private directory");
+      System.setProperty("fileconn.dir.private", "file://root/private_Main_GOF2MIDlet/");
+      SaveStorage backend = new FileStorage();
       RecordHandler handler = new RecordHandler();
       Status.setPlayingTime(900000);
       Status.setCredits(137421);
@@ -162,30 +156,30 @@ public final class CheckSaves {
       writer.setAccessible(true);
       byte[] legacy = (byte[])writer.invoke(new LegacyWriter());
       putRms("GOF2_Options", ByteBuffer.allocate(12).putInt(3, 35).array());
-      handler.readOptions();
-      check(GlobalStatus.musicVolume == 35, "legacy settings");
       putRms("GOF2_0", legacy);
       putRms("GOF2_Preview_1", new byte[]{1,2});
       putRms("GOF2_2", Arrays.copyOf(legacy, 120));
+      putRms("G2_Save_2", new SaveSerializer().encode());
+      check(handler.readSummaries()[0] == null && handler.loadGame(0) == null, "automatic RMS fallback");
+      GlobalStatus.musicVolume = 20;
+      handler.readOptions();
+      check(GlobalStatus.musicVolume == 20, "settings read from RMS");
+      String[] migration = {dir.toString(), dir.resolve("rms").toString()};
+      ImportSaves.main(migration);
+      handler.readOptions();
+      check(GlobalStatus.musicVolume == 35, "import settings");
+      check(handler.loadGame(2).credits == 137421, "G2 import");
       Status.setCredits(5);
       Status.maxFreeCargo = 0;
       Status.standing.getStanding()[0] = 1;
       SaveSummary[] menu = handler.readSummaries();
       check(menu[0] != null && menu[0].playTime == 900000 && menu[0].stationName.equals(Status.getStation().getName()), "missing preview");
-      check(menu[1] == null && menu[2] == SaveSummary.UNREADABLE && menu[3] == null, "orphan preview or damaged RMS");
+      check(menu[1] == null && menu[2] != null && menu[3] == null, "orphan preview or unexpected slot");
       GameRecord old = handler.loadGame(0);
       check(old.credits == 137421 && old.standing.getStanding()[0] == 18, "legacy progress");
       check(Status.getCredits() == 5 && Status.maxFreeCargo == 0 && Status.standing.getStanding()[0] == 1, "read mutated state");
-      System.out.println("PASS: missing/orphan previews, damaged legacy slot, no changes to live state");
+      System.out.println("PASS: missing/orphan previews, legacy slot import, no changes to live state");
 
-      if (files) {
-         // A user enabling file storage can still load progress from an RMS-only build.
-         new RmsStorage().write(0, new SaveSerializer().encode());
-         check(handler.loadGame(0).credits == 5, "new RMS should take priority over legacy");
-         new RmsStorage().write(SaveStorage.SETTINGS, ByteBuffer.allocate(12).putInt(3, 50).array());
-         handler.readOptions();
-         check(GlobalStatus.musicVolume == 50, "new RMS settings should take priority over legacy");
-      }
       for (int slot = 0; slot < 4; slot++) {
          for (int pass = 0; pass < 3; pass++) {
             Status.setCredits(70000 + slot + pass * 100);
@@ -202,7 +196,8 @@ public final class CheckSaves {
                   r.waitingGoods[0].stationId == 55 && r.wingmenNames[0].equals("Wingman"), "progress");
          }
       }
-      check(Arrays.equals(legacy, RmsStorage.legacy(0)), "legacy slot changed");
+      ImportSaves.main(migration);
+      check(handler.loadGame(0).credits == 70200, "import replaced newer save");
       byte[] first = backend.read(0);
       byte[] second = backend.read(1);
       check(Arrays.equals(Arrays.copyOfRange(first, 20, 32), Arrays.copyOfRange(second, 20, 32)),
@@ -218,9 +213,8 @@ public final class CheckSaves {
       GlobalStatus.musicVolume = 10;
       handler.readOptions();
       check(GlobalStatus.musicVolume == 65, "read settings");
-      check(RmsStorage.legacy(SaveStorage.SETTINGS)[6] == 35, "legacy settings changed");
       checkFormat(backend.read(3));
-      System.out.println("PASS: " + args[0] + " all four slots, overwrites, legacy retention, settings, inventory and missions");
+      System.out.println("PASS: all four slots, overwrites, one-time import, settings, inventory and missions");
 
       for (int slot : new int[]{0,3}) {
          byte[] before = backend.read(slot);
@@ -239,39 +233,19 @@ public final class CheckSaves {
          expectFailure(faulty, slot, "injected write failure");
          check(Arrays.equals(before, backend.read(slot)), "failure not propagated");
       }
-      if (files) {
-         Path base = dir.resolve("file/root/private_Main_GOF2MIDlet");
-         Path folder = base.resolve("saves");
-         check(Files.isRegularFile(base.resolve("settings.dat")) && folder.toFile().list().length == 4, "file layout");
-         Path slot = folder.resolve("slot_1.sav"), backup = folder.resolve("slot_1.sav.bak");
-         byte[] before = Files.readAllBytes(slot);
-         Files.move(slot, backup);
-         Files.write(folder.resolve("slot_1.sav.tmp"), new byte[]{1, 2, 3});
-         check(Arrays.equals(backend.read(0), before), "interrupted rename");
-         check(handler.saveGame(0) && !Files.exists(backup) && folder.toFile().list().length == 4, "recovery");
-         Files.write(slot, new byte[]{1, 2, 3});
-         check(handler.readSummaries()[0] == SaveSummary.UNREADABLE, "corruption masked by legacy fallback");
-      } else {
-         byte[] before = backend.read(0);
-         // Force a real FileOutputStream failure in KEmulator's addRecord.
-         Path blocked;
-         try (java.util.stream.Stream<Path> paths = Files.walk(dir.resolve("rms"))) {
-            Path record = paths.filter(p -> p.endsWith("3.rms")).filter(p -> {
-               try { return Arrays.equals(before, Files.readAllBytes(p)); }
-               catch (IOException e) { throw new UncheckedIOException(e); }
-            }).findFirst().get();
-            blocked = Files.createDirectory(record.resolveSibling("4.rms"));
-         }
-         expectFailure(handler, 0, "RecordStoreException");
-         Files.deleteIfExists(blocked);
-         check(Arrays.equals(before, backend.read(0)), "failed addRecord hid previous RMS record");
-         check(handler.saveGame(0) && handler.saveGame(0), "retry after failed RMS write");
-         check(!Files.exists(dir.resolve("file")), "RMS build touched files");
-         byte[] broken = backend.read(0);
-         broken[40] ^= 1;
-         backend.write(0, broken);
-         check(handler.readSummaries()[0] == SaveSummary.UNREADABLE, "bad CRC masked by old RMS slot");
-      }
-      System.out.println("PASS: failure handling and recovery (" + args[0] + ")");
+      Path base = dir.resolve("file/root/private_Main_GOF2MIDlet");
+      Path folder = base.resolve("saves");
+      check(Files.isRegularFile(base.resolve("settings.dat")) && folder.toFile().list().length == 4, "file layout");
+      Path slot = folder.resolve("slot_1.sav"), backup = folder.resolve("slot_1.sav.bak");
+      byte[] before = Files.readAllBytes(slot);
+      Files.move(slot, backup);
+      Files.write(folder.resolve("slot_1.sav.tmp"), new byte[]{1, 2, 3});
+      check(Arrays.equals(backend.read(0), before), "interrupted rename");
+      check(handler.saveGame(0) && !Files.exists(backup) && folder.toFile().list().length == 4, "recovery");
+      Files.write(slot, new byte[]{1, 2, 3});
+      check(handler.readSummaries()[0] == SaveSummary.UNREADABLE, "corruption masked by legacy fallback");
+      Files.delete(slot);
+      check(handler.loadGame(0) == null && handler.readSummaries()[0] == null, "deleted slot came back");
+      System.out.println("PASS: file recovery and no fallback to RMS");
    }
 }

@@ -50,7 +50,7 @@ Each [definition](../data/items) has a matching 37 × 15 PNG at the same relativ
 
 The default order matches the original group, subtype and ID sequence. For example, move `particle-shield` within the `shield` section to change its displayed position. Its save ID remains 176. Technology level, recipe slots, installed equipment and transaction order are independent of this setting.
 
-The compiler generates `ItemIds.GOLD`, `ItemGroup.EQUIPMENT`, `ItemType.SHIELD` and other constants from the catalog. In V3 Java, `getType()` returns the group and `getSort()` returns the subtype. Attribute constants live in [Item.java](../src/GoF2/Item.java). The original RMS block lengths are fixed in [LegacySaveReader.java](../src/GoF2/LegacySaveReader.java).
+The compiler generates `ItemIds.GOLD`, `ItemGroup.EQUIPMENT`, `ItemType.SHIELD` and other constants from the catalog. In V3 Java, `getType()` returns the group and `getSort()` returns the subtype. Attribute constants live in [Item.java](../src/GoF2/Item.java). The original RMS block lengths are fixed in [LegacySaveReader.java](../tools/LegacySaveReader.java).
 
 The source type `beam-laser` has its own [folder](../data/items/beam-lasers), display section and Info label. It compiles to the original laser subtype. A new beam must reference an M6 template such as `m6-a1-wulf` through `visualFrom`. Projectile lasers use `laser`.
 

@@ -9,7 +9,7 @@ import java.io.IOException;
 
 // The menu, manual saves and autosave share a single storage policy.
 public final class RecordHandler {
-   private static final SaveStorage DEFAULT = SaveStorage.open();
+   private static final SaveStorage DEFAULT = new FileStorage();
    private final SaveStorage storage;
 
    public RecordHandler() {
@@ -20,19 +20,6 @@ public final class RecordHandler {
       this.storage = storage;
    }
 
-   // Only absence permits fallback. A broken or newer save must not silently
-   // turn into an older game or an empty slot.
-   private byte[] current(int slot) throws IOException {
-      byte[] data = storage.read(slot);
-      if (data == null && !(storage instanceof RmsStorage)) data = new RmsStorage().read(slot);
-      return data;
-   }
-
-   private GameRecord legacy(int slot) throws IOException {
-      byte[] data = RmsStorage.legacy(slot);
-      return data == null ? null : new LegacySaveReader().readRecordFromByteArray(data);
-   }
-
    public SaveSummary[] readSummaries() {
       SaveSummary[] slots = new SaveSummary[4];
       for (int i = 0; i < slots.length; i++) slots[i] = summary(i);
@@ -41,11 +28,8 @@ public final class RecordHandler {
 
    private SaveSummary summary(int slot) {
       try {
-         byte[] data = current(slot);
-         if (data != null) return SaveSerializer.summary(data);
-         GameRecord record = legacy(slot);
-         if (record == null) return null;
-         return new SaveSummary(record.playTime, record.currentStation.getName());
+         byte[] data = storage.read(slot);
+         return data == null ? null : SaveSerializer.summary(data);
       } catch (Exception failure) {
          return SaveSummary.UNREADABLE;
       }
@@ -54,8 +38,8 @@ public final class RecordHandler {
    public GameRecord loadGame(int slot) {
       try {
          SaveFields.index(slot, 4);
-         byte[] data = current(slot);
-         return data == null ? legacy(slot) : new SaveSerializer().decode(data);
+         byte[] data = storage.read(slot);
+         return data == null ? null : new SaveSerializer().decode(data);
       } catch (Exception failure) {
          failure.printStackTrace();
          return null;
@@ -78,8 +62,7 @@ public final class RecordHandler {
 
    public void readOptions() {
       try {
-         byte[] data = current(SaveStorage.SETTINGS);
-         if (data == null) data = RmsStorage.legacy(SaveStorage.SETTINGS);
+         byte[] data = storage.read(SaveStorage.SETTINGS);
          if (data == null) return;
          SaveFields.require(data.length == 12);
          DataInputStream in = new DataInputStream(new ByteArrayInputStream(data));

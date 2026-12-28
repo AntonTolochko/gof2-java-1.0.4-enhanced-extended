@@ -8,7 +8,7 @@ Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons an
 
 ## Build on Windows
 
-Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required. For Enhanced file saves, include `libs/jsr75_file.jar` from the same SDK. Without it, Enhanced builds with RMS only.
+Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required. Enhanced also requires `libs/jsr75_file.jar` from the same SDK.
 
 From a full checkout of this branch, replace the example paths and run the commands for the variants you need.
 
@@ -21,7 +21,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Command | Output | Java classes |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 137 Java sources (136 for RMS only) plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` and `StoryStage` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` and `StoryStage` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 sources from the [clean V3 snapshot](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP or shallow clone.** Enhanced works directly from the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
@@ -32,7 +32,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Both variants use the current stock tables and assets. Keep those directories unchanged for a clean baseline. Use `-OutputJar` to choose another output path.
 
-**[Saves in KEmulator](docs/saves.md).** Enhanced uses one file per slot in the private `saves/` folder when JSR-75 is available. Load a Stock or older Enhanced slot and save again to convert it. Original RMS records are preserved. Stock cannot read the new format.
+**[Saves in KEmulator](docs/saves.md).** Enhanced uses files only. Existing `.sav` files work unchanged. To migrate RMS from Stock or previous builds, run the [offline importer](tools/ImportSaves.ps1) once with the game closed.
 
 ## Gameplay changes
 
@@ -129,7 +129,7 @@ To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids
 - [catalog.json](tools/catalog.json) defines shared asset and table counts and stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
 - [Generator](src/GoF2/Generator.java) builds station inventories. [HangarTransactions](src/GoF2/HangarTransactions.java) handles prices, trades and refining. [HangarWindow](src/Main/HangarWindow.java) handles drawing and input.
 - [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage.
-- [RecordHandler](src/GoF2/RecordHandler.java) selects the slot. [SaveSerializer](src/GoF2/SaveSerializer.java) reads and writes G2SV. [LegacySaveReader](src/GoF2/LegacySaveReader.java) imports the [previous formats](docs/item-fields.md#save-compatibility).
+- [RecordHandler](src/GoF2/RecordHandler.java) manages slots. [SaveSerializer](src/GoF2/SaveSerializer.java) defines G2SV and [FileStorage](src/GoF2/FileStorage.java) handles JSR-75 file access.
 
 Keep Particle Shield ID 176, seller ID 16 and its five recipe slots stable. The save records ordered ingredient IDs and progress. Test recipe edits with a copy of a slot where production has yet to start.
 
@@ -150,6 +150,6 @@ foreach ($variant in 'stock', 'enhanced') {
 }
 ```
 
-Enhanced tests a new save by default. To check a specific slot, append the path to a **copy** of a Stock `1.rms` after `-- $variant`. Enhanced also accepts older modded records and new `.sav` files. For file and RMS writes, recovery, legacy recipes and extensions, run `./tests/CheckSaves.ps1 -EmulatorDirectory $kem` as described in [save checks](docs/saves.md#checks).
+Enhanced tests a new save by default. After `-- $variant`, optionally supply a copy of a `.sav` for Enhanced or a `1.rms` for Stock. The [save checks](docs/saves.md#checks) cover migration, overwrites and recovery.
 
 Both variants check equipment and prices. Enhanced also checks station inventories, story stages 0–45, refining, core priority with limited cargo, Khador’s hand-in, Mashon’s sale, Particle Shield production, blueprint medals, VoidX availability and Phantom pricing.
