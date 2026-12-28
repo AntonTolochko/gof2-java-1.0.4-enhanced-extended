@@ -2,5 +2,39 @@
   "type": "dock",
   "target": "kernstal",
   "description": 389,
+  "success": [
+    {
+      "speaker": "norris",
+      "text": 957
+    },
+    {
+      "speaker": "keith",
+      "text": 958
+    },
+    {
+      "speaker": "norris",
+      "text": 959
+    },
+    {
+      "speaker": "keith",
+      "text": 960
+    },
+    {
+      "speaker": "norris",
+      "text": 961
+    },
+    {
+      "speaker": "keith",
+      "text": 962
+    },
+    {
+      "speaker": "norris",
+      "text": 963
+    },
+    {
+      "speaker": "info",
+      "text": 964
+    }
+  ],
   "next": "take-freelance-jobs"
 }

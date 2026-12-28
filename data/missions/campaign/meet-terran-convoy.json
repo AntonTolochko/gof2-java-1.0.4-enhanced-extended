@@ -2,5 +2,17 @@
   "type": "combat",
   "target": "kernstal",
   "description": 374,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 967
+    }
+  ],
+  "success": [
+    {
+      "speaker": "story",
+      "text": 972
+    }
+  ],
   "next": "travel-to-alioth"
 }

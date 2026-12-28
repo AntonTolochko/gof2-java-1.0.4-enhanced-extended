@@ -928,6 +928,45 @@ public final class Level {
       }
    }
 
+   // Stock fighter formations. Enemy groups precede escorts, so a victory
+   // counts only the mission targets, never friendly ships or hired wingmen.
+   static final int APPROACH = 0;
+   static final int AMBUSH = 1;
+   static final int ESCORT = 2;
+
+   void startBattle(int total, int targets) {
+      this.ships = new KIPlayer[total];
+      this.successObjective = targets == total ? new Objective(7, targets, this) : new Objective(18, 0, targets, this);
+   }
+
+   void addFighters(int first, int count, int race, int hull, int formation, int hp) {
+      Waypoint center = null;
+      if (formation == APPROACH) {
+         this.enemyRoute_ = new Route(new int[]{0, 0, 130000});
+         center = this.enemyRoute_.getDockingTarget_();
+      }
+      for (int i = first; i < first + count; i++) {
+         KIPlayer fighter = this.createShip(race, 0, hull, center);
+         this.ships[i] = fighter;
+         if (formation == ESCORT) {
+            fighter.player.setAlwaysFriend(true);
+            fighter.setPosition(this.ego.shipGrandGroup_.getPosX() - 2000 + GlobalStatus.random.nextInt(4000),
+                                this.ego.shipGrandGroup_.getPosY() - 1700 + GlobalStatus.random.nextInt(3400),
+                                this.ego.shipGrandGroup_.getPosZ() + GlobalStatus.random.nextInt(4000));
+         } else {
+            // Pirates and Void fighters are already hostile in PlayerFighter.update.
+            if (race != 8 && race != 9) fighter.player.setAlwaysEnemy(true);
+            if (formation == AMBUSH) {
+               fighter.geometry.setTransform(this.ego.shipGrandGroup_.getToParentTransform());
+               fighter.setPosition(this.ego.shipGrandGroup_.getPosX() - 700 + GlobalStatus.random.nextInt(1400),
+                                   this.ego.shipGrandGroup_.getPosY() - 700 + GlobalStatus.random.nextInt(1400),
+                                   this.ego.shipGrandGroup_.getPosZ() + 2000);
+            }
+         }
+         if (hp > 0) fighter.player.setHitPoints(hp);
+      }
+   }
+
    private void createCampaignMission() {
       AEVector3D var1 = new AEVector3D();
       switch (Status.getCurrentCampaignMission()) {
@@ -960,33 +999,6 @@ public final class Level {
             this.enemyRoute_ = new Route(new int[]{0, 0, -5000, 0, 0, 0});
             this.ships[0].setRoute(this.enemyRoute_);
             this.ships[0].setSpeed(0);
-         case StoryStage.MINE_FIRST_LOAD:
-         case StoryStage.DELIVER_FIRST_LOAD:
-         case StoryStage.RETURN_TO_VAR_HASTRA:
-         case StoryStage.EQUIP_SHIP:
-         case StoryStage.DOCK_AFTER_DEFENSE:
-         case StoryStage.FINISH_TUTORIAL:
-         case StoryStage.TRAVEL_TO_KERNSTAL:
-         case StoryStage.VISIT_YRDAL_GEDAL:
-         case StoryStage.RETURN_TO_KERNSTAL:
-         case StoryStage.TAKE_FREELANCE_JOBS:
-         case StoryStage.TRAVEL_TO_ALIOTH:
-         case StoryStage.DOCK_AT_ALIOTH:
-         case StoryStage.REACH_SUTTNAR:
-         case StoryStage.REACH_KAPPA:
-         case StoryStage.EQUIP_EMP_BOMB:
-         case StoryStage.DOCK_AT_KAPPA:
-         case StoryStage.TRAVEL_TO_THYNOME:
-         case StoryStage.DELIVER_REMAINS:
-         case StoryStage.RETURN_TO_DIMA:
-         case StoryStage.REPORT_TO_ALIOTH:
-         case StoryStage.RETURN_TO_THYNOME:
-         case StoryStage.COLLECT_VOID_ESSENCE:
-         case StoryStage.MEET_BRENT_AT_NEHMA:
-         case StoryStage.TRAVEL_TO_GAKKRR:
-         case StoryStage.LEAVE_BAKKA:
-         case StoryStage.RETURN_TO_NEHMA:
-         default:
             break;
          case StoryStage.FILL_CARGO_HOLD:
             this.ships = new KIPlayer[1];
@@ -1033,28 +1045,6 @@ public final class Level {
 
             this.successObjective = new Objective(22, 0, this);
             break;
-         case StoryStage.DEFEND_ALIOTH:
-            this.enemyRoute_ = new Route(new int[]{0, 0, 130000});
-            this.ships = new KIPlayer[7];
-
-            for (int var11 = 0; var11 < 4; var11++) {
-               this.ships[var11] = this.createShip(9, 0, ShipIds.VOIDX, this.enemyRoute_.getDockingTarget_());
-            }
-
-            for (int var12 = 4; var12 < 7; var12++) {
-               this.ships[var12] = this.createShip(0, 0, ShipIds.TENETA, null);
-               this.ships[var12].player.setAlwaysFriend(true);
-               this.ships[var12].player.setHitPoints(600);
-               ((PlayerFighter)this.ships[var12])
-                  .setPosition(
-                     this.ego.shipGrandGroup_.getPosX() + -2000 + GlobalStatus.random.nextInt(4000),
-                     this.ego.shipGrandGroup_.getPosY() + -1700 + GlobalStatus.random.nextInt(3400),
-                     this.ego.shipGrandGroup_.getPosZ() + 2000 + -2000 + GlobalStatus.random.nextInt(4000)
-                  );
-            }
-
-            this.successObjective = new Objective(18, 0, 4, this);
-            break;
          case StoryStage.RESCUE_BOYLE:
             this.enemyRoute_ = new Route(new int[]{40000, -40000, 120000});
             this.missionRoute = this.enemyRoute_.clone();
@@ -1097,22 +1087,6 @@ public final class Level {
                int var24 = (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1) * (20000 + GlobalStatus.random.nextInt(80000));
                this.ships[var8].setPosition(var17, var21, var24);
             }
-            break;
-         case StoryStage.RETURN_TO_SAHI:
-            this.ships = new KIPlayer[2];
-
-            for (int var7 = 0; var7 < 2; var7++) {
-               this.ships[var7] = this.createShip(9, 0, ShipIds.VOIDX, null);
-               ((PlayerFighter)this.ships[var7]).geometry.setTransform(this.ego.shipGrandGroup_.getToParentTransform());
-               ((PlayerFighter)this.ships[var7])
-                  .setPosition(
-                     this.ego.shipGrandGroup_.getPosX() + -700 + GlobalStatus.random.nextInt(1400),
-                     this.ego.shipGrandGroup_.getPosY() + -700 + GlobalStatus.random.nextInt(1400),
-                     this.ego.shipGrandGroup_.getPosZ() + 2000
-                  );
-            }
-
-            this.successObjective = new Objective(7, 2, this);
             break;
          case StoryStage.ENTER_DIMA_WORMHOLE:
             this.tempVec = this.stationaries[3].getPosition(this.tempVec);
@@ -1208,6 +1182,9 @@ public final class Level {
             this.ego.shipGrandGroup_.setRotation(0, 0, 0);
             this.successObjective = new Objective(25, 0, this);
             this.failObjective_ = new Objective(7, 1, this);
+            break;
+         default:
+            StoryData.encounter(this, Status.getCurrentCampaignMission());
       }
 
       this.radioMessages = this.createRadioMessages(Status.getCurrentCampaignMission());
@@ -1544,44 +1521,6 @@ public final class Level {
             this.radioMessages[20] = new RadioMessage(865, 15, 6, 19);
             this.radioMessages[21] = new RadioMessage(866, 0, 6, 20);
             break;
-         case StoryStage.DOCK_VAR_HASTRA:
-            this.radioMessages = new RadioMessage[3];
-            this.radioMessages[0] = new RadioMessage(867, 2, 5, 10000);
-            this.radioMessages[1] = new RadioMessage(868, 2, 6, 0);
-            this.radioMessages[2] = new RadioMessage(869, 2, 6, 1);
-         case StoryStage.MINE_FIRST_LOAD:
-         case StoryStage.DELIVER_FIRST_LOAD:
-         case StoryStage.FILL_CARGO_HOLD:
-         case StoryStage.RETURN_TO_VAR_HASTRA:
-         case StoryStage.EQUIP_SHIP:
-         case StoryStage.DOCK_AFTER_DEFENSE:
-         case StoryStage.FINISH_TUTORIAL:
-         case StoryStage.TRAVEL_TO_KERNSTAL:
-         case StoryStage.VISIT_YRDAL_GEDAL:
-         case StoryStage.RETURN_TO_KERNSTAL:
-         case StoryStage.TAKE_FREELANCE_JOBS:
-         case StoryStage.TRAVEL_TO_ALIOTH:
-         case StoryStage.DOCK_AT_ALIOTH:
-         case StoryStage.REACH_SUTTNAR:
-         case StoryStage.REACH_KAPPA:
-         case StoryStage.EQUIP_EMP_BOMB:
-         case StoryStage.DOCK_AT_KAPPA:
-         case StoryStage.TRAVEL_TO_THYNOME:
-         case StoryStage.WAIT_IN_VOID:
-         case StoryStage.RETURN_TO_SAHI:
-         case StoryStage.DELIVER_REMAINS:
-         case StoryStage.ENTER_DIMA_WORMHOLE:
-         case StoryStage.RETURN_TO_DIMA:
-         case StoryStage.REPORT_TO_ALIOTH:
-         case StoryStage.RETURN_TO_THYNOME:
-         case StoryStage.COLLECT_VOID_ESSENCE:
-         case StoryStage.MEET_BRENT_AT_NEHMA:
-         case StoryStage.TRAVEL_TO_GAKKRR:
-         case StoryStage.BAKKA_KILL_CONTEST:
-         case StoryStage.LEAVE_BAKKA:
-         case StoryStage.RETURN_TO_NEHMA:
-         default:
-            break;
          case StoryStage.DEFEND_VAR_HASTRA:
             this.radioMessages = new RadioMessage[2];
             this.radioMessages[0] = new RadioMessage(909, 2, 16, 0);
@@ -1593,11 +1532,6 @@ public final class Level {
             this.radioMessages[1] = new RadioMessage(969, 0, 20, 2);
             this.radioMessages[2] = new RadioMessage(970, 0, 6, 1);
             this.radioMessages[3] = new RadioMessage(971, 18, 6, 2);
-            break;
-         case StoryStage.DEFEND_ALIOTH:
-            this.radioMessages = new RadioMessage[2];
-            this.radioMessages[0] = new RadioMessage(983, 19, 5, 6000);
-            this.radioMessages[1] = new RadioMessage(984, 0, 6, 0);
             break;
          case StoryStage.RESCUE_BOYLE:
             this.radioMessages = new RadioMessage[3];
@@ -1618,10 +1552,6 @@ public final class Level {
             this.radioMessages[3] = new RadioMessage(1076, 19, 5, 120000);
             this.radioMessages[4] = new RadioMessage(1077, 0, 6, 3);
             break;
-         case StoryStage.INTERCEPT_CONVOY:
-            this.radioMessages = new RadioMessage[1];
-            this.radioMessages[0] = new RadioMessage(1146, 21, 5, 5000);
-            break;
          case StoryStage.FIND_WORMHOLE:
             this.radioMessages = new RadioMessage[2];
             this.radioMessages[0] = new RadioMessage(1163, 7, 12, 0);
@@ -1630,6 +1560,9 @@ public final class Level {
          case StoryStage.ATTACK_MOTHERSHIP:
             this.radioMessages = new RadioMessage[1];
             this.radioMessages[0] = new RadioMessage(1163, 7, 12, 0);
+            break;
+         default:
+            return StoryData.stageRadio(var1);
       }
 
       return this.radioMessages;

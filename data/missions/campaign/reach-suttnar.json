@@ -2,5 +2,35 @@
   "type": "wait-in-orbit",
   "target": "suttnar",
   "description": 376,
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 1003
+    },
+    {
+      "speaker": "security-woman",
+      "text": 1004
+    },
+    {
+      "speaker": "keith",
+      "text": 1005
+    },
+    {
+      "speaker": "security-woman",
+      "text": 1006
+    },
+    {
+      "speaker": "keith",
+      "text": 1007
+    },
+    {
+      "speaker": "brent",
+      "text": 1008
+    },
+    {
+      "speaker": "keith",
+      "text": 1009
+    }
+  ],
   "next": "reach-kappa"
 }

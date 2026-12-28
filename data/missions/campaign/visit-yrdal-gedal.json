@@ -2,5 +2,49 @@
   "type": "dock",
   "target": "yrdal-gedal",
   "description": 389,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 947
+    }
+  ],
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 948
+    },
+    {
+      "speaker": "mkkt-bkkt",
+      "text": 949
+    },
+    {
+      "speaker": "keith",
+      "text": 950
+    },
+    {
+      "speaker": "mkkt-bkkt",
+      "text": 951
+    },
+    {
+      "speaker": "keith",
+      "text": 952
+    },
+    {
+      "speaker": "mkkt-bkkt",
+      "text": 953
+    },
+    {
+      "speaker": "keith",
+      "text": 954
+    },
+    {
+      "speaker": "mkkt-bkkt",
+      "text": 955
+    },
+    {
+      "speaker": "keith",
+      "text": 956
+    }
+  ],
   "next": "return-to-kernstal"
 }

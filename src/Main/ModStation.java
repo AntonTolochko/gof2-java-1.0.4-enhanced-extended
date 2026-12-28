@@ -529,6 +529,7 @@ public final class ModStation extends IApplicationModule {
 
                if (this.activeMission__.isCampaignMission()) {
                   Status.nextCampaignMission();
+                  Status.changeCredits(this.activeMission__.getReward());
                   if (Status.getCurrentCampaignMission() == StoryStage.FINISH_TUTORIAL || Status.getCurrentCampaignMission() == StoryStage.EPILOGUE) {
                      Status.removeMission_(this.activeMission__);
                      Status.setMission(Mission.emptyMission_);
@@ -545,9 +546,9 @@ public final class ModStation extends IApplicationModule {
                   }
                } else {
                   Status.incMissionCount();
+                  Status.changeCredits(this.activeMission__.getReward());
                }
 
-               Status.changeCredits(this.activeMission__.getReward());
                Status.removeMission_(this.activeMission__);
                this.missionMsgOpen = false;
             }

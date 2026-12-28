@@ -13,7 +13,8 @@
 | Enhanced | ✅ Yes | [src](../src) | 135 Java files including JSR-75 storage. [GoF2](../src/GoF2) covers gameplay, the campaign and saves. [Main](../src/Main) contains the MIDlet, menus and screens. [AE](../src/AE) handles graphics, input and audio. The code was reconstructed from V3 with Vineflower and names from DeepOpen. Some names still come from the decompiler. |
 | Stock | ✅ Yes | [Source snapshot 696aac3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191/src) | 125 Java files from Git history or the directory supplied via `-StockSource`. The build reads data and assets from the current checkout. |
 | Items | ✅ Yes | [data/items](../data/items) · [Field guide](item-fields.md) | 176 stock definitions and Particle Shield. JSON controls stats, prices, recipes and Enhanced overrides. Relative paths match items to their icons. |
-| World and text | ✅ Yes | [data/world](../data/world) · [tables/stock](../tables/stock) · [Guide](world.md) | Individual ship, system and station definitions plus 17 tables for agents, parts, names and text. Story progression lives in [Campaign.java](../src/GoF2/Campaign.java). |
+| World and text | ✅ Yes | [data/world](../data/world) · [tables/stock](../tables/stock) · [Guide](world.md) | Individual ship, system and station definitions plus 17 tables for agents, parts, names and text. |
+| Campaign | ✅ Yes | [data/missions](../data/missions) · [Guide](story.md) | JSON defines transitions, goals, rewards, dialogue and standard encounters. Java implements scene scripts and special effects. |
 | Build and checks | ✅ Yes | [Build.ps1](../Build.ps1) · [tools](../tools) · [tests](../tests) | Source for the build, packers and tests. [content.json](../content.json) holds general mod settings and [EnhancedData.json](../tools/EnhancedData.json) holds dialogue overrides. |
 
 ## Runtime assets and available artwork
@@ -37,6 +38,6 @@ Moving the body takes a JSON edit. Changing its silhouette requires new geometry
 
 ## Generated files and external dependencies
 
-The build generates `items.bin`, the Stock-only `items.png` atlas, the other binary tables, class files and the final JAR. Enhanced also generates `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` and `StoryStage` in the `GoF2` package. Edit the inputs above and rebuild.
+The build generates `items.bin`, the Stock-only `items.png` atlas, the other binary tables, class files and the final JAR. Enhanced also generates `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` and `StoryData` in the `GoF2` package. Edit the inputs above and rebuild.
 
 The [build instructions](../README.md) list external requirements including PowerShell 7, JDK 8, Java ME libraries and CLDC tools. The Java code calls the Mascot V3 API. The runtime supplies the implementation of the 3D engine. The repository contains neither that library's source nor KEmulator's source. Saves and custom key bindings are separate from the build.

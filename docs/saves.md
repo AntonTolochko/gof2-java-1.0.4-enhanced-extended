@@ -48,6 +48,8 @@ The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory.
 
 V2 stores item, ship, system, station and campaign stage keys with `writeUTF`. An empty key marks an absent optional reference. Display names and catalog positions can change. A missing referenced key, duplicate entry in a keyed set or incompatible recipe stops loading before live state changes.
 
+The [campaign](story.md) stores the current stage key and both mission payloads. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
+
 Price history omits empty entries. Untouched blueprints use catalog defaults. For saved plans, each ingredient key carries the tons already supplied. Reordering the ingredients preserves progress. If a quantity changes, the remaining requirement is the new total minus supplied tons, floored at zero.
 
 The menu checks the entire file checksum and decodes only `META`. It looks up the station name in the catalog. Only `PLYR` stores the balance. [LegacySaveReader](../tools/LegacySaveReader.java) handles older records without a header. The game applies a selected save after decoding and validating it.

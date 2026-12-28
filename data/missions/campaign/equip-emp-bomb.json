@@ -5,5 +5,11 @@
     "subtype": "emp-bomb"
   },
   "description": 377,
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 1015
+    }
+  ],
   "next": "rescue-boyle"
 }

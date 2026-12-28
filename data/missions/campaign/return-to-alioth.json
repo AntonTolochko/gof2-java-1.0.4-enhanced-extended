@@ -2,5 +2,59 @@
   "type": "dock",
   "target": "alioth",
   "description": 388,
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 1181
+    },
+    {
+      "speaker": "brent",
+      "text": 1182
+    },
+    {
+      "speaker": "keith",
+      "text": 1183
+    },
+    {
+      "speaker": "brent",
+      "text": 1184
+    },
+    {
+      "speaker": "keith",
+      "text": 1185
+    },
+    {
+      "speaker": "carla",
+      "text": 1186
+    },
+    {
+      "speaker": "keith",
+      "text": 1187
+    },
+    {
+      "speaker": "carla",
+      "text": 1188
+    },
+    {
+      "speaker": "brent",
+      "text": 1189
+    },
+    {
+      "speaker": "carla",
+      "text": 1190
+    },
+    {
+      "speaker": "brent",
+      "text": 1191
+    },
+    {
+      "speaker": "keith",
+      "text": 1192
+    },
+    {
+      "speaker": "carla",
+      "text": 1193
+    }
+  ],
   "next": "epilogue"
 }

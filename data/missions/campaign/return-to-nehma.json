@@ -2,5 +2,43 @@
   "type": "dock",
   "target": "nehma",
   "description": 389,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 1149
+    },
+    {
+      "speaker": "keith",
+      "text": 1150
+    },
+    {
+      "speaker": "brent",
+      "text": 1151
+    },
+    {
+      "speaker": "keith",
+      "text": 1152
+    },
+    {
+      "speaker": "brent",
+      "text": 1153
+    },
+    {
+      "speaker": "keith",
+      "text": 1154
+    },
+    {
+      "speaker": "brent",
+      "text": 1155
+    },
+    {
+      "speaker": "keith",
+      "text": 1156
+    },
+    {
+      "speaker": "brent",
+      "text": 1157
+    }
+  ],
   "next": "find-wormhole"
 }

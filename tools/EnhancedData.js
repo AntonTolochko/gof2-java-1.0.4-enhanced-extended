@@ -284,6 +284,8 @@ if (arguments.length !== 11 || typeof validateContent !== 'function') {
     throw 'Usage: jjs tools/content.js tools/EnhancedData.js -- data.jar enhanced.jar content.json assets ModConfig.java items.json icons world models shipIcons missions';
 }
 World.configure(arguments[7]);
+load(String(Paths.get(__DIR__, 'StoryDialogue.js')));
+load(String(Paths.get(__DIR__, 'StoryEncounters.js')));
 load(String(Paths.get(__DIR__, 'Story.js')));
 load(String(Paths.get(__DIR__, 'ModelAssets.js')));
 var models = ModelAssets.scan(Paths.get(arguments[8]));

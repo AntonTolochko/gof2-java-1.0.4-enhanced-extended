@@ -2,5 +2,31 @@
   "type": "wait-in-orbit",
   "target": null,
   "description": 389,
+  "success": [
+    {
+      "speaker": "carla",
+      "text": 1049
+    },
+    {
+      "speaker": "keith",
+      "text": 1050
+    },
+    {
+      "speaker": "carla",
+      "text": 1051
+    },
+    {
+      "speaker": "keith",
+      "text": 1052
+    },
+    {
+      "speaker": "carla",
+      "text": 1053
+    },
+    {
+      "speaker": "keith",
+      "text": 1054
+    }
+  ],
   "next": "return-to-sahi"
 }

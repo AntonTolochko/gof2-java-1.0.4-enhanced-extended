@@ -2,5 +2,21 @@
   "type": "combat",
   "target": null,
   "description": 389,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 1071
+    },
+    {
+      "speaker": "keith",
+      "text": 1072
+    }
+  ],
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 1078
+    }
+  ],
   "next": "return-to-dima"
 }

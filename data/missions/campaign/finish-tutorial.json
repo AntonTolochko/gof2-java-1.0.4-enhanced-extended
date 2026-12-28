@@ -2,5 +2,47 @@
   "type": "dock",
   "target": "var-hastra",
   "description": 389,
+  "success": [
+    {
+      "speaker": "story",
+      "text": 925
+    },
+    {
+      "speaker": "story",
+      "text": 926
+    },
+    {
+      "speaker": "gunant",
+      "text": 927
+    },
+    {
+      "speaker": "keith",
+      "text": 928
+    },
+    {
+      "speaker": "gunant",
+      "text": 929
+    },
+    {
+      "speaker": "keith",
+      "text": 930
+    },
+    {
+      "speaker": "gunant",
+      "text": 931
+    },
+    {
+      "speaker": "keith",
+      "text": 932
+    },
+    {
+      "speaker": "gunant",
+      "text": 933
+    },
+    {
+      "speaker": "info",
+      "text": 934
+    }
+  ],
   "next": "travel-to-kernstal"
 }

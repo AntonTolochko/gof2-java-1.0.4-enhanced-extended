@@ -21,8 +21,12 @@
     reject(function(r) { r[5].next = r[7].key; }, 'V3 sequence');
     reject(function(r) { r.push({key:'unused', next:'complete'}); }, 'Unreachable');
     reject(function(r) { r[45].next = 'intro'; }, 'Invalid next');
+    reject(function(r) {
+        r.push({key:'interrupt', next:r[41].key});
+        r[40].next = 'interrupt';
+    }, 'scripted transition');
     var items = JSON.parse(String(new java.lang.String(java.nio.file.Files.readAllBytes(
-        java.nio.file.Paths.get('data/items/ids.json')), 'UTF-8'))).map(function(key) { return {key:key, type:'ore'}; });
+        java.nio.file.Paths.get('data/items/ids.json')), 'UTF-8'))).map(function(key) { return {key:key, type:'ore', ingredientIds:key === 'khador-drive' ? [1] : []}; });
     rows.forEach(function(r) { Story.compile(r, items); });
     function invalid(stage, field, value, reason) {
         var row = JSON.parse(JSON.stringify(rows[stage]));
@@ -36,6 +40,10 @@
     invalid(1, 'target', 'missing', 'Unknown stations');
     invalid(1, 'type', 'missing', 'type');
     invalid(1, 'description', 1198, 'description');
+    invalid(1, 'reward', {credits:-1}, 'reward.credits');
+    invalid(1, 'reward', {blueprint:'void-essence'}, 'reward.blueprint');
+    invalid(1, 'reward', {blueprint:'missing'}, 'reward.blueprint');
+    invalid(1, 'rewards', {credits:1000}, 'rewards');
     invalid(20, 'objective', {subtype:'missing'}, 'subtype');
     invalid(33, 'objective', {item:'void-essence', quantity:0}, 'quantity');
     invalid(33, 'objective', {item:'missing', quantity:5}, 'item');

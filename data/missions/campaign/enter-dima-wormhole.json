@@ -2,5 +2,19 @@
   "type": "combat",
   "target": "dima",
   "description": 380,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 1068
+    },
+    {
+      "speaker": "void",
+      "text": 1069
+    },
+    {
+      "speaker": "keith",
+      "text": 1070
+    }
+  ],
   "next": "survive-void-scan"
 }

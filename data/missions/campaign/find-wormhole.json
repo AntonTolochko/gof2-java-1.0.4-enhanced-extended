@@ -2,5 +2,27 @@
   "type": "find-wormhole",
   "target": null,
   "description": 387,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 1158
+    },
+    {
+      "speaker": "errkt",
+      "text": 1159
+    },
+    {
+      "speaker": "keith",
+      "text": 1160
+    },
+    {
+      "speaker": "jean",
+      "text": 1161
+    },
+    {
+      "speaker": "keith",
+      "text": 1162
+    }
+  ],
   "next": "attack-mothership"
 }

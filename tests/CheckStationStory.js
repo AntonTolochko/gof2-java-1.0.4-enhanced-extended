@@ -48,6 +48,25 @@ Status.nextCampaignMission();
 Status.setCurrentStation_andInitSystem_(Galaxy.getStation(98));
 finish(31);
 check(Status.getCredits() === 50000, 'Alioth');
+if (arguments[0] === 'fixture') {
+    Status.setCurrentStation_andInitSystem_(Galaxy.getStation(55));
+    finish(48);
+    var cargo = Status.getShip();
+    cargo.addCargo(Globals.getItems()[164].makeItem(49));
+    check(!Status.missionCompleted_(true, 0), 'early delivery');
+    cargo.addCargo(Globals.getItems()[164].makeItem(1));
+    check(!Status.getBluePrints()[13].unlocked, 'early blueprint');
+    finish(47);
+    check(Status.getBluePrints()[13].unlocked && !cargo.getCurrentLoad() && Status.getCredits() === 51276, 'delivery and rewards');
+    Status.incMissionCount();
+    check(!Status.missionCompleted_(true, 0), 'early jobs');
+    Status.incMissionCount();
+    finish(46);
+    check(Status.getCurrentCampaignMission() === 49, 'fight');
+    print('PASS: extra dock, delivery (49/50 crystals), blueprint, two jobs, ' + Status.getCredits());
+    // Battle completion is exercised by CheckStoryEncounters.
+    Status.nextCampaignMission();
+}
 Status.setCurrentStation_andInitSystem_(Galaxy.getStation(10));
 finish(32);
 var cargo = Status.getShip();

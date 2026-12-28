@@ -6,5 +6,15 @@
   },
   "visible": false,
   "description": 373,
+  "success": [
+    {
+      "speaker": "norris",
+      "text": 965
+    },
+    {
+      "speaker": "keith",
+      "text": 966
+    }
+  ],
   "next": "meet-terran-convoy"
 }

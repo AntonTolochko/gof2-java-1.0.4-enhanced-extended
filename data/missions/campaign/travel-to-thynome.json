@@ -2,5 +2,72 @@
   "type": "dock",
   "target": "thynome",
   "description": 378,
+  "briefing": [
+    {
+      "speaker": "tommy",
+      "text": 1026
+    }
+  ],
+  "success": [
+    {
+      "speaker": "carla",
+      "text": 1027
+    },
+    {
+      "speaker": "keith",
+      "text": 1028
+    },
+    {
+      "speaker": "carla",
+      "text": 1029
+    },
+    {
+      "speaker": "keith",
+      "text": 1030
+    },
+    {
+      "speaker": "carla",
+      "text": 1031
+    },
+    {
+      "speaker": "keith",
+      "text": 1032
+    },
+    {
+      "speaker": "carla",
+      "text": 1033
+    },
+    {
+      "speaker": "keith",
+      "text": 1034
+    },
+    {
+      "speaker": "carla",
+      "text": 1035
+    },
+    {
+      "speaker": "keith",
+      "text": 1036
+    },
+    {
+      "speaker": "carla",
+      "text": 1037
+    },
+    {
+      "speaker": "keith",
+      "text": 1038
+    },
+    {
+      "speaker": "carla",
+      "text": 1039
+    },
+    {
+      "speaker": "keith",
+      "text": 1040
+    }
+  ],
+  "reward": {
+    "credits": 20000
+  },
   "next": "salvage-at-sahi"
 }

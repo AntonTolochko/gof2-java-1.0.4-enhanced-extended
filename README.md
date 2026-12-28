@@ -21,7 +21,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Command | Output | Java classes |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` and `StoryStage` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` and `StoryData` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 sources from the [clean V3 snapshot](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP or shallow clone.** Enhanced works directly from the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
@@ -105,7 +105,7 @@ The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II a
 
 ### Ships, systems, stations and story
 
-The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep this order for legacy saves and dialogue. Each ship, system and station has its own JSON file. Edit `name` to change the displayed name. The filename is its permanent key.
+The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep this order for legacy saves and V3 unlocks. Each ship, system and station has its own JSON file. Edit `name` to change the displayed name. The filename is its permanent key.
 
 | Change | Edit |
 | --- | --- |
@@ -113,9 +113,13 @@ The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 syste
 | Ship availability at Ko-on | The `ship` and `station` keys under `shipStock` in [content.json](content.json) |
 | K’ane's tech level and planet | [kane.json](data/world/stations/kane.json) |
 | Orbits, neighbors, jumpgate and regional drink | [union.json](data/world/systems/union.json) |
-| Void Essence delivery | `StoryStage.COLLECT_VOID_ESSENCE` in [Campaign.java](src/GoF2/Campaign.java) |
+| Void Essence delivery | [collect-void-essence.json](data/missions/campaign/collect-void-essence.json) |
 
-To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids.json) and supply its definition and assets. The [world guide](docs/world.md) covers model reuse, new Mascot files, availability, routes, pricing and freelance jobs. Mashon's system comes from his station. Stock agents retain independent system and station references. Story transitions, scenes and radio messages remain in Java.
+To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids.json) and supply its definition and assets. The [world guide](docs/world.md) covers model reuse, new Mascot files, availability, routes, pricing and freelance jobs. Mashon's system comes from his station. Stock agents retain independent system and station references.
+
+### Story missions
+
+All 46 Enhanced stages have [individual JSON files](data/missions/campaign). The [campaign guide](docs/story.md) shows how to insert a mission, set objectives, write dialogue, grant credits or a blueprint and define fighter groups. Saves use stable stage keys. The `next` links control play order. Stock keeps its original campaign.
 
 ## Java source and compatibility
 
@@ -128,7 +132,7 @@ To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids
 
 - [catalog.json](tools/catalog.json) defines shared asset and table counts and stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
 - [Generator](src/GoF2/Generator.java) builds station inventories. [HangarTransactions](src/GoF2/HangarTransactions.java) handles prices, trades and refining. [HangarWindow](src/Main/HangarWindow.java) handles drawing and input.
-- [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage.
+- [Campaign](src/GoF2/Campaign.java) applies objectives and rewards from `StoryData`. [Status](src/GoF2/Status.java) tracks the current stage and the last V3 milestone.
 - [RecordHandler](src/GoF2/RecordHandler.java) manages slots. [SaveSerializer](src/GoF2/SaveSerializer.java) defines G2SV and [FileStorage](src/GoF2/FileStorage.java) handles JSR-75 file access.
 
 The original Particle Shield and seller slots remain fixed for legacy data. [G2SV v2](docs/saves.md) tracks production by product and ingredient keys. Test recipe edits with a copy of a slot containing work in progress.
@@ -137,7 +141,7 @@ The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming informat
 
 ## Checks
 
-Stock matches the prior build byte for byte. Headless checks with KEmulator nnx64 2.22.1 cover all 177 item icons, 37 ship icons, ship models, 22 local maps and the scenes at 100 stations. See the [world checks](docs/world.md#checks). The full campaign has yet to be played through.
+Stock matches the prior build byte for byte. Headless checks with KEmulator nnx64 2.22.1 cover all 177 item icons, 37 ship icons, ship models, 22 local maps and the scenes at 100 stations. See the [world checks](docs/world.md#checks) and [campaign checks](docs/story.md#checks). The full campaign has yet to be played through.
 
 To run [the tests](tests/CheckGame.js) without opening a window, build both variants with their default settings, then set the path to the emulator directory.
 

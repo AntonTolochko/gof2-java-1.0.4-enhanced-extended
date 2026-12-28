@@ -261,6 +261,24 @@ public final class CheckSaves {
 
       Method writer = LegacyWriter.class.getDeclaredMethod("recordStoreToByteArray");
       writer.setAccessible(true);
+      // Only a legacy Khador objective changes. A different 50-crystal delivery is valid.
+      int beforeStage = Status.getCurrentCampaignMission();
+      Mission beforeMission = Status.getCampaignMission();
+      Mission delivery = new Mission(8, 0, StationIds.THYNOME);
+      delivery.setCommodity(ItemIds.VOID_CRYSTALS, 50);
+      Status.startStoryMission(delivery);
+      LegacyWriter fixture = new LegacyWriter();
+      Mission otherDelivery = fixture.readRecordFromByteArray((byte[])writer.invoke(fixture)).storyMission;
+      check(otherDelivery.getCommodityIndex() == ItemIds.VOID_CRYSTALS && otherDelivery.getCommodityAmount_() == 50,
+            "unrelated delivery converted");
+      Status.setCurrentCampaignMission(StoryStage.COLLECT_VOID_ESSENCE);
+      Mission migrated = fixture.readRecordFromByteArray((byte[])writer.invoke(fixture)).storyMission;
+      check(migrated.getCommodityIndex() == ItemIds.VOID_ESSENCE && migrated.getCommodityAmount_() == 5,
+            "legacy Khador objective");
+      Status.setCurrentCampaignMission(beforeStage);
+      Status.startStoryMission(beforeMission);
+      System.out.println("PASS: scoped legacy Khador migration");
+
       byte[] legacy = (byte[])writer.invoke(new LegacyWriter());
       putRms("GOF2_Options", ByteBuffer.allocate(12).put(2, (byte)1).putInt(3, 35).array());
       putRms("GOF2_0", legacy);

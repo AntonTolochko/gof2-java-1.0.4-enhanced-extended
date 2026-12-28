@@ -11,14 +11,11 @@ final class Campaign {
    static void finish(int stage, Mission mission) {
       if (mission.getType() == DELIVER_GOODS) {
          Status.getShip().removeCargo(mission.getCommodityIndex(), mission.getCommodityAmount_());
-         if (stage == StoryStage.COLLECT_VOID_ESSENCE) {
-            unlockKhadorDrive(mission.getCommodityIndex(), mission.getCommodityAmount_());
-         }
       }
+      grantBlueprint(stage, mission);
    }
 
    static void enter(int stage) {
-      int credits = 0;
       switch (stage) {
          case StoryStage.FILL_CARGO_HOLD:
             Status.getShip().setCargo(null);
@@ -39,7 +36,6 @@ final class Campaign {
             break;
          case StoryStage.TRAVEL_TO_THYNOME:
             Status.setSystemVisibility(SystemIds.WOLF_REISER, true);
-            credits = 20000;
             break;
          case StoryStage.SALVAGE_AT_SAHI:
             Status.wormholeStation = StationIds.SAHI;
@@ -56,9 +52,6 @@ final class Campaign {
             Status.wormholeStation = StationIds.DIMA;
             Status.wormholeSystem = SystemIds.PESCAL_INARTU;
             break;
-         case StoryStage.REPORT_TO_ALIOTH:
-            credits = 30000;
-            break;
          case StoryStage.ESCAPE_VOID:
          case StoryStage.COMPLETE:
             Status.wormholeStation = Status.WORMHOLES_DISABLED;
@@ -68,12 +61,13 @@ final class Campaign {
       if (stage == StoryStage.COMPLETE) {
          Status.startStoryMission(Mission.emptyMission_);
          Status.getCampaignMission().setVisible(false);
-         Status.changeCredits(40000);
+         Status.changeCredits(StoryData.CREDITS[stage]);
+         grantBlueprint(stage, Mission.emptyMission_);
          return;
       }
 
       int type = StoryData.TYPE[stage];
-      Mission mission = new Mission(type, credits, StoryData.TARGET[stage]);
+      Mission mission = new Mission(type, StoryData.CREDITS[stage], StoryData.TARGET[stage]);
       int goal = StoryData.GOAL[stage];
       // Item objectives use the keyed item field even when nothing is consumed.
       if (type == DELIVER_GOODS || type == EQUIP_ITEM) {
@@ -106,15 +100,21 @@ final class Campaign {
       }
    }
 
-   private static void unlockKhadorDrive(int item, int amount) {
+   private static void grantBlueprint(int stage, Mission mission) {
+      int product = StoryData.BLUEPRINT[stage];
+      if (product < 0) return;
       BluePrint[] plans = Status.getBluePrints();
       for (int i = 0; i < plans.length; i++) {
          BluePrint plan = plans[i];
-         if (plan.getIndex() == ItemIds.KHADOR_DRIVE) {
-            plan.unlock();
-            plan.startProduction(Globals.getItems()[item].makeItem(), amount, -1);
+         if (plan.getIndex() != product) continue;
+         plan.unlock();
+         // Khador also credits the delivered material towards production.
+         if (stage == StoryStage.COLLECT_VOID_ESSENCE && product == ItemIds.KHADOR_DRIVE
+               && mission.getType() == DELIVER_GOODS) {
+            plan.startProduction(Globals.getItems()[mission.getCommodityIndex()].makeItem(), mission.getCommodityAmount_(), -1);
             plan.investedCredits = 0;
          }
+         return;
       }
    }
 }

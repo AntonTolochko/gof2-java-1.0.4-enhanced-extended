@@ -2,5 +2,43 @@
   "type": "dock",
   "target": "nehma",
   "description": 383,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 1112
+    },
+    {
+      "speaker": "keith",
+      "text": 1113
+    },
+    {
+      "speaker": "brent",
+      "text": 1114
+    },
+    {
+      "speaker": "keith",
+      "text": 1115
+    },
+    {
+      "speaker": "brent",
+      "text": 1116
+    },
+    {
+      "speaker": "keith",
+      "text": 1117
+    },
+    {
+      "speaker": "brent",
+      "text": 1118
+    },
+    {
+      "speaker": "keith",
+      "text": 1119
+    },
+    {
+      "speaker": "brent",
+      "text": 1120
+    }
+  ],
   "next": "travel-to-gakkrr"
 }

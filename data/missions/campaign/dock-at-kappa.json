@@ -2,5 +2,23 @@
   "type": "dock",
   "target": "kappa",
   "description": 389,
+  "success": [
+    {
+      "speaker": "tommy",
+      "text": 1022
+    },
+    {
+      "speaker": "keith",
+      "text": 1023
+    },
+    {
+      "speaker": "tommy",
+      "text": 1024
+    },
+    {
+      "speaker": "info",
+      "text": 1025
+    }
+  ],
   "next": "travel-to-thynome"
 }

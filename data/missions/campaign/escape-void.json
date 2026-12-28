@@ -2,5 +2,43 @@
   "type": "dock-or-leave",
   "target": null,
   "description": 389,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 1172
+    },
+    {
+      "speaker": "keith",
+      "text": 1173
+    },
+    {
+      "speaker": "brent",
+      "text": 1174
+    },
+    {
+      "speaker": "keith",
+      "text": 1175
+    },
+    {
+      "speaker": "brent",
+      "text": 1176
+    },
+    {
+      "speaker": "keith",
+      "text": 1177
+    },
+    {
+      "speaker": "brent",
+      "text": 1178
+    },
+    {
+      "speaker": "keith",
+      "text": 1179
+    },
+    {
+      "speaker": "brent",
+      "text": 1180
+    }
+  ],
   "next": "return-to-alioth"
 }

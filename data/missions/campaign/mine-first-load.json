@@ -5,5 +5,41 @@
     "quantity": 10
   },
   "description": 389,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 883
+    },
+    {
+      "speaker": "gunant",
+      "text": 884
+    },
+    {
+      "speaker": "keith",
+      "text": 885
+    },
+    {
+      "speaker": "gunant",
+      "text": 886
+    },
+    {
+      "speaker": "info",
+      "text": 887
+    }
+  ],
+  "success": [
+    {
+      "speaker": "gunant",
+      "text": 888
+    },
+    {
+      "speaker": "keith",
+      "text": 889
+    },
+    {
+      "speaker": "info",
+      "text": 890
+    }
+  ],
   "next": "deliver-first-load"
 }

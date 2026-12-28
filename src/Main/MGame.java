@@ -503,7 +503,8 @@ public final class MGame extends IApplicationModule {
                            return;
                         }
 
-                        if (var6 != StoryStage.ESCAPE_VOID) {
+                        // A random wormhole must never complete an added mission.
+                        if (var6 != StoryStage.ESCAPE_VOID && var6 < StoryStage.COMPLETE) {
                            Status.nextCampaignMission();
                         }
 

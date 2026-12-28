@@ -2,5 +2,19 @@
   "type": "wait-in-orbit",
   "target": "dima",
   "description": 389,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 1079
+    },
+    {
+      "speaker": "keith",
+      "text": 1080
+    },
+    {
+      "speaker": "brent",
+      "text": 1081
+    }
+  ],
   "next": "report-to-alioth"
 }

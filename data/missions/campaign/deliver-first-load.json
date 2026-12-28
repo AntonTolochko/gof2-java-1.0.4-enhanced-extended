@@ -2,5 +2,27 @@
   "type": "dock",
   "target": "var-hastra",
   "description": 389,
+  "success": [
+    {
+      "speaker": "gunant",
+      "text": 891
+    },
+    {
+      "speaker": "keith",
+      "text": 892
+    },
+    {
+      "speaker": "gunant",
+      "text": 893
+    },
+    {
+      "speaker": "keith",
+      "text": 894
+    },
+    {
+      "speaker": "gunant",
+      "text": 895
+    }
+  ],
   "next": "fill-cargo-hold"
 }

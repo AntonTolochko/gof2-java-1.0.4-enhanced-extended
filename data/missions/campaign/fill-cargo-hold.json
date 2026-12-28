@@ -5,5 +5,21 @@
     "quantity": 25
   },
   "description": 389,
+  "briefing": [
+    {
+      "speaker": "gunant",
+      "text": 896
+    }
+  ],
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 897
+    },
+    {
+      "speaker": "gunant",
+      "text": 898
+    }
+  ],
   "next": "return-to-var-hastra"
 }

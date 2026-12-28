@@ -21,7 +21,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Команда | Результат | Классы Java |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` и `StoryStage` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` и `StoryData` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 исходников из [коммита чистой V3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP или неполный клон.** Enhanced собирается прямо из распакованного архива ветки. Для Stock скрипт извлекает чистые Java-файлы из локальной истории командой `git archive`. Если этого коммита нет, распакуйте [архив чистых исходников](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) и передайте путь к его каталогу `src` текущему скрипту.
@@ -105,7 +105,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 ### Корабли, системы, станции и сюжет
 
-В [базовом реестре](tools/world-keys.json) закреплены номера 37 кораблей, 22 систем, 100 станций и 46 состояний кампании. Порядок важен для старых сейвов и диалогов. У каждого корабля, системы и станции отдельный JSON. Для переименования меняйте `name`. Имя файла служит постоянным ключом.
+В [базовом реестре](tools/world-keys.json) закреплены номера 37 кораблей, 22 систем, 100 станций и 46 состояний кампании. Порядок важен для старых сейвов и открытия возможностей V3. У каждого корабля, системы и станции отдельный JSON. Для переименования меняйте `name`. Имя файла служит постоянным ключом.
 
 | Что изменить | Где править |
 | --- | --- |
@@ -113,11 +113,15 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | Продажу корабля на Ko-on | В [content.json](content.json) у `shipStock` указаны `ship` и `station` |
 | Техуровень и планету K’ane | [kane.json](data/world/stations/kane.json) |
 | Орбиты, соседей, врата и региональный напиток | [union.json](data/world/systems/union.json) |
-| Этап сдачи эссенции | Ветка `StoryStage.COLLECT_VOID_ESSENCE` в [Campaign.java](src/GoF2/Campaign.java) |
+| Этап сдачи эссенции | [collect-void-essence.json](data/missions/campaign/collect-void-essence.json) |
 
 Сборщик определяет систему станции по списку `stations`. Для Mashon достаточно указать станцию. У штатных агентов сохранены отдельные ссылки на систему и станцию. Например, у Tulant Kheont указаны Behén и Taygete, хотя Taygete находится в Pan. Это исходные данные V3.
 
-Для расширения Enhanced допишите ключ в [data/world/ids.json](data/world/ids.json) и добавьте определение и ресурсы. В [руководстве по миру](docs/world.ru.md) разобраны повторное использование моделей, новые файлы Mascot, продажа кораблей, маршруты, экономика и обычные задания. Сюжетные переходы, сцены и радиопереговоры остаются в Java.
+Для расширения Enhanced допишите ключ в [data/world/ids.json](data/world/ids.json) и добавьте определение и ресурсы. В [руководстве по миру](docs/world.ru.md) разобраны повторное использование моделей, новые файлы Mascot, продажа кораблей, маршруты, экономика и обычные задания.
+
+### Сюжетные миссии
+
+У каждого из 46 этапов Enhanced есть [свой JSON](data/missions/campaign). В [руководстве по кампании](docs/story.ru.md) описано, как вставить задание, задать цель, написать диалог, выдать кредиты или чертёж и настроить бой. Сейв хранит постоянный ключ этапа. Порядок прохождения задают ссылки `next`. В Stock осталась исходная кампания.
 
 ## Исходники и совместимость
 
@@ -130,7 +134,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 - [catalog.json](tools/catalog.json) задаёт количество общих ресурсов, число и размеры штатных таблиц для проверки и генерации констант. [ItemDefinition](src/GoF2/ItemDefinition.java) хранит общие характеристики и рецепты. Цена и количество хранятся в экземпляре предмета.
 - [Generator](src/GoF2/Generator.java) формирует ассортимент. [HangarTransactions](src/GoF2/HangarTransactions.java) рассчитывает цены, проводит сделки и перерабатывает руду. В [HangarWindow](src/Main/HangarWindow.java) остаются отрисовка и управление.
-- [Campaign](src/GoF2/Campaign.java) задаёт начальные условия и награды каждого сюжетного этапа. [Status](src/GoF2/Status.java) хранит номер этапа.
+- [Campaign](src/GoF2/Campaign.java) применяет цели и награды из `StoryData`. [Status](src/GoF2/Status.java) отслеживает текущий этап и последнюю достигнутую сюжетную веху V3.
 - [RecordHandler](src/GoF2/RecordHandler.java) управляет слотами. [SaveSerializer](src/GoF2/SaveSerializer.java) описывает формат G2SV, [FileStorage](src/GoF2/FileStorage.java) отвечает за доступ к файлам через JSR-75.
 
 Позиции Particle Shield и продавца закреплены для совместимости со старыми данными. [G2SV v2](docs/saves.ru.md) хранит прогресс производства по ключам продукта и ингредиентов. Проверяйте изменения рецептов на копии слота с незавершённым производством.
@@ -139,7 +143,7 @@ Java-код восстановлен из V3 1.0.4 с помощью [имён �
 
 ## Проверки
 
-JAR Stock побайтно совпадает с предыдущей сборкой. Тесты без окна на библиотеках KEmulator nnx64 2.22.1 проверяют 177 иконок предметов, 37 иконок кораблей, модели кораблей, 22 локальные карты и сцены у 100 станций. См. [проверки мира](docs/world.ru.md#проверки). Полное прохождение кампании пока не проверено.
+JAR Stock побайтно совпадает с предыдущей сборкой. Тесты без окна на библиотеках KEmulator nnx64 2.22.1 проверяют 177 иконок предметов, 37 иконок кораблей, модели кораблей, 22 локальные карты и сцены у 100 станций. См. [проверки мира](docs/world.ru.md#проверки) и [кампании](docs/story.ru.md#проверки). Полное прохождение кампании пока не проверено.
 
 Для запуска [автотестов](tests/CheckGame.js) без открытия окна соберите обе версии со штатными настройками и укажите папку эмулятора.
 

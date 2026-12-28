@@ -2,5 +2,39 @@
   "type": "dock",
   "target": "thynome",
   "description": 389,
+  "success": [
+    {
+      "speaker": "info",
+      "text": 1060
+    },
+    {
+      "speaker": "keith",
+      "text": 1061
+    },
+    {
+      "speaker": "carla",
+      "text": 1062
+    },
+    {
+      "speaker": "keith",
+      "text": 1063
+    },
+    {
+      "speaker": "carla",
+      "text": 1064
+    },
+    {
+      "speaker": "keith",
+      "text": 1065
+    },
+    {
+      "speaker": "carla",
+      "text": 1066
+    },
+    {
+      "speaker": "keith",
+      "text": 1067
+    }
+  ],
   "next": "enter-dima-wormhole"
 }

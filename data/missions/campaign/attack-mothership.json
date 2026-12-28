@@ -2,5 +2,37 @@
   "type": "combat",
   "target": null,
   "description": 389,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 1165
+    },
+    {
+      "speaker": "errkt",
+      "text": 1166
+    }
+  ],
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 1167
+    },
+    {
+      "speaker": "errkt",
+      "text": 1168
+    },
+    {
+      "speaker": "keith",
+      "text": 1169
+    },
+    {
+      "speaker": "errkt",
+      "text": 1170
+    },
+    {
+      "speaker": "keith",
+      "text": 1171
+    }
+  ],
   "next": "escape-void"
 }

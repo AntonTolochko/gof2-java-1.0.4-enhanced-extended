@@ -1,4 +1,7 @@
 {
   "type": "complete",
+  "reward": {
+    "credits": 40000
+  },
   "next": null
 }

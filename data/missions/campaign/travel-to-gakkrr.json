@@ -2,5 +2,55 @@
   "type": "dock",
   "target": "gakkrr",
   "description": 384,
+  "success": [
+    {
+      "speaker": "errkt",
+      "text": 1121
+    },
+    {
+      "speaker": "keith",
+      "text": 1122
+    },
+    {
+      "speaker": "errkt",
+      "text": 1123
+    },
+    {
+      "speaker": "keith",
+      "text": 1124
+    },
+    {
+      "speaker": "errkt",
+      "text": 1125
+    },
+    {
+      "speaker": "keith",
+      "text": 1126
+    },
+    {
+      "speaker": "errkt",
+      "text": 1127
+    },
+    {
+      "speaker": "keith",
+      "text": 1128
+    },
+    {
+      "speaker": "errkt",
+      "text": 1129
+    },
+    {
+      "speaker": "keith",
+      "text": 1130
+    },
+    {
+      "speaker": "errkt",
+      "text": 1131
+    },
+    {
+      "speaker": "keith",
+      "text": 1132
+    }
+  ],
   "next": "bakka-kill-contest"
 }

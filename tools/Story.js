@@ -41,6 +41,13 @@ var Story = (function() {
         rows.forEach(function(row, id) {
             if (progress[id] === undefined) throw 'Unreachable stage: ' + row.key;
         });
+        // These hand-offs change the active level, orbit or camera in Java.
+        ['intro', 'dock-var-hastra', 'meet-terran-convoy', 'rescue-boyle',
+         'salvage-at-sahi', 'wait-in-void', 'enter-dima-wormhole', 'survive-void-scan',
+         'find-wormhole', 'attack-mothership', 'escape-void'].forEach(function(key) {
+            var id = base.indexOf(key);
+            if (next[id] !== id + 1) throw 'Cannot split scripted transition: ' + key + ' -> ' + base[id + 1];
+        });
         return {next:next, progress:progress};
     }
 
@@ -56,7 +63,21 @@ var Story = (function() {
 
     function compile(row, catalog) {
         var items = catalog.map(function(item) { return item.key; });
-        var type = kinds[row.type], objective = row.objective || {};
+        var type = kinds[row.type], objective = row.objective === undefined ? {} : row.objective;
+        if (!objective || typeof objective !== 'object' || Array.isArray(objective)) fail('objective');
+        var fields = ['key','type','target','objective','description','visible','next',
+                      'briefing','success','radio','encounter','reward'];
+        Object.keys(row).forEach(function(k) { if (fields.indexOf(k) < 0) fail(k); });
+        var reward = row.reward === undefined ? {} : row.reward;
+        if (!reward || typeof reward !== 'object' || Array.isArray(reward)) fail('reward');
+        Object.keys(reward).forEach(function(k) { if (k !== 'credits' && k !== 'blueprint') fail('reward.' + k); });
+        var credits = reward.credits === undefined ? 0 : reward.credits, blueprint = -1;
+        if (typeof credits !== 'number' || credits !== Math.floor(credits) || credits < 0 || credits > 2147483647)
+            fail('reward.credits');
+        if (reward.blueprint !== undefined) {
+            blueprint = items.indexOf(reward.blueprint);
+            if (blueprint < 0 || !catalog[blueprint].ingredientIds.length) fail('reward.blueprint');
+        }
         function fail(field) { throw 'Invalid ' + field + ' at ' + row.key; }
         if (typeof type !== 'number' || (row.key === 'complete') !== (type === -1)) fail('type');
         var extra = base.indexOf(row.key) < 0;
@@ -90,7 +111,8 @@ var Story = (function() {
         var desc = row.description;
         if (type !== -1 && !(typeof desc === 'number' && desc === Math.floor(desc) && desc > 0 && desc < 1198) &&
                 !(typeof desc === 'string' && /^[ -~\n]{1,1024}$/.test(desc))) fail('description');
-        return {type:type, target:target, goal:goal, item:item, visible:row.visible === undefined ? type !== 13 : row.visible, description:desc || 0};
+        return {type:type, target:target, goal:goal, item:item, credits:credits, blueprint:blueprint,
+                visible:row.visible === undefined ? type !== 13 : row.visible, description:desc || 0};
     }
 
     function write(directory, root, catalog) {
@@ -108,6 +130,8 @@ var Story = (function() {
         column('int', 'goal');
         column('int', 'item');
         column('boolean', 'visible');
+        column('int', 'credits');
+        column('int', 'blueprint');
         var ids = stages.map(function(s) { return typeof s.description === 'number' ? s.description : 0; });
         lines.push('   private static final short[] DESCRIPTIONS = {' + ids.join(',') + '};',
                    '   static String description(GameText text, int id) {');
@@ -116,6 +140,8 @@ var Story = (function() {
                 lines.push('      if (id == ' + id + ') return ' + JSON.stringify(s.description) + ';');
         });
         lines.push('      return text.getText(DESCRIPTIONS[id]);', '   }');
+        StoryDialogue.emit(rows, lines);
+        StoryEncounters.emit(rows, lines);
         lines.push('}', '');
         Files.write(directory.resolve('StoryData.java'), new java.lang.String(lines.join('\n')).getBytes('UTF-8'));
         return rows.map(function(row) { return row.key; });
