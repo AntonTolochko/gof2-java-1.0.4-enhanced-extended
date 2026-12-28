@@ -52,14 +52,14 @@
     rejectStation({baseModelId:3336, parts:[]}, 'stationparts[0].baseModelId = 3336');
     rejectStation({baseModelId:3313, parts:[{modelId:3344}]}, 'stationparts[0].parts[0].modelId = 3344');
     rejectStation({baseModelId:3344, parts:[]}, 'stationparts[0].baseModelId = 3344');
-    rejectStation({baseModel:'hull', parts:[]}, 'Unknown stations model');
+    rejectStation({baseModel:'hull', parts:[]}, 'stationparts[0].baseModel: Unknown stations model: hull');
     function rejectPart(part, reason) {
         reject(function() {
             ModelAssets.resolve(models, {shipparts:[{parts:[part]}], stationparts:[]});
         }, reason);
     }
-    rejectPart({model:'second'}, 'Unknown ships model');
-    rejectPart({model:'hull', modelId:13001}, 'Specify only one');
+    rejectPart({model:'second'}, 'shipparts[0].parts[0].model: Unknown ships model: second');
+    rejectPart({model:'hull', modelId:13001}, 'shipparts[0].parts[0].model: Specify only one');
     rejectPart({modelId:16384}, 'Use model');
     rejectPart({modelId:3301}, 'shipparts[0].parts[0].modelId = 3301');
     rejectPart({modelId:13066}, 'shipparts[0].parts[0].modelId = 13066');

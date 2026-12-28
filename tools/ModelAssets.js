@@ -65,9 +65,9 @@ var ModelAssets = (function() {
                 throw location + (kind === 'stations' ? 'Expected registered station geometry with collision bounds' :
                                                         'Expected registered ship geometry');
             }
-            if (id !== undefined) throw 'Specify only one of ' + field + ' or ' + numeric;
+            if (id !== undefined) throw path + '.' + field + ': Specify only one of ' + field + ' or ' + numeric;
             if (typeof key !== 'string' || ids[kind][key] === undefined)
-                throw 'Unknown ' + kind + ' model: ' + key;
+                throw path + '.' + field + ': Unknown ' + kind + ' model: ' + key;
             row[numeric] = ids[kind][key];
         }
         ['ships', 'stations'].forEach(function(kind) {
