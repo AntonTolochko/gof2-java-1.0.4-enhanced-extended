@@ -1,3 +1,6 @@
 {
+  "type": "combat",
+  "target": "dekato",
+  "description": 386,
   "next": "return-to-nehma"
 }

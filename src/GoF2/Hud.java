@@ -886,10 +886,7 @@ public final class Hud {
                         }
                         break;
                      case 4:
-                        if (!Status.getMission().isEmpty()
-                           && Status.getMission().getType() != 11
-                           && Status.getMission().getType() != 0
-                           && Status.getMission().getType() != 23) {
+                        if (Status.getMission().blocksDocking()) {
                            this.hudEvent(21, var2.getPlayer());
                            GlobalStatus.soundManager.playSfx(4);
                         } else if (!this.actionmenuLabels[0][3].equals("")) {

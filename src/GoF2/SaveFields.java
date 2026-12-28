@@ -55,9 +55,16 @@ abstract class SaveFields {
       return value;
    }
 
-   static void validate(GameRecord r) throws IOException {
+   final void validate(GameRecord r) throws IOException {
       require(r.currentStation != null && r.egoShip != null && r.playTime >= 0);
-      index(r.currentCampaignMissionIndex, StoryStage.keys.length);
+      index(r.currentCampaignMissionIndex, keyed ? StoryStage.keys.length : StoryStage.COMPLETE + 1);
+      // Only the original Khador hand-in changed from 50 crystals to 5 essence.
+      Mission story = r.storyMission;
+      int stage = r.currentCampaignMissionIndex;
+      if (!keyed && stage == StoryStage.COLLECT_VOID_ESSENCE && story != null && story.getType() == 8
+            && story.getCommodityIndex() == ItemIds.VOID_CRYSTALS && story.getCommodityAmount_() == 50) {
+         story.setCommodity(StoryData.ITEM[stage], StoryData.GOAL[stage]);
+      }
       require(r.wormholeSystem == Status.WORMHOLES_DISABLED ||
             (r.wormholeSystem >= Status.NO_WORMHOLE && r.wormholeSystem < ModConfig.SYSTEM_COUNT));
       require(r.wormholeStation == Status.WORMHOLES_DISABLED ||

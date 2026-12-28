@@ -35,6 +35,9 @@ for (;;) {
     else added++;
     check(Status.getStoryProgress() === legacy - 1, 'wrong unlock milestone');
     check(Status.gameWon() === (id === 45), 'completion flag');
+    var mission = Status.getCampaignMission();
+    if (id > 45 && [15,18,22,24].indexOf(mission.getType()) >= 0)
+        check(!mission.blocksDocking(), 'objective prevents docking');
     var bytes = write.invoke(handler);
     check(java.nio.ByteBuffer.wrap(bytes).getInt(4) === 2, 'expected G2SV v2');
     digest.update(bytes);

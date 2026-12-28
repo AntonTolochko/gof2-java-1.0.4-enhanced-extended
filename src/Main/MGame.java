@@ -711,7 +711,7 @@ public final class MGame extends IApplicationModule {
    private boolean dockEvent() {
       this.touchesStream = this.level.collideStream(this.playerEgo.getPosition());
       this.touchesStation = this.level.collideStation(this.playerEgo.getPosition());
-      if (!Status.getMission().isEmpty() && Status.getMission().getType() != 11 && Status.getMission().getType() != 0 && Status.getMission().getType() != 23) {
+      if (Status.getMission().blocksDocking()) {
          if ((this.touchesStation || this.touchesStream) && this.playerEgo.isAutoPilot()) {
             this.hud.hudEvent(21, this.playerEgo);
          }

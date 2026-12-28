@@ -1,3 +1,10 @@
 {
+  "type": "deliver-goods",
+  "target": "thynome",
+  "objective": {
+    "item": "void-essence",
+    "quantity": 5
+  },
+  "description": 382,
   "next": "meet-brent-at-nehma"
 }

@@ -8,7 +8,6 @@ import AE.PaintCanvas.ImageFactory;
 import GoF2.ShipIds;
 import GoF2.ItemIds;
 import GoF2.Achievements;
-import GoF2.GameText;
 import GoF2.Item;
 import GoF2.Layout;
 import GoF2.Mission;
@@ -59,7 +58,7 @@ public final class MissionsWindow {
 
       if (!Status.gameWon()) {
          String var3 = Status.replaceTokens(
-            GlobalStatus.gameText.getText(GameText.CAMPAIGN_MISSION_DESC[Status.getCurrentCampaignMission()]),
+            GlobalStatus.gameText.storyDescription(Status.getCurrentCampaignMission()),
             Status.getCampaignMission().getTargetStationName(),
             "#"
          );

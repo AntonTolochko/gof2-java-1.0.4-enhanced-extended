@@ -1,3 +1,6 @@
 {
+  "type": "dock",
+  "target": "var-hastra",
+  "description": 389,
   "next": "equip-ship"
 }

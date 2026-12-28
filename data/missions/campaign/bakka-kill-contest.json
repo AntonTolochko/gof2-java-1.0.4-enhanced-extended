@@ -1,3 +1,6 @@
 {
+  "type": "kill-contest",
+  "target": "bakka",
+  "description": 385,
   "next": "leave-bakka"
 }

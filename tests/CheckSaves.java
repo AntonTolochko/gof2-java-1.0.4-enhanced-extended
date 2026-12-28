@@ -149,6 +149,9 @@ public final class CheckSaves {
       Mission job = new Mission(3, "Agent", new byte[5], 2, 650, StationIds.THYNOME, 5);
       job.setCommodity(laser, 7);
       Status.setFreelanceMission(job);
+      Mission equip = new Mission(Campaign.EQUIP_ITEM, 0, StationIds.THYNOME);
+      equip.setCommodity(laser, 0);
+      Status.startStoryMission(equip);
       BluePrint plan = Status.getBluePrints()[ModConfig.PLAN_PARTICLE_SHIELD];
       plan.unlock();
       plan.startProduction(Globals.getItems()[ItemIds.NANOTECH], 9, StationIds.THYNOME);
@@ -161,7 +164,8 @@ public final class CheckSaves {
          check(r.visitedStations[StationIds.DIMA] && r.systemsVisited[SystemIds.PESCAL_INARTU], "discovery moved");
          check(r.highestItemPrices[other] == 900 && r.highestItemPriceSystems[other] == SystemIds.PESCAL_INARTU,
                "price history moved");
-         check(r.currentCampaignMissionIndex == StoryStage.COMPLETE && r.freelanceMission.getCommodityIndex() == other &&
+         check(r.currentCampaignMissionIndex == StoryStage.COMPLETE && r.storyMission.getCommodityIndex() == other &&
+               r.freelanceMission.getCommodityIndex() == other &&
                r.freelanceMission.getTargetStation() == StationIds.DIMA, "mission moved");
          BluePrint loaded = r.blueprints[ModConfig.PLAN_PARTICLE_SHIELD];
          check(loaded.getCurrentAmount(ItemIds.ENERGY_CELLS) == 9 && loaded.getCurrentAmount(ItemIds.NANOTECH) == 0 &&

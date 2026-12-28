@@ -1,3 +1,6 @@
 {
+  "type": "dock",
+  "target": "thynome",
+  "description": 381,
   "next": "collect-void-essence"
 }

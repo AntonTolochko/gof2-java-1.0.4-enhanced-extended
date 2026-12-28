@@ -1,3 +1,6 @@
 {
+  "type": "find-wormhole",
+  "target": null,
+  "description": 387,
   "next": "attack-mothership"
 }

@@ -1,3 +1,7 @@
 {
+  "type": "dock-or-leave",
+  "target": "bakka",
+  "visible": false,
+  "description": 389,
   "next": "intercept-convoy"
 }

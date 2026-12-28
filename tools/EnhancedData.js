@@ -294,5 +294,5 @@ var catalog = readContent(arguments[5]), itemCount = catalog.length;
 var edits = readContent(String(Paths.get(__DIR__, 'EnhancedData.json')));
 enhance(Paths.get(arguments[0]).toAbsolutePath().normalize(), Paths.get(arguments[1]).toAbsolutePath().normalize(),
         config, Paths.get(arguments[3]), edits);
-var storyKeys = Story.write(Paths.get(arguments[4]).getParent(), Paths.get(arguments[10]));
+var storyKeys = Story.write(Paths.get(arguments[4]).getParent(), Paths.get(arguments[10]), catalog);
 writeModConfig(Paths.get(arguments[4]), config);

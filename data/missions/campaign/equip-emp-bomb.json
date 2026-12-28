@@ -1,3 +1,9 @@
 {
+  "type": "equip-subtype",
+  "target": "kappa",
+  "objective": {
+    "subtype": "emp-bomb"
+  },
+  "description": 377,
   "next": "rescue-boyle"
 }

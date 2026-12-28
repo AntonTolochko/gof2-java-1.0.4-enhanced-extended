@@ -1,3 +1,6 @@
 {
+  "type": "wait-in-orbit",
+  "target": null,
+  "description": 389,
   "next": "return-to-sahi"
 }

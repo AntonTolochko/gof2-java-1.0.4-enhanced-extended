@@ -1,3 +1,6 @@
 {
+  "type": "wait-in-orbit",
+  "target": "dima",
+  "description": 389,
   "next": "report-to-alioth"
 }

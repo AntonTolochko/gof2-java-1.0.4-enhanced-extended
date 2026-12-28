@@ -1,3 +1,6 @@
 {
+  "type": "combat",
+  "target": null,
+  "description": 389,
   "next": "escape-void"
 }

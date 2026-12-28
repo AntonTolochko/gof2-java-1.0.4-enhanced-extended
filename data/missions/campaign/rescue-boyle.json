@@ -1,3 +1,6 @@
 {
+  "type": "combat",
+  "target": "kappa",
+  "description": 377,
   "next": "dock-at-kappa"
 }

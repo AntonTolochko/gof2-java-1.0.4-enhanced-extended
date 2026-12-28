@@ -1,3 +1,6 @@
 {
+  "type": "wait-in-orbit",
+  "target": "suttnar",
+  "description": 376,
   "next": "reach-kappa"
 }

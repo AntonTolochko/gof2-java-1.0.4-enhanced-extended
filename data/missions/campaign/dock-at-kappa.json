@@ -1,3 +1,6 @@
 {
+  "type": "dock",
+  "target": "kappa",
+  "description": 389,
   "next": "travel-to-thynome"
 }

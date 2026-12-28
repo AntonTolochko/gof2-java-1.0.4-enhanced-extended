@@ -283,6 +283,7 @@ public final class Status {
       if (storyId < 0 || storyId >= StoryData.NEXT.length) return;
       int next = StoryData.NEXT[storyId];
       if (next < 0) return;
+      Campaign.finish(storyId, getCampaignMission());
       storyId = next;
       Campaign.enter(storyId);
    }
@@ -345,11 +346,12 @@ public final class Status {
                      return var4;
                   }
                   break;
-               case 15:
+               case Campaign.EQUIP_ITEM:
+                  int required = var4.isCampaignMission() ? var4.getCommodityIndex() : var4.getStatusValue_();
                   Item[] var11 = playersShip.getEquipment();
 
                   for (int var14 = 0; var14 < var11.length; var14++) {
-                     if (var11[var14] != null && var11[var14].getIndex() == var4.getStatusValue_()) {
+                     if (var11[var14] != null && var11[var14].getIndex() == required) {
                         return var4;
                      }
                   }
@@ -744,12 +746,12 @@ public final class Status {
       currentMissions[1] = var8;
       boolean var9 = false;
       storyId = StoryStage.INTRO;
-      startStoryMission(new Mission(4, 0, StationIds.VAR_HASTRA));
+      Campaign.enter(storyId);
       Mission var10;
       mission = var10 = currentMissions[0];
       (playersShip = Globals.getShips()[ShipIds.PHANTOM].cloneBase()).setRace(0);
       playersShip.setSellingPrice();
-      setCurrentStation_andInitSystem_(Galaxy.getStation(StationIds.VAR_HASTRA));
+      setCurrentStation_andInitSystem_(Galaxy.getStation(getCampaignMission().getTargetStation()));
       playersShip.setCargo(null);
       Item var18 = Globals.getItems()[ItemIds.VSKORR].makeItem();
       playersShip.setEquipment(var18, 0);

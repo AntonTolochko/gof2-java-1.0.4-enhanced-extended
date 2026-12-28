@@ -1,3 +1,10 @@
 {
+  "type": "complete-jobs",
+  "target": null,
+  "objective": {
+    "quantity": 2
+  },
+  "visible": false,
+  "description": 373,
   "next": "meet-terran-convoy"
 }

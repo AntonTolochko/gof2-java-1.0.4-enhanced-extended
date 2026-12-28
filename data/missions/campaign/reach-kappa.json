@@ -1,3 +1,6 @@
 {
+  "type": "wait-in-orbit",
+  "target": "kappa",
+  "description": 389,
   "next": "equip-emp-bomb"
 }

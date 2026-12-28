@@ -1,3 +1,6 @@
 {
+  "type": "combat",
+  "target": "kernstal",
+  "description": 374,
   "next": "travel-to-alioth"
 }

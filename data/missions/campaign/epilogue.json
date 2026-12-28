@@ -1,3 +1,6 @@
 {
+  "type": "dock",
+  "target": "alioth",
+  "description": 389,
   "next": "complete"
 }

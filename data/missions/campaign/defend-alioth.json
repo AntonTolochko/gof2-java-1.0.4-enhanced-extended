@@ -1,3 +1,6 @@
 {
+  "type": "combat",
+  "target": "alioth",
+  "description": 375,
   "next": "dock-at-alioth"
 }

@@ -21,6 +21,29 @@
     reject(function(r) { r[5].next = r[7].key; }, 'V3 sequence');
     reject(function(r) { r.push({key:'unused', next:'complete'}); }, 'Unreachable');
     reject(function(r) { r[45].next = 'intro'; }, 'Invalid next');
+    var items = JSON.parse(String(new java.lang.String(java.nio.file.Files.readAllBytes(
+        java.nio.file.Paths.get('data/items/ids.json')), 'UTF-8'))).map(function(key) { return {key:key, type:'ore'}; });
+    rows.forEach(function(r) { Story.compile(r, items); });
+    function invalid(stage, field, value, reason) {
+        var row = JSON.parse(JSON.stringify(rows[stage]));
+        row[field] = value;
+        try { Story.compile(row, items); } catch (e) {
+            if (String(e).indexOf(reason) >= 0) return;
+            throw e;
+        }
+        throw 'Accepted invalid ' + field;
+    }
+    invalid(1, 'target', 'missing', 'Unknown stations');
+    invalid(1, 'type', 'missing', 'type');
+    invalid(1, 'description', 1198, 'description');
+    invalid(20, 'objective', {subtype:'missing'}, 'subtype');
+    invalid(33, 'objective', {item:'void-essence', quantity:0}, 'quantity');
+    invalid(33, 'objective', {item:'missing', quantity:5}, 'item');
+    invalid(20, 'objective', {subtype:'ore'}, 'subtype');
+    try {
+        Story.compile({type:'equip-item',target:'kappa',description:375,objective:{item:'void-crystals'}}, items);
+        throw 'Accepted unequippable cargo';
+    } catch (e) { if (String(e).indexOf('Invalid item') < 0) throw e; }
     // IDs 47 and 46 play in reverse registry order. Neither unlocks the galaxy map early.
     rows.push({key:'second', next:rows[16].key}, {key:'first', next:'second'});
     rows[15].next = 'first';

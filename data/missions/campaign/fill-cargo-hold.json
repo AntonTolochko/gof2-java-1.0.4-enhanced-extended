@@ -1,3 +1,9 @@
 {
+  "type": "fill-cargo",
+  "target": "var-hastra",
+  "objective": {
+    "quantity": 25
+  },
+  "description": 389,
   "next": "return-to-var-hastra"
 }
