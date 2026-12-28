@@ -3,6 +3,28 @@ package GoF2;
 import java.util.Vector;
 
 public final class SystemPathFinder {
+   // Follow the same visible links as getSystemPath in one pass for all job destinations.
+   static boolean[] reachableSystems(SolarSystem[] systems, int origin) {
+      boolean[] visible = Status.getVisibleSystems();
+      boolean[] reached = new boolean[systems.length];
+      int[] queue = new int[systems.length];
+      reached[origin] = true;
+      queue[0] = origin;
+      int count = 1;
+      for (int i = 0; i < count; i++) {
+         int[] neighbors = systems[queue[i]].getNeighbourSystems();
+         if (neighbors == null) continue;
+         for (int j = 0; j < neighbors.length; j++) {
+            int next = neighbors[j];
+            if (visible[next] && !reached[next]) {
+               reached[next] = true;
+               queue[count++] = next;
+            }
+         }
+      }
+      return reached;
+   }
+
    public final int[] getSystemPath(SolarSystem[] var1, int var2, int var3) {
       Node[] var4 = new Node[var1.length];
 
