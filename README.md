@@ -32,7 +32,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Both variants use the current stock tables and assets. Keep those directories unchanged for a clean baseline. Use `-OutputJar` to choose another output path.
 
-**[Saves in KEmulator](docs/saves.md).** Enhanced uses files only. Existing `.sav` files work unchanged. To migrate RMS from Stock or previous builds, run the [offline importer](tools/ImportSaves.ps1) once with the game closed.
+**[Saves in KEmulator](docs/saves.md).** Enhanced uses files only. It reads existing `.sav` files and writes G2SV v2 on the next save. To migrate RMS from Stock or previous builds, run the [offline importer](tools/ImportSaves.ps1) once with the game closed.
 
 ## Gameplay changes
 
@@ -91,11 +91,11 @@ Use this section to find the file to edit when making your own build. After edit
 | Item icons by class, including Particle Shield | [assets/items](assets/items) · [Icon packaging](assets/README.md#item-icons) | `-IconDirectory` |
 | Enhanced map background | [assets/fog-512.png](assets/fog-512.png) | |
 
-Match the class folder and filename for each **37 × 15** PNG and its JSON. For example, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) uses [this icon](assets/items/tractor-beams/ab-3-kingfisher.png). The `enhanced` overrides apply only to the mod. Preserve IDs and recipe slot order for save compatibility.
+Match the class folder and filename for each **37 × 15** PNG and its JSON. For example, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) uses [this icon](assets/items/tractor-beams/ab-3-kingfisher.png). The `enhanced` overrides apply only to the mod. Preserve the original slots for legacy imports.
 
 ### Item keys and Hangar order
 
-- Use the filename stem as a stable key in recipes and `visualFrom`. The English name is independent. Add the key of a new item once at the end of [ids.json](data/items/ids.json). The build uses its position for binary tables and saves. Never reorder this file. When publishing new slots, append the same keys to [released-ids.json](tools/released-ids.json).
+- Use the filename stem as the permanent key for recipes, `visualFrom` and saves. Add each new key once to [ids.json](data/items/ids.json). The build uses its position for binary tables. Keep the first 177 entries in place. Display names can change.
 - Edit [order.json](data/items/order.json) to move a type within its group or an item within its type. New items default to the end of their type. Technology level has no effect on order. Display changes leave slot order, trading and saves intact.
 - [Beam lasers](data/items/beam-lasers) group the Wulf, Cougar and Wolverine separately. Enhanced shows **Beam Laser** in Info. All three still use the V3 laser slot and their original combat visuals.
 
@@ -105,7 +105,7 @@ The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II a
 
 ### Ships, systems, stations and story
 
-The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep this order for saves and dialogue. Each ship, system and station has its own JSON file. Edit `name` to change the displayed name. The filename is its permanent key.
+The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep this order for legacy saves and dialogue. Each ship, system and station has its own JSON file. Edit `name` to change the displayed name. The filename is its permanent key.
 
 | Change | Edit |
 | --- | --- |
@@ -131,7 +131,7 @@ To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids
 - [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage.
 - [RecordHandler](src/GoF2/RecordHandler.java) manages slots. [SaveSerializer](src/GoF2/SaveSerializer.java) defines G2SV and [FileStorage](src/GoF2/FileStorage.java) handles JSR-75 file access.
 
-Keep Particle Shield ID 176, seller ID 16 and its five recipe slots stable. The save records ordered ingredient IDs and progress. Test recipe edits with a copy of a slot where production has yet to start.
+The original Particle Shield and seller slots remain fixed for legacy data. [G2SV v2](docs/saves.md) tracks production by product and ingredient keys. Test recipe edits with a copy of a slot containing work in progress.
 
 The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming information](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) and Vineflower 1.11.2. Some variable names still come from the decompiler. The compiler targets Java 1.3 source and 1.1 class files with an empty application classpath. CLDC preverification and packaging produce a MIDP 2.0 JAR with fixed timestamps. For repeatable hashes use the same tool versions.
 

@@ -18,7 +18,9 @@ Close the game and copy the desired `.sav` to the same directory on the other co
 
 ## Migrate older saves
 
-Existing `.sav` files need no migration. Enhanced requires JSR-75 and uses files only. Deleting a slot leaves it empty even if an old RMS copy exists. Stock still uses RMS.
+G2SV v1 files open directly. Reading a slot leaves its file untouched. Saving or importing writes v2. Older builds cannot read v2. Enhanced requires JSR-75 and uses files only. Deleting a slot leaves it empty even if an old RMS copy exists. Stock still uses RMS.
+
+**Custom catalogs.** V1 and original RMS records contain only slot numbers. Use the same item and world order and recipes as the original build for the first conversion. Keep the old file until you have checked the new one.
 
 To import from KEmulator nnx64 2.22.1, close the game and build Enhanced. Run one of these commands from the repository root in PowerShell 7 with JDK 8.
 
@@ -33,16 +35,20 @@ The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory.
 
 ## Format and recovery
 
-[SaveSerializer](../src/GoF2/SaveSerializer.java) writes the magic `G2SV`, version 1 and total length, followed by sections with a four-byte tag and byte length. A final CRC32 covers all preceding bytes. Integers are big endian. Each of the ten required sections appears once. Readers skip unknown extra sections.
+[SaveSerializer](../src/GoF2/SaveSerializer.java) writes the magic `G2SV`, version 2 and total length, followed by sections with a four-byte tag and byte length. A final CRC32 covers all preceding bytes. Integers are big endian. Each of the ten required sections appears once. Readers skip unknown extra sections.
 
 | Section | Contents |
 | --- | --- |
-| `META` | Elapsed play time in milliseconds (8 bytes) and station ID (4 bytes) |
+| `META` | Elapsed play time in milliseconds (8 bytes) and station key (modified UTF-8 with a two-byte length) |
 | `PLYR` | Credits, rating, reputation, wingmen and passengers |
 | `SHIP`, `CARG` | Equipped ship and cargo |
 | `WRLD`, `ECON` | Discovery and visibility flags, wormholes, price history and station inventories |
 | `MISS`, `PLAN` | Missions, agents, blueprint progress and pending goods |
 | `ACHV`, `HINT` | Statistics, medals and help flags |
+
+V2 stores item, ship, system, station and campaign stage keys with `writeUTF`. An empty key marks an absent optional reference. Display names and catalog positions can change. A missing referenced key, duplicate entry in a keyed set or incompatible recipe stops loading before live state changes.
+
+Price history omits empty entries. Untouched blueprints use catalog defaults. For saved plans, each ingredient key carries the tons already supplied. Reordering the ingredients preserves progress. If a quantity changes, the remaining requirement is the new total minus supplied tons, floored at zero.
 
 The menu checks the entire file checksum and decodes only `META`. It looks up the station name in the catalog. Only `PLYR` stores the balance. [LegacySaveReader](../tools/LegacySaveReader.java) handles older records without a header. The game applies a selected save after decoding and validating it.
 
@@ -56,4 +62,4 @@ After building, run this command in PowerShell 7 with JDK 8 and KEmulator nnx64 
 ./tests/CheckSaves.ps1 -EmulatorDirectory 'C:\path\to\KEmulator'
 ```
 
-The tests use a temporary profile to check migration, independence from RMS, four slots, settings, campaign stages, corrupt data and interrupted replacement. Use `-Jar` for a different build and `-LegacySave` for a copy of the main `1.rms` record.
+The tests use a temporary profile to check migration, independence from RMS, four slots, settings, campaign stages, catalog permutations, missing keys, corrupt data and interrupted replacement. Use `-Jar` for a different build and `-LegacySave` for a copy of the main `1.rms` record or a G2SV v1 file.

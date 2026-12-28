@@ -235,8 +235,8 @@ class LegacySaveReader extends SaveFields {
       // Earlier builds required 15 Wueterion cores. Follow the configured position.
       int[] ingredients = shield.getIngredientList();
       for (int i = 0; i < ingredients.length; i++) {
-         if (ingredients[i] == 174 && shield.getTotalAmount(174) < 15) {
-            shield.missingComponentsTons[i] = Math.min(shield.missingComponentsTons[i], shield.getTotalAmount(174));
+         if (ingredients[i] == ItemIds.PURE_WUETERION) {
+            shield.missingComponentsTons[i] = Math.min(shield.missingComponentsTons[i], shield.getTotalAmount(ItemIds.PURE_WUETERION));
          }
       }
       int[] khador = drive.missingComponentsTons;

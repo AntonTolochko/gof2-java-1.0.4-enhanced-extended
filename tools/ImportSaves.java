@@ -47,16 +47,20 @@ public final class ImportSaves {
          }
       }
       byte[] data = read(suite, settings ? "G2_Settings" : "G2_Save_" + slot);
-      if (data == null) {
-         data = read(suite, settings ? "GOF2_Options" : "GOF2_" + slot);
-         if (data == null) return false;
-         if (!settings) {
-            new LegacySaveReader().readRecordFromByteArray(data).restore();
-            data = new SaveSerializer().encode();
+      boolean legacy = data == null;
+      if (legacy) data = read(suite, settings ? "GOF2_Options" : "GOF2_" + slot);
+      if (data == null) return false;
+      if (settings) {
+         data = RecordHandler.normalizeOptions(data);
+      } else {
+         SaveSerializer serializer = new SaveSerializer();
+         GameRecord record = legacy ? new LegacySaveReader().readRecordFromByteArray(data) : serializer.decode(data);
+         if (legacy || !serializer.keyed) {
+            record.restore();
+            data = serializer.encode();
+            serializer.decode(data);
          }
       }
-      if (settings) data = RecordHandler.normalizeOptions(data);
-      else new SaveSerializer().decode(data);
       Files.createDirectories(target.getParent());
       Path temp = Files.createTempFile(target.getParent(), "import-", ".tmp");
       try {

@@ -6,11 +6,11 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
-// G2SV v1. All integers are big endian. Directory entries are tag + byte length.
+// G2SV. All integers are big endian. Directory entries are tag + byte length.
 // Use array views for decoding so a malformed block cannot consume its neighbor.
 final class SaveSerializer extends SaveFields {
    private static final int MAGIC = 0x47325356; // G2SV
-   private static final int VERSION = 1;
+   private static final int VERSION = 2;
    private static final int META = 0, PLAYER = 1, SHIP = 2, CARGO = 3, WORLD = 4;
    private static final int ECONOMY = 5, MISSIONS = 6, PLANS = 7, MEDALS = 8, HINTS = 9;
    private static final int[] TAGS = {
@@ -19,12 +19,13 @@ final class SaveSerializer extends SaveFields {
    };
 
    byte[] encode() throws IOException {
+      keyed = true;
       SaveBuffer buffer = new SaveBuffer(MAGIC, VERSION);
       DataOutputStream out = buffer.out;
       Station station = Status.getStation();
       buffer.begin(TAGS[META]);
       out.writeLong(Status.getPlayingTime());
-      out.writeInt(index(station.getId(), ModConfig.STATION_COUNT));
+      writeRef(out, StationIds.keys, station.getId());
 
       buffer.begin(TAGS[PLAYER]);
       out.writeInt(Status.getCredits());
@@ -38,22 +39,22 @@ final class SaveSerializer extends SaveFields {
       writeItems(out, Status.getShip().getCargo());
 
       buffer.begin(TAGS[WORLD]);
-      boolean[] stations = Galaxy.getVisitedStations();
-      out.writeInt(stations.length);
-      writeFlags(out, stations, stations.length);
+      writeSet(out, Galaxy.getVisitedStations(), StationIds.keys, 0);
       out.writeInt(Status.systemsVisited.length);
-      writeFlags(out, Status.systemsVisited, Status.systemsVisited.length);
-      writeFlags(out, Status.visibleSystems, Status.systemsVisited.length);
+      for (int i = 0; i < Status.systemsVisited.length; i++) {
+         writeRef(out, SystemIds.keys, i);
+         out.writeBoolean(Status.systemsVisited[i]);
+         out.writeBoolean(Status.visibleSystems[i]);
+      }
       writeWormhole(out);
 
       buffer.begin(TAGS[ECONOMY]);
-      out.writeInt(Status.highestItemPrices.length);
-      writePrices(out, Status.highestItemPrices.length);
+      writePriceHistory(out);
       writeRecent(out);
       writeStationData(out, station);
 
       buffer.begin(TAGS[MISSIONS]);
-      out.writeInt(Status.getCurrentCampaignMission());
+      writeRef(out, StoryStage.keys, Status.getCurrentCampaignMission());
       writeMission(out, Status.getFreelanceMission());
       writeMission(out, Status.getCampaignMission());
       Agent[] agents = Status.getSpecialAgents();
@@ -77,48 +78,131 @@ final class SaveSerializer extends SaveFields {
       return buffer.finish();
    }
 
-   private static void writePlans(DataOutputStream out, BluePrint[] plans) throws IOException {
-      out.writeInt(plans.length);
+   private void readWorld(DataInputStream in, GameRecord r) throws IOException {
+      r.visibleSystems = new boolean[ModConfig.SYSTEM_COUNT];
+      for (int i = 0; i < r.visibleSystems.length; i++) {
+         r.visibleSystems[i] = Galaxy.getSystems()[i].isVisibleByDeafult();
+      }
+      if (!keyed) {
+         int stations = in.readInt();
+         require(stations >= ModConfig.STOCK_STATION_COUNT && stations <= r.visitedStations.length);
+         readFlags(in, r.visitedStations, stations);
+         int systems = in.readInt();
+         require(systems >= ModConfig.STOCK_SYSTEM_COUNT && systems <= r.systemsVisited.length);
+         readFlags(in, r.systemsVisited, systems);
+         readFlags(in, r.visibleSystems, systems);
+      } else {
+         readSet(in, r.visitedStations, StationIds.keys, 0);
+         boolean[] seen = new boolean[ModConfig.SYSTEM_COUNT];
+         int n = in.readInt();
+         require(n >= 0 && n <= seen.length);
+         for (int i = 0; i < n; i++) {
+            int id = readId(in, SystemIds.keys);
+            require(!seen[id]);
+            seen[id] = true;
+            r.systemsVisited[id] = in.readBoolean();
+            r.visibleSystems[id] = in.readBoolean();
+         }
+      }
+      readWormhole(in, r);
+   }
+
+   private static boolean hasPrice(int id) {
+      return Status.highestItemPrices[id] != 0 || Status.lowestItemPrices[id] != 0
+         || Status.highestItemPriceSystems[id] != 0 || Status.lowestItemPriceSystems[id] != 0;
+   }
+
+   private void writePriceHistory(DataOutputStream out) throws IOException {
+      int n = 0;
+      for (int i = 0; i < ModConfig.ITEM_COUNT; i++) if (hasPrice(i)) n++;
+      out.writeInt(n);
+      for (int i = 0; i < ModConfig.ITEM_COUNT; i++) {
+         if (!hasPrice(i)) continue;
+         writeRef(out, ItemIds.keys, i);
+         out.writeInt(Status.highestItemPrices[i]);
+         writeRef(out, SystemIds.keys, Status.highestItemPriceSystems[i]);
+         out.writeInt(Status.lowestItemPrices[i]);
+         writeRef(out, SystemIds.keys, Status.lowestItemPriceSystems[i]);
+      }
+   }
+
+   private void readPriceHistory(DataInputStream in, GameRecord r) throws IOException {
+      int n = in.readInt();
+      if (!keyed) {
+         require(n >= ModConfig.STOCK_ITEM_COUNT + 1);
+         readPrices(in, r, n);
+         return;
+      }
+      require(n >= 0 && n <= ModConfig.ITEM_COUNT);
+      initPrices(r);
+      boolean[] seen = new boolean[ModConfig.ITEM_COUNT];
+      for (int i = 0; i < n; i++) {
+         int id = readId(in, ItemIds.keys);
+         require(!seen[id]);
+         seen[id] = true;
+         r.highestItemPrices[id] = in.readInt();
+         r.highestItemPriceSystems[id] = (byte)readId(in, SystemIds.keys);
+         r.lowestItemPrices[id] = in.readInt();
+         r.lowestItemPriceSystems[id] = (byte)readId(in, SystemIds.keys);
+      }
+   }
+
+   private void writePlans(DataOutputStream out, BluePrint[] plans) throws IOException {
+      int count = 0;
+      for (int i = 0; i < plans.length; i++) if (plans[i].hasProgress()) count++;
+      out.writeInt(count);
       for (int i = 0; i < plans.length; i++) {
          BluePrint plan = plans[i];
-         out.writeInt(plan.getIndex());
+         if (!plan.hasProgress()) continue;
+         writeRef(out, ItemIds.keys, plan.getIndex());
          int[] parts = plan.getIngredientList();
          out.writeInt(parts.length);
          for (int j = 0; j < parts.length; j++) {
-            out.writeInt(parts[j]);
-            out.writeInt(plan.missingComponentsTons[j]);
+            writeRef(out, ItemIds.keys, parts[j]);
+            // The player owns the supplied material. Recipe requirements belong to the catalog.
+            out.writeInt(Math.max(0, plan.getCurrentAmount(parts[j])));
          }
          out.writeBoolean(plan.unlocked);
          out.writeInt(plan.investedCredits);
          out.writeInt(plan.timesProduced);
-         out.writeInt(plan.productionStationId);
-         out.writeUTF(plan.productionStationName == null ? "" : plan.productionStationName);
+         writeRef(out, StationIds.keys, plan.productionStationId);
       }
    }
 
-   private static BluePrint[] readPlans(DataInputStream in) throws IOException {
+   private BluePrint[] readPlans(DataInputStream in) throws IOException {
       BluePrint[] plans = BluePrint.forItems(Globals.getItems());
       int count = in.readInt();
-      require(count > ModConfig.PLAN_PARTICLE_SHIELD && count <= plans.length);
-      // Product IDs are ordered. New definitions can only append to the catalog.
+      require(count >= 0 && count <= plans.length);
+      if (!keyed) require(count > ModConfig.PLAN_PARTICLE_SHIELD);
+      BluePrint[] byProduct = new BluePrint[ModConfig.ITEM_COUNT];
+      for (int i = 0; i < plans.length; i++) byProduct[plans[i].getIndex()] = plans[i];
       for (int i = 0; i < count; i++) {
-         BluePrint plan = plans[i];
-         require(in.readInt() == plan.getIndex());
+         int product = readId(in, ItemIds.keys);
+         BluePrint plan = byProduct[product];
+         require(plan != null && (keyed || plan == plans[i]));
+         byProduct[product] = null; // Reject duplicate products.
          int[] parts = plan.getIngredientList();
          require(in.readInt() == parts.length);
+         boolean[] filled = new boolean[parts.length];
          for (int j = 0; j < parts.length; j++) {
-            require(in.readInt() == parts[j]);
-            int remaining = in.readInt();
-            require(remaining >= 0);
-            plan.missingComponentsTons[j] = Math.min(remaining, plan.getTotalAmount(parts[j]));
+            int ingredient = readId(in, ItemIds.keys);
+            int k = 0;
+            while (k < parts.length && parts[k] != ingredient) k++;
+            require(k < parts.length && !filled[k] && (keyed || k == j));
+            filled[k] = true;
+            int tons = in.readInt();
+            require(tons >= 0);
+            int required = plan.missingComponentsTons[k];
+            plan.missingComponentsTons[k] = keyed ? Math.max(0, required - tons) : Math.min(tons, required);
          }
          plan.unlocked = in.readBoolean();
          plan.investedCredits = in.readInt();
          plan.timesProduced = in.readInt();
-         plan.productionStationId = in.readInt();
-         require(plan.productionStationId >= -1 && plan.productionStationId < ModConfig.STATION_COUNT);
-         String name = in.readUTF();
-         plan.productionStationName = name.length() == 0 ? null : name;
+         plan.productionStationId = readRef(in, StationIds.keys);
+         if (!keyed) in.readUTF(); // Cached station name.
+         if (plan.productionStationId != -1) {
+            plan.productionStationName = Galaxy.getStation(plan.productionStationId).getName();
+         }
       }
       return plans;
    }
@@ -130,10 +214,12 @@ final class SaveSerializer extends SaveFields {
 
    // Check integrity even for menu entries. No ship, cargo or missions are
    // constructed until the player chooses a slot.
-   private static int[] directory(byte[] bytes) throws IOException {
+   private int[] directory(byte[] bytes) throws IOException {
       int end = bytes.length - 4;
-      require(end >= 12 && word(bytes, 0) == MAGIC && word(bytes, 4) == VERSION);
+      require(end >= 12 && word(bytes, 0) == MAGIC);
+      require(word(bytes, 4) == 1 || word(bytes, 4) == VERSION);
       require(word(bytes, 8) == bytes.length && word(bytes, end) == SaveBuffer.checksum(bytes, end));
+      keyed = word(bytes, 4) == VERSION;
       int[] offsets = new int[TAGS.length];
       int pos = 12;
       while (pos < end) {
@@ -152,7 +238,6 @@ final class SaveSerializer extends SaveFields {
          pos += size;
       }
       for (int i = 0; i < offsets.length; i++) require(offsets[i] != 0);
-      require(word(bytes, offsets[META] - 4) == 12);
       return offsets;
    }
 
@@ -161,10 +246,12 @@ final class SaveSerializer extends SaveFields {
    }
 
    static SaveSummary summary(byte[] bytes) throws IOException {
-      DataInputStream in = section(bytes, directory(bytes)[META]);
+      SaveSerializer reader = new SaveSerializer();
+      DataInputStream in = section(bytes, reader.directory(bytes)[META]);
       long time = in.readLong();
       require(time >= 0);
-      int station = index(in.readInt(), ModConfig.STATION_COUNT);
+      int station = reader.readId(in, StationIds.keys);
+      require(in.available() == 0);
       return new SaveSummary(time, Galaxy.getStation(station).getName());
    }
 
@@ -177,7 +264,7 @@ final class SaveSerializer extends SaveFields {
          switch (i) {
             case META:
                r.playTime = in.readLong();
-               station = index(in.readInt(), ModConfig.STATION_COUNT);
+               station = readId(in, StationIds.keys);
                break;
             case PLAYER:
                r.credits = in.readInt();
@@ -193,28 +280,15 @@ final class SaveSerializer extends SaveFields {
                if (cargo != null) r.egoShip.restoreCargo(cargo);
                break;
             case WORLD:
-               int stations = in.readInt();
-               require(stations >= ModConfig.STOCK_STATION_COUNT && stations <= r.visitedStations.length);
-               readFlags(in, r.visitedStations, stations);
-               int systems = in.readInt();
-               require(systems >= ModConfig.STOCK_SYSTEM_COUNT && systems <= r.systemsVisited.length);
-               r.visibleSystems = new boolean[ModConfig.SYSTEM_COUNT];
-               readFlags(in, r.systemsVisited, systems);
-               readFlags(in, r.visibleSystems, systems);
-               for (int id = systems; id < r.visibleSystems.length; id++) {
-                  r.visibleSystems[id] = Galaxy.getSystems()[id].isVisibleByDeafult();
-               }
-               readWormhole(in, r);
+               readWorld(in, r);
                break;
             case ECONOMY:
-               int items = in.readInt();
-               require(items >= ModConfig.STOCK_ITEM_COUNT + 1);
-               readPrices(in, r, items);
+               readPriceHistory(in, r);
                readRecent(in, r);
                r.currentStation = readStationData(in, station);
                break;
             case MISSIONS:
-               r.currentCampaignMissionIndex = in.readInt();
+               r.currentCampaignMissionIndex = readId(in, StoryStage.keys);
                r.freelanceMission = readMission(in);
                r.storyMission = readMission(in);
                require(in.readInt() == ModConfig.AGENT_COUNT);

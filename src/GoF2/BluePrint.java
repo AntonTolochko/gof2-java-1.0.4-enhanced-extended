@@ -67,6 +67,15 @@ public final class BluePrint {
       }
    }
 
+   boolean hasProgress() {
+      if (unlocked || timesProduced != 0 || investedCredits != 0 || productionStationId >= 0) return true;
+      int[] required = getQuantityList();
+      for (int i = 0; i < required.length; i++) {
+         if (missingComponentsTons[i] != required[i]) return true;
+      }
+      return false;
+   }
+
    public final boolean isComplete() {
       for (int var1 = 0; var1 < this.missingComponentsTons.length; var1++) {
          if (this.missingComponentsTons[var1] > 0) {

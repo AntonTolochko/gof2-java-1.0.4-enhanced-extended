@@ -13,6 +13,33 @@ abstract class SaveFields {
    private Agent agent;
    private int depth;
 
+   // V3 and G2SV v1 use numeric slots. V2 stores the catalog key directly.
+   boolean keyed;
+
+   final int readRef(DataInputStream in, String[] keys) throws IOException {
+      if (!keyed) {
+         int id = in.readInt();
+         return id == -1 ? -1 : index(id, keys.length);
+      }
+      String key = in.readUTF();
+      if (key.length() == 0) return -1;
+      for (int id = 0; id < keys.length; id++) {
+         if (key.equals(keys[id])) return id;
+      }
+      throw new IOException("Unknown catalog key: " + key);
+   }
+
+   final int readId(DataInputStream in, String[] keys) throws IOException {
+      int id = readRef(in, keys);
+      require(id >= 0);
+      return id;
+   }
+
+   final void writeRef(DataOutputStream out, String[] keys, int id) throws IOException {
+      if (keyed) out.writeUTF(id == -1 ? "" : keys[index(id, keys.length)]);
+      else out.writeInt(id);
+   }
+
    static void require(boolean valid) throws IOException {
       if (!valid) throw new IOException("Invalid save data");
    }
@@ -75,43 +102,88 @@ abstract class SaveFields {
    }
 
    final void readWormhole(DataInputStream in, GameRecord record) throws IOException {
-      record.wormholeStation = in.readInt();
-      record.wormholeSystem = in.readInt();
-      record.lastVisitedNonVoidOrbit = in.readInt();
+      if (!keyed) {
+         record.wormholeStation = in.readInt();
+         record.wormholeSystem = in.readInt();
+      } else if (in.readBoolean()) {
+         record.wormholeStation = record.wormholeSystem = Status.WORMHOLES_DISABLED;
+      } else {
+         record.wormholeStation = readRef(in, StationIds.keys);
+         record.wormholeSystem = readRef(in, SystemIds.keys);
+      }
+      record.lastVisitedNonVoidOrbit = readId(in, StationIds.keys);
       record.wormHoleTick = in.readInt();
    }
 
    final void writeWormhole(DataOutputStream out) throws IOException {
-      out.writeInt(Status.wormholeStation);
-      out.writeInt(Status.wormholeSystem);
-      out.writeInt(Status.lastVisitedNonVoidOrbit);
+      if (!keyed) {
+         out.writeInt(Status.wormholeStation);
+         out.writeInt(Status.wormholeSystem);
+      } else {
+         boolean disabled = Status.wormholeSystem == Status.WORMHOLES_DISABLED;
+         require(disabled == (Status.wormholeStation == Status.WORMHOLES_DISABLED));
+         out.writeBoolean(disabled);
+         if (!disabled) {
+            writeRef(out, StationIds.keys, Status.wormholeStation);
+            writeRef(out, SystemIds.keys, Status.wormholeSystem);
+         }
+      }
+      writeRef(out, StationIds.keys, Status.lastVisitedNonVoidOrbit);
       out.writeInt(Status.wormHoleTick);
    }
 
+   // Keyed sets contain only the flags that have been earned.
+   final void readSet(DataInputStream in, boolean[] flags, String[] keys, int first) throws IOException {
+      if (!keyed) {
+         readFlags(in, flags, flags.length);
+         return;
+      }
+      int n = in.readInt();
+      require(n >= 0 && n <= flags.length);
+      for (int i = 0; i < n; i++) {
+         int slot = index(readId(in, keys) - first, flags.length);
+         require(!flags[slot]);
+         flags[slot] = true;
+      }
+   }
+
+   final void writeSet(DataOutputStream out, boolean[] flags, String[] keys, int first) throws IOException {
+      if (!keyed) {
+         writeFlags(out, flags, flags.length);
+         return;
+      }
+      int n = 0;
+      for (int i = 0; i < flags.length; i++) if (flags[i]) n++;
+      out.writeInt(n);
+      for (int i = 0; i < flags.length; i++) {
+         if (flags[i]) writeRef(out, keys, first + i);
+      }
+   }
+
    final void readMining(DataInputStream in, GameRecord record) throws IOException {
-      readFlags(in, record.minedOreTypes, Item.ORE_COUNT);
-      readFlags(in, record.minedCoreTypes, Item.ORE_COUNT);
+      readSet(in, record.minedOreTypes, ItemIds.keys, HangarTransactions.FIRST_ORE);
+      readSet(in, record.minedCoreTypes, ItemIds.keys, HangarTransactions.FIRST_CORE);
 
       record.missionGoodsCarried = in.readInt();
       record.minedOre = in.readInt();
       record.minedCores = in.readInt();
       record.boughtBooze = in.readInt();
 
-      readFlags(in, record.drinkTypesPossesed, Item.DRINK_COUNT);
+      readSet(in, record.drinkTypesPossesed, ItemIds.keys, Item.FIRST_DRINK);
 
       record.destroyedJunk = in.readInt();
    }
 
    final void writeMining(DataOutputStream out) throws IOException {
-      writeFlags(out, Status.minedOreTypes, Item.ORE_COUNT);
-      writeFlags(out, Status.minedCoreTypes, Item.ORE_COUNT);
+      writeSet(out, Status.minedOreTypes, ItemIds.keys, HangarTransactions.FIRST_ORE);
+      writeSet(out, Status.minedCoreTypes, ItemIds.keys, HangarTransactions.FIRST_CORE);
 
       out.writeInt(Status.missionGoodsCarried);
       out.writeInt(Status.minedOre);
       out.writeInt(Status.minedCores);
       out.writeInt(Status.boughtBooze);
 
-      writeFlags(out, Status.drinkTypesPossesed, Item.DRINK_COUNT);
+      writeSet(out, Status.drinkTypesPossesed, ItemIds.keys, Item.FIRST_DRINK);
 
       out.writeInt(Status.destroyedJunk);
    }
@@ -123,7 +195,7 @@ abstract class SaveFields {
       record.alienJunkSalvaged = in.readInt();
       record.barInteractions = in.readInt();
       record.commandedWingmen = in.readInt();
-      in.readInt(); // Reserved V3 field.
+      if (!keyed) in.readInt(); // Reserved V3 field.
       record.asteroidsDestroyed = in.readInt();
       record.maxFreeCargo = in.readInt();
       record.missionsRejected = in.readInt();
@@ -139,7 +211,7 @@ abstract class SaveFields {
       out.writeInt(Status.alienJunkSalvaged);
       out.writeInt(Status.barInteractions);
       out.writeInt(Status.commandedWingmen);
-      out.writeInt(1);
+      if (!keyed) out.writeInt(1);
       out.writeInt(Status.asteroidsDestroyed);
       out.writeInt(Status.maxFreeCargo);
       out.writeInt(Status.missionsRejected);
@@ -168,19 +240,16 @@ abstract class SaveFields {
    }
 
    final void readShip(DataInputStream in, GameRecord record) throws IOException {
-      record.egoShip = Globals.getShips()[index(in.readInt(), ModConfig.SHIP_COUNT)].cloneBase();
+      record.egoShip = Globals.getShips()[readId(in, ShipIds.keys)].cloneBase();
       record.egoShip.setRace(in.readInt());
-      int length = count(in, 4);
+      int length = count(in, keyed ? 2 : 4);
       require(length == record.egoShip.getEquipment().length);
       if (length > 0) {
          Item[] equipment = new Item[length];
 
          for (int i = 0; i < length; i++) {
-            int id;
-            if ((id = in.readInt()) == -1) {
-               equipment[i] = null;
-            } else {
-               index(id, ModConfig.ITEM_COUNT);
+            int id = readRef(in, ItemIds.keys);
+            if (id != -1) {
                int amount = in.readInt();
                equipment[i] = Globals.getItems()[id].getCopyInAmmount(amount, Globals.getItems()[id].getMaxPrice());
                equipment[i].setUnsaleable(in.readBoolean());
@@ -192,7 +261,7 @@ abstract class SaveFields {
    }
 
    final void writeShip(DataOutputStream out) throws IOException {
-      out.writeInt(Status.getShip().getIndex());
+      writeRef(out, ShipIds.keys, Status.getShip().getIndex());
       out.writeInt(Status.getShip().getRace());
       Item[] equipment;
       if ((equipment = Status.getShip().getEquipment()) == null) {
@@ -201,12 +270,10 @@ abstract class SaveFields {
          out.writeInt(equipment.length);
 
          for (int i = 0; i < equipment.length; i++) {
+            writeRef(out, ItemIds.keys, equipment[i] == null ? -1 : equipment[i].getIndex());
             if (equipment[i] != null) {
-               out.writeInt(equipment[i].getIndex());
                out.writeInt(equipment[i].getAmount());
                out.writeBoolean(equipment[i].setUnsaleable());
-            } else {
-               out.writeInt(-1);
             }
          }
       }
@@ -228,20 +295,16 @@ abstract class SaveFields {
 
    final void readGoods(DataInputStream in, GameRecord record) throws IOException {
       int n;
-      if ((n = count(in, 14)) <= 0) {
+      if ((n = count(in, keyed ? 10 : 14)) <= 0) {
          record.waitingGoods = null;
       } else {
          ProducedGood[] goods = new ProducedGood[n];
 
          for (int i = 0; i < goods.length; i++) {
-            int product = index(in.readInt(), ModConfig.ITEM_COUNT);
+            int product = readId(in, ItemIds.keys);
             int quantity = in.readInt();
-            int station = index(in.readInt(), ModConfig.STATION_COUNT);
-            String name;
-            if ((name = in.readUTF()).equals("")) {
-               name = null;
-            }
-
+            int station = readId(in, StationIds.keys);
+            String name = keyed ? Galaxy.getStation(station).getName() : optionalText(in);
             goods[i] = new ProducedGood(product, name, station, quantity);
          }
 
@@ -269,14 +332,10 @@ abstract class SaveFields {
 
             for (int i = 0; i < goods.length; i++) {
                if (goods[i] != null) {
-                  out.writeInt(goods[i].index);
+                  writeRef(out, ItemIds.keys, goods[i].index);
                   out.writeInt(goods[i].producedQuantity);
-                  out.writeInt(goods[i].stationId);
-                  if (goods[i].stationName == null) {
-                     out.writeUTF("");
-                  } else {
-                     out.writeUTF(goods[i].stationName);
-                  }
+                  writeRef(out, StationIds.keys, goods[i].stationId);
+                  if (!keyed) writeText(out, goods[i].stationName);
                }
             }
          }
@@ -400,12 +459,16 @@ abstract class SaveFields {
       for (int i = 0; i < values.length; i++) out.writeInt(values[i]);
    }
 
-   static void readPrices(DataInputStream in, GameRecord record, int n) throws IOException {
-      require(n >= 0 && n <= ModConfig.ITEM_COUNT);
+   static void initPrices(GameRecord record) {
       record.highestItemPrices = new int[ModConfig.ITEM_COUNT];
       record.lowestItemPrices = new int[ModConfig.ITEM_COUNT];
       record.highestItemPriceSystems = new byte[ModConfig.ITEM_COUNT];
       record.lowestItemPriceSystems = new byte[ModConfig.ITEM_COUNT];
+   }
+
+   static void readPrices(DataInputStream in, GameRecord record, int n) throws IOException {
+      require(n >= 0 && n <= ModConfig.ITEM_COUNT);
+      initPrices(record);
       for (int i = 0; i < n; i++) {
          record.highestItemPrices[i] = in.readInt();
       }
@@ -414,17 +477,6 @@ abstract class SaveFields {
       }
       in.readFully(record.highestItemPriceSystems, 0, n);
       in.readFully(record.lowestItemPriceSystems, 0, n);
-   }
-
-   static void writePrices(DataOutputStream out, int n) throws IOException {
-      for (int i = 0; i < n; i++) {
-         out.writeInt(Status.highestItemPrices[i]);
-      }
-      for (int i = 0; i < n; i++) {
-         out.writeInt(Status.lowestItemPrices[i]);
-      }
-      out.write(Status.highestItemPriceSystems, 0, n);
-      out.write(Status.lowestItemPriceSystems, 0, n);
    }
 
    static void readFlags(DataInputStream in, boolean[] flags, int count) throws IOException {
@@ -440,16 +492,16 @@ abstract class SaveFields {
    }
 
    // Cargo and station stock have the same layout. Equipment slots use a
-   // separate encoding with -1 for an empty slot and no price field.
-   static Item[] readItems(DataInputStream in) throws IOException {
-      int count = count(in, 13);
+   // separate encoding with an optional item and no price field.
+   final Item[] readItems(DataInputStream in) throws IOException {
+      int count = count(in, keyed ? 12 : 13);
       if (count <= 0) {
          return null;
       }
 
       Item[] items = new Item[count];
       for (int i = 0; i < count; i++) {
-         Item model = Globals.getItems()[index(in.readInt(), ModConfig.ITEM_COUNT)];
+         Item model = Globals.getItems()[readId(in, ItemIds.keys)];
          int amount = in.readInt();
          int price = in.readInt();
          Item item = model.getCopyInAmmount(amount, price);
@@ -459,11 +511,11 @@ abstract class SaveFields {
       return items;
    }
 
-   static void writeItems(DataOutputStream out, Item[] items) throws IOException {
+   final void writeItems(DataOutputStream out, Item[] items) throws IOException {
       int count = items == null ? 0 : items.length;
       out.writeInt(count);
       for (int i = 0; i < count; i++) {
-         out.writeInt(items[i].getIndex());
+         writeRef(out, ItemIds.keys, items[i].getIndex());
          out.writeInt(items[i].getAmount());
          out.writeInt(items[i].getSinglePrice());
          out.writeBoolean(items[i].setUnsaleable());
@@ -471,7 +523,7 @@ abstract class SaveFields {
    }
 
    final Station readStation(DataInputStream in) throws IOException {
-      int stationId = in.readShort();
+      int stationId = keyed ? readRef(in, StationIds.keys) : in.readShort();
       if (stationId == -1) {
          return null;
       }
@@ -485,17 +537,18 @@ abstract class SaveFields {
          station.setShopItems(stock);
       }
 
-      int shipCount = count(in, 8);
+      int shipCount = count(in, keyed ? 7 : 8);
       if (shipCount > 0) {
          Ship[] ships = new Ship[shipCount];
          for (int i = 0; i < shipCount; i++) {
-            ships[i] = Globals.getShips()[index(in.readInt(), ModConfig.SHIP_COUNT)].cloneBase();
+            ships[i] = Globals.getShips()[readId(in, ShipIds.keys)].cloneBase();
             ships[i].setRace(in.readInt());
          }
          station.setShopShips(ships);
       }
 
-      int agentCount = count(in, 77);
+      // Minimum payload includes five optional keys (two bytes each when absent).
+      int agentCount = count(in, keyed ? 67 : 77);
       if (agentCount > 0) {
          Agent[] agents = new Agent[agentCount];
          for (int i = 0; i < agentCount; i++) {
@@ -507,12 +560,10 @@ abstract class SaveFields {
    }
 
    final void writeStation(DataOutputStream out, Station station) throws IOException {
-      if (station == null) {
-         out.writeShort(-1);
-         return;
-      }
-      out.writeShort(station.getId());
-      writeStationData(out, station);
+      int id = station == null ? -1 : station.getId();
+      if (keyed) writeRef(out, StationIds.keys, id);
+      else out.writeShort(id);
+      if (station != null) writeStationData(out, station);
    }
 
    final void writeStationData(DataOutputStream out, Station station) throws IOException {
@@ -522,7 +573,7 @@ abstract class SaveFields {
       int shipCount = ships == null ? 0 : ships.length;
       out.writeInt(shipCount);
       for (int i = 0; i < shipCount; i++) {
-         out.writeInt(ships[i].getIndex());
+         writeRef(out, ShipIds.keys, ships[i].getIndex());
          out.writeInt(ships[i].getRace());
       }
 
@@ -558,17 +609,17 @@ abstract class SaveFields {
 
    final void writeAgent(DataOutputStream out, Agent person) throws IOException {
       out.writeInt(person.getCosts());
-      out.writeInt(person.getSellSystemIndex());
-      out.writeInt(person.getSellBlueprintIndex());
+      writeRef(out, SystemIds.keys, person.getSellSystemIndex());
+      writeRef(out, ItemIds.keys, person.getSellBlueprintIndex());
       out.writeInt(person.getEvent());
       out.writeInt(person.getMessageId());
       out.writeInt(person.getType());
       out.writeInt(person.getRace());
-      out.writeInt(person.getSellItemIndex());
+      writeRef(out, ItemIds.keys, keyed && person.getSellItemQuantity() == 0 ? -1 : person.getSellItemIndex());
       out.writeInt(person.getSellItemPrice());
       out.writeInt(person.getSellItemQuantity());
-      out.writeInt(person.getStationId());
-      out.writeInt(person.getSystemId());
+      writeRef(out, StationIds.keys, person.getStationId());
+      writeRef(out, SystemIds.keys, person.getSystemId());
       out.writeInt(person.wingmanFriendsCount);
       out.writeBoolean(person.isMale());
       out.writeBoolean(person.hasReward());
@@ -601,17 +652,17 @@ abstract class SaveFields {
 
    final Agent readAgent(DataInputStream in) throws IOException {
       int costs = in.readInt();
-      int secretSystem = in.readInt();
-      int blueprint = in.readInt();
+      int secretSystem = readRef(in, SystemIds.keys);
+      int blueprint = readRef(in, ItemIds.keys);
       int event = in.readInt();
       int messageId = in.readInt();
       int type = in.readInt();
       int race = in.readInt();
-      int item = in.readInt();
+      int item = readRef(in, ItemIds.keys);
       int price = in.readInt();
       int quantity = in.readInt();
-      int station = in.readInt();
-      int system = in.readInt();
+      int station = readRef(in, StationIds.keys);
+      int system = readRef(in, SystemIds.keys);
       int friends = in.readInt();
       boolean male = in.readBoolean();
       boolean reward = in.readBoolean();
@@ -650,15 +701,15 @@ abstract class SaveFields {
       if (task.isEmpty()) return;
       writeText(out, task.getClientName());
       writeText(out, task.getTargetName());
-      writeText(out, task.getTargetStationName());
+      if (!keyed) writeText(out, task.getTargetStationName());
       out.writeBoolean(task.isCampaignMission());
       writeFace(out, task.getClientImage());
       out.writeInt(task.getClientRace());
       out.writeInt(task.getBonus());
       out.writeInt(task.getReward());
-      out.writeInt(task.getTargetStation());
+      writeRef(out, StationIds.keys, task.getTargetStation());
       out.writeInt(task.getDifficulty());
-      out.writeInt(task.getCommodityIndex());
+      writeRef(out, ItemIds.keys, task.getCommodityIndex());
       out.writeInt(task.getCommodityAmount_());
       out.writeInt(task.getStatusValue_());
       out.writeBoolean(task.isVisible());
@@ -681,19 +732,18 @@ abstract class SaveFields {
       if (type == -1) return Mission.emptyMission_;
       String clientName = optionalText(in);
       String targetName = optionalText(in);
-      in.readUTF(); // The current catalog supplies the target station name.
+      if (!keyed) in.readUTF(); // Cached station name.
       boolean campaign = in.readBoolean();
       byte[] face = readFace(in);
       int race = in.readInt();
       int bonus = in.readInt();
       int reward = in.readInt();
-      int station = in.readInt();
-      require(station >= -1 && station < ModConfig.STATION_COUNT);
+      int station = readRef(in, StationIds.keys);
       int difficulty = in.readInt();
       Mission task = campaign ? new Mission(type, reward, station)
          : new Mission(type, clientName, face, race, reward, station, difficulty);
       task.setBonus(bonus);
-      task.setCommodity(in.readInt(), in.readInt());
+      task.setCommodity(readRef(in, ItemIds.keys), in.readInt());
       task.setTasksTreshold_(in.readInt());
       task.setVisible(in.readBoolean());
       if (in.readInt() > 0) {

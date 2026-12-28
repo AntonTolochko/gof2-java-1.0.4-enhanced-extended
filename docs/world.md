@@ -7,12 +7,12 @@ The default catalogs still contain 37 ships, 22 systems and 100 stations. The ch
 ## Keys and saves
 
 1. Copy a definition in [data/world](../data/world) into the same subfolder. Use a unique lowercase filename starting with a letter. Digits and hyphens are allowed. The filename without `.json` is the key.
-2. Append the key to the matching array in [ids.json](../data/world/ids.json). All three arrays start empty. The [base registry](../tools/world-keys.json) already reserves all V3 slots. Keep every published key in its current position. Change `name` for display.
+2. Add the key to its array in [ids.json](../data/world/ids.json). The three arrays start empty. The [base registry](../tools/world-keys.json) reserves the V3 slots. Keep each key permanent. Edit `name` to rename an object in game.
 3. Build with `./Build.ps1`. For an isolated experiment, copy the complete world folder and pass `-WorldDirectory`. The equivalents for ship icons and extra models are `-ShipIconDirectory` and `-ModelDirectory`.
 
-Before publishing new IDs, append their keys to [released-ids.json](../tools/released-ids.json) in the same slot order. Keep the existing prefix intact. Normal builds check this independent snapshot against item, ship, station, system and story keys, including custom catalog directories. Stock checks only its own slots.
+[released-ids.json](../tools/released-ids.json) freezes the numeric slots used by V3 and G2SV v1. The build checks that baseline even with custom catalog directories. New G2SV v2 additions need no second registration.
 
-[G2SV saves](saves.md) store visited station, visited system and system visibility flags with counts in `WRLD`. Appended systems start with their configured visibility. The legacy RMS importer reads the original 100 stations and 22 systems plus optional `SYS1` and `STN1` records. Test new catalogs on a copy. Keep equipment slot counts stable on released hulls.
+[G2SV v2](saves.md) stores visited stations and system discovery and visibility by key. New systems use their configured initial visibility. Keep equipment slot counts stable on released hulls. Use the original catalog order when converting older numeric saves.
 
 ## Ships
 
@@ -35,7 +35,7 @@ The Vossk and Void fighter rules, campaign spawns and the gold medal check for V
 - A station can reuse a key with a group in [stationparts.json](../tables/stock/txt/stationparts.json). Vossk systems use the shared `vossk` group. A new system can select a regional `drink` by existing drink key or omit it. The station tech level, race, item availability and distance from price origins still determine trade. A remote system outside all ore ranges gets the nearest ore at the existing cutoff.
 - The generator uses the expanded tables for ordinary freelance missions. Without an eligible destination it offers a local job. Story stages, dialogue triggers and scripted encounters stay in Java. The original achievement thresholds are unchanged.
 
-The save price history supports **128 systems** including V3. The ten-orbit limit keeps placement within the local map's ten sectors. These are format and layout limits. Memory on a particular device can impose smaller limits.
+The in-memory price history uses signed bytes and supports **128 systems** including V3. The ten-orbit limit keeps placement within the local map's ten sectors. Memory on a particular device can impose smaller limits.
 
 ## Custom assemblies and models
 

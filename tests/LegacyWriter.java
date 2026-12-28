@@ -60,6 +60,17 @@ public final class LegacyWriter extends LegacySaveReader {
       return bytes.toByteArray();
    }
 
+   private static void writePrices(DataOutputStream out, int n) throws IOException {
+      for (int i = 0; i < n; i++) {
+         out.writeInt(Status.highestItemPrices[i]);
+      }
+      for (int i = 0; i < n; i++) {
+         out.writeInt(Status.lowestItemPrices[i]);
+      }
+      out.write(Status.highestItemPriceSystems, 0, n);
+      out.write(Status.lowestItemPriceSystems, 0, n);
+   }
+
    private static void writeBlueprint(DataOutputStream out, BluePrint recipe) throws IOException {
       int slots = stockRecipeWireSlots(recipe);
       for (int i = 0; i < slots; i++) {

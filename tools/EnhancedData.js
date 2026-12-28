@@ -140,7 +140,7 @@ function enhance(inputPath, outputPath, config, assets, edits) {
 }
 
 // Values come from the same ordered lists that produced items.bin.
-function writeConstants(directory, name, keys) {
+function writeConstants(directory, name, keys, saveKeys) {
     var used = Object.create(null);
     var lines = ['package GoF2;', '', 'public final class ' + name + ' {', '   private ' + name + '() {}'];
     keys.forEach(function(key, value) {
@@ -150,6 +150,11 @@ function writeConstants(directory, name, keys) {
         used[symbol] = true;
         lines.push('   public static final int ' + symbol + ' = ' + value + ';');
     });
+    if (saveKeys) {
+        lines.push('   static final String[] keys = {' + keys.map(function(key) {
+            return JSON.stringify(key);
+        }).join(',') + '};');
+    }
     if (name === 'ItemGroup') {
         lines.push('   public static final int COUNT = ' + keys.length + ';',
                    '   public static final int WEAPON_COUNT = TURRET + 1;',
@@ -192,11 +197,11 @@ function writeModConfig(path, config) {
     var types = [];
     groups.forEach(function(group) { types = types.concat(group.types); });
     var directory = path.toAbsolutePath().getParent();
-    writeConstants(directory, 'ShipIds', World.keys.ships);
-    writeConstants(directory, 'StationIds', World.keys.stations);
-    writeConstants(directory, 'SystemIds', World.keys.systems);
-    writeConstants(directory, 'StoryStage', World.keys.stages);
-    writeConstants(directory, 'ItemIds', catalog.map(function(row) { return row.key; }));
+    writeConstants(directory, 'ShipIds', World.keys.ships, true);
+    writeConstants(directory, 'StationIds', World.keys.stations, true);
+    writeConstants(directory, 'SystemIds', World.keys.systems, true);
+    writeConstants(directory, 'StoryStage', World.keys.stages, true);
+    writeConstants(directory, 'ItemIds', catalog.map(function(row) { return row.key; }), true);
     writeConstants(directory, 'ItemType', types);
     writeConstants(directory, 'ItemGroup', groups.map(function(group) { return group.name; }));
     // BluePrint.forItems enumerates recipes in stable item ID order.

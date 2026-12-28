@@ -86,24 +86,35 @@ public final class CheckSaves {
    private static void checkFormat(byte[] save) throws Exception {
       check(Arrays.equals(save, seal(save.clone())), "CRC32 mismatch");
       ByteBuffer buf = ByteBuffer.wrap(save);
-      check(buf.getInt(12) == 0x4D455441 && buf.getInt(16) == 12, "metadata size");
-      check(buf.getLong(20) == Status.getPlayingTime() && buf.getInt(28) == Status.getStation().getId(), "metadata");
-      check(buf.getInt(32) == 0x504C5952 && buf.getInt(40) == Status.getCredits(), "credits in PLYR");
+      check(buf.getInt(4) == 2 && buf.getInt(12) == 0x4D455441, "keyed format");
+      int player = 20 + buf.getInt(16);
+      try (DataInputStream meta = new DataInputStream(new ByteArrayInputStream(save, 20, buf.getInt(16)))) {
+         check(meta.readLong() == Status.getPlayingTime() &&
+               meta.readUTF().equals(StationIds.keys[Status.getStation().getId()]) && meta.available() == 0, "metadata");
+      }
+      check(buf.getInt(player) == 0x504C5952 && buf.getInt(player + 8) == Status.getCredits(), "credits in PLYR");
       reject(Arrays.copyOf(save, save.length - 1), "truncated save");
       byte[] bad = save.clone();
-      bad[40] ^= 1;
+      bad[player + 8] ^= 1;
       reject(bad, "bad checksum");
+      bad = save.clone();
+      bad[30] = (byte)'?';
+      reject(seal(bad), "unknown station key");
+      try {
+         SaveSerializer.summary(bad);
+         throw new AssertionError("Summary accepted unknown station");
+      } catch (IOException expected) {}
       bad = save.clone();
       bad[7]++;
       reject(seal(bad), "new version");
       bad = save.clone();
-      ByteBuffer.wrap(bad).putInt(36, Integer.MAX_VALUE);
+      ByteBuffer.wrap(bad).putInt(player + 4, Integer.MAX_VALUE);
       reject(seal(bad), "invalid length");
       bad = save.clone();
-      ByteBuffer.wrap(bad).putInt(32, 0x4D455441);
+      ByteBuffer.wrap(bad).putInt(player, 0x4D455441);
       reject(seal(bad), "duplicate metadata");
       bad = save.clone();
-      ByteBuffer.wrap(bad).putInt(32, 0);
+      ByteBuffer.wrap(bad).putInt(player, 0);
       reject(seal(bad), "missing player");
       byte[] longer = Arrays.copyOf(save, save.length + 9);
       ByteBuffer ext = ByteBuffer.wrap(longer);
@@ -111,6 +122,69 @@ public final class CheckSaves {
       ext.putInt(0x584D4F44).putInt(1).put((byte)42);
       check(new SaveSerializer().decode(seal(longer)).credits == Status.getCredits(), "unknown optional block");
       System.out.println("PASS: header, independent CRC32, section bounds, versions, duplicate and unknown blocks");
+   }
+
+   // Simulate a second build by moving the keys to other runtime slots.
+   private static void swapCatalogSlots() {
+      Collections.swap(Arrays.asList(ItemIds.keys), ItemIds.NIRAI_IMPULSE_EX_1, ItemIds.NIRAI_IMPULSE_EX_2);
+      Collections.swap(Arrays.asList(ItemIds.keys), ItemIds.NANOTECH, ItemIds.ENERGY_CELLS);
+      Collections.swap(Arrays.asList(ShipIds.keys), ShipIds.HERNSTEIN, ShipIds.TENETA);
+      Collections.swap(Arrays.asList(StationIds.keys), StationIds.THYNOME, StationIds.DIMA);
+      Collections.swap(Arrays.asList(SystemIds.keys), SystemIds.WEYMIRE, SystemIds.PESCAL_INARTU);
+      Collections.swap(Arrays.asList(StoryStage.keys), StoryStage.INTRO, StoryStage.COMPLETE);
+   }
+
+   private static void checkCatalogKeys() throws Exception {
+      Status.startNewGame();
+      SaveSerializer codec = new SaveSerializer();
+      int laser = ItemIds.NIRAI_IMPULSE_EX_1;
+      int other = ItemIds.NIRAI_IMPULSE_EX_2;
+      Status.getShip().restoreCargo(new Item[]{Globals.getItems()[laser].makeItem(7)});
+      Status.getStation().setShopShips(new Ship[]{Globals.getShips()[ShipIds.HERNSTEIN].cloneBase()});
+      Galaxy.visitStation(StationIds.THYNOME);
+      Status.systemsVisited[SystemIds.WEYMIRE] = true;
+      Status.highestItemPrices[laser] = 900;
+      Status.highestItemPriceSystems[laser] = SystemIds.WEYMIRE;
+      Status.setCurrentCampaignMission(StoryStage.INTRO);
+      Mission job = new Mission(3, "Agent", new byte[5], 2, 650, StationIds.THYNOME, 5);
+      job.setCommodity(laser, 7);
+      Status.setFreelanceMission(job);
+      BluePrint plan = Status.getBluePrints()[ModConfig.PLAN_PARTICLE_SHIELD];
+      plan.unlock();
+      plan.startProduction(Globals.getItems()[ItemIds.NANOTECH], 9, StationIds.THYNOME);
+      byte[] save = codec.encode();
+      swapCatalogSlots();
+      try {
+         GameRecord r = codec.decode(save);
+         check(r.egoShip.getCargo()[0].getIndex() == other && r.egoShip.getCargo()[0].getAmount() == 7, "EX-1 moved");
+         check(r.currentStation.getShopShips()[0].getIndex() == ShipIds.TENETA, "shop ship moved");
+         check(r.visitedStations[StationIds.DIMA] && r.systemsVisited[SystemIds.PESCAL_INARTU], "discovery moved");
+         check(r.highestItemPrices[other] == 900 && r.highestItemPriceSystems[other] == SystemIds.PESCAL_INARTU,
+               "price history moved");
+         check(r.currentCampaignMissionIndex == StoryStage.COMPLETE && r.freelanceMission.getCommodityIndex() == other &&
+               r.freelanceMission.getTargetStation() == StationIds.DIMA, "mission moved");
+         BluePrint loaded = r.blueprints[ModConfig.PLAN_PARTICLE_SHIELD];
+         check(loaded.getCurrentAmount(ItemIds.ENERGY_CELLS) == 9 && loaded.getCurrentAmount(ItemIds.NANOTECH) == 0 &&
+               loaded.productionStationId == StationIds.DIMA, "production station and supplied ingredients moved");
+      } finally {
+         swapCatalogSlots();
+      }
+      String original = ItemIds.keys[laser];
+      try {
+         ItemIds.keys[laser] = "removed-item";
+         reject(save, "missing item replaced by its old slot");
+         check(Status.getShip().getCargo()[0].getIndex() == laser, "failed load changed cargo");
+      } finally {
+         ItemIds.keys[laser] = original;
+      }
+      String system = SystemIds.keys[SystemIds.WEYMIRE];
+      try {
+         SystemIds.keys[SystemIds.WEYMIRE] = SystemIds.keys[SystemIds.PESCAL_INARTU];
+         reject(codec.encode(), "duplicate system");
+      } finally {
+         SystemIds.keys[SystemIds.WEYMIRE] = system;
+      }
+      System.out.println("PASS: reordered catalog keys, missing item and duplicate system");
    }
 
    private static void expectFailure(RecordHandler handler, int slot, String reason) throws Exception {
@@ -232,7 +306,8 @@ public final class CheckSaves {
       check(handler.loadGame(0).credits == 70200, "import replaced newer save");
       byte[] first = backend.read(0);
       byte[] second = backend.read(1);
-      check(Arrays.equals(Arrays.copyOfRange(first, 20, 32), Arrays.copyOfRange(second, 20, 32)),
+      int metaEnd = 20 + ByteBuffer.wrap(first).getInt(16);
+      check(Arrays.equals(Arrays.copyOfRange(first, 12, metaEnd), Arrays.copyOfRange(second, 12, metaEnd)),
             "changing credits changed metadata");
       Status.setCredits(1);
       check(handler.readSummaries()[0].playTime == 900000 && Status.getCredits() == 1, "menu applied a save");
@@ -279,5 +354,6 @@ public final class CheckSaves {
       Files.delete(slot);
       check(handler.loadGame(0) == null && handler.readSummaries()[0] == null, "deleted slot came back");
       System.out.println("PASS: file recovery and no fallback to RMS");
+      checkCatalogKeys();
    }
 }

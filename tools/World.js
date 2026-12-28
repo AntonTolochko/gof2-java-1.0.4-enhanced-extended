@@ -5,7 +5,7 @@ var World = (function() {
         return JSON.parse(String(new java.lang.String(Files.readAllBytes(path), 'UTF-8')));
     }
     var counts = read(Paths.get(__DIR__, 'catalog.json'));
-    // Kept outside user-supplied catalogs. Only extend this snapshot at release time.
+    // Frozen numeric slots for V3 and G2SV v1. V2 extensions use their keys directly.
     var released = read(Paths.get(__DIR__, 'released-ids.json'));
     function checkSlots(kind, actual, baseOnly) {
         var expected = released[kind];
@@ -64,8 +64,8 @@ var World = (function() {
                 return definition(kind, key);
             });
         });
-        // Price history stores signed bytes, station references use signed shorts.
-        if (keys.systems.length > 128 || keys.stations.length > 32768) throw 'World exceeds save format limits';
+        // Runtime price history uses signed bytes. V3 station references use signed shorts.
+        if (keys.systems.length > 128 || keys.stations.length > 32768) throw 'World exceeds runtime catalog limits';
     }
 
     function id(kind, key) {
