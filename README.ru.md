@@ -4,6 +4,8 @@
 
 [Исходный код, 3D-модели и другие ресурсы](docs/sources.ru.md)
 
+**Для разработки** · [Старт для агентов](AGENTS.md) · [План](ROADMAP.md) · [Архитектура](docs/architecture.md) · [Проверки](tests/README.md)
+
 Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и таблиц JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
 ## Сборка в Windows
@@ -84,6 +86,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | Продавца Particle Shield, множитель цены ядер, медали, продажу Phantom и ширину ячейки | [content.json](content.json) | `-ContentFile` |
 | Реплики Хадора | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Корабли, системы и станции | [data/world](data/world) · [Руководство](docs/world.ru.md) | `-WorldDirectory` для Enhanced |
+| Сюжетные задания, диалоги и награды | [data/missions](data/missions) · [Кампания](docs/story.ru.md) | `-MissionDirectory` для Enhanced |
 | Иконки кораблей в Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
 | Дополнительные модели Mascot в Enhanced | `assets/models/` · [Форматы](docs/world.ru.md#собственные-модели) | `-ModelDirectory` |
 | Агенты, штатные группы деталей и тексты | [tables/stock](tables/stock) · [Руководство](tables/README.md) | `-TableDirectory` |
@@ -133,7 +136,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 ### Где менять логику
 
 - [catalog.json](tools/catalog.json) задаёт количество общих ресурсов, число и размеры штатных таблиц для проверки и генерации констант. [ItemDefinition](src/GoF2/ItemDefinition.java) хранит общие характеристики и рецепты. Цена и количество хранятся в экземпляре предмета.
-- [Generator](src/GoF2/Generator.java) формирует ассортимент. [HangarTransactions](src/GoF2/HangarTransactions.java) рассчитывает цены, проводит сделки и перерабатывает руду. В [HangarWindow](src/Main/HangarWindow.java) остаются отрисовка и управление.
+- [Generator](src/GoF2/Generator.java) формирует ассортимент. Покупку и продажу предметов обрабатывают [HangarList](src/Main/HangarList.java) и [Item.transaction](src/GoF2/Item.java). [HangarTransactions](src/GoF2/HangarTransactions.java) отвечает за цены, обмен кораблей и переработку руды.
 - [Campaign](src/GoF2/Campaign.java) применяет цели и награды из `StoryData`. [Status](src/GoF2/Status.java) отслеживает текущий этап и последнюю достигнутую сюжетную веху V3.
 - [RecordHandler](src/GoF2/RecordHandler.java) управляет слотами. [SaveSerializer](src/GoF2/SaveSerializer.java) описывает формат G2SV, [FileStorage](src/GoF2/FileStorage.java) отвечает за доступ к файлам через JSR-75.
 
@@ -143,19 +146,6 @@ Java-код восстановлен из V3 1.0.4 с помощью [имён �
 
 ## Проверки
 
-JAR Stock побайтно совпадает с предыдущей сборкой. Тесты без окна на библиотеках KEmulator nnx64 2.22.1 проверяют 177 иконок предметов, 37 иконок кораблей, модели кораблей, 22 локальные карты и сцены у 100 станций. См. [проверки мира](docs/world.ru.md#проверки) и [кампании](docs/story.ru.md#проверки). Полное прохождение кампании пока не проверено.
+[Руководство по тестам](tests/README.md) содержит команды для PowerShell 7 и JDK 8. Соберите обе версии и задайте в `$kem` путь к KEmulator nnx64 2.22.1. Начните с [проверки игры](tests/README.md#environment-and-game-smoke-checks). Для Stock понадобится копия `1.rms`, если хотите проверить загрузку сейва.
 
-Для запуска [автотестов](tests/CheckGame.js) без открытия окна соберите обе версии со штатными настройками и укажите папку эмулятора.
-
-```powershell
-$kem = 'C:\path\to\KEmulator'
-foreach ($variant in 'stock', 'enhanced') {
-    $cp = "dist/GOF2-1.0.4-$variant.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar"
-    & "$env:JAVA_HOME/bin/java.exe" -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell tests/CheckGame.js -- $variant
-    if ($LASTEXITCODE) { throw "Failed checks for $variant" }
-}
-```
-
-Enhanced проверяет новый сейв по умолчанию. После `-- $variant` можно указать копию `.sav` для Enhanced или `1.rms` для Stock. [Проверки сохранений](docs/saves.ru.md#проверки) охватывают импорт, перезапись и восстановление после сбоя.
-
-Обе версии проверяют характеристики оборудования и цены. Enhanced также проверяет ассортимент станций, этапы кампании 0–45, награды, переработку, приоритет ядер при нехватке места, сдачу задания Khador, покупку у Mashon, сборку Particle Shield, медали за чертежи, открытие VoidX и цену Phantom.
+Отдельно проверяются [перенос и восстановление сейвов](docs/saves.ru.md#проверки), [мир и иконки](docs/world.ru.md#проверки) и [кампания с временными заданиями](docs/story.ru.md#проверки). Проверки без окна охватывают отдельные сценарии. Полное прохождение кампании пока не проверено.

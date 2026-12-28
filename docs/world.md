@@ -57,13 +57,16 @@ Place compatible files under `assets/models/ships/` or `assets/models/stations/`
 From the repository root with JDK 8 and the default Enhanced JAR, set `$kem` to the KEmulator nnx64 directory.
 
 ```powershell
-jjs tools/World.js tests/CheckWorld.js
-jjs tools/ModelAssets.js tests/CheckModelAssets.js
+$jjs = "$env:JAVA_HOME/bin/jjs.exe"
+& $jjs tools/World.js tests/CheckWorld.js
+if ($LASTEXITCODE) { throw 'World registry' }
+& $jjs tools/ModelAssets.js tests/CheckModelAssets.js
+if ($LASTEXITCODE) { throw 'Model assets' }
 $cp = "dist/GOF2-1.0.4-enhanced.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_64.jar"
 foreach ($test in 'CheckItemIcons','CheckWorldRuntime','CheckWorldModels') {
-    java -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell "tests/$test.js"
+    & "$env:JAVA_HOME/bin/java.exe" -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell "tests/$test.js"
     if ($LASTEXITCODE) { throw $test }
 }
 ```
 
-[CheckWorldModels](../tests/CheckWorldModels.js) also accepts an expanded JAR on the classpath. It initializes the ship groups, local maps and station scenes without opening a window. The [main checks](../README.md) cover save round trips, combat stats, shops, medals and campaign stages.
+[CheckWorldModels](../tests/CheckWorldModels.js) also accepts an expanded JAR on the classpath. It initializes the ship groups, local maps and station scenes without opening a window. The [game and save checks](../tests/README.md) cover save round trips, combat stats, shops, medals and campaign stages.

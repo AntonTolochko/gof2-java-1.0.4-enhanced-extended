@@ -4,6 +4,8 @@
 
 [Source code, 3D models and other assets](docs/sources.md)
 
+**Development** · [Start here for agents](AGENTS.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture.md) · [Tests](tests/README.md)
+
 Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons and JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
 ## Build on Windows
@@ -84,6 +86,7 @@ Use this section to find the file to edit when making your own build. After edit
 | Particle Shield seller, core price multiplier, medals, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
 | Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Ships, systems and stations | [data/world](data/world) · [Editing guide](docs/world.md) | `-WorldDirectory` for Enhanced |
+| Story missions, dialogue and rewards | [data/missions](data/missions) · [Campaign guide](docs/story.md) | `-MissionDirectory` for Enhanced |
 | Ship icons in Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
 | Extra Mascot models in Enhanced | `assets/models/` · [File formats](docs/world.md#custom-assemblies-and-models) | `-ModelDirectory` |
 | Agents, stock assemblies and text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
@@ -131,7 +134,7 @@ All 46 Enhanced stages have [individual JSON files](data/missions/campaign). The
 ### Where to change game rules
 
 - [catalog.json](tools/catalog.json) defines shared asset and table counts and stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
-- [Generator](src/GoF2/Generator.java) builds station inventories. [HangarTransactions](src/GoF2/HangarTransactions.java) handles prices, trades and refining. [HangarWindow](src/Main/HangarWindow.java) handles drawing and input.
+- [Generator](src/GoF2/Generator.java) builds station inventories. For buying and selling items, follow [HangarList](src/Main/HangarList.java) and [Item.transaction](src/GoF2/Item.java). [HangarTransactions](src/GoF2/HangarTransactions.java) handles pricing, ship exchange and refining.
 - [Campaign](src/GoF2/Campaign.java) applies objectives and rewards from `StoryData`. [Status](src/GoF2/Status.java) tracks the current stage and the last V3 milestone.
 - [RecordHandler](src/GoF2/RecordHandler.java) manages slots. [SaveSerializer](src/GoF2/SaveSerializer.java) defines G2SV and [FileStorage](src/GoF2/FileStorage.java) handles JSR-75 file access.
 
@@ -141,19 +144,6 @@ The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming informat
 
 ## Checks
 
-Stock matches the prior build byte for byte. Headless checks with KEmulator nnx64 2.22.1 cover all 177 item icons, 37 ship icons, ship models, 22 local maps and the scenes at 100 stations. See the [world checks](docs/world.md#checks) and [campaign checks](docs/story.md#checks). The full campaign has yet to be played through.
+The [test guide](tests/README.md) contains the PowerShell 7 and JDK 8 commands. Build both variants and set `$kem` to the KEmulator nnx64 2.22.1 directory. Start with the [game smoke checks](tests/README.md#environment-and-game-smoke-checks). Supply a copy of `1.rms` to exercise Stock save loading.
 
-To run [the tests](tests/CheckGame.js) without opening a window, build both variants with their default settings, then set the path to the emulator directory.
-
-```powershell
-$kem = 'C:\path\to\KEmulator'
-foreach ($variant in 'stock', 'enhanced') {
-    $cp = "dist/GOF2-1.0.4-$variant.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar"
-    & "$env:JAVA_HOME/bin/java.exe" -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell tests/CheckGame.js -- $variant
-    if ($LASTEXITCODE) { throw "Failed checks for $variant" }
-}
-```
-
-Enhanced tests a new save by default. After `-- $variant`, optionally supply a copy of a `.sav` for Enhanced or a `1.rms` for Stock. The [save checks](docs/saves.md#checks) cover migration, overwrites and recovery.
-
-Both variants check equipment and prices. Enhanced also checks station inventories, story stages 0–45, refining, core priority with limited cargo, Khador’s hand-in, Mashon’s sale, Particle Shield production, blueprint medals, VoidX availability and Phantom pricing.
+Additional checks cover [save migration and recovery](docs/saves.md#checks), [world and icons](docs/world.md#checks) and the [campaign with temporary missions](docs/story.md#checks). The headless tests exercise specific scenarios. A complete playthrough remains unverified.
