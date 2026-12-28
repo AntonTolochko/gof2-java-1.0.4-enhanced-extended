@@ -23,6 +23,7 @@ The null entries at 532–568 and 569–744 reserve space for names from [ship f
 - Each station belongs to one system. An added station can name its parent via `system` or be listed in a new system's `stations` array. Use a member station for `jumpgate` or `null` for no gate. Preserve stock orbit and connection order.
 - Ship and station parts use the corresponding key. The encoder converts it to a one-based model group. Special groups 101 and 102 retain the original numbers and positions.
 - Keep both `station` and `system` for original agents. Agent 1, Tulant Kheont, has Taygete and Behén in V3 even though Taygete belongs to Pan. Use `null` for absent coordinate or blueprint offers. Mashon's system is derived from his station in the compiled tables.
+- Set an agent's `blueprint` to a product key with a recipe in the selected build. For example, `m6-a3-wolverine` works in both variants and `particle-shield` only in Enhanced. The Enhanced lounge skips offers for missing or already unlocked plans, including offers restored from saves.
 - Slots 0–45 identify the original campaign milestones. [Enhanced campaign files](../data/missions/campaign) define play order through `next`. See the [campaign guide](../docs/story.md) for additional stages, dialogue, encounters and G2SV keys.
 
 Run `jjs.exe tools/World.js tests/CheckWorld.js` at the repository root. This checks released slots, shuffled rows, names, station membership and invalid links. Raw exports keep the numeric V3 format for round-trip checks.

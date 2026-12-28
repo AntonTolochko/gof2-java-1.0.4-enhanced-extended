@@ -780,7 +780,7 @@ function checkKhador() {
     print('PASS: Khador rejects crystals and four essence, consumes five and credits the recipe');
 }
 
-function buyParticlePlan(agents, shield) {
+function loungeWith(agents) {
     // Let the lounge wrap text without loading image textures. These calls
     // are internal game events in the test JVM, with no keyboard or window.
     var font = blank('AE.ImageFont');
@@ -793,6 +793,61 @@ function buyParticlePlan(agents, shield) {
     var bar = blank('Main.SpaceLounge');
     field(bar, 'agents').set(bar, agents);
     field(bar, 'popup').set(bar, new (Java.type('GoF2.Popup'))());
+    return bar;
+}
+
+function checkBlueprintSales() {
+    Status.startNewGame();
+    var seller = Status.getSpecialAgents()[0], price = seller.getSellItemPrice();
+    var invalid = FileRead.loadAgents()[0];
+    field(invalid, 'blueprintItemId').setInt(invalid, Java.type('GoF2.ItemIds').GOLD);
+    Status.setCurrentStation_andInitSystem_(Galaxy.getStation(seller.getStationId()));
+    Status.getStation().setBarAgents(Java.to([invalid, seller], 'GoF2.Agent[]'));
+    Status.setCredits(2 * price);
+
+    // Older builds could save a non-recipe offer. The station and the special
+    // agent list also restore independent copies of the same valid seller.
+    var legacy = java.lang.Boolean.getBoolean('gof2.checkLegacy');
+    var codec = instance(legacy ? 'LegacyWriter' : 'SaveSerializer');
+    var write = method(legacy ? 'LegacyWriter' : 'SaveSerializer', legacy ? 'recordStoreToByteArray' : 'encode', []);
+    var read = method(legacy ? 'LegacySaveReader' : 'SaveSerializer',
+                      legacy ? 'readRecordFromByteArray' : 'decode', [Java.type('byte[]').class]);
+    restore(read.invoke(codec, write.invoke(codec)));
+    var agents = Status.getStation().getBarAgents(), plan = Status.getBluePrints()[0];
+    function unavailable(agent, reason) {
+        var bar = loungeWith(Java.to([agent], 'GoF2.Agent[]'));
+        var before = write.invoke(codec);
+        bar.handleKeystate(256);
+        expect(field(bar, 'chatType_').getInt(bar) === 3, reason + ' still offered');
+        // A pending confirmation must also recheck the plan before charging.
+        field(bar, 'chatType_').setInt(bar, 2);
+        field(bar, 'missionConfirmPopup').setBoolean(bar, true);
+        field(bar, 'popup').get(bar).set('Confirm', true);
+        bar.handleKeystate(256);
+        expect(!agent.hasAcceptedOffer() && !bar.hangarNeedsUpdate() && Arrays.equals(before, write.invoke(codec)),
+               reason + ' changed credits, acceptance or progress');
+    }
+    unavailable(agents[0], 'Gold without a recipe');
+    var bar = loungeWith(Java.to([agents[1]], 'GoF2.Agent[]'));
+    var stage = field(bar, 'chatType_');
+    bar.handleKeystate(256);
+    for (var i = 0; i < 10 && stage.getInt(bar) === 1; i++) bar.handleKeystate(256);
+    expect(stage.getInt(bar) === 2, 'Missing Wolverine offer');
+    bar.handleKeystate(256);
+    bar.handleKeystate(32); // decline
+    bar.handleKeystate(256);
+    expect(!plan.unlocked && !agents[1].hasAcceptedOffer() && Status.getCredits() === 2 * price,
+           'Cancelled blueprint sale changed state');
+    bar.handleKeystate(256);
+    bar.handleKeystate(256);
+    expect(plan.getIndex() === agents[1].getSellBlueprintIndex() && plan.unlocked && agents[1].hasAcceptedOffer() &&
+           bar.hangarNeedsUpdate() && Status.getCredits() === price, 'Wolverine sale');
+    unavailable(Status.getSpecialAgents()[0], 'Already owned Wolverine');
+    print('PASS: restored ' + (legacy ? 'RMS' : 'G2SV') + ' lounge offers, missing recipe, cancel, purchase and duplicate');
+}
+
+function buyParticlePlan(agents, shield) {
+    var bar = loungeWith(agents);
     var stage = field(bar, 'chatType_');
     function choose() {
         bar.handleKeystate(256);
@@ -948,6 +1003,7 @@ if (enhanced) {
     checkRefinery();
     checkMining();
     checkKhador();
+    checkBlueprintSales();
     checkBlueprintsAndMedals();
     checkCampaign();
 }

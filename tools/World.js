@@ -162,7 +162,7 @@ var World = (function() {
         row.field12 = [0,1,2]; // Unused V3 trailer.
     }
 
-    function resolve(tables, items) {
+    function resolve(tables) {
         // Raw V3 exports already contain the binary fields.
         if (tables.ships[0].key === undefined) return;
         ['ships', 'stations', 'systems'].forEach(function(kind) {
@@ -217,13 +217,19 @@ var World = (function() {
             if (owners[i] === undefined) throw 'Unassigned station: ' + row.key;
             row.systemId = owners[i];
         });
+        var itemKeys = tables.items.map(function(item) { return item.key; });
         tables.agents.forEach(function(row) {
             row.stationId = id('stations', row.station);
             // Agent 1 has a different system from its station in the original V3 data.
             row.systemId = id('systems', row.system);
             row.coordinatesSystemId = row.coordinatesSystem === null ? -1 : id('systems', row.coordinatesSystem);
-            row.blueprintItemId = row.blueprint === null ? -1 : items.indexOf(row.blueprint);
-            if (row.blueprintItemId < 0 && row.blueprint !== null) throw 'Unknown blueprint: ' + row.blueprint;
+            row.blueprintItemId = -1;
+            if (row.blueprint !== null) {
+                var product = itemKeys.indexOf(row.blueprint);
+                if (product < 0) throw 'Agent ' + row.id + ': unknown blueprint product ' + row.blueprint;
+                if (!tables.items[product].ingredientIds.length) throw 'Agent ' + row.id + ': no recipe for ' + row.blueprint;
+                row.blueprintItemId = product;
+            }
         });
         tables.shipparts.forEach(function(row) { row.modelGroupId = id('ships', row.ship) + 1; });
         modelSlots('ships', tables.ships, tables.shipparts);

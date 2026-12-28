@@ -13,6 +13,7 @@ import AE.PaintCanvas.ImageFactory;
 import GoF2.ItemIds;
 import GoF2.Achievements;
 import GoF2.Agent;
+import GoF2.BluePrint;
 import GoF2.Galaxy;
 import GoF2.Generator;
 import GoF2.Globals;
@@ -349,15 +350,14 @@ public final class SpaceLounge {
                            this.hangarUpdate = true;
                            break;
                         case 3:
-                           Status.changeCredits(-var6.getSellItemPrice());
-
-                           for (int var20 = 0; var20 < Status.getBluePrints().length; var20++) {
-                              if (Status.getBluePrints()[var20].getIndex() == var6.getSellBlueprintIndex()) {
-                                 Status.getBluePrints()[var20].unlock();
-                                 break;
-                              }
+                           BluePrint plan = availableBlueprint(var6);
+                           if (plan == null) {
+                              this.missionConfirmPopup = false;
+                              this.chatType_ = 0;
+                              return true;
                            }
-
+                           Status.changeCredits(-var6.getSellItemPrice());
+                           plan.unlock();
                            this.hangarUpdate = true;
                            break;
                         case 4:
@@ -755,6 +755,19 @@ public final class SpaceLounge {
       }
    }
 
+   // Restored offers can outlive a recipe or a purchase from another seller.
+   private static BluePrint availableBlueprint(Agent seller) {
+      BluePrint[] plans = Status.getBluePrints();
+      int product = seller.getSellBlueprintIndex();
+      for (int i = 0; i < plans.length; i++) {
+         BluePrint plan = plans[i];
+         if (plan != null && plan.getIndex() == product) {
+            return plan.unlocked ? null : plan;
+         }
+      }
+      return null;
+   }
+
    private void startChat() {
       Agent var1;
       if (!(var1 = this.agents[this.selectedAgent]).isGenericAgent_()) {
@@ -762,7 +775,7 @@ public final class SpaceLounge {
          if (var1.getEvent() > 0) {
             var10 = GlobalStatus.gameText.getText(492);
          } else {
-            if (!var1.hasAcceptedOffer()) {
+            if (!var1.hasAcceptedOffer() && (var1.getType() == 4 || availableBlueprint(var1) != null)) {
                Status.barInteractions++;
                if (var1.getType() == 4) {
                   var10 = GlobalStatus.gameText.getText(505 + GlobalStatus.random.nextInt(2));
