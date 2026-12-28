@@ -1,7 +1,14 @@
 package GoF2;
 
 import AE.GlobalStatus;
+import AE.PaintCanvas.Font;
+import AE.SoundManager;
+import Main.CutScene;
+import Main.ModStation;
+import Main.OptionsWindow;
 import emulator.Emulator;
+import emulator.graphics2D.awt.FontAWT;
+import emulator.graphics2D.awt.ImageAWT;
 import emulator.ui.IEmulatorFrontend;
 import emulator.ui.ILogStream;
 import emulator.ui.IProperty;
@@ -11,6 +18,7 @@ import java.nio.ByteBuffer;
 import java.nio.file.*;
 import java.util.*;
 import java.util.zip.CRC32;
+import javax.microedition.lcdui.Image;
 import javax.microedition.rms.RecordStore;
 
 // Desktop-only test. Run in an isolated VM with CheckSaves.ps1.
@@ -37,6 +45,10 @@ public final class CheckSaves {
             case "getProperty": return property;
             case "getAppProperty": return props.getProperty((String)args[0]);
             case "getAppProperties": return props;
+            case "newFont": return new FontAWT("Dialog", 0, 12, false);
+            case "newImage":
+               if (args.length == 1) return new ImageAWT((byte[])args[0]);
+               return new ImageAWT((int)args[0], (int)args[1], (boolean)args[2], args.length == 4 ? (int)args[3] : 0);
             default: throw new AssertionError(method);
          }
       });
@@ -192,19 +204,123 @@ public final class CheckSaves {
    }
 
    private static void expectFailure(RecordHandler handler, int slot, String reason) throws Exception {
+      expectFailure(() -> check(!handler.saveGame(slot), "save succeeded despite " + reason), reason);
+   }
+
+   private static void expectFailure(Runnable action, String reason) {
       PrintStream err = System.err;
       ByteArrayOutputStream log = new ByteArrayOutputStream();
       try {
          System.setErr(new PrintStream(log));
-         check(!handler.saveGame(slot), "save succeeded despite " + reason);
+         action.run();
       } finally {
          System.setErr(err);
       }
       check(log.toString().contains(reason), "unexpected error: " + log);
    }
 
+   private static Field field(Object target, String name) throws Exception {
+      Field f = target.getClass().getDeclaredField(name);
+      f.setAccessible(true);
+      return f;
+   }
+
+   private static Image screen() {
+      Image screen = Image.createImage(GlobalStatus.screenWidth, GlobalStatus.screenHeight);
+      GlobalStatus.graphics = screen.getGraphics();
+      Font.setGraphics(GlobalStatus.graphics);
+      return screen;
+   }
+
+   private static int[] pixels(Image image) {
+      int w = image.getWidth(), h = image.getHeight();
+      int[] pixels = new int[w * h];
+      image.getRGB(pixels, 0, w, 0, 0, w, h);
+      return pixels;
+   }
+
+   private static void checkManualSave(OptionsWindow menu, boolean blocked) throws Exception {
+      menu.update();
+      Field open = field(menu, "confirmPopupOpen");
+      Popup popup = (Popup)field(menu, "confirmPopup").get(menu);
+      check(open.getBoolean(menu) && popup.getChoice(), "overwrite prompt");
+      if (blocked) expectFailure(menu::update, "FileConnectionImpl.delete");
+      else menu.update();
+      String[] rows = (String[])field(popup, "rows").get(popup);
+      String message = blocked ? "Save failed." : GlobalStatus.gameText.getText(28);
+      check(open.getBoolean(menu) && field(menu, "notice").getBoolean(menu) &&
+            String.join("", rows).trim().equals(message), "manual save notice: " + message);
+      menu.update();
+      check(!open.getBoolean(menu), "dismiss notice");
+   }
+
+   private static void checkAutosave(ModStation station, boolean blocked) throws Exception {
+      // Skip the 3D cutscene setup and rendering, keeping the real station arrival and banner.
+      CutScene scene = new CutScene(23);
+      field(scene, "loaded").setBoolean(scene, true);
+      Field cutScene = field(station, "cutScene");
+      cutScene.set(station, scene);
+      if (blocked) expectFailure(station::OnInitialize, "FileConnectionImpl.delete");
+      else station.OnInitialize();
+      cutScene.set(station, null);
+      Image actual = screen();
+      station.renderScene(0);
+      Image expected = screen();
+      String message = blocked ? "Autosave failed." : GlobalStatus.gameText.getText(28);
+      Font.drawString(message, 5, GlobalStatus.screenHeight - 16 - Font.getFontSpacingY(), 1);
+      int[] banner = pixels(actual);
+      check(Arrays.stream(banner).anyMatch(p -> p != banner[0]) &&
+            Arrays.equals(banner, pixels(expected)), "station notice: " + message);
+   }
+
+   private static void checkSaveNotices(Path folder) throws Exception {
+      GlobalStatus.screenWidth = 640;
+      GlobalStatus.screenHeight = 320;
+      GlobalStatus.gameText = new GameText();
+      GlobalStatus.gameText.setLanguage(6);
+      GlobalStatus.soundManager = new SoundManager();
+      GlobalStatus.musicOn = GlobalStatus.sfxOn = false;
+      GlobalStatus.paused = true; // Keep the loading thread off the test canvas.
+      GlobalStatus.loadingScreen = new LoadingScreen();
+      screen();
+      Font.addCharMap("/data/interface/font_w.png", 0, 15, 16);
+      Font.addCharMap("/data/interface/font_g.png", 1, 15, 16);
+      Status.startNewGame();
+      Status.setPlayingTime(900000);
+      Status.setCredits(70000);
+      Status.getShip().addCargo(Globals.getItems()[ItemIds.NANOTECH].makeItem(7));
+      RecordHandler handler = new RecordHandler();
+      check(handler.saveGame(0) && handler.saveGame(3), "prepare occupied slots");
+      OptionsWindow menu = new OptionsWindow();
+      menu.reset_(2);
+      menu.update(); // Save menu, first occupied slot.
+      ModStation station = new ModStation();
+      Status.setCredits(81642);
+      Status.getShip().getCargo()[0].changeAmount(2);
+      for (int slot : new int[]{0, 3}) {
+         Path target = folder.resolve(slot == 0 ? "slot_1.sav" : "autosave.sav");
+         byte[] before = Files.readAllBytes(target);
+         Path staging = Files.createDirectory(folder.resolve(target.getFileName() + ".tmp"));
+         Path blocker = Files.createFile(staging.resolve("block"));
+         for (boolean blocked : new boolean[]{true, false}) {
+            if (slot == 0) checkManualSave(menu, blocked);
+            else checkAutosave(station, blocked);
+            GameRecord record = handler.loadGame(slot);
+            if (blocked) {
+               check(Arrays.equals(before, Files.readAllBytes(target)) && record.credits == 70000 &&
+                     record.egoShip.getCargo()[0].getAmount() == 7, "failed save changed slot " + slot);
+               Files.delete(blocker);
+               Files.delete(staging);
+            } else {
+               check(record.credits == 81642 && record.egoShip.getCargo()[0].getAmount() == 9, "retry slot " + slot);
+            }
+         }
+      }
+      System.out.println("PASS: manual and station save notices, prior progress after write failure and successful retry");
+   }
+
    private static void checkOptions(RecordHandler handler, SaveStorage storage) throws Exception {
-      Field counts = Main.OptionsWindow.class.getDeclaredField("menuItemCounts");
+      Field counts = OptionsWindow.class.getDeclaredField("menuItemCounts");
       counts.setAccessible(true);
       check(((int[])counts.get(null))[3] == 3, "options row count");
       try (DataInputStream in = new DataInputStream(FileRead.class.getResourceAsStream("/data/lang/ru/ru.lang"))) {
@@ -377,5 +493,6 @@ public final class CheckSaves {
       check(handler.loadGame(0) == null && handler.readSummaries()[0] == null, "deleted slot came back");
       System.out.println("PASS: file recovery and no fallback to RMS");
       checkCatalogKeys();
+      checkSaveNotices(folder);
    }
 }

@@ -65,6 +65,7 @@ if ($LASTEXITCODE) { throw 'Stock RMS' }
 ```
 
 - [CheckSaves.ps1](CheckSaves.ps1) compiles the desktop import helpers, runs Enhanced checks and creates a temporary profile for four slots, interrupted writes, options, keyed references and recovery. If it refuses a shared profile, preserve the guard and verify the actual temporary and profile directories before retrying.
+- [CheckSaves.java](CheckSaves.java) blocks each tested slot’s `.tmp` path with a nonempty directory. It confirms a manual overwrite and triggers station autosave, checks the popup text and offscreen station banner, then retries both writes. It compares the original files after failure and reloads credits and cargo after each attempt in the same JVM. It skips the 3D cutscene.
 - To test an existing G2SV file, append its copy's path after `-- enhanced` in the game check. Test a v1 file when changing compatibility. For legacy RMS imports use the helper above. Check that the input copy is unchanged and reload the new output in a fresh process.
 - For manual failure testing, use a throwaway profile. Save A, change credits and cargo, simulate an unsuccessful replacement there, check the failure notification and reload A after restarting. Repeat for autosave. Observe the [desktop permission rule](../AGENTS.md#protect-the-players-environment).
 
