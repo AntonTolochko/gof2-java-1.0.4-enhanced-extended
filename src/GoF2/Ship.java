@@ -156,7 +156,7 @@ public final class Ship {
       return this.cargoHold;
    }
 
-   public final void refreshCargoSpaceUnsafe(Item[] var1) {
+   final void restoreCargo(Item[] var1) {
       this.cargoHold = var1;
       this.cargo = 0;
 
@@ -165,9 +165,6 @@ public final class Ship {
       }
 
       this.refreshValue();
-      if (Status.maxFreeCargo < this.getFreeCargo()) {
-         Status.maxFreeCargo = this.getFreeCargo();
-      }
    }
 
    public final Item getFirstEquipmentOfSort(int var1) {

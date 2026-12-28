@@ -44,13 +44,13 @@ Each [definition](../data/items) has a matching 37 × 15 PNG at the same relativ
 
 | File | Purpose | Editing rule |
 | --- | --- | --- |
-| [ids.json](../data/items/ids.json) | Index of each stable filename key in the binary catalog and RMS | Append each new key once. Keep released entries in place. |
+| [ids.json](../data/items/ids.json) | Index of each stable filename key in the binary catalog and saves | Append each new key once. Keep released entries in place. |
 | [order.json](../data/items/order.json) | Enhanced Shop and equipment selection from cargo | Move a section within a group or a key within its type. Unlisted keys follow their peers in registration order. |
 | [item-fields.json](../tools/item-fields.json) | V3 groups, subtypes and accepted attributes | Preserve serialized indices. Use the display file for sorting. |
 
 The default order matches the original group, subtype and ID sequence. For example, move `particle-shield` within the `shield` section to change its displayed position. Its save ID remains 176. Technology level, recipe slots, installed equipment and transaction order are independent of this setting.
 
-The compiler generates `ItemIds.GOLD`, `ItemGroup.EQUIPMENT`, `ItemType.SHIELD` and other constants from the catalog. In V3 Java, `getType()` returns the group and `getSort()` returns the subtype. Attribute constants live in [Item.java](../src/GoF2/Item.java). Fixed RMS block lengths stay in [RecordHandler.java](../src/GoF2/RecordHandler.java).
+The compiler generates `ItemIds.GOLD`, `ItemGroup.EQUIPMENT`, `ItemType.SHIELD` and other constants from the catalog. In V3 Java, `getType()` returns the group and `getSort()` returns the subtype. Attribute constants live in [Item.java](../src/GoF2/Item.java). The original RMS block lengths are fixed in [LegacySaveReader.java](../src/GoF2/LegacySaveReader.java).
 
 The source type `beam-laser` has its own [folder](../data/items/beam-lasers), display section and Info label. It compiles to the original laser subtype. A new beam must reference an M6 template such as `m6-a1-wulf` through `visualFrom`. Projectile lasers use `laser`.
 
@@ -65,9 +65,13 @@ The source type `beam-laser` has its own [folder](../data/items/beam-lasers), di
 
 ## Save compatibility
 
-The original price histories (0–175), the first 13 plans, the Particle Shield plan and the RCP1 recipe counters retain their existing positions. The reader also accepts original Stock records and Enhanced records without RCP1.
+New [G2SV saves](saves.md) store price histories in `ECON` and blueprint progress in `PLAN`. Preserve the order of released product IDs and ingredients. Append new definitions at the end.
 
-Enhanced can append records after RCP1. Each begins with a four-byte tag and a big-endian byte length. Empty extensions write nothing.
+### Legacy RMS import
+
+The reader accepts Stock and older Enhanced records with or without RCP1. The original price histories (0–175), the first 13 plans, the Particle Shield plan and the RCP1 recipe counters have fixed positions.
+
+Previous Enhanced builds could append records after RCP1. Each begins with a four-byte tag and a big-endian byte length. Empty extensions write nothing.
 
 | Tag | Payload |
 | --- | --- |

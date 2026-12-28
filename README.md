@@ -8,7 +8,7 @@ Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons an
 
 ## Build on Windows
 
-Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required.
+Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required. For Enhanced file saves, include `libs/jsr75_file.jar` from the same SDK. Without it, Enhanced builds with RMS only.
 
 From a full checkout of this branch, replace the example paths and run the commands for the variants you need.
 
@@ -21,7 +21,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Command | Output | Java classes |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 129 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` and `StoryStage` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 137 Java sources (136 for RMS only) plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` and `StoryStage` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 sources from the [clean V3 snapshot](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP or shallow clone.** Enhanced works directly from the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
@@ -32,7 +32,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Both variants use the current stock tables and assets. Keep those directories unchanged for a clean baseline. Use `-OutputJar` to choose another output path.
 
-**Testing in KEmulator.** Give each variant a separate copy of the RMS directory. The MIDlet name and vendor match, so both games can see the same saves in a shared profile. Enhanced reads stock progress and appends the 14th blueprint and new recipe progress when saving. Stock cannot safely load an Enhanced save containing item 176.
+**[Saves in KEmulator](docs/saves.md).** Enhanced uses one file per slot in the private `saves/` folder when JSR-75 is available. Load a Stock or older Enhanced slot and save again to convert it. Original RMS records are preserved. Stock cannot read the new format.
 
 ## Gameplay changes
 
@@ -128,10 +128,10 @@ To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids
 
 - [catalog.json](tools/catalog.json) defines shared asset and table counts and stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
 - [Generator](src/GoF2/Generator.java) builds station inventories. [HangarTransactions](src/GoF2/HangarTransactions.java) handles prices, trades and refining. [HangarWindow](src/Main/HangarWindow.java) handles drawing and input.
-- [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage. [RecordHandler](src/GoF2/RecordHandler.java) keeps the RMS layout independent of catalog sizes and reads saves that predate the `RCP1` recipe progress block.
-- Enhanced appends [optional records](docs/item-fields.md#save-compatibility) after `RCP1` for price histories from ID 176 onward and progress on additional blueprints.
+- [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage.
+- [RecordHandler](src/GoF2/RecordHandler.java) selects the slot. [SaveSerializer](src/GoF2/SaveSerializer.java) reads and writes G2SV. [LegacySaveReader](src/GoF2/LegacySaveReader.java) imports the [previous formats](docs/item-fields.md#save-compatibility).
 
-Keep Particle Shield ID 176, seller ID 16 and the five blueprint slots stable. Recipe progress is stored by slot. Test recipe edits with a save where production has yet to start. World extensions use `SYS1` and `STN1` after the legacy RMS data. Older builds cannot load entities outside their own catalogs. Use separate test slots.
+Keep Particle Shield ID 176, seller ID 16 and its five recipe slots stable. The save records ordered ingredient IDs and progress. Test recipe edits with a copy of a slot where production has yet to start.
 
 The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming information](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) and Vineflower 1.11.2. Some variable names still come from the decompiler. The compiler targets Java 1.3 source and 1.1 class files with an empty application classpath. CLDC preverification and packaging produce a MIDP 2.0 JAR with fixed timestamps. For repeatable hashes use the same tool versions.
 
@@ -150,4 +150,6 @@ foreach ($variant in 'stock', 'enhanced') {
 }
 ```
 
-For an in-memory save round trip, append the path to a **copy** of a stock `1.rms` record after `-- $variant` on the Java line. Use the actual slot data, separate from its preview. Without it only the save check is skipped. For Enhanced you can also supply a copy of a modded slot. Both builds check equipment stats and prices. Enhanced also checks station inventories, setup and rewards for story stages 0–45, partial recipe progress, refining, core priority with limited cargo, Khador's hand-in, Mashon's sale, Particle Shield production, blueprint medals, VoidX availability and Phantom pricing.
+Enhanced tests a new save by default. To check a specific slot, append the path to a **copy** of a Stock `1.rms` after `-- $variant`. Enhanced also accepts older modded records and new `.sav` files. For file and RMS writes, recovery, legacy recipes and extensions, run `./tests/CheckSaves.ps1 -EmulatorDirectory $kem` as described in [save checks](docs/saves.md#checks).
+
+Both variants check equipment and prices. Enhanced also checks station inventories, story stages 0–45, refining, core priority with limited cargo, Khador’s hand-in, Mashon’s sale, Particle Shield production, blueprint medals, VoidX availability and Phantom pricing.

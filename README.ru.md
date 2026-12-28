@@ -8,7 +8,7 @@
 
 ## Сборка в Windows
 
-Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Сборка использует семь файлов из каталога SDK — `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Оба EXE должны лежать рядом. Собирать другие проекты DeepOpen не требуется.
+Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Сборка использует семь файлов из каталога SDK — `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Оба EXE должны лежать рядом. Собирать другие проекты DeepOpen не требуется. Для файловых сохранений Enhanced добавьте `libs/jsr75_file.jar` из того же SDK. Без него сборка Enhanced использует только RMS.
 
 В полном клоне этой ветки укажите свои пути и запустите команды для нужных вариантов.
 
@@ -21,7 +21,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Команда | Результат | Классы Java |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 129 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` и `StoryStage` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 137 исходников Java (136 для RMS) и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds` и `StoryStage` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 исходников из [коммита чистой V3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP или неполный клон.** Enhanced собирается прямо из распакованного архива ветки. Для Stock скрипт извлекает чистые Java-файлы из локальной истории командой `git archive`. Если этого коммита нет, распакуйте [архив чистых исходников](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) и передайте путь к его каталогу `src` текущему скрипту.
@@ -32,7 +32,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Оба варианта используют текущие штатные таблицы и ресурсы. Для получения чистой версии оставьте эти каталоги без изменений. Другой путь к результату можно задать через `-OutputJar`.
 
-**Запуск в KEmulator.** Для каждой версии используйте отдельную копию папки RMS. Имя и издатель MIDlet совпадают, поэтому в одном профиле игры видят одни и те же слоты. Enhanced читает штатный сейв и при сохранении дописывает прогресс 14-го чертежа и новых компонентов. Открывать в Stock сейв Enhanced с предметом 176 небезопасно.
+**[Сохранения в KEmulator](docs/saves.ru.md).** При наличии JSR-75 Enhanced хранит каждый слот в одном файле в папке `saves/`. Чтобы перенести прогресс из Stock или предыдущей Enhanced, загрузите старый слот и сохранитесь снова. Игра оставит исходные записи RMS на месте. Stock новый формат не читает.
 
 ## Изменения в игре
 
@@ -130,10 +130,10 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 - [catalog.json](tools/catalog.json) задаёт количество общих ресурсов, число и размеры штатных таблиц для проверки и генерации констант. [ItemDefinition](src/GoF2/ItemDefinition.java) хранит общие характеристики и рецепты. Цена и количество хранятся в экземпляре предмета.
 - [Generator](src/GoF2/Generator.java) формирует ассортимент. [HangarTransactions](src/GoF2/HangarTransactions.java) рассчитывает цены, проводит сделки и перерабатывает руду. В [HangarWindow](src/Main/HangarWindow.java) остаются отрисовка и управление.
-- [Campaign](src/GoF2/Campaign.java) задаёт начальные условия и награды каждого сюжетного этапа. [Status](src/GoF2/Status.java) хранит номер этапа. [RecordHandler](src/GoF2/RecordHandler.java) сохраняет прежнюю разметку RMS независимо от размеров каталогов и читает старые сейвы без блока прогресса рецептов `RCP1`.
-- После `RCP1` игра при необходимости дописывает историю цен с ID 176 и прогресс дополнительных чертежей. [Формат записей](docs/item-fields.md#save-compatibility).
+- [Campaign](src/GoF2/Campaign.java) задаёт начальные условия и награды каждого сюжетного этапа. [Status](src/GoF2/Status.java) хранит номер этапа.
+- [RecordHandler](src/GoF2/RecordHandler.java) выбирает источник данных слота. [SaveSerializer](src/GoF2/SaveSerializer.java) читает и записывает G2SV. [LegacySaveReader](src/GoF2/LegacySaveReader.java) импортирует [прежние форматы](docs/item-fields.md#save-compatibility).
 
-Для совместимости сохраните ID Particle Shield (176), ID продавца (16) и пять позиций рецепта. Игра хранит прогресс производства по позициям. Проверяйте новые рецепты на сейве, где производство по ним ещё не начато. Флаги расширенного мира записываются после прежних блоков RMS в `SYS1` и `STN1`. Старые сборки не смогут загрузить объекты за пределами их каталогов. Используйте отдельные тестовые слоты.
+Сохраняйте ID Particle Shield (176), ID продавца (16) и пять позиций рецепта. В сейве записаны ID компонентов по порядку и прогресс каждой позиции. Проверяйте изменения рецептов на копии слота, где производство ещё не начато.
 
 Java-код восстановлен из V3 1.0.4 с помощью [имён из DeepOpen](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) и Vineflower 1.11.2. У части переменных остались имена, присвоенные декомпилятором. Компилятор читает исходники Java 1.3 и создаёт классы формата 1.1 с пустым путём к готовым классам приложения. После проверки CLDC скрипт упаковывает JAR для MIDP 2.0 с фиксированными метками времени. Для сравнения контрольных сумм используйте одинаковые версии инструментов.
 
@@ -152,4 +152,6 @@ foreach ($variant in 'stock', 'enhanced') {
 }
 ```
 
-Для проверки чтения и повторной записи сейва в памяти добавьте в строку запуска Java после `-- $variant` путь к **копии** штатного `1.rms` с данными слота. Файл превью для этой проверки не подходит. Без пути пропускается только проверка сейва. Для Enhanced можно также указать копию слота мода. В обеих версиях тесты сверяют характеристики оборудования и цены. В Enhanced они также проверяют ассортимент станций, переходы по этапам кампании 0–45, награды, прогресс незавершённых рецептов, переработку, приоритет ядер при нехватке места, сдачу задания Khador, покупку у Mashon, сборку Particle Shield, медали за чертежи, открытие VoidX и цену Phantom.
+Enhanced по умолчанию проверяет новое сохранение. Для проверки конкретного слота добавьте после `-- $variant` путь к **копии** штатного `1.rms` с данными слота. Enhanced также принимает старые записи мода и новые файлы `.sav`. Запись на диск и в RMS, восстановление после сбоев, старые рецепты и расширения проверяет команда `./tests/CheckSaves.ps1 -EmulatorDirectory $kem`. См. [проверки сохранений](docs/saves.ru.md#проверки).
+
+Обе версии проверяют характеристики оборудования и цены. Enhanced также проверяет ассортимент станций, этапы кампании 0–45, награды, переработку, приоритет ядер при нехватке места, сдачу задания Khador, покупку у Mashon, сборку Particle Shield, медали за чертежи, открытие VoidX и цену Phantom.

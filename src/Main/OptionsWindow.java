@@ -6,15 +6,13 @@ import AE.TextInput;
 import AE.Time;
 import AE.Math.AEMath;
 import AE.PaintCanvas.Font;
-import GoF2.Achievements;
-import GoF2.Galaxy;
 import GoF2.GameRecord;
 import GoF2.GameText;
 import GoF2.Layout;
 import GoF2.LoadingScreen;
-import GoF2.Mission;
 import GoF2.Popup;
 import GoF2.RecordHandler;
+import GoF2.SaveSummary;
 import GoF2.Status;
 import GoF2.TextBox;
 import javax.microedition.lcdui.Image;
@@ -33,8 +31,8 @@ public final class OptionsWindow {
    private Popup confirmPopup;
    private boolean confirmPopupOpen;
    private boolean forcePauseMenu_;
-   private GameRecord[] saves;
-   private String stationName;
+   private SaveSummary[] saves;
+   private boolean notice;
    private ListWindow_ manualWindow;
    private TextBox credits;
    private TextBox instructions;
@@ -69,7 +67,7 @@ public final class OptionsWindow {
       this.selectedRow = 0;
       this.subMenu = 0;
       this.confirmPopup = new Popup(20, GlobalStatus.screenHeight / 2, GlobalStatus.screenWidth - 40);
-      this.confirmPopupOpen = false;
+      this.notice = this.confirmPopupOpen = false;
       this.forcePauseMenu_ = false;
       this.credits = new TextBox(
          posX / 2 + 8,
@@ -210,28 +208,26 @@ public final class OptionsWindow {
       }
    }
 
-   private void loadSavePreviews(GameRecord[] var1) {
-      this.recordWindowWidth = 0;
-      if (var1 != null) {
-         for (int var2 = 0; var2 < var1.length; var2++) {
-            this.saveInfo = var2
-               + 1
-               + ".  "
-               + (
-                  var1[var2] == null
-                     ? GlobalStatus.gameText.getText(26)
-                     : Time.timeToHM(var1[var2].playTime) + (var2 == 3 ? " AUTOSAVE" : " " + var1[var2].stationName)
-               );
-            int var3;
-            if ((var3 = Font.getTextWidth(this.saveInfo, 1)) > this.recordWindowWidth) {
-               this.recordWindowWidth = var3;
-            }
-         }
+   private String slotLabel(int slot) {
+      String prefix = (slot + 1) + ".  ";
+      SaveSummary entry = this.saves[slot];
+      if (entry == null) return prefix + GlobalStatus.gameText.getText(26);
+      if (entry == SaveSummary.UNREADABLE) return prefix + "Unreadable";
+      return prefix + Time.timeToHM(entry.playTime) + (slot == 3 ? " AUTOSAVE" : " " + entry.stationName);
+   }
 
-         this.recordWindowWidth += 24;
-      } else {
-         this.recordWindowWidth = windowWidth + (windowWidth >> 1);
+   private void refreshSlots() {
+      this.saves = new RecordHandler().readSummaries();
+      this.recordWindowWidth = 0;
+      for (int i = 0; i < this.saves.length; i++) {
+         this.recordWindowWidth = Math.max(this.recordWindowWidth, Font.getTextWidth(slotLabel(i), 1));
       }
+      this.recordWindowWidth += 24;
+   }
+
+   private void notifyPlayer(String message) {
+      this.confirmPopup.set(message, false);
+      this.notice = this.confirmPopupOpen = true;
    }
 
    public final void OnRelease() {
@@ -276,6 +272,10 @@ public final class OptionsWindow {
    }
 
    public final boolean update() {
+      if (this.notice) {
+         this.notice = this.confirmPopupOpen = false;
+         return false;
+      }
       switch (this.subMenu) {
          case 0:
             if (this.confirmPopupOpen && this.selectedRow == 5) {
@@ -313,23 +313,9 @@ public final class OptionsWindow {
                   this.confirmPopupOpen = false;
                   return false;
                case 1:
-                  this.subMenu = 1;
-                  if (this.saves == null) {
-                     RecordHandler var6 = new RecordHandler();
-                     this.saves = var6.readAllPreviews();
-                  }
-
-                  this.loadSavePreviews(this.saves);
-                  this.selectedRow = 0;
-                  return false;
                case 2:
-                  this.subMenu = 2;
-                  if (this.saves == null) {
-                     RecordHandler var5 = new RecordHandler();
-                     this.saves = var5.readAllPreviews();
-                  }
-
-                  this.loadSavePreviews(this.saves);
+                  this.subMenu = this.selectedRow;
+                  this.refreshSlots();
                   this.selectedRow = 0;
                   return false;
                case 3:
@@ -390,50 +376,34 @@ public final class OptionsWindow {
                   return false;
             }
          case 1:
-            if (this.selectedRow == this.saves.length || this.saves[this.selectedRow] != null) {
-               if (Status.getPlayingTime() <= 0L) {
-                  this.confirmPopupOpen = false;
-                  this.loadGameRecord();
-                  return true;
-               }
-
-               if (!this.confirmPopupOpen) {
-                  this.confirmPopup.set(GlobalStatus.gameText.getText(29), true);
-                  this.confirmPopupOpen = true;
-               } else {
-                  if (this.confirmPopup.getChoice()) {
-                     this.loadGameRecord();
-                  }
-
-                  this.confirmPopupOpen = false;
-               }
+            if (this.saves[this.selectedRow] == null) break;
+            if (this.saves[this.selectedRow] == SaveSummary.UNREADABLE) {
+               notifyPlayer("Cannot read this save.");
+               break;
             }
+            if (!this.confirmPopupOpen && Status.getPlayingTime() > 0L) {
+               this.confirmPopup.set(GlobalStatus.gameText.getText(29), true);
+               this.confirmPopupOpen = true;
+               break;
+            }
+            boolean load = !this.confirmPopupOpen || this.confirmPopup.getChoice();
+            this.confirmPopupOpen = false;
+            if (load && this.loadGameRecord()) return true;
             break;
          case 2:
-            if (this.confirmPopupOpen) {
-               if (!this.confirmPopup.getChoice()) {
-                  this.confirmPopupOpen = false;
-                  return true;
-               }
-
-               GlobalStatus.loadingScreen.startLoading_(false);
-               RecordHandler var1;
-               (var1 = new RecordHandler()).saveGame(this.selectedRow);
-               this.saves[this.selectedRow] = var1.readPreview(this.selectedRow);
-               this.loadSavePreviews(this.saves);
-               GlobalStatus.loadingScreen.close();
-               this.confirmPopup.set(GlobalStatus.gameText.getText(28), false);
-            } else if (this.selectedRow < this.saves.length && this.saves[this.selectedRow] == null) {
-               GlobalStatus.loadingScreen.startLoading_(false);
-               RecordHandler var4;
-               (var4 = new RecordHandler()).saveGame(this.selectedRow);
-               this.saves = var4.readAllPreviews();
-               GlobalStatus.loadingScreen.close();
-               this.confirmPopup.set(GlobalStatus.gameText.getText(28), false);
-               this.confirmPopupOpen = true;
-            } else {
+            if (!this.confirmPopupOpen && this.saves[this.selectedRow] != null) {
                this.confirmPopup.set(GlobalStatus.gameText.getText(27), true);
                this.confirmPopupOpen = true;
+               break;
+            }
+            boolean save = !this.confirmPopupOpen || this.confirmPopup.getChoice();
+            this.confirmPopupOpen = false;
+            if (save) {
+               GlobalStatus.loadingScreen.startLoading_(false);
+               boolean saved = new RecordHandler().saveGame(this.selectedRow);
+               this.refreshSlots();
+               GlobalStatus.loadingScreen.close();
+               notifyPlayer(saved ? GlobalStatus.gameText.getText(28) : "Save failed.");
             }
             break;
          case 3:
@@ -522,112 +492,16 @@ public final class OptionsWindow {
       return false;
    }
 
-   private void loadGameRecord() {
-      RecordHandler var10000 = new RecordHandler();
-      int var2 = this.selectedRow;
-      RecordHandler var1 = var10000;
-      new GameRecord();
-      Object var3 = null;
-      GameRecord var4 = var1.recordStoreRead(var2);
-      Status.startNewGame();
-      Galaxy.setVisitedStations(var4.visitedStations);
-      Status.setLastXP(var4.lastWorth);
-      Status.setCredits(var4.credits);
-      Status.setRating(var4.rating);
-      Status.setPlayingTime(var4.playTime);
-      Status.setKills(var4.kills);
-      Status.setMissionCount(var4.missionCount);
-      Status.setLevel(var4.level);
-      Status.setLastXP(var4.lastWorth);
-      Status.setGoodsProduced(var4.goodsProduced);
-      Status.setPirateKills(var4.pirateKills);
-      Status.setJumpgateUsed(var4.jumpGateUses);
-      Status.setCargoSalvaged(var4.cargoSalvaged);
-      Status.getUnusedVar(var4.unused__);
-      Status.setStationsVisited(var4.stationsVisited);
-      Status.wormholeStation = var4.wormholeStation;
-      Status.wormholeSystem = var4.wormholeSystem;
-      Status.lastVisitedNonVoidOrbit = var4.lastVisitedNonVoidOrbit;
-      Status.wormHoleTick = var4.wormHoleTick;
-      Status.setCurrentCampaignMission(var4.currentCampaignMissionIndex);
-      Status.setFreelanceMission(var4.freelanceMission);
-      Status.startStoryMission(var4.storyMission);
-      Status.setLastVisitedStations(var4.lastVisitedStations);
-      Status.minedOreTypes = var4.minedOreTypes;
-      Status.minedCoreTypes = var4.minedCoreTypes;
-      Status.missionGoodsCarried = var4.missionGoodsCarried;
-      Status.minedOre = var4.minedOre;
-      Status.minedCores = var4.minedCores;
-      Status.boughtBooze = var4.boughtBooze;
-      Status.drinkTypesPossesed = var4.drinkTypesPossesed;
-      Status.destroyedJunk = var4.destroyedJunk;
-      Status.systemsVisited = var4.systemsVisited;
-      Status.passengersCarried = var4.passengersCarried;
-      Status.invisibleTime = var4.invisibleTime;
-      Status.bombsUsed = var4.bombsUsed;
-      Status.alienJunkSalvaged = var4.alienJunkSalvaged;
-      Status.barInteractions = var4.barInteractions;
-      Status.commandedWingmen = var4.commandedWingmen;
-      Status.asteroidsDestroyed = var4.asteroidsDestroyed;
-      Status.maxFreeCargo = var4.maxFreeCargo;
-      Status.missionsRejected = var4.missionsRejected;
-      Status.askedToRepeate = var4.askedToRepeate;
-      Status.acceptedNotAskingDifficulty = var4.acceptedNotAskingDifficulty;
-      Status.acceptedNotAskingLocation = var4.acceptedNotAskingLocation;
-      Achievements.init();
-      if (var4.achievements != null) {
-         Achievements.setMedals(var4.achievements);
+   private boolean loadGameRecord() {
+      GameRecord record = new RecordHandler().loadGame(this.selectedRow);
+      if (record == null) {
+         notifyPlayer("Cannot load this save.");
+         return false;
       }
-
-      Status.setShip(var4.egoShip);
-      Status.setCurrentStation_andInitSystem_(var4.currentStation);
-      Status.setMission(Mission.emptyMission_);
-      Status.standing = var4.standing;
-      Status.blueprints = var4.blueprints;
-      Status.waitingGoods = var4.waitingGoods;
-      Status.specialAgents = var4.specialAgents;
-      Status.wingmenNames = var4.wingmenNames;
-      Status.wingmanRace = var4.wingmanRace;
-      Status.wingmenTimeRemaining = var4.wingmenTimeRemaining;
-      Status.wingmanFace = var4.wingmanFace;
-      Status.passengerCount = var4.passengerCount;
-      Status.visibleSystems = var4.visibleSystems;
-      Status.lowestItemPrices = var4.lowestItemPrices;
-      Status.highestItemPrices = var4.highestItemPrices;
-      Status.lowestItemPriceSystems = var4.lowestItemPriceSystems;
-      Status.highestItemPriceSystems = var4.highestItemPriceSystems;
-      GlobalStatus.shopHelpShown = var4.shopHelpShown;
-      GlobalStatus.shipHelpShown = var4.shipHelpShown;
-      GlobalStatus.actionsHelpShown = var4.actionsHelpShown;
-      GlobalStatus.bluePrintsHelpShown = var4.bluePrintsHelpShown;
-      GlobalStatus.bluePrintInfoHelpShown = var4.bluePrintInfoHelpShown;
-      GlobalStatus.barHelpShown = var4.barHelpShown;
-      GlobalStatus.galaxyMapHelpShown = var4.galaxyMapHelpShown;
-      GlobalStatus.systemMapHelpShown = var4.systemMapHelpShown;
-      GlobalStatus.somehelpShown_unused_ = var4.unused12121_;
-      GlobalStatus.miningHelpShown = var4.miningHelpShown;
-      GlobalStatus.asteroidHelpShown = var4.asteroidHelpShown;
-      GlobalStatus.missionsHelpShown = var4.missionsHelpShown;
-      GlobalStatus.cargoFullHelpShown = var4.cargoFullHelpShown;
-      GlobalStatus.wingmenHelpShown = var4.wingmenHelpShown;
-      GlobalStatus.actionMenuHelpShown = var4.actionMenuHelpShown;
-      GlobalStatus.boosterHelpShown = var4.boosterHelpShown;
-      GlobalStatus.statusHelpShown = var4.statusHelpShown;
-      GlobalStatus.medalsHelpShown = var4.medalsHelpShown;
-      GlobalStatus.fanWingmenNoticeShown = var4.fanWingmenNoticeShown;
-      GlobalStatus.voidxNoticeShown = var4.voidxNoticeShown;
-      GlobalStatus.reputationHelpShown = var4.reputationHelpShown;
-      GlobalStatus.buyingHelpShown = var4.buyingHelpShown;
-      GlobalStatus.itemMountingHelpShown = var4.itemMountingHelpShown;
-      GlobalStatus.itemMounting2HelpShown = var4.itemMounting2HelpShown;
-      GlobalStatus.interplanetHelpShown = var4.interplanetHelpShown;
-      GlobalStatus.jumpDriveHelpShown = var4.jumpDriveHelpShown;
-      GlobalStatus.cloakHelpShown = var4.cloakHelpShown;
-      Status.loadingsCount = var4.loadingsCount;
-      Status.loadingTime = var4.timeSpentLoading;
-      var4.visitedStations = null;
+      record.restore();
       ((ModStation)GlobalStatus.scenes[1]).fromGameSave();
       GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[1]);
+      return true;
    }
 
    public final void scrollUp(int var1) {
@@ -796,9 +670,7 @@ public final class OptionsWindow {
       if (this.confirmPopupOpen) {
          return false;
       } else if (this.subMenu != 0 && this.subMenu != 5) {
-         if (this.subMenu == 3) {
-            new RecordHandler().writeOptions();
-         }
+         boolean settingsFailed = this.subMenu == 3 && !new RecordHandler().writeOptions();
 
          if (this.subMenu == 7) {
             this.selectedRow = 1;
@@ -837,7 +709,7 @@ public final class OptionsWindow {
                   this.resetPauseMenu();
                }
             }
-
+            if (settingsFailed) notifyPlayer("Could not save settings.");
             return false;
          }
       } else {
@@ -858,7 +730,7 @@ public final class OptionsWindow {
    public final void resetPauseMenu() {
       this.subMenu = 5;
       this.selectedRow = 0;
-      this.confirmPopupOpen = false;
+      this.notice = this.confirmPopupOpen = false;
       this.forcePauseMenu_ = true;
    }
 
@@ -921,18 +793,7 @@ public final class OptionsWindow {
             }
 
             for (int var2 = 0; var2 < this.saves.length; var2++) {
-               this.saveInfo = var2 + 1 + ".  ";
-               if (this.saves[var2] == null) {
-                  this.saveInfo = this.saveInfo + GlobalStatus.gameText.getText(26);
-               } else {
-                  this.saveInfo = this.saveInfo + Time.timeToHM(this.saves[var2].playTime);
-                  this.stationName = this.saves[var2].stationName;
-                  if (var2 == 3) {
-                     this.saveInfo = this.saveInfo + " AUTOSAVE";
-                  } else {
-                     this.saveInfo = this.saveInfo + " " + this.stationName;
-                  }
-               }
+               this.saveInfo = slotLabel(var2);
 
                Layout.drawTextItem(
                   this.saveInfo,

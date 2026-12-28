@@ -10,7 +10,7 @@ The default catalogs still contain 37 ships, 22 systems and 100 stations. The ch
 2. Append the key to the matching array in [ids.json](../data/world/ids.json). All three arrays start empty. The [base registry](../tools/world-keys.json) already reserves all V3 slots. Keep every published key in its current position. Change `name` for display.
 3. Build with `./Build.ps1`. For an isolated experiment, copy the complete world folder and pass `-WorldDirectory`. The equivalents for ship icons and extra models are `-ShipIconDirectory` and `-ModelDirectory`.
 
-Old RMS files retain their original blocks for 100 stations and 22 systems. An added system starts with its configured visibility. Its discovery and visibility flags use `SYS1`, and newly visited stations use `STN1`. No world records are appended with the default catalogs. Earlier builds can skip optional records but cannot load a current station, mission or ship absent from their own catalog. Use a copy of the slot for testing. Keep equipment slot counts stable on released hulls.
+[G2SV saves](saves.md) store visited station, visited system and system visibility flags with counts in `WRLD`. Appended systems start with their configured visibility. The legacy RMS importer reads the original 100 stations and 22 systems plus optional `SYS1` and `STN1` records. Test new catalogs on a copy. Keep equipment slot counts stable on released hulls.
 
 ## Ships
 
@@ -33,7 +33,7 @@ The Vossk and Void fighter rules, campaign spawns and the gold medal check for V
 - A station can reuse a key with a group in [stationparts.json](../tables/stock/txt/stationparts.json). Vossk systems use the shared `vossk` group. A new system can select a regional `drink` by existing drink key or omit it. The station tech level, race, item availability and distance from price origins still determine trade. A remote system outside all ore ranges gets the nearest ore at the existing cutoff.
 - The generator uses the expanded tables for ordinary freelance missions. Without an eligible destination it offers a local job. Story stages, dialogue triggers and scripted encounters stay in Java. The original achievement thresholds are unchanged.
 
-The RMS price history supports **128 systems** including V3. The ten-orbit limit keeps placement within the local map's ten sectors. These are format and layout limits. Memory on a particular device can impose smaller limits.
+The save price history supports **128 systems** including V3. The ten-orbit limit keeps placement within the local map's ten sectors. These are format and layout limits. Memory on a particular device can impose smaller limits.
 
 ## Custom assemblies and models
 

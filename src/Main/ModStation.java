@@ -63,6 +63,7 @@ public final class ModStation extends IApplicationModule {
    private int menuWidth;
    private boolean loadedFromSave = false;
    private boolean autoSaved = false;
+   private boolean autosaveFailed;
    private boolean leaveStationWarnOpen;
    private int[][] newMedals;
    private int newMedalCollected;
@@ -190,6 +191,7 @@ public final class ModStation extends IApplicationModule {
          this.medalsChecked = false;
          this.goodsCollected = false;
          this.autoSaved = false;
+         this.autosaveFailed = false;
          this.leaveStationWarnOpen = false;
          this.loadingTick = 0L;
          this.popup = new Popup();
@@ -225,7 +227,7 @@ public final class ModStation extends IApplicationModule {
          }
 
          if (!this.autoSaved && !this.loadedFromSave) {
-            new RecordHandler().saveGame(3);
+            this.autosaveFailed = !new RecordHandler().saveGame(3);
             this.autoSaved = true;
          }
 
@@ -307,7 +309,8 @@ public final class ModStation extends IApplicationModule {
          }
 
          if (this.loadingTick < 6000L) {
-            Font.drawString(GlobalStatus.gameText.getText(this.loadedFromSave ? 32 : 28), 5, GlobalStatus.screenHeight - 16 - Font.getFontSpacingY(), 1);
+            String message = this.autosaveFailed ? "Autosave failed." : GlobalStatus.gameText.getText(this.loadedFromSave ? 32 : 28);
+            Font.drawString(message, 5, GlobalStatus.screenHeight - 16 - Font.getFontSpacingY(), 1);
          } else {
             this.loadedFromSave = false;
          }

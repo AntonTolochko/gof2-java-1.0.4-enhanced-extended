@@ -1,8 +1,8 @@
 // JDK 8, run in a fresh VM for each build:
 // java -Xverify:all -Djava.awt.headless=true -cp "game.jar;KEmulator.jar;micro3d_sw.jar" jdk.nashorn.tools.Shell tests/CheckGame.js -- stock path/to/1.rms
-// Use "enhanced" for the 177-item build. Omit the RMS record to skip just the save checks.
+// Use "enhanced" for the 177-item build. Enhanced also checks a fresh save without a fixture.
 if (arguments.length < 1 || arguments.length > 2 || !/^(stock|enhanced)$/.test(arguments[0])) {
-    throw new Error('Expected stock or enhanced, optionally followed by the path to a V3 1.0.4 RMS record');
+    throw new Error('Expected stock or enhanced and an optional save path (.rms or Enhanced .sav)');
 }
 var enhanced = arguments[0] === 'enhanced';
 var savePath = arguments.length === 2 ? new java.io.File(arguments[1]).toPath() : null;
@@ -110,9 +110,12 @@ function checkTables() {
     print('PASS: ' + items.length + ' items, 37 ships, 22 systems, 100 stations');
 }
 
-// Restore the model fields used by OptionsWindow.loadGameRecord without
-// creating a MIDlet, entering a scene, or opening an emulator record store.
+// Use the runtime path for Enhanced. The pinned Stock source keeps this logic in its UI.
 function restore(record) {
+    if (enhanced) {
+        record.restore();
+        return;
+    }
     Status.startNewGame();
     Galaxy.setVisitedStations(record.visitedStations);
     Status.setCredits(record.credits);
@@ -153,22 +156,35 @@ function restore(record) {
     Status.setCurrentStation_andInitSystem_(record.currentStation);
 }
 
+function method(type, name, params) {
+    var m = java.lang.Class.forName('GoF2.' + type).getDeclaredMethod(name, Java.to(params, 'java.lang.Class[]'));
+    m.setAccessible(true);
+    return m;
+}
+
+function instance(name) {
+    var ctor = java.lang.Class.forName('GoF2.' + name).getDeclaredConstructor();
+    ctor.setAccessible(true);
+    return ctor.newInstance();
+}
+
 function checkSave() {
-    var data = java.nio.file.Files.readAllBytes(savePath);
-    var handler = new RecordHandler();
-    var read = RecordHandler.class.getDeclaredMethod('readRecordFromByteArray', Java.type('byte[]').class);
-    var write = RecordHandler.class.getDeclaredMethod('recordStoreToByteArray');
-    read.setAccessible(true);
-    write.setAccessible(true);
-    var blueprintCount = enhanced ? 14 : 13;
+    var array = Java.type('byte[]').class;
+    var type = enhanced ? 'SaveSerializer' : 'RecordHandler';
+    var read = method(type, enhanced ? 'decode' : 'readRecordFromByteArray', [array]);
+    var write = method(type, enhanced ? 'encode' : 'recordStoreToByteArray', []);
     Status.startNewGame();
-    var record = read.invoke(handler, data);
+    var data = savePath ? java.nio.file.Files.readAllBytes(savePath) : write.invoke(instance(type));
+    var legacy = enhanced && !(data[0] === 71 && data[1] === 50 && data[2] === 83 && data[3] === 86);
+    var record = legacy ? method('LegacySaveReader', 'readRecordFromByteArray', [array])
+        .invoke(instance('LegacySaveReader'), data) : read.invoke(instance(type), data);
+    var blueprintCount = enhanced ? 14 : 13;
     expect(record.currentStation && record.egoShip && record.specialAgents, 'Incomplete RMS load');
     expect(record.blueprints.length === blueprintCount, 'Restored blueprint count');
     expect(record.achievements.length === 37, 'Legacy medal array');
     restore(record);
-    var bytes = write.invoke(handler);
-    var restored = read.invoke(handler, bytes);
+    var bytes = write.invoke(instance(type));
+    var restored = read.invoke(instance(type), bytes);
     expect(restored.currentStation.getId() === record.currentStation.getId(), 'Station changed');
     expect(restored.egoShip.getIndex() === record.egoShip.getIndex(), 'Player ship changed');
     expect(restored.credits === record.credits, 'Balance changed from ' + record.credits + ' to ' + restored.credits);
@@ -176,10 +192,14 @@ function checkSave() {
     expect(String(restored.playTime) === String(record.playTime), 'Play time changed from ' + record.playTime + ' to ' + restored.playTime);
     expect(restored.blueprints.length === blueprintCount, 'Round-trip blueprint count');
     restore(restored);
-    expect(Arrays.equals(bytes, write.invoke(handler)), 'RMS serialization is unstable');
-    print('PASS: RMS loaded and reserialized in memory, ' + data.length + ' -> ' + bytes.length +
+    expect(Arrays.equals(bytes, write.invoke(instance(type))), 'Save serialization is unstable');
+    print('PASS: Save loaded and reserialized in memory, ' + data.length + ' -> ' + bytes.length +
           ' bytes, ' + blueprintCount + ' blueprints, identical to input: ' + Arrays.equals(data, bytes));
-    if (enhanced) checkCatalogProgress(handler, read, write);
+    if (enhanced && java.lang.Boolean.getBoolean('gof2.checkLegacy')) {
+        checkCatalogProgress(instance('LegacyWriter'),
+            method('LegacySaveReader', 'readRecordFromByteArray', [array]),
+            method('LegacyWriter', 'recordStoreToByteArray', []));
+    }
 }
 
 // Append a synthetic plan only in memory. Reuse an existing recipe to exercise
@@ -266,7 +286,7 @@ function checkCatalogProgress(handler, read, write) {
 function checkWorldProgress(handler, read, write, prefix) {
     var GameRecord = Java.type('GoF2.GameRecord');
     var DataInput = Java.type('java.io.DataInputStream');
-    var parse = RecordHandler.class.getDeclaredMethod('readCatalogProgress', DataInput.class, GameRecord.class);
+    var parse = method('LegacySaveReader', 'readCatalogProgress', [DataInput.class, GameRecord.class]);
     parse.setAccessible(true);
     var systems = Status.systemsVisited, visible = Status.visibleSystems, stations = Galaxy.getVisitedStations();
     function decode(data) {
@@ -683,6 +703,8 @@ function checkCampaign() {
     var items = Globals.getItems();
     var freelance = new (Java.type('GoF2.Mission'))(11, 0, 10);
     Status.setFreelanceMission(freelance);
+    var encode = method('SaveSerializer', 'encode', []);
+    var decode = method('SaveSerializer', 'decode', [Java.type('byte[]').class]);
     for (var stage = 0; stage <= 45; stage++) {
         if (stage === 4 || stage === 6) add(155, 2);
         if (stage === 8) {
@@ -697,6 +719,9 @@ function checkCampaign() {
         if (stage > 0) Status.nextCampaignMission();
 
         var m = Status.getCampaignMission();
+        var saved = decode.invoke(instance('SaveSerializer'), encode.invoke(instance('SaveSerializer')));
+        expect(saved.currentCampaignMissionIndex === stage && saved.storyMission.getType() === types[stage] &&
+               saved.storyMission.getTargetStation() === stations[stage], 'Save campaign stage ' + stage);
         var threshold = {2:10, 4:25, 13:7, 20:6}[stage] || 0;
         var reward = {23:20000, 31:30000}[stage] || 0;
         var visible = stage !== 13 && stage !== 37 && stage !== 45;
@@ -726,7 +751,7 @@ function checkCampaign() {
     }
     Status.nextCampaignMission();
     expect(Status.getCredits() === 40000 && Status.getCampaignMission().isEmpty(), 'Duplicate ending reward');
-    print('PASS: campaign setup for stages 0-45, tutorial, map, cargo, wormholes, rewards and free mission slot');
+    print('PASS: campaign setup and saves for stages 0-45, tutorial, map, cargo, wormholes, rewards and free mission slot');
 }
 
 function checkKhador() {
@@ -880,8 +905,8 @@ GlobalStatus.random = new java.util.Random(1);
 Globals.OnInitialize();
 checkTables();
 checkEconomy();
-if (savePath !== null) checkSave();
-else print('SKIP: pass an RMS record to check save compatibility');
+if (enhanced || savePath !== null) checkSave();
+else print('SKIP: pass an RMS record to check stock save compatibility');
 if (enhanced) {
     GlobalStatus.screenWidth = 640;
     GlobalStatus.screenHeight = 320;
