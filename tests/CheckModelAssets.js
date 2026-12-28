@@ -41,6 +41,18 @@
     ModelAssets.resolve(models, {shipparts:[ship], stationparts:[station]});
     check(station.parts[0].modelId === 16384 && station.baseModelId === 16385, 'stable station order');
     check(ship.parts[0].modelId === 16386 && ship.parts[1].modelId === 13001, 'ship and stock IDs');
+    function rejectStation(row, reason) {
+        reject(function() {
+            ModelAssets.resolve(models, {shipparts:[], stationparts:[row]});
+        }, reason);
+    }
+    rejectStation({baseModelId:13001, parts:[]}, 'stationparts[0].baseModelId = 13001');
+    rejectStation({baseModelId:3313, parts:[{modelId:3301}, {modelId:13001}]},
+                  'stationparts[0].parts[1].modelId = 13001');
+    rejectStation({baseModelId:3336, parts:[]}, 'stationparts[0].baseModelId = 3336');
+    rejectStation({baseModelId:3313, parts:[{modelId:3344}]}, 'stationparts[0].parts[0].modelId = 3344');
+    rejectStation({baseModelId:3344, parts:[]}, 'stationparts[0].baseModelId = 3344');
+    rejectStation({baseModel:'hull', parts:[]}, 'Unknown stations model');
     function rejectPart(part, reason) {
         reject(function() {
             ModelAssets.resolve(models, {shipparts:[{parts:[part]}], stationparts:[]});
@@ -49,6 +61,18 @@
     rejectPart({model:'second'}, 'Unknown ships model');
     rejectPart({model:'hull', modelId:13001}, 'Specify only one');
     rejectPart({modelId:16384}, 'Use model');
+    rejectPart({modelId:3301}, 'shipparts[0].parts[0].modelId = 3301');
+    rejectPart({modelId:13066}, 'shipparts[0].parts[0].modelId = 13066');
+    rejectPart({modelId:13069}, 'shipparts[0].parts[0].modelId = 13069');
+
+    function stock(table) {
+        var path = Paths.get('tables/stock/txt', table + '.json');
+        return JSON.parse(String(new java.lang.String(Files.readAllBytes(path), 'UTF-8')));
+    }
+    var stations = stock('stationparts');
+    stations.push({baseModelId:3337, parts:[]}); // Void station is registered outside the stock assemblies.
+    ModelAssets.resolve([], {shipparts:stock('shipparts'), stationparts:stations});
+    check(stations[0].baseModelId === 3344 && stations[0].parts[0].modelId === 3344, 'reserved V3 rows');
 
     var lines = [];
     ModelAssets.java(ModelAssets.scan(dir), lines);

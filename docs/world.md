@@ -41,6 +41,8 @@ The in-memory price history uses signed bytes and supports **128 systems** inclu
 
 An inline ship `model` object contains `parts` in the [ship part format](../tables/stock/txt/shipparts.json). An inline station `model` contains `baseModelId` and `parts` in the [station format](../tables/stock/txt/stationparts.json). Copy the transforms from an existing group. Use either a numeric stock `modelId` or a named `model` for each part. A named base uses `baseModel`. The compiler assigns group numbers. The V3 signed byte allows 90 extra ship groups and 25 extra station groups, with at most 127 parts each. Reusing an original group costs no additional slot.
 
+Numeric IDs must identify [registered geometry](../src/GoF2/Globals.java) of the matching kind. Station bases and parts also need [collision bounds](../src/GoF2/PlayerStation.java). Skip the unused group 102 when copying stock examples. Its `3344` placeholders have no registered mesh.
+
 Place compatible files under `assets/models/ships/` or `assets/models/stations/`. Each stem starts with a lowercase letter and may include lowercase letters, digits, underscores and hyphens.
 
 | File | Purpose |
