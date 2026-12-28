@@ -660,10 +660,20 @@ public final class StarMap {
       this.drawKey();
    }
 
+   // Base maps display stations in file order, which can differ from the route list.
+   private AbstractMesh planetForStation(int stationId) {
+      for (int orbit = 0; orbit < this.selectedSystemStations.length; orbit++) {
+         if (this.selectedSystemStations[orbit].getId() == stationId) {
+            // The first two meshes form the star.
+            return this.localStarAndPlanetsMeshes[orbit + 2];
+         }
+      }
+      return null;
+   }
+
    private void initStarSysMap() {
-      int var1 = this.systems[this.selectedSystem].getStations().length;
-      this.selectedSystemStations = new Station[var1];
       this.selectedSystemStations = FileRead.loadStationsBinary(this.systems[this.selectedSystem]);
+      int var1 = this.selectedSystemStations.length;
       this.planetRevolutAngs = new int[var1];
       this.distsToStar = new int[var1];
       GlobalStatus.random.setSeed(this.systems[this.selectedSystem].getId() * 1000);
@@ -759,9 +769,12 @@ public final class StarMap {
             this.galaxyMapGroup.removeNode(this.wormhole);
          }
 
-         this.wormhole.setScale(256, 256, 256);
-         this.wormhole.moveTo(this.localStarAndPlanetsMeshes[this.systems[this.selectedSystem].getStationEnumIndex(Status.wormholeStation) + 2].getPostition());
-         this.localSystem.uniqueAppend_(this.wormhole);
+         AbstractMesh planet = planetForStation(Status.wormholeStation);
+         if (planet != null) {
+            this.wormhole.setScale(256, 256, 256);
+            this.wormhole.moveTo(planet.getPostition());
+            this.localSystem.uniqueAppend_(this.wormhole);
+         }
       }
 
       if (this.arrow == null) {
@@ -769,12 +782,12 @@ public final class StarMap {
       }
 
       if (this.systems[this.selectedSystem].getId() == Status.getSystem().getId()) {
-         this.arrow
-            .setTransform(
-               this.localStarAndPlanetsMeshes[this.systems[this.selectedSystem].getStationEnumIndex(Status.getStation().getId()) + 2].getToParentTransform()
-            );
-         this.arrow.setRotation(512, 0, -1024);
-         this.localSystem.uniqueAppend_(this.arrow);
+         AbstractMesh planet = planetForStation(Status.getStation().getId());
+         if (planet != null) {
+            this.arrow.setTransform(planet.getToParentTransform());
+            this.arrow.setRotation(512, 0, -1024);
+            this.localSystem.uniqueAppend_(this.arrow);
+         }
       }
 
       GlobalStatus.random.setSeed(System.currentTimeMillis());

@@ -69,4 +69,17 @@ foreach ($test in 'CheckItemIcons','CheckWorldRuntime','CheckWorldModels') {
 }
 ```
 
-[CheckWorldModels](../tests/CheckWorldModels.js) also accepts an expanded JAR on the classpath. It initializes the ship groups, local maps and station scenes without opening a window. The [game and save checks](../tests/README.md) cover save round trips, combat stats, shops, medals and campaign stages.
+[CheckWorldModels](../tests/CheckWorldModels.js) initializes ship groups, local maps and station scenes. It matches both the player arrow and wormhole position to the station displayed on each planet. Base maps retain V3 file order, including K'ontrr. Added systems use their declared orbit order.
+
+To check a new system with three out-of-order stations, use the same setup and run the [orbit fixture](../tests/OrbitFixture.js) separately. Expect three more orbits and one more map than the default build.
+
+```powershell
+$fixture = Join-Path $env:TEMP ('orbits-' + [guid]::NewGuid())
+& $jjs tools/World.js tests/OrbitFixture.js -- $fixture
+if ($LASTEXITCODE) { throw 'Orbit fixture' }
+./Build.ps1 -WorldDirectory $fixture -OutputJar "$fixture/test.jar"
+$cp = "$fixture/test.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_64.jar"
+& "$env:JAVA_HOME/bin/java.exe" -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell tests/CheckWorldModels.js
+if ($LASTEXITCODE) { throw 'Orbit markers' }
+```
+[Game and save checks](../tests/README.md) cover save round trips, combat stats, shops, medals and campaign stages.

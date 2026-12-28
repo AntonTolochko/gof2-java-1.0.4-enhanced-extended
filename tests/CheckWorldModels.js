@@ -42,13 +42,45 @@ try {
     var StarMap = Java.type('Main.StarMap'), map = null;
     var init = StarMap.class.getDeclaredMethod('initStarSysMap');
     init.setAccessible(true);
-    for (var i = 0; i < systems.length; i++) {
-        Status.setCurrentStation_andInitSystem_(reader.loadStation(systems[i].getStations()[0]));
-        if (map === null) map = new StarMap(false, null, false, -1);
-        else map.init(false, null, false, -1);
-        init.invoke(map);
+    function field(name) {
+        var f = StarMap.class.getDeclaredField(name);
+        f.setAccessible(true);
+        return f.get(map);
     }
-    print('PASS: initialized ' + systems.length + ' local star maps');
+    function checkMarker(name, id) {
+        var stations = field('selectedSystemStations'), meshes = field('localStarAndPlanetsMeshes');
+        var marker = field(name).getPostition();
+        for (var k = 0; k < stations.length; k++) {
+            var planet = meshes[k + 2].getPostition();
+            if (planet.x === marker.x && planet.y === marker.y && planet.z === marker.z) {
+                if (stations[k].getId() !== id) throw name + ' at ' + stations[k].getId() + ', expected ' + id;
+                return;
+            }
+        }
+        throw name + ' outside all orbits at ' + id;
+    }
+    var checked = 0, oldSystem = Status.wormholeSystem, oldStation = Status.wormholeStation;
+    for (var i = 0; i < systems.length; i++) {
+        var ids = Java.from(systems[i].getStations());
+        var order = ids.slice();
+        if (i < cfg.STOCK_SYSTEM_COUNT) order.sort(function(a,b) { return a-b; });
+        for (var n = 0; n < ids.length; n++) {
+            Status.setCurrentStation_andInitSystem_(reader.loadStation(ids[n]));
+            Status.wormholeSystem = i;
+            Status.wormholeStation = ids[(n + 1) % ids.length];
+            if (map === null) map = new StarMap(false, null, false, -1);
+            else map.init(false, null, false, -1);
+            init.invoke(map);
+            var shown = Java.from(field('selectedSystemStations')).map(function(s) { return s.getId(); });
+            if (shown.join() !== order.join()) throw 'Orbit order changed in system ' + i;
+            checkMarker('arrow', ids[n]);
+            checkMarker('wormhole', Status.wormholeStation);
+            checked++;
+        }
+    }
+    Status.wormholeSystem = oldSystem;
+    Status.wormholeStation = oldStation;
+    print('PASS: player and wormhole markers on ' + checked + ' orbits in ' + systems.length + ' local star maps');
     var Space = Java.type('GoF2.StarSystem'), Base = Java.type('GoF2.PlayerStation');
     for (var i = 0; i < cfg.STATION_COUNT; i++) {
         var station = reader.loadStation(i);
