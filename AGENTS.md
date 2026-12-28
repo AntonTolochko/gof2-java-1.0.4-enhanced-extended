@@ -21,7 +21,7 @@ git diff --stat
 git diff --cached --stat
 ```
 
-For example, after `git fetch origin`, `git rev-list --left-right --count origin/main...HEAD` reports commits unique to main, then commits unique to HEAD. A zero on the left means a fast-forward from main is possible. Check the actual target again before integration. During development the latest catalogs may be on a branch ahead of main.
+For example, after `git fetch origin`, `git rev-list --left-right --count origin/main...HEAD` reports commits unique to main, then commits unique to HEAD. A zero on the left means a fast-forward from main is possible. Check the actual target again before integration.
 
 ## Find the right source
 
