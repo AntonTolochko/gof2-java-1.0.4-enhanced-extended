@@ -6,13 +6,13 @@ The default catalogs still contain 37 ships, 22 systems and 100 stations. The ch
 
 ## Keys and saves
 
-1. Copy a definition in [data/world](../data/world) into the same subfolder. Use a unique lowercase filename starting with a letter. Digits and hyphens are allowed. The filename without `.json` is the key.
-2. Add the key to its array in [ids.json](../data/world/ids.json). The three arrays start empty. The [base registry](../tools/world-keys.json) reserves the V3 slots. Keep each key permanent. Edit `name` to rename an object in game.
+1. Copy a definition in [data/world](../data/world) into the same folder (`ships`, `systems` or `stations`). The filename without `.json` is the key. Start with a lowercase ASCII letter and use only lowercase letters, digits and hyphens.
+2. Edit the definition and its references. Omit `id` and `key`. To rename an object in the game, change `name` and keep the filename.
 3. Build with `./Build.ps1`. For an isolated experiment, copy the complete world folder and pass `-WorldDirectory`. The equivalents for ship icons and extra models are `-ShipIconDirectory` and `-ModelDirectory`.
 
-[released-ids.json](../tools/released-ids.json) freezes the numeric slots used by V3 and G2SV v1. The build checks that baseline even with custom catalog directories. New G2SV v2 additions need no second registration.
+[World.js](../tools/World.js) discovers the JSON files automatically. Within each catalog, Enhanced sorts extra keys and assigns them slots after the fixed entries in [legacy-slots.json](../tools/legacy-slots.json). Leave that file unchanged for V3 and G2SV v1 compatibility. Adding a file can shift other extra slots.
 
-[G2SV v2](saves.md) stores visited stations and system discovery and visibility by key. New systems use their configured initial visibility. Keep equipment slot counts stable on released hulls. Use the original catalog order when converting older numeric saves.
+[G2SV v2](saves.md) stores visited stations and system discovery and visibility by key. New systems use their configured initial visibility. Keep equipment slot counts stable on released hulls. Before importing a custom numeric save, [check the original slot order](saves.md#migrate-older-saves).
 
 ## Ships
 
@@ -32,10 +32,10 @@ The Vossk and Void fighter rules, scripted spawns and the gold medal check for V
 - Start with [Union](../data/world/systems/union.json) and [Kappa](../data/world/stations/kappa.json). Use `terran`, `vossk`, `nivelian` or `midorian` for `race`. Set `safety` to 0–3, `position` to three coordinates in 0–100, `starTexture` to 0–9 and `starRGB` to three color components. Stations use `techLevel` 1–10 and `planetTexture` 0–19. A station and its planet share an orbit.
 - For a new system, list 1–10 station keys in `stations`. For one new orbit in an existing system, set `system` in the added station instead. Each station needs exactly one owner. New systems use the listed orbit order. V3 keeps its original station file order on the map.
 - Set `jumpgate` to a member station and list neighbors under `connections`. A link involving a new system gets a return route at build time. Both ends need gates. For an isolated system use `null` and `[]`. Give the player a way in. A visible system with a connection to a visible neighbor is the simplest test. A hidden system needs a source of coordinates or a story event.
-- A station can reuse a key with a group in [stationparts.json](../tables/stock/txt/stationparts.json). Vossk systems use the shared `vossk` group. A new system can select a regional `drink` by existing drink key or omit it. The station tech level, race, item availability and distance from price origins still determine trade. A remote system outside all ore ranges gets the nearest ore at the existing cutoff.
+- A station can reuse a model group from [stationparts.json](../tables/stock/txt/stationparts.json). Vossk systems use the shared `vossk` group. The system’s optional `drink` field takes the key of an item with `"type": "drink"`, such as [union-beer](../data/items/commodities/union-beer.json). The station tech level, race, item availability and distance from price origins still determine trade. A remote system outside all ore ranges gets the nearest ore at the existing cutoff.
 - The generator uses the expanded tables for ordinary freelance missions. Without an eligible destination it offers a local job. See the [campaign guide](story.md) for story stages, dialogue and encounters. The original achievement thresholds are unchanged.
 
-The in-memory price history uses signed bytes and supports **128 systems** including V3. The ten-orbit limit keeps placement within the local map's ten sectors. Memory on a particular device can impose smaller limits.
+The in-memory price history uses signed bytes and supports **128 systems** including V3. The ten-orbit limit keeps placement within the local map's ten sectors.
 
 ## Custom assemblies and models
 
@@ -50,7 +50,7 @@ Place compatible files under `assets/models/ships/` or `assets/models/stations/`
 | `<key>.bmp` | Optional texture. Defaults to `space.bmp` |
 | `<key>.json` | Required for each new station mesh. An array of six integers gives collision bounds as `[x, y, z, width, height, depth]` before the game's padding. |
 
-[ModelAssets.js](../tools/ModelAssets.js) registers meshes in deterministic order. The generated resource numbers are internal to the JAR. File headers, references and bounds are checked during the build. Check UVs, animation frames, collisions and engine effects in game. New behaviors and conversion from 3D editor projects are outside the packer.
+[ModelAssets.js](../tools/ModelAssets.js) registers meshes in deterministic order. The generated resource numbers are internal to the JAR. The build checks file headers, named references and collision bounds. Verify numeric IDs against the stock parts for the same kind of model. Check UVs, animation frames, collisions and engine effects in game. New behaviors and conversion from 3D editor projects are outside the packer.
 
 ## Checks
 
@@ -59,7 +59,7 @@ From the repository root with JDK 8 and the default Enhanced JAR, set `$kem` to 
 ```powershell
 $jjs = "$env:JAVA_HOME/bin/jjs.exe"
 & $jjs tools/World.js tests/CheckWorld.js
-if ($LASTEXITCODE) { throw 'World registry' }
+if ($LASTEXITCODE) { throw 'World catalog' }
 & $jjs tools/ModelAssets.js tests/CheckModelAssets.js
 if ($LASTEXITCODE) { throw 'Model assets' }
 $cp = "dist/GOF2-1.0.4-enhanced.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_64.jar"

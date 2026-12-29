@@ -1,18 +1,18 @@
 # Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
 
-**Languages** · English · [Русский](README.ru.md)
+**Languages** · English · [Русский](README.ru.md) · [Continue development](AGENTS.md#start-without-chat-history) · [Open pull requests](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls)
 
-[Source code, 3D models and other assets](docs/sources.md)
+We target **KEmulator on modern PCs**. Support for legacy phones is out of scope. We are refactoring the reconstructed source and fixing bugs while preserving original V3 gameplay and the [intentional changes in Enhanced](#gameplay-changes). Content expansion comes after this work. A standalone Windows port is a long-term goal.
 
-**Development** · [Start here for agents](AGENTS.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture.md) · [Tests](tests/README.md)
-
-Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons and JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
+Both **Mascot Capsule V3** variants use Java sources, 612 stock files, individual item icons and JSON tables. Enhanced is the default build. Neither variant requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
 ## Build on Windows
 
-Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required. Enhanced also requires `libs/jsr75_file.jar` from the same SDK.
+**Guides** · [Sources and assets](docs/sources.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture.md) · [Tests](tests/README.md)
 
-From a full checkout of this branch, replace the example paths and run the commands for the variants you need.
+Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Both variants need `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe` and `tools/preverify2.exe`. Keep the two executables together. Enhanced also requires `libs/jsr75_file.jar` from the same SDK.
+
+Check the [catalog integration report](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7) for the status of the combined Enhanced build and story tests. From a full checkout of this branch, replace the example paths and run the commands for the variants you need.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
@@ -26,15 +26,15 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` and `StoryData` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 sources from the [clean V3 snapshot](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
-**ZIP or shallow clone.** Enhanced works directly from the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
+**ZIP or shallow clone.** Enhanced uses the files in the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
 
 ```powershell
 ./Build.ps1 -Variant Stock -StockSource 'C:\path\to\clean\src'
 ```
 
-Both variants use the current stock tables and assets. Keep those directories unchanged for a clean baseline. Use `-OutputJar` to choose another output path.
+Both variants use the current base definitions in `data/items` and `data/world`, tables and assets. Keep these shared inputs unchanged for a clean Stock comparison. Use `-OutputJar` to choose another output path.
 
-**[Saves in KEmulator](docs/saves.md).** Enhanced uses files only. It reads existing `.sav` files and writes G2SV v2 on the next save. To migrate RMS from Stock or previous builds, run the [offline importer](tools/ImportSaves.ps1) once with the game closed.
+**[Saves in KEmulator](docs/saves.md).** Enhanced uses files only. It reads G2SV v1 and v2 and writes v2 on the next save. To migrate RMS, use the [offline importer](tools/ImportSaves.ps1) with the game closed. For older custom catalogs, [verify the original order](docs/saves.md#migrate-older-saves) before conversion.
 
 ## Gameplay changes
 
@@ -84,7 +84,7 @@ Use this section to find the file to edit when making your own build. After edit
 | --- | --- | --- |
 | Items, stats, recipes and blueprint prices | [data/items](data/items) · [Format](docs/item-fields.md) | `-ItemDirectory` |
 | Particle Shield seller, core price multiplier, medals, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
-| Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Khador dialogue and settings labels | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Ships, systems and stations | [data/world](data/world) · [Editing guide](docs/world.md) | `-WorldDirectory` for Enhanced |
 | Story missions, dialogue and rewards | [data/missions](data/missions) · [Campaign guide](docs/story.md) | `-MissionDirectory` for Enhanced |
 | Ship icons in Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
@@ -98,17 +98,17 @@ Match the class folder and filename for each **37 × 15** PNG and its JSON. For 
 
 ### Item keys and Hangar order
 
-- Use the filename stem as the permanent key for recipes, `visualFrom` and saves. Add each new key once to [ids.json](data/items/ids.json). The build uses its position for binary tables. Keep the first 177 entries in place. Display names can change.
+- Enhanced discovers item definitions by filename and sorts extra keys after the [fixed slots](tools/legacy-slots.json). Keep the file stem stable for recipes, `visualFrom` and saves. Change `name` to edit the label.
 - Edit [order.json](data/items/order.json) to move a type within its group or an item within its type. New items default to the end of their type. Technology level has no effect on order. Display changes leave slot order, trading and saves intact.
 - [Beam lasers](data/items/beam-lasers) group the Wulf, Cougar and Wolverine separately. Enhanced shows **Beam Laser** in Info. All three still use the V3 laser slot and their original combat visuals.
 
 The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
 
-The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex are artwork for future items. Particle Shield is playable. Enhanced loads separate PNGs on first use and caches them across screens. Stock retains its atlas.
+Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex have concept icons only. Particle Shield is playable. Enhanced caches individual PNGs on first use. Stock retains its atlas.
 
 ### Ships, systems, stations and story
 
-The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep this order for legacy saves and V3 unlocks. Each ship, system and station has its own JSON file. Edit `name` to change the displayed name. The filename is its permanent key.
+The [legacy layout](tools/legacy-slots.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign stages. Leave it unchanged. For ships, systems and stations, the JSON filename supplies the permanent key. Edit `name` to change the displayed name.
 
 | Change | Edit |
 | --- | --- |
@@ -118,11 +118,11 @@ The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 syste
 | Orbits, neighbors, jumpgate and regional drink | [union.json](data/world/systems/union.json) |
 | Void Essence delivery | [collect-void-essence.json](data/missions/campaign/collect-void-essence.json) |
 
-To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids.json) and supply its definition and assets. The [world guide](docs/world.md) covers model reuse, new Mascot files, availability, routes, pricing and freelance jobs. Mashon's system comes from his station. Stock agents retain independent system and station references.
+Enhanced discovers ships, systems and stations in [data/world](data/world) automatically. Extra keys are sorted within each catalog. The [world guide](docs/world.md) covers models, availability, routes, pricing and freelance jobs. Mashon’s system comes from his station. Stock agents retain independent system and station references.
 
 ### Story missions
 
-All 46 Enhanced stages have [individual JSON files](data/missions/campaign). The [campaign guide](docs/story.md) shows how to insert a mission, set objectives, write dialogue, grant credits or a blueprint and define fighter groups. Saves use stable stage keys. The `next` links control play order. Stock keeps its original campaign.
+All 46 original stages have [individual JSON files](data/missions/campaign). For [additional missions](docs/story.md), the compiler reads stage keys from [data/missions/ids.json](data/missions/ids.json). Their order in that list sets their numeric slots. The `next` links control play order. Saves use stable stage keys. Stock keeps its original campaign.
 
 ## Java source and compatibility
 

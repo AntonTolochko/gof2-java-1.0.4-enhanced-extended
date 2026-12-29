@@ -15,7 +15,7 @@
 | Items | ✅ Yes | [data/items](../data/items) · [Field guide](item-fields.md) | 176 stock definitions and Particle Shield. JSON controls stats, prices, recipes and Enhanced overrides. Relative paths match items to their icons. |
 | World and text | ✅ Yes | [data/world](../data/world) · [tables/stock](../tables/stock) · [Guide](world.md) | Individual ship, system and station definitions plus 17 tables for agents, parts, names and text. |
 | Campaign | ✅ Yes | [data/missions](../data/missions) · [Guide](story.md) | JSON defines transitions, goals, rewards, dialogue and standard encounters. Java implements scene scripts and special effects. |
-| Build and checks | ✅ Yes | [Build.ps1](../Build.ps1) · [tools](../tools) · [tests](../tests) | Source for the build, packers and tests. [content.json](../content.json) holds general mod settings and [EnhancedData.json](../tools/EnhancedData.json) holds dialogue overrides. |
+| Build and checks | ✅ Yes | [Build.ps1](../Build.ps1) · [tools](../tools) · [tests](../tests) | Source for the build, packers and tests. [content.json](../content.json) holds general mod settings and [EnhancedData.json](../tools/EnhancedData.json) holds dialogue and settings label overrides. |
 
 ## Runtime assets and available artwork
 
