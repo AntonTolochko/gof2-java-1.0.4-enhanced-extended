@@ -1,5 +1,6 @@
 package GoF2;
 
+import AE.GlobalStatus;
 import AE.Time;
 
 public final class GameRecord {
@@ -26,13 +27,13 @@ public final class GameRecord {
    public Mission storyMission;
    public Station[] lastVisitedStations;
    public int[] achievements;
-   public boolean[] minedOreTypes = new boolean[11];
-   public boolean[] minedCoreTypes = new boolean[11];
+   public boolean[] minedOreTypes = new boolean[Item.ORE_COUNT];
+   public boolean[] minedCoreTypes = new boolean[Item.ORE_COUNT];
    public int missionGoodsCarried;
    public int minedOre;
    public int minedCores;
    public int boughtBooze;
-   public boolean[] drinkTypesPossesed = new boolean[22];
+   public boolean[] drinkTypesPossesed = new boolean[Item.DRINK_COUNT];
    public int destroyedJunk;
    public boolean[] systemsVisited = new boolean[ModConfig.SYSTEM_COUNT];
    public int passengersCarried;
@@ -92,10 +93,111 @@ public final class GameRecord {
    public int[] highestItemPrices;
    public byte[] lowestItemPriceSystems;
    public byte[] highestItemPriceSystems;
-   public String stationName;
 
    public GameRecord() {
       this.visitedStations = new boolean[ModConfig.STATION_COUNT];
+   }
+
+   // Apply a fully decoded slot only after the player confirms the load.
+   // Reading a summary or validating a write must never enter this path.
+   public void restore() {
+      Status.startNewGame();
+      Galaxy.setVisitedStations(this.visitedStations);
+      Status.setCredits(this.credits);
+      Status.setRating(this.rating);
+      Status.setPlayingTime(this.playTime);
+      Status.setKills(this.kills);
+      Status.setMissionCount(this.missionCount);
+      Status.setLevel(this.level);
+      Status.setLastXP(this.lastWorth);
+      Status.setGoodsProduced(this.goodsProduced);
+      Status.setPirateKills(this.pirateKills);
+      Status.setJumpgateUsed(this.jumpGateUses);
+      Status.setCargoSalvaged(this.cargoSalvaged);
+      Status.getUnusedVar(this.unused__);
+      Status.setStationsVisited(this.stationsVisited);
+      Status.wormholeStation = this.wormholeStation;
+      Status.wormholeSystem = this.wormholeSystem;
+      Status.lastVisitedNonVoidOrbit = this.lastVisitedNonVoidOrbit;
+      Status.wormHoleTick = this.wormHoleTick;
+      Status.setCurrentCampaignMission(this.currentCampaignMissionIndex);
+      Status.setFreelanceMission(this.freelanceMission);
+      Status.startStoryMission(this.storyMission);
+      Status.setLastVisitedStations(this.lastVisitedStations);
+      Status.minedOreTypes = this.minedOreTypes;
+      Status.minedCoreTypes = this.minedCoreTypes;
+      Status.missionGoodsCarried = this.missionGoodsCarried;
+      Status.minedOre = this.minedOre;
+      Status.minedCores = this.minedCores;
+      Status.boughtBooze = this.boughtBooze;
+      Status.drinkTypesPossesed = this.drinkTypesPossesed;
+      Status.destroyedJunk = this.destroyedJunk;
+      Status.systemsVisited = this.systemsVisited;
+      Status.passengersCarried = this.passengersCarried;
+      Status.invisibleTime = this.invisibleTime;
+      Status.bombsUsed = this.bombsUsed;
+      Status.alienJunkSalvaged = this.alienJunkSalvaged;
+      Status.barInteractions = this.barInteractions;
+      Status.commandedWingmen = this.commandedWingmen;
+      Status.asteroidsDestroyed = this.asteroidsDestroyed;
+      Status.maxFreeCargo = this.maxFreeCargo;
+      Status.missionsRejected = this.missionsRejected;
+      Status.askedToRepeate = this.askedToRepeate;
+      Status.acceptedNotAskingDifficulty = this.acceptedNotAskingDifficulty;
+      Status.acceptedNotAskingLocation = this.acceptedNotAskingLocation;
+
+      Achievements.init();
+      if (this.achievements != null) {
+         Achievements.setMedals(this.achievements);
+      }
+
+      Status.setShip(this.egoShip);
+      Status.setCurrentStation_andInitSystem_(this.currentStation);
+      Status.setMission(Mission.emptyMission_);
+      Status.standing = this.standing;
+      Status.blueprints = this.blueprints;
+      Status.waitingGoods = this.waitingGoods;
+      Status.specialAgents = this.specialAgents;
+      Status.wingmenNames = this.wingmenNames;
+      Status.wingmanRace = this.wingmanRace;
+      Status.wingmenTimeRemaining = this.wingmenTimeRemaining;
+      Status.wingmanFace = this.wingmanFace;
+      Status.passengerCount = this.passengerCount;
+      Status.visibleSystems = this.visibleSystems;
+      Status.lowestItemPrices = this.lowestItemPrices;
+      Status.highestItemPrices = this.highestItemPrices;
+      Status.lowestItemPriceSystems = this.lowestItemPriceSystems;
+      Status.highestItemPriceSystems = this.highestItemPriceSystems;
+
+      GlobalStatus.shopHelpShown = this.shopHelpShown;
+      GlobalStatus.shipHelpShown = this.shipHelpShown;
+      GlobalStatus.actionsHelpShown = this.actionsHelpShown;
+      GlobalStatus.bluePrintsHelpShown = this.bluePrintsHelpShown;
+      GlobalStatus.bluePrintInfoHelpShown = this.bluePrintInfoHelpShown;
+      GlobalStatus.barHelpShown = this.barHelpShown;
+      GlobalStatus.galaxyMapHelpShown = this.galaxyMapHelpShown;
+      GlobalStatus.systemMapHelpShown = this.systemMapHelpShown;
+      GlobalStatus.somehelpShown_unused_ = this.unused12121_;
+      GlobalStatus.miningHelpShown = this.miningHelpShown;
+      GlobalStatus.asteroidHelpShown = this.asteroidHelpShown;
+      GlobalStatus.missionsHelpShown = this.missionsHelpShown;
+      GlobalStatus.cargoFullHelpShown = this.cargoFullHelpShown;
+      GlobalStatus.wingmenHelpShown = this.wingmenHelpShown;
+      GlobalStatus.actionMenuHelpShown = this.actionMenuHelpShown;
+      GlobalStatus.boosterHelpShown = this.boosterHelpShown;
+      GlobalStatus.statusHelpShown = this.statusHelpShown;
+      GlobalStatus.medalsHelpShown = this.medalsHelpShown;
+      GlobalStatus.fanWingmenNoticeShown = this.fanWingmenNoticeShown;
+      GlobalStatus.voidxNoticeShown = this.voidxNoticeShown;
+      GlobalStatus.reputationHelpShown = this.reputationHelpShown;
+      GlobalStatus.buyingHelpShown = this.buyingHelpShown;
+      GlobalStatus.itemMountingHelpShown = this.itemMountingHelpShown;
+      GlobalStatus.itemMounting2HelpShown = this.itemMounting2HelpShown;
+      GlobalStatus.interplanetHelpShown = this.interplanetHelpShown;
+      GlobalStatus.jumpDriveHelpShown = this.jumpDriveHelpShown;
+      GlobalStatus.cloakHelpShown = this.cloakHelpShown;
+      Status.loadingsCount = this.loadingsCount;
+      Status.loadingTime = this.timeSpentLoading;
    }
 
    public final String toString() {

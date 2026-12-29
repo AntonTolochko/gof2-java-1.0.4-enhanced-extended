@@ -1,0 +1,17 @@
+{
+  "name": "Drinking Water",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 1,
+  "price": {
+    "min": 10,
+    "max": 40,
+    "minSystem": "magnetar",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

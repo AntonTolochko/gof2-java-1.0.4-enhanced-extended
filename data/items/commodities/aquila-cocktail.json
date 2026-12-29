@@ -1,0 +1,17 @@
+{
+  "name": "Aquila Cocktail",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 320,
+    "max": 648,
+    "minSystem": "aquila",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

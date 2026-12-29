@@ -14,6 +14,7 @@ import AE.Math.AEMath;
 import AE.Math.AEVector3D;
 import AE.Math.Matrix;
 import AE.PaintCanvas.Font;
+import GoF2.StoryStage;
 import GoF2.Achievements;
 import GoF2.FileRead;
 import GoF2.Galaxy;
@@ -176,7 +177,7 @@ public final class StarMap {
          this.galaxyMapGroup.uniqueAppend_(this.stars[var19]);
       }
 
-      if (Status.getCurrentCampaignMission() >= 32 && Status.wormholeSystem >= 0) {
+      if (Status.getStoryProgress() >= StoryStage.RETURN_TO_THYNOME && Status.wormholeSystem >= 0) {
          this.wormhole = AEResourceManager.getGeometryResource(6805);
          this.wormhole.setDraw(true);
          this.wormhole.setAnimationSpeed(30);
@@ -213,7 +214,7 @@ public final class StarMap {
       }
 
       GlobalStatus.renderer.setActiveCamera(this.starNetCamera_);
-      this.galaxyMapUnlocked = Status.getCurrentCampaignMission() >= 16;
+      this.galaxyMapUnlocked = Status.getStoryProgress() >= StoryStage.DEFEND_ALIOTH;
       this.state = this.galaxyMapUnlocked ? 0 : 3;
       this.selectedSystem = Status.getSystem().getId();
       if (this.state == 3) {
@@ -345,7 +346,7 @@ public final class StarMap {
                         Level.programmedStation = null;
                         Level.setInitStreamOut();
                         Status.jumpgateUsed();
-                     } else if (Status.getCurrentCampaignMission() != 3) {
+                     } else if (Status.getCurrentCampaignMission() != StoryStage.DELIVER_FIRST_LOAD) {
                         Status.baseArmour = -1;
                         Status.shield = -1;
                         Status.additionalArmour = -1;
@@ -659,10 +660,20 @@ public final class StarMap {
       this.drawKey();
    }
 
+   // Base maps display stations in file order, which can differ from the route list.
+   private AbstractMesh planetForStation(int stationId) {
+      for (int orbit = 0; orbit < this.selectedSystemStations.length; orbit++) {
+         if (this.selectedSystemStations[orbit].getId() == stationId) {
+            // The first two meshes form the star.
+            return this.localStarAndPlanetsMeshes[orbit + 2];
+         }
+      }
+      return null;
+   }
+
    private void initStarSysMap() {
-      int var1 = this.systems[this.selectedSystem].getStations().length;
-      this.selectedSystemStations = new Station[var1];
       this.selectedSystemStations = FileRead.loadStationsBinary(this.systems[this.selectedSystem]);
+      int var1 = this.selectedSystemStations.length;
       this.planetRevolutAngs = new int[var1];
       this.distsToStar = new int[var1];
       GlobalStatus.random.setSeed(this.systems[this.selectedSystem].getId() * 1000);
@@ -758,9 +769,12 @@ public final class StarMap {
             this.galaxyMapGroup.removeNode(this.wormhole);
          }
 
-         this.wormhole.setScale(256, 256, 256);
-         this.wormhole.moveTo(this.localStarAndPlanetsMeshes[this.systems[this.selectedSystem].getStationEnumIndex(Status.wormholeStation) + 2].getPostition());
-         this.localSystem.uniqueAppend_(this.wormhole);
+         AbstractMesh planet = planetForStation(Status.wormholeStation);
+         if (planet != null) {
+            this.wormhole.setScale(256, 256, 256);
+            this.wormhole.moveTo(planet.getPostition());
+            this.localSystem.uniqueAppend_(this.wormhole);
+         }
       }
 
       if (this.arrow == null) {
@@ -768,12 +782,12 @@ public final class StarMap {
       }
 
       if (this.systems[this.selectedSystem].getId() == Status.getSystem().getId()) {
-         this.arrow
-            .setTransform(
-               this.localStarAndPlanetsMeshes[this.systems[this.selectedSystem].getStationEnumIndex(Status.getStation().getId()) + 2].getToParentTransform()
-            );
-         this.arrow.setRotation(512, 0, -1024);
-         this.localSystem.uniqueAppend_(this.arrow);
+         AbstractMesh planet = planetForStation(Status.getStation().getId());
+         if (planet != null) {
+            this.arrow.setTransform(planet.getToParentTransform());
+            this.arrow.setRotation(512, 0, -1024);
+            this.localSystem.uniqueAppend_(this.arrow);
+         }
       }
 
       GlobalStatus.random.setSeed(System.currentTimeMillis());
@@ -1074,7 +1088,7 @@ public final class StarMap {
          && (
             var2 && this.selectedSystemStations[var1].getId() == var7.getTargetStation()
                || !var2 && this.systems[var1].getStationEnumIndex(var7.getTargetStation()) >= 0
-               || Status.getCurrentCampaignMission() > 32
+               || Status.getStoryProgress() > StoryStage.RETURN_TO_THYNOME
                   && (
                      var2 && this.selectedSystemStations[var1].getId() == Status.wormholeStation && var7.getTargetStation() == -1
                         || !var2 && this.systems[var1].getStationEnumIndex(Status.wormholeStation) >= 0 && var7.getTargetStation() == -1

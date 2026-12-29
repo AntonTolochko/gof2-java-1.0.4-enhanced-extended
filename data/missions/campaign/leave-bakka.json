@@ -1,0 +1,41 @@
+{
+  "type": "dock-or-leave",
+  "target": "bakka",
+  "visible": false,
+  "description": 389,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 1137
+    },
+    {
+      "speaker": "keith",
+      "text": 1138
+    },
+    {
+      "speaker": "brent",
+      "text": 1139
+    },
+    {
+      "speaker": "keith",
+      "text": 1140
+    },
+    {
+      "speaker": "brent",
+      "text": 1141
+    },
+    {
+      "speaker": "keith",
+      "text": 1142
+    },
+    {
+      "speaker": "brent",
+      "text": 1143
+    },
+    {
+      "speaker": "keith",
+      "text": 1144
+    }
+  ],
+  "next": "intercept-convoy"
+}

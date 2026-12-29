@@ -1,7 +1,5 @@
 package GoF2;
 
-import javax.microedition.lcdui.Image;
-
 public final class ListItem {
    private Agent unused_owner__;
    public BluePrint bluePrint;
@@ -14,7 +12,7 @@ public final class ListItem {
    public int medalTier = -1;
    public int itemId = 0;
    public int showCountItemType = -1;
-   public Image items;
+   boolean hasItemIcon;
    private boolean nonFancyLabel;
    public int inTabIndex;
    public ProducedGood producedGood;
@@ -31,7 +29,7 @@ public final class ListItem {
       this.medalTier = var1.medalTier;
       this.itemId = var1.itemId;
       this.showCountItemType = var1.showCountItemType;
-      this.items = var1.items;
+      this.hasItemIcon = var1.hasItemIcon;
       this.nonFancyLabel = var1.nonFancyLabel;
       this.inTabIndex = var1.inTabIndex;
       this.producedGood = var1.producedGood;

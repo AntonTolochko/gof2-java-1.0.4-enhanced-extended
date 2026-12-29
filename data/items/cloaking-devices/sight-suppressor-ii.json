@@ -1,0 +1,27 @@
+{
+  "name": "Sight Suppressor II",
+  "type": "cloak",
+  "descriptionTextId": 367,
+  "techLevel": 4,
+  "price": {
+    "min": 24700,
+    "max": 30105,
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false,
+    "guaranteedStation": "kane"
+  },
+  "stats": {
+    "durationMs": 15000,
+    "cooldownMs": 18000
+  },
+  "enhanced": {
+    "stats": {
+      "durationMs": 20000,
+      "cooldownMs": 13500
+    }
+  }
+}

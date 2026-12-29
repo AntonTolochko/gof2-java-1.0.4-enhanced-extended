@@ -3,7 +3,6 @@ package GoF2;
 import AE.AEResourceManager;
 import AE.AbstractMesh;
 import AE.GlobalStatus;
-import AE.Group;
 import AE.ParticleSystemMesh;
 import AE.Math.AEVector3D;
 
@@ -13,7 +12,7 @@ public final class TractorBeam {
    private AEVector3D beamSrcPos_;
    private AEVector3D toTargetDir;
    private KIPlayer target;
-   private static int[][] typeUV = new int[][]{{16, 13, 47, 19}, {16, 13, 47, 19}, {16, 13, 47, 19}};
+   private static final int[] SEGMENT_UV = {16, 13, 47, 13, 47, 19, 16, 19};
    private int width = 100;
    private int[] vertexPositions;
    private int[] vertexWorldPositions;
@@ -22,7 +21,7 @@ public final class TractorBeam {
    private boolean captured = false;
    private AbstractMesh beamMesh;
 
-   public TractorBeam(Group var1, int var2) {
+   public TractorBeam() {
       this.target = null;
       this.shipToTarget = new AEVector3D();
       this.wastePos_shipDir_ = new AEVector3D();
@@ -35,15 +34,9 @@ public final class TractorBeam {
       this.vertexPositions = new int[120];
       this.uvs = new int[80];
 
-      for (int var3 = 0; var3 < this.uvs.length; var3 += 8) {
-         this.uvs[var3] = typeUV[var2][0];
-         this.uvs[var3 + 1] = typeUV[var2][1];
-         this.uvs[var3 + 2] = typeUV[var2][2];
-         this.uvs[var3 + 3] = typeUV[var2][1];
-         this.uvs[var3 + 4] = typeUV[var2][2];
-         this.uvs[var3 + 5] = typeUV[var2][3];
-         this.uvs[var3 + 6] = typeUV[var2][0];
-         this.uvs[var3 + 7] = typeUV[var2][3];
+      // Every beam tier uses the same texture coordinates on each segment.
+      for (int i = 0; i < this.uvs.length; i += SEGMENT_UV.length) {
+         System.arraycopy(SEGMENT_UV, 0, this.uvs, i, SEGMENT_UV.length);
       }
    }
 

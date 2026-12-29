@@ -1,0 +1,30 @@
+{
+  "name": "K'ontrr",
+  "safety": 0,
+  "visibleByDefault": true,
+  "race": "vossk",
+  "position": [
+    77,
+    79,
+    20
+  ],
+  "starTexture": 1,
+  "starRGB": [
+    14,
+    10,
+    20
+  ],
+  "jumpgate": "makke-sik",
+  "stations": [
+    "makke-sik",
+    "ekkide",
+    "bakrram",
+    "ark-oomk",
+    "bak-wok"
+  ],
+  "connections": [
+    "skloptorr",
+    "nimrrod"
+  ],
+  "drink": "kontrr-dishwater"
+}

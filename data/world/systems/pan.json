@@ -1,0 +1,30 @@
+{
+  "name": "Pan",
+  "safety": 1,
+  "visibleByDefault": false,
+  "race": "terran",
+  "position": [
+    22,
+    81,
+    62
+  ],
+  "starTexture": 2,
+  "starRGB": [
+    21,
+    18,
+    10
+  ],
+  "jumpgate": "decimus",
+  "stations": [
+    "decimus",
+    "emisto",
+    "binon",
+    "taygete",
+    "coppolite"
+  ],
+  "connections": [
+    "buntta",
+    "pescal-inartu"
+  ],
+  "drink": "pan-whiskey"
+}

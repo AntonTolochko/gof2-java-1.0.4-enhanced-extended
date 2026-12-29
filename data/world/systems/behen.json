@@ -1,0 +1,31 @@
+{
+  "name": "Behén",
+  "safety": 1,
+  "visibleByDefault": true,
+  "race": "nivelian",
+  "position": [
+    24,
+    40,
+    73
+  ],
+  "starTexture": 9,
+  "starRGB": [
+    8,
+    11,
+    21
+  ],
+  "jumpgate": "nehma",
+  "stations": [
+    "nehma",
+    "neso-aehma",
+    "duhnu",
+    "neh-suhnu"
+  ],
+  "connections": [
+    "suteo",
+    "buntta",
+    "weymire",
+    "nesla"
+  ],
+  "drink": "behen-wine"
+}

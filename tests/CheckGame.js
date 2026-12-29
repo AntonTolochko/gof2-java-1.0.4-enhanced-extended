@@ -1,8 +1,8 @@
 // JDK 8, run in a fresh VM for each build:
 // java -Xverify:all -Djava.awt.headless=true -cp "game.jar;KEmulator.jar;micro3d_sw.jar" jdk.nashorn.tools.Shell tests/CheckGame.js -- stock path/to/1.rms
-// Use "enhanced" for the 177-item build. Omit the RMS record to skip just the save checks.
+// Use "enhanced" for the 177-item build. Enhanced also checks a fresh save without a fixture.
 if (arguments.length < 1 || arguments.length > 2 || !/^(stock|enhanced)$/.test(arguments[0])) {
-    throw new Error('Expected stock or enhanced, optionally followed by the path to a V3 1.0.4 RMS record');
+    throw new Error('Expected stock or enhanced and an optional save path (.rms or Enhanced .sav)');
 }
 var enhanced = arguments[0] === 'enhanced';
 var savePath = arguments.length === 2 ? new java.io.File(arguments[1]).toPath() : null;
@@ -110,9 +110,12 @@ function checkTables() {
     print('PASS: ' + items.length + ' items, 37 ships, 22 systems, 100 stations');
 }
 
-// Restore the model fields used by OptionsWindow.loadGameRecord without
-// creating a MIDlet, entering a scene, or opening an emulator record store.
+// Use the runtime path for Enhanced. The pinned Stock source keeps this logic in its UI.
 function restore(record) {
+    if (enhanced) {
+        record.restore();
+        return;
+    }
     Status.startNewGame();
     Galaxy.setVisitedStations(record.visitedStations);
     Status.setCredits(record.credits);
@@ -153,22 +156,38 @@ function restore(record) {
     Status.setCurrentStation_andInitSystem_(record.currentStation);
 }
 
+function method(type, name, params) {
+    var m = java.lang.Class.forName('GoF2.' + type).getDeclaredMethod(name, Java.to(params, 'java.lang.Class[]'));
+    m.setAccessible(true);
+    return m;
+}
+
+function instance(name) {
+    var ctor = java.lang.Class.forName('GoF2.' + name).getDeclaredConstructor();
+    ctor.setAccessible(true);
+    return ctor.newInstance();
+}
+
 function checkSave() {
-    var data = java.nio.file.Files.readAllBytes(savePath);
-    var handler = new RecordHandler();
-    var read = RecordHandler.class.getDeclaredMethod('readRecordFromByteArray', Java.type('byte[]').class);
-    var write = RecordHandler.class.getDeclaredMethod('recordStoreToByteArray');
-    read.setAccessible(true);
-    write.setAccessible(true);
-    var blueprintCount = enhanced ? 14 : 13;
+    var array = Java.type('byte[]').class;
+    var type = enhanced ? 'SaveSerializer' : 'RecordHandler';
+    var read = method(type, enhanced ? 'decode' : 'readRecordFromByteArray', [array]);
+    var write = method(type, enhanced ? 'encode' : 'recordStoreToByteArray', []);
     Status.startNewGame();
-    var record = read.invoke(handler, data);
+    var data = savePath ? java.nio.file.Files.readAllBytes(savePath) : write.invoke(instance(type));
+    var legacy = enhanced && !(data[0] === 71 && data[1] === 50 && data[2] === 83 && data[3] === 86);
+    if (legacy && !java.lang.Boolean.getBoolean('gof2.checkLegacy')) {
+        throw new Error('Use tests/CheckSaves.ps1 -LegacySave for legacy RMS fixtures');
+    }
+    var record = legacy ? method('LegacySaveReader', 'readRecordFromByteArray', [array])
+        .invoke(instance('LegacySaveReader'), data) : read.invoke(instance(type), data);
+    var blueprintCount = enhanced ? 14 : 13;
     expect(record.currentStation && record.egoShip && record.specialAgents, 'Incomplete RMS load');
     expect(record.blueprints.length === blueprintCount, 'Restored blueprint count');
     expect(record.achievements.length === 37, 'Legacy medal array');
     restore(record);
-    var bytes = write.invoke(handler);
-    var restored = read.invoke(handler, bytes);
+    var bytes = write.invoke(instance(type));
+    var restored = read.invoke(instance(type), bytes);
     expect(restored.currentStation.getId() === record.currentStation.getId(), 'Station changed');
     expect(restored.egoShip.getIndex() === record.egoShip.getIndex(), 'Player ship changed');
     expect(restored.credits === record.credits, 'Balance changed from ' + record.credits + ' to ' + restored.credits);
@@ -176,10 +195,142 @@ function checkSave() {
     expect(String(restored.playTime) === String(record.playTime), 'Play time changed from ' + record.playTime + ' to ' + restored.playTime);
     expect(restored.blueprints.length === blueprintCount, 'Round-trip blueprint count');
     restore(restored);
-    expect(Arrays.equals(bytes, write.invoke(handler)), 'RMS serialization is unstable');
-    print('PASS: RMS loaded and reserialized in memory, ' + data.length + ' -> ' + bytes.length +
+    expect(Arrays.equals(bytes, write.invoke(instance(type))), 'Save serialization is unstable');
+    print('PASS: Save loaded and reserialized in memory, ' + data.length + ' -> ' + bytes.length +
           ' bytes, ' + blueprintCount + ' blueprints, identical to input: ' + Arrays.equals(data, bytes));
-    if (enhanced) checkRecipeProgress(handler, read, write);
+    if (enhanced && java.lang.Boolean.getBoolean('gof2.checkLegacy')) {
+        checkCatalogProgress(instance('LegacyWriter'),
+            method('LegacySaveReader', 'readRecordFromByteArray', [array]),
+            method('LegacyWriter', 'recordStoreToByteArray', []));
+    }
+}
+
+// Append a synthetic plan only in memory. Reuse an existing recipe to exercise
+// lookup by ID without adding an item to either shipping catalog.
+function checkCatalogProgress(handler, read, write) {
+    var Plan = Java.type('GoF2.BluePrint');
+    var itemField = Globals.class.getDeclaredField('items');
+    itemField.setAccessible(true);
+    var items = Globals.getItems(), id = items.length, expanded = Arrays.copyOf(items, id + 1);
+    var shield = 176;
+    // Keep the entire optional tail empty to get an unambiguous end-of-RCP1 fixture.
+    for (var i = shield; i < id; i++) {
+        Status.highestItemPrices[i] = Status.lowestItemPrices[i] = 0;
+        Status.highestItemPriceSystems[i] = Status.lowestItemPriceSystems[i] = 0;
+    }
+    checkRecipeProgress(handler, read, write);
+    var prefix = write.invoke(handler);
+    checkWorldProgress(handler, read, write, prefix);
+    try {
+        expanded[id] = items[shield];
+        itemField.set(null, expanded);
+        var existing = Status.blueprints.length;
+        Status.blueprints = Arrays.copyOf(Status.blueprints, existing + 1);
+        Status.blueprints[existing] = new Plan(id);
+        var original = read.invoke(handler, prefix);
+        expect(!original.blueprints[existing].unlocked && original.blueprints[existing].getIndex() === id,
+               'Older records need empty future plans');
+        expect(Arrays.equals(prefix, write.invoke(handler)), 'Unused catalog extensions must not change the save');
+
+        Status.highestItemPrices[shield] = 300001;
+        Status.lowestItemPrices[shield] = 294000;
+        Status.highestItemPriceSystems[shield] = 8;
+        Status.lowestItemPriceSystems[shield] = 11;
+        var priced = write.invoke(handler);
+        expect(priced.length === prefix.length + 22 && Arrays.equals(prefix, Arrays.copyOf(priced, prefix.length)),
+               'Price history must follow RCP1');
+        var extra = Status.blueprints[existing];
+        extra.unlocked = true;
+        extra.timesProduced = 2;
+        extra.startProduction(items[174].makeItem(4), 4, Status.getStation().getId());
+        var full = write.invoke(handler);
+        var rebuilt = read.invoke(handler, full);
+        var plan = rebuilt.blueprints[existing];
+        expect(rebuilt.highestItemPrices[shield] === 300001 && rebuilt.lowestItemPrices[shield] === 294000 &&
+               rebuilt.highestItemPriceSystems[shield] === 8 && rebuilt.lowestItemPriceSystems[shield] === 11,
+               'Extended price history lost');
+        expect(plan.unlocked && plan.timesProduced === 2 && plan.getIndex() === id &&
+               plan.getRemainingAmount(174) === 6 && plan.investedCredits === extra.investedCredits &&
+               plan.productionStationId === extra.productionStationId, 'Additional plan state lost');
+        restore(rebuilt);
+        expect(Arrays.equals(full, write.invoke(handler)), 'Additional state changed on repeat save');
+
+        var cut = read.invoke(handler, Arrays.copyOf(full, full.length - 1));
+        expect(!cut.blueprints[existing].unlocked && cut.highestItemPrices[shield] === 300001, 'Truncated plan');
+        var bad = Arrays.copyOf(full, full.length);
+        bad[prefix.length] = 0;
+        var unknown = read.invoke(handler, bad);
+        expect(unknown.highestItemPrices[shield] === 0 && unknown.blueprints[existing].unlocked, 'Unknown tag');
+        bad = Arrays.copyOf(full, full.length);
+        bad[prefix.length + 4] = 127;
+        var oversized = read.invoke(handler, bad);
+        expect(oversized.highestItemPrices[shield] === 0 && oversized.credits === original.credits, 'Oversized tail');
+        bad = Arrays.copyOf(full, full.length);
+        bad[priced.length + 8] = 127;
+        expect(!read.invoke(handler, bad).blueprints[existing].unlocked, 'Unknown product ID');
+        bad = Arrays.copyOf(full, full.length);
+        bad[prefix.length + 20] = 127;
+        var badSystem = read.invoke(handler, bad);
+        expect(badSystem.highestItemPrices[shield] === 0 && badSystem.blueprints[existing].unlocked,
+               'Invalid system ID must not corrupt the following plan');
+        bad = Arrays.copyOf(full, full.length);
+        bad[priced.length + 16] = 127;
+        expect(!read.invoke(handler, bad).blueprints[existing].unlocked, 'Mismatched recipe');
+    } finally {
+        itemField.set(null, items);
+        Status.startNewGame();
+        restore(read.invoke(handler, prefix));
+    }
+    print('PASS: optional price and blueprint records, unchanged prefixes, unknown IDs, bad lengths and truncation');
+}
+
+// Simulate added slots without shipping any test locations. Exercise the full
+// writer, then decode its optional tail with both smaller and larger catalogs.
+function checkWorldProgress(handler, read, write, prefix) {
+    var GameRecord = Java.type('GoF2.GameRecord');
+    var DataInput = Java.type('java.io.DataInputStream');
+    var parse = method('LegacySaveReader', 'readCatalogProgress', [DataInput.class, GameRecord.class]);
+    parse.setAccessible(true);
+    var systems = Status.systemsVisited, visible = Status.visibleSystems, stations = Galaxy.getVisitedStations();
+    function decode(data) {
+        var result = new GameRecord();
+        result.systemsVisited = Arrays.copyOf(systems, 24);
+        result.visibleSystems = Arrays.copyOf(visible, 24);
+        result.visitedStations = Arrays.copyOf(stations, 102);
+        result.visibleSystems[22] = true;
+        parse.invoke(null, new DataInput(new java.io.ByteArrayInputStream(data)), result);
+        return result;
+    }
+    try {
+        Status.systemsVisited = Arrays.copyOf(systems, 24);
+        Status.visibleSystems = Arrays.copyOf(visible, 24);
+        Galaxy.setVisitedStations(Arrays.copyOf(stations, 102));
+        Status.systemsVisited[22] = true;
+        Status.visibleSystems[23] = true;
+        Galaxy.visitStation(101);
+        var full = write.invoke(handler);
+        expect(full.length === prefix.length + 41 && Arrays.equals(prefix, Arrays.copyOf(full, prefix.length)),
+               'SYS1/STN1 must follow the unchanged RMS prefix');
+        var small = read.invoke(handler, full);
+        expect(Arrays.equals(small.systemsVisited, systems) && Arrays.equals(small.visibleSystems, visible) &&
+               Arrays.equals(small.visitedStations, stations), 'Unknown world slots changed existing flags');
+        var tail = Arrays.copyOfRange(full, prefix.length, full.length);
+        var loaded = decode(tail);
+        expect(Arrays.equals(loaded.systemsVisited, Status.systemsVisited) && Arrays.equals(loaded.visibleSystems, Status.visibleSystems) &&
+               Arrays.equals(loaded.visitedStations, Galaxy.getVisitedStations()), 'World flag round trip');
+        var cut = decode(Arrays.copyOf(tail, tail.length - 1));
+        expect(cut.systemsVisited[22] && cut.visibleSystems[23] && !cut.visitedStations[101], 'Truncated STN1');
+        tail[11] = 0;
+        var bad = decode(tail);
+        expect(bad.systemsVisited[0] === systems[0] && bad.visibleSystems[0] === visible[0] &&
+               bad.visibleSystems[22] && bad.visitedStations[101], 'SYS1 must not overwrite legacy systems');
+    } finally {
+        Status.systemsVisited = systems;
+        Status.visibleSystems = visible;
+        Galaxy.setVisitedStations(stations);
+    }
+    expect(Arrays.equals(prefix, write.invoke(handler)), 'Base world save changed');
+    print('PASS: SYS1/STN1 round trip, untouched legacy slots, unknown locations and truncated station');
 }
 
 // Exercise the two extra RCP1 slots and the separate Particle Shield record.
@@ -390,6 +541,63 @@ function checkHangar() {
     print('PASS: trade-in, equipment transfer and shield, drill and bot Info values');
 }
 
+function checkItemOrder() {
+    var items = Globals.getItems(), ids = Java.type('GoF2.ItemIds');
+    var itemArray = Java.type('GoF2.Item[]');
+    var sort = Java.type('Main.HangarList').class.getDeclaredMethod('sortedItems', itemArray.class, java.lang.Boolean.TYPE);
+    sort.setAccessible(true);
+    function sorted(source, display) {
+        return sort.invoke(null, Java.to([source, display], 'java.lang.Object[]'));
+    }
+    var original = Java.from(items).reverse(), input = Java.to(original, 'GoF2.Item[]');
+    var storage = sorted(input, false), display = sorted(storage, true);
+    var expected = original.slice().sort(function(a, b) {
+        return a.getType() - b.getType() || a.getSort() - b.getSort() || a.getIndex() - b.getIndex();
+    });
+    function beam(item) { return [9, 10, 11].indexOf(item.getIndex()) >= 0; }
+    // Default display must match the pre-refactor group/subtype/ID order exactly.
+    expect(ids.GOLD === 154 && ids.TITAN === 155 && ids.PARTICLE_SHIELD === 176, 'Released IDs');
+    for (var i = 0; i < items.length; i++) {
+        expect(input[i] === original[i] && storage[i] === expected[i] && display[i] === expected[i], 'Item order at ' + i);
+        expect(items[i].isBeamLaser() === beam(items[i]), 'Beam family at ' + i);
+        var label = beam(items[i]) ? 'Beam Laser' : String(GlobalStatus.gameText.getText(98 + items[i].getSort()));
+        expect(String(GlobalStatus.gameText.itemTypeName(items[i])) === label, 'Info label at ' + i);
+        var single = [8,9,10,13,14,15,16,17,18,19,21].indexOf(items[i].getSort()) >= 0;
+        expect(items[i].canBeInstalledMultipleTimes() === !single, 'Mounting rule at ' + i);
+    }
+    print('PASS: display order, legacy trade order, beam family and equipment limits');
+}
+
+function checkModelSelection() {
+    var generator = Java.type('GoF2.Generator').class;
+    var method = generator.getDeclaredMethod('chooseDeliveryItem', Java.type('GoF2.Item[]').class);
+    method.setAccessible(true);
+    var items = Globals.getItems(), oldRandom = GlobalStatus.random;
+    var copy = Arrays.copyOf(items, items.length + 1);
+    copy[items.length] = items[70]; // An equipment slot outside the original ID range.
+    var expected = new java.util.Random(47);
+    GlobalStatus.random = new java.util.Random(47);
+    try {
+        for (var n = 0; n < 512; n++) {
+            var id;
+            do { id = 97 + expected.nextInt(80); }
+            while (!items[id].getSinglePrice() || id === 175 || id === 164 || id === 131);
+            var actual = method.invoke(null, Java.to([copy], 'java.lang.Object[]'));
+            expect(actual.getIndex() === id, 'Delivery pool or RNG changed at pick ' + n);
+        }
+    } finally { GlobalStatus.random = oldRandom; }
+    var ship = freshShip();
+    ship.setEquipment(items[75].makeItem(), 0);
+    expect(ship.hasRepairBot() && ship.getHullRepairMs() === 600 && ship.getArmorRepairMs() === 1000, 'Bot defaults');
+    var intervals = Java.to([0,75,1,3,2,15,3,4,4,8,5,6,6,80,7,4500,8,4721,35,0,38,333,39,555], 'int[]');
+    var bot = new (Java.type('GoF2.Item'))(null, null, intervals);
+    ship.setEquipment(bot.makeItem(), 0);
+    expect(ship.getHullRepairMs() === 333 && ship.getArmorRepairMs() === 555, 'Bot attributes');
+    ship.setEquipment(items[70].makeItem(), 0);
+    expect(!ship.hasRepairBot() && ship.getFirstEquipmentOfSort(13).getIndex() === 70, 'Equipment reset');
+    print('PASS: 512 original delivery draws, equipment filtering and repair intervals');
+}
+
 function checkRefinery() {
     var Hangar = Java.type('Main.HangarWindow');
     Status.startNewGame();
@@ -498,6 +706,8 @@ function checkCampaign() {
     var items = Globals.getItems();
     var freelance = new (Java.type('GoF2.Mission'))(11, 0, 10);
     Status.setFreelanceMission(freelance);
+    var encode = method('SaveSerializer', 'encode', []);
+    var decode = method('SaveSerializer', 'decode', [Java.type('byte[]').class]);
     for (var stage = 0; stage <= 45; stage++) {
         if (stage === 4 || stage === 6) add(155, 2);
         if (stage === 8) {
@@ -512,10 +722,13 @@ function checkCampaign() {
         if (stage > 0) Status.nextCampaignMission();
 
         var m = Status.getCampaignMission();
+        var saved = decode.invoke(instance('SaveSerializer'), encode.invoke(instance('SaveSerializer')));
+        expect(saved.currentCampaignMissionIndex === stage && saved.storyMission.getType() === types[stage] &&
+               saved.storyMission.getTargetStation() === stations[stage], 'Save campaign stage ' + stage);
         var threshold = {2:10, 4:25, 13:7, 20:6}[stage] || 0;
         var reward = {23:20000, 31:30000}[stage] || 0;
         var visible = stage !== 13 && stage !== 37 && stage !== 45;
-        expect(Status.getCurrentCampaignMission() === stage && m.isCampaignMission() &&
+        expect(Status.getCurrentCampaignMission() === stage && Status.getStoryProgress() === stage && m.isCampaignMission() &&
                m.getType() === types[stage] && m.getTargetStation() === stations[stage] &&
                m.getReward() === reward && m.getStatusValue_() === threshold && m.isVisible() === visible &&
                Status.getFreelanceMission() === freelance, 'Campaign mission at stage ' + stage);
@@ -540,8 +753,9 @@ function checkCampaign() {
         if (stage === 34) expect(cargo(175) === 1 && Status.getBluePrints()[10].unlocked, 'Khador hand-in');
     }
     Status.nextCampaignMission();
-    expect(Status.getCredits() === 40000 && Status.getCampaignMission().isEmpty(), 'Duplicate ending reward');
-    print('PASS: campaign setup for stages 0-45, tutorial, map, cargo, wormholes, rewards and free mission slot');
+    expect(Status.getCredits() === 40000 && Status.getCampaignMission().isEmpty() &&
+           Status.getCurrentCampaignMission() === 45, 'Duplicate ending reward or invalid terminal ID');
+    print('PASS: campaign setup and saves for stages 0-45, tutorial, map, cargo, wormholes, rewards and free mission slot');
 }
 
 function checkKhador() {
@@ -566,7 +780,7 @@ function checkKhador() {
     print('PASS: Khador rejects crystals and four essence, consumes five and credits the recipe');
 }
 
-function buyParticlePlan(agents, shield) {
+function loungeWith(agents) {
     // Let the lounge wrap text without loading image textures. These calls
     // are internal game events in the test JVM, with no keyboard or window.
     var font = blank('AE.ImageFont');
@@ -579,6 +793,61 @@ function buyParticlePlan(agents, shield) {
     var bar = blank('Main.SpaceLounge');
     field(bar, 'agents').set(bar, agents);
     field(bar, 'popup').set(bar, new (Java.type('GoF2.Popup'))());
+    return bar;
+}
+
+function checkBlueprintSales() {
+    Status.startNewGame();
+    var seller = Status.getSpecialAgents()[0], price = seller.getSellItemPrice();
+    var invalid = FileRead.loadAgents()[0];
+    field(invalid, 'blueprintItemId').setInt(invalid, Java.type('GoF2.ItemIds').GOLD);
+    Status.setCurrentStation_andInitSystem_(Galaxy.getStation(seller.getStationId()));
+    Status.getStation().setBarAgents(Java.to([invalid, seller], 'GoF2.Agent[]'));
+    Status.setCredits(2 * price);
+
+    // Older builds could save a non-recipe offer. The station and the special
+    // agent list also restore independent copies of the same valid seller.
+    var legacy = java.lang.Boolean.getBoolean('gof2.checkLegacy');
+    var codec = instance(legacy ? 'LegacyWriter' : 'SaveSerializer');
+    var write = method(legacy ? 'LegacyWriter' : 'SaveSerializer', legacy ? 'recordStoreToByteArray' : 'encode', []);
+    var read = method(legacy ? 'LegacySaveReader' : 'SaveSerializer',
+                      legacy ? 'readRecordFromByteArray' : 'decode', [Java.type('byte[]').class]);
+    restore(read.invoke(codec, write.invoke(codec)));
+    var agents = Status.getStation().getBarAgents(), plan = Status.getBluePrints()[0];
+    function unavailable(agent, reason) {
+        var bar = loungeWith(Java.to([agent], 'GoF2.Agent[]'));
+        var before = write.invoke(codec);
+        bar.handleKeystate(256);
+        expect(field(bar, 'chatType_').getInt(bar) === 3, reason + ' still offered');
+        // A pending confirmation must also recheck the plan before charging.
+        field(bar, 'chatType_').setInt(bar, 2);
+        field(bar, 'missionConfirmPopup').setBoolean(bar, true);
+        field(bar, 'popup').get(bar).set('Confirm', true);
+        bar.handleKeystate(256);
+        expect(!agent.hasAcceptedOffer() && !bar.hangarNeedsUpdate() && Arrays.equals(before, write.invoke(codec)),
+               reason + ' changed credits, acceptance or progress');
+    }
+    unavailable(agents[0], 'Gold without a recipe');
+    var bar = loungeWith(Java.to([agents[1]], 'GoF2.Agent[]'));
+    var stage = field(bar, 'chatType_');
+    bar.handleKeystate(256);
+    for (var i = 0; i < 10 && stage.getInt(bar) === 1; i++) bar.handleKeystate(256);
+    expect(stage.getInt(bar) === 2, 'Missing Wolverine offer');
+    bar.handleKeystate(256);
+    bar.handleKeystate(32); // decline
+    bar.handleKeystate(256);
+    expect(!plan.unlocked && !agents[1].hasAcceptedOffer() && Status.getCredits() === 2 * price,
+           'Cancelled blueprint sale changed state');
+    bar.handleKeystate(256);
+    bar.handleKeystate(256);
+    expect(plan.getIndex() === agents[1].getSellBlueprintIndex() && plan.unlocked && agents[1].hasAcceptedOffer() &&
+           bar.hangarNeedsUpdate() && Status.getCredits() === price, 'Wolverine sale');
+    unavailable(Status.getSpecialAgents()[0], 'Already owned Wolverine');
+    print('PASS: restored ' + (legacy ? 'RMS' : 'G2SV') + ' lounge offers, missing recipe, cancel, purchase and duplicate');
+}
+
+function buyParticlePlan(agents, shield) {
+    var bar = loungeWith(agents);
     var stage = field(bar, 'chatType_');
     function choose() {
         bar.handleKeystate(256);
@@ -695,20 +964,46 @@ GlobalStatus.random = new java.util.Random(1);
 Globals.OnInitialize();
 checkTables();
 checkEconomy();
-if (savePath !== null) checkSave();
-else print('SKIP: pass an RMS record to check save compatibility');
+if (enhanced || savePath !== null) checkSave();
+else print('SKIP: pass an RMS record to check stock save compatibility');
 if (enhanced) {
     GlobalStatus.screenWidth = 640;
     GlobalStatus.screenHeight = 320;
     GlobalStatus.gameText = new (Java.type('GoF2.GameText'))();
     GlobalStatus.gameText.setLanguage(6);
     expect(GlobalStatus.gameText.getText(744) !== '<ERROR|LANG>', 'Missing game text');
+    var config = Java.type('GoF2.ModConfig');
+    var text = GlobalStatus.gameText;
+    for (var id = 0; id < config.STOCK_ITEM_COUNT; id++) {
+        expect(String(Globals.getItemName(id)) === String(text.getText(569 + id)), 'Stock name ' + id);
+        expect(config.weaponVisual(id) === id, 'Stock weapon visual ' + id);
+        expect(String(config.description(id, text)) !== '<ERROR|LANG>', 'Stock description ' + id);
+    }
+    expect(String(Globals.getItemName(176)) === 'Particle Shield' && String(text.getText(745)) === 'Veteran',
+           'Extended name must not alias first medal');
+    expect(String(config.description(176, text)).indexOf('antimatter') >= 0 &&
+           String(config.description(165, text)).indexOf('30 tons') >= 0, 'Enhanced descriptions');
+    print('PASS: stock and extended names, descriptions and weapon templates');
     checkSystemReuse();
     checkShops();
     checkHangar();
+    checkItemOrder();
+    checkModelSelection();
+    var savedRandom = GlobalStatus.random, reference = new java.util.Random(47);
+    GlobalStatus.random = new java.util.Random(47);
+    for (var draw = 0; draw < 500; draw++) {
+        var candidate;
+        do { candidate = reference.nextInt(37); } while ([0,8,9,10,13,14,15].indexOf(candidate) >= 0);
+        expect(Globals.getRandomEnemyFighter(0) === candidate, 'Random ship ' + draw);
+    }
+    expect(Globals.getRandomEnemyFighter(1) === 9 && Globals.getRandomEnemyFighter(9) === 8 &&
+           GlobalStatus.random.nextInt() === reference.nextInt(), 'Special race selection');
+    GlobalStatus.random = savedRandom;
+    print('PASS: 500 stock fighter draws and unchanged RNG state');
     checkRefinery();
     checkMining();
     checkKhador();
+    checkBlueprintSales();
     checkBlueprintsAndMedals();
     checkCampaign();
 }

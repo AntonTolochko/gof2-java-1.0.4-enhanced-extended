@@ -1,0 +1,16 @@
+{
+  "name": "Razor 6",
+  "hull": 135,
+  "cargoCapacity": 60,
+  "price": 83700,
+  "primarySlots": 4,
+  "secondarySlots": 1,
+  "turretSlots": 0,
+  "equipmentSlots": 6,
+  "handlingHundredths": 130,
+  "model": "razor-6",
+  "previewDistance": 916,
+  "hangarOffset": -102,
+  "randomShop": true,
+  "randomNpc": true
+}

@@ -1,0 +1,42 @@
+{
+  "type": "combat",
+  "target": "var-hastra",
+  "description": 389,
+  "briefing": [
+    {
+      "speaker": "gunant",
+      "text": 906
+    },
+    {
+      "speaker": "info",
+      "text": 907
+    },
+    {
+      "speaker": "info",
+      "text": 908
+    }
+  ],
+  "success": [
+    {
+      "speaker": "gunant",
+      "text": 911
+    },
+    {
+      "speaker": "keith",
+      "text": 912
+    },
+    {
+      "speaker": "gunant",
+      "text": 913
+    },
+    {
+      "speaker": "keith",
+      "text": 914
+    },
+    {
+      "speaker": "gunant",
+      "text": 915
+    }
+  ],
+  "next": "dock-after-defense"
+}

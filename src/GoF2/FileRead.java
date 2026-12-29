@@ -7,6 +7,8 @@ import java.io.InputStream;
 
 public final class FileRead {
    private static Class varClass;
+   // Station part groups are one-based. Vossk stations share the group after the station slots.
+   private static final int VOSSK_MODEL_SLOT = ModConfig.STOCK_STATION_COUNT;
 
    public final Station loadStation(int var1) {
       return loadStationsBinary(new short[]{(short)var1})[0];
@@ -44,17 +46,14 @@ public final class FileRead {
    }
 
    public static int[] loadShipParts(int var0) {
+      var0 = ModConfig.SHIP_MODEL[var0];
       int[] var1 = null;
 
       try {
          InputStream var2 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/shipparts.bin");
          DataInputStream var7 = new DataInputStream(var2);
 
-         for (int var3 = 0; var3 < ModConfig.SHIP_COUNT; var3++) {
-            if (var7.available() == 0) {
-               return null;
-            }
-
+         while (var7.available() > 0) {
             byte var4 = var7.readByte();
             var1 = new int[var7.readByte() * 10];
 
@@ -72,11 +71,13 @@ public final class FileRead {
             }
 
             if (var4 == var0 + 1) {
+               var7.close();
                return var1;
             }
          }
 
          var7.close();
+         return null;
       } catch (IOException var6) {
          var6.printStackTrace();
       }
@@ -86,17 +87,14 @@ public final class FileRead {
 
    public static int[] loadStationParts(int var0, int var1) {
       int[] var2 = null;
-      var0 = var1 == 1 ? 100 : var0;
+      if (var1 == 1) var0 = VOSSK_MODEL_SLOT;
+      else if (var0 >= 0 && var0 < ModConfig.STATION_MODEL.length) var0 = ModConfig.STATION_MODEL[var0];
 
       try {
          InputStream var9 = (varClass == null ? (varClass = getClassForName("java.lang.Class")) : varClass).getResourceAsStream("/data/txt/stationparts.bin");
          DataInputStream var10 = new DataInputStream(var9);
 
-         for (int var3 = 0; var3 < 101; var3++) {
-            if (var10.available() == 0) {
-               return null;
-            }
-
+         while (var10.available() > 0) {
             byte var4 = var10.readByte();
             short var5 = var10.readShort();
             (var2 = new int[(var10.readByte() + 1) * 7])[0] = var5;
@@ -118,11 +116,13 @@ public final class FileRead {
             }
 
             if (var4 == var0 + 1) {
+               var10.close();
                return var2;
             }
          }
 
          var10.close();
+         return null;
       } catch (IOException var7) {
          var7.printStackTrace();
       }
@@ -149,10 +149,14 @@ public final class FileRead {
 
             for (int var10 = 0; var10 < var12.length; var10++) {
                if (var12[var10] == var4) {
-                  var1[var3++] = new Station(var5, var6, var7, var8, var9);
+                  // Preserve V3's file order (including K'ontrr). New systems use their orbit list.
+                  int orbit = var0.getId() < ModConfig.STOCK_SYSTEM_COUNT ? var3 : var10;
+                  var1[orbit] = new Station(var5, var6, var7, var8, var9);
+                  var3++;
                }
 
                if (var3 == var12.length) {
+                  var13.close();
                   return var1;
                }
             }

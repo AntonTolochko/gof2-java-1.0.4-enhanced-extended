@@ -1,0 +1,17 @@
+{
+  "name": "Weymire Punch",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 873,
+    "max": 1679,
+    "minSystem": "weymire",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

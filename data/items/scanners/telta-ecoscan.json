@@ -1,0 +1,22 @@
+{
+  "name": "Telta Ecoscan",
+  "type": "scanner",
+  "descriptionTextId": 362,
+  "techLevel": 3,
+  "price": {
+    "min": 7900,
+    "max": 8166,
+    "minSystem": "oombak",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": "sporrk"
+  },
+  "stats": {
+    "scanTimeMs": 3000,
+    "showClassA": false,
+    "showCargo": true
+  }
+}

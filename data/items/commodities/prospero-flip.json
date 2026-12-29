@@ -1,0 +1,17 @@
+{
+  "name": "Prospero Flip",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 262,
+    "max": 374,
+    "minSystem": "prospero",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

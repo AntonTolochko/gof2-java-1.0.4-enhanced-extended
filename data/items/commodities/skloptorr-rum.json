@@ -1,0 +1,17 @@
+{
+  "name": "S'kloptorr Rum",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 245,
+    "max": 480,
+    "minSystem": "skloptorr",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

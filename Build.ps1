@@ -6,7 +6,12 @@ param(
     [string]$OutputJar,
     [string]$ContentFile = (Join-Path $PSScriptRoot 'content.json'),
     [string]$StockSource,
+    [string]$ItemDirectory = (Join-Path $PSScriptRoot 'data/items'),
     [string]$IconDirectory = (Join-Path $PSScriptRoot 'assets/items'),
+    [string]$MissionDirectory = (Join-Path $PSScriptRoot 'data/missions'),
+    [string]$ModelDirectory = (Join-Path $PSScriptRoot 'assets/models'),
+    [string]$ShipIconDirectory = (Join-Path $PSScriptRoot 'assets/ships'),
+    [string]$WorldDirectory = (Join-Path $PSScriptRoot 'data/world'),
     [string]$TableDirectory = (Join-Path $PSScriptRoot 'tables/stock'),
     [string]$AssetDirectory = (Join-Path $PSScriptRoot 'assets/stock')
 )
@@ -37,6 +42,7 @@ if ([IO.Path]::GetExtension($output) -ine '.jar') { throw 'The output must be a 
 
 # Only API stubs are on the boot class path. No game classes are on either path.
 $api = 'cldc11.jar', 'midp21.jar', 'jsr135.jar', 'mascotv3.jar', 'nokiaui.jar'
+if ($Variant -eq 'Enhanced') { $api += 'jsr75_file.jar' }
 $libs = foreach ($name in $api) { (Resolve-Path -LiteralPath (Join-Path $sdk "libs/$name")).Path }
 $boot = $libs -join ';'
 $work = Join-Path ([IO.Path]::GetTempPath()) ('gof2-src-' + [Guid]::NewGuid().ToString('N'))
@@ -59,6 +65,10 @@ function Write-GameEntry([IO.Compression.ZipArchive]$Archive, [string]$Name, [by
 
 function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
     $manifest = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'MANIFEST.MF'))
+    if ($Variant -eq 'Enhanced') {
+        $manifest = $manifest.TrimEnd() + "`r`nMIDlet-Permissions: javax.microedition.io.Connector.file.read," +
+            "`r`n javax.microedition.io.Connector.file.write"
+    }
     $manifest = ($manifest.TrimEnd() -replace '\r?\n', "`r`n") + "`r`n`r`n"
     $archive = [IO.Compression.ZipFile]::Open($Destination, [IO.Compression.ZipArchiveMode]::Create)
     try {
@@ -74,7 +84,21 @@ function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
         }
         $resources = [IO.Compression.ZipFile]::OpenRead($Data)
         try {
-            if ($resources.Entries.Count -ne 634) { throw 'Incomplete resource archive.' }
+            $resourceCount = $resources.Entries.Count
+            $counts = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'tools/catalog.json') | ConvertFrom-Json
+            $iconFiles = if ($Variant -eq 'Stock') { 1 } else { (Get-Content -Raw -LiteralPath $catalog | ConvertFrom-Json).Count }
+            $expected = $counts.sharedAssets + $counts.tables + $iconFiles
+            if ($Variant -eq 'Enhanced') {
+                $ids = Get-Content -Raw -LiteralPath (Join-Path $WorldDirectory 'ids.json') | ConvertFrom-Json
+                $expected += $counts.ships + $ids.ships.Count - 1
+                foreach ($kind in 'ships','stations') {
+                    $dir = Join-Path $ModelDirectory $kind
+                    if (Test-Path -LiteralPath $dir) {
+                        $expected += @(Get-ChildItem -LiteralPath $dir -File | Where-Object Extension -In '.mbac','.mtra','.bmp').Count
+                    }
+                }
+            }
+            if ($resourceCount -ne $expected) { throw 'Incomplete resource archive.' }
             foreach ($entry in $resources.Entries) {
                 if (!$entry.FullName.StartsWith('data/')) { throw "Unexpected resource: $($entry.FullName)" }
                 $inputStream = $entry.Open()
@@ -88,16 +112,27 @@ function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
                 }
             }
         } finally { $resources.Dispose() }
-        Write-Host "Packed $($names.Count) verified classes and 634 resources."
+        Write-Host "Packed $($names.Count) verified classes and $resourceCount resources."
     } finally { $archive.Dispose() }
 }
 
 try {
     foreach ($path in $classes, $verified, $empty) { [void][IO.Directory]::CreateDirectory($path) }
     $config = if ($Variant -eq 'Enhanced') { (Resolve-Path -LiteralPath $ContentFile).Path }
+    $catalog = Join-Path $work 'items.json'
+    $options = @()
+    $world = @()
+    if ($config) {
+        $world += (Resolve-Path -LiteralPath $WorldDirectory).Path
+        $options += $config
+        $options += $world
+    }
+    & $jjs (Join-Path $PSScriptRoot 'tools/ItemCatalog.js') (Join-Path $PSScriptRoot 'tools/CompileItems.js') -- $ItemDirectory $catalog @options
+    if ($LASTEXITCODE) { throw 'Item compilation failed.' }
     & (Join-Path $PSScriptRoot 'tools/StockAssets.ps1') -Mode Create -AssetDirectory $assets -OutputJar $assetJar `
-        -TableDirectory $tables -IconDirectory $IconDirectory -EnhancedContent $config
-    & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar
+        -ItemCatalog $catalog -IconDirectory $IconDirectory -EnhancedContent $config
+    if ($config) { $world += $ModelDirectory }
+    & $jjs '-J-Duser.timezone=UTC' (Join-Path $PSScriptRoot 'tools/tables.js') -- create $assetJar $tables $dataJar $catalog @world
     if ($LASTEXITCODE) { throw 'Table encoding failed.' }
 
     $source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'src')).Path
@@ -108,9 +143,12 @@ try {
         $validate = Join-Path $PSScriptRoot 'tools/content.js'
         $pack = Join-Path $PSScriptRoot 'tools/EnhancedData.js'
         $art = Join-Path $PSScriptRoot 'assets'
-        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code
+        & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory @world $ShipIconDirectory $MissionDirectory
         if ($LASTEXITCODE) { throw 'Enhanced data generation failed.' }
         $generated = @($code)
+        foreach ($name in 'ItemIds','ItemType','ItemGroup','ShipIds','StationIds','SystemIds','StoryStage','StoryData') {
+            $generated += Join-Path $work "$name.java"
+        }
         $dataJar = $enhanced
     } elseif ($StockSource) {
         $source = (Resolve-Path -LiteralPath $StockSource).Path

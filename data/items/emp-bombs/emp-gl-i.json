@@ -1,0 +1,25 @@
+{
+  "name": "EMP GL I",
+  "type": "emp-bomb",
+  "descriptionTextId": 344,
+  "techLevel": 4,
+  "price": {
+    "min": 65,
+    "max": 70,
+    "minSystem": "weymire",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": "sporrk"
+  },
+  "stats": {
+    "damage": 2,
+    "empDamage": 80,
+    "rechargeMs": 6000,
+    "lifetimeMs": 6000,
+    "speed": 7,
+    "magnitude": 22000
+  }
+}

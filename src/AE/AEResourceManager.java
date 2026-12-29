@@ -18,7 +18,7 @@ public final class AEResourceManager {
       if (texturePaths == null) {
          (texturePaths = new String[1])[0] = var1;
          textures = new ITexture[1];
-         (textureIds = new int[1])[0] = 0;
+         (textureIds = new int[1])[0] = var0;
          (loadedTextures = new boolean[1])[0] = false;
       } else {
          String[] var2 = new String[texturePaths.length + 1];
@@ -30,7 +30,7 @@ public final class AEResourceManager {
          textures = var3;
          int[] var4 = new int[textureIds.length + 1];
          System.arraycopy(textureIds, 0, var4, 0, textureIds.length);
-         var4[textureIds.length] = 0;
+         var4[textureIds.length] = var0;
          textureIds = var4;
          boolean[] var5 = new boolean[loadedTextures.length + 1];
          System.arraycopy(loadedTextures, 0, var5, 0, loadedTextures.length);

@@ -10,11 +10,14 @@ import AE.Math.AEMath;
 import AE.Math.AEVector3D;
 import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
+import GoF2.ItemIds;
 import GoF2.Achievements;
 import GoF2.Agent;
+import GoF2.BluePrint;
 import GoF2.Galaxy;
 import GoF2.Generator;
 import GoF2.Globals;
+import GoF2.HangarTransactions;
 import GoF2.Item;
 import GoF2.Layout;
 import GoF2.ListItem;
@@ -31,7 +34,6 @@ public final class SpaceLounge {
    private Popup popup;
    private ListItemWindow intemInfoWindow;
    private Camera camera;
-   private Image items;
    private Image itemTypes;
    private int chatType_;
    private boolean newSystemWaitingToBeSeen;
@@ -291,7 +293,7 @@ public final class SpaceLounge {
                                  Item[] var21;
                                  if ((var21 = Status.getShip().getCargo()) != null) {
                                     for (int var24 = 0; var24 < var21.length; var24++) {
-                                       if (var21[var24].setUnsaleable() && var21[var24].getIndex() == 116) {
+                                       if (var21[var24].setUnsaleable() && var21[var24].getIndex() == ItemIds.SECURE_CONTAINER) {
                                           Status.getShip().removeCargo(var21[var24]);
                                           this.hangarUpdate = true;
                                           break;
@@ -309,7 +311,7 @@ public final class SpaceLounge {
 
                            if (var6.getMission().getType() == 0) {
                               Item var22;
-                              (var22 = Globals.getItems()[116].makeItem(var6.getMission().getCommodityAmount_())).setUnsaleable(true);
+                              (var22 = Globals.getItems()[ItemIds.SECURE_CONTAINER].makeItem(var6.getMission().getCommodityAmount_())).setUnsaleable(true);
                               Status.getShip().addCargo(var22);
                            } else if (var6.getMission().getType() == 11) {
                               Status.setPassengers(var6.getMission().getCommodityAmount_());
@@ -341,22 +343,21 @@ public final class SpaceLounge {
                         case 2:
                            Status.changeCredits(-var6.getSellItemPrice());
                            Status.getShip().addCargo(Globals.getItems()[var6.getSellItemIndex()].makeItem(var6.getSellItemQuantity()));
-                           if (var6.getSellItemIndex() >= 132 && var6.getSellItemIndex() < 154) {
-                              Status.drinkTypesPossesed[var6.getSellItemIndex() - 132] = true;
+                           if (var6.getSellItemIndex() >= Item.FIRST_DRINK && var6.getSellItemIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
+                              Status.drinkTypesPossesed[var6.getSellItemIndex() - Item.FIRST_DRINK] = true;
                            }
 
                            this.hangarUpdate = true;
                            break;
                         case 3:
-                           Status.changeCredits(-var6.getSellItemPrice());
-
-                           for (int var20 = 0; var20 < Status.getBluePrints().length; var20++) {
-                              if (Status.getBluePrints()[var20].getIndex() == var6.getSellBlueprintIndex()) {
-                                 Status.getBluePrints()[var20].unlock();
-                                 break;
-                              }
+                           BluePrint plan = availableBlueprint(var6);
+                           if (plan == null) {
+                              this.missionConfirmPopup = false;
+                              this.chatType_ = 0;
+                              return true;
                            }
-
+                           Status.changeCredits(-var6.getSellItemPrice());
+                           plan.unlock();
                            this.hangarUpdate = true;
                            break;
                         case 4:
@@ -461,7 +462,7 @@ public final class SpaceLounge {
                                  var4 = Status.replaceTokens(
                                     Status.replaceTokens(
                                        GlobalStatus.gameText.getText(503),
-                                       GlobalStatus.gameText.particleItemName(569 + Globals.getItems()[var5.getSellBlueprintIndex()].getIndex()),
+                                       GlobalStatus.gameText.itemName(Globals.getItems()[var5.getSellBlueprintIndex()].getIndex()),
                                        "#P"
                                     ),
                                     Layout.formatCredits(var5.getSellItemPrice()),
@@ -480,7 +481,7 @@ public final class SpaceLounge {
                                  var4 = Status.replaceTokens(
                                     Status.replaceTokens(
                                        Status.replaceTokens(GlobalStatus.gameText.getText(502), "" + var5.getSellItemQuantity(), "#Q"),
-                                       GlobalStatus.gameText.particleItemName(569 + var5.getSellItemIndex()),
+                                       GlobalStatus.gameText.itemName(var5.getSellItemIndex()),
                                        "#P"
                                     ),
                                     Layout.formatCredits(var5.getSellItemPrice()),
@@ -579,7 +580,6 @@ public final class SpaceLounge {
                         } else {
                            if (this.intemInfoWindow == null) {
                               this.intemInfoWindow = new ListItemWindow();
-                              this.items = AEFile.loadCryptedImage("/data/interface/items.png");
                               this.itemTypes = AEFile.loadCryptedImage("/data/interface/item_types.png");
                            }
 
@@ -587,9 +587,7 @@ public final class SpaceLounge {
                               this.intemInfoWindow
                                  .setup(
                                     new ListItem(Globals.getItems()[this.agents[this.selectedAgent].getSellItemIndex()]),
-                                    this.items,
                                     this.itemTypes,
-                                    null,
                                     null,
                                     false
                                  );
@@ -599,9 +597,7 @@ public final class SpaceLounge {
                                     this.intemInfoWindow
                                        .setup(
                                           new ListItem(Globals.getItems()[Status.getBluePrints()[var14].getIndex()]),
-                                          this.items,
                                           this.itemTypes,
-                                          null,
                                           null,
                                           false
                                        );
@@ -759,6 +755,19 @@ public final class SpaceLounge {
       }
    }
 
+   // Restored offers can outlive a recipe or a purchase from another seller.
+   private static BluePrint availableBlueprint(Agent seller) {
+      BluePrint[] plans = Status.getBluePrints();
+      int product = seller.getSellBlueprintIndex();
+      for (int i = 0; i < plans.length; i++) {
+         BluePrint plan = plans[i];
+         if (plan != null && plan.getIndex() == product) {
+            return plan.unlocked ? null : plan;
+         }
+      }
+      return null;
+   }
+
    private void startChat() {
       Agent var1;
       if (!(var1 = this.agents[this.selectedAgent]).isGenericAgent_()) {
@@ -766,7 +775,7 @@ public final class SpaceLounge {
          if (var1.getEvent() > 0) {
             var10 = GlobalStatus.gameText.getText(492);
          } else {
-            if (!var1.hasAcceptedOffer()) {
+            if (!var1.hasAcceptedOffer() && (var1.getType() == 4 || availableBlueprint(var1) != null)) {
                Status.barInteractions++;
                if (var1.getType() == 4) {
                   var10 = GlobalStatus.gameText.getText(505 + GlobalStatus.random.nextInt(2));
@@ -782,7 +791,7 @@ public final class SpaceLounge {
                   var10 = Status.replaceTokens(
                      Status.replaceTokens(
                         var10 + " " + GlobalStatus.gameText.getText(507),
-                        GlobalStatus.gameText.particleItemName(569 + Globals.getItems()[var1.getSellBlueprintIndex()].getIndex()),
+                        GlobalStatus.gameText.itemName(Globals.getItems()[var1.getSellBlueprintIndex()].getIndex()),
                         "#N"
                      ),
                      Layout.formatCredits(var1.getSellItemPrice()),
@@ -873,7 +882,7 @@ public final class SpaceLounge {
                      Status.replaceTokens(
                         Status.replaceTokens(GlobalStatus.gameText.getText(var35 + 455), Globals.getRandomPlanetName(), "#S"), var1.getFullName(), "#N"
                      ),
-                     GlobalStatus.gameText.getText(723 + GlobalStatus.random.nextInt(10)),
+                     GlobalStatus.gameText.itemName(HangarTransactions.FIRST_ORE + GlobalStatus.random.nextInt(HangarTransactions.ORE_COUNT)),
                      "#ORE"
                   );
                   break;
@@ -884,7 +893,7 @@ public final class SpaceLounge {
                         Status.replaceTokens(
                            var5 + "\n" + GlobalStatus.gameText.getText(412 + GlobalStatus.random.nextInt(2)), "" + var1.getSellItemQuantity(), "#Q"
                         ),
-                        GlobalStatus.gameText.particleItemName(569 + var1.getSellItemIndex()),
+                        GlobalStatus.gameText.itemName(var1.getSellItemIndex()),
                         "#P"
                      ),
                      Layout.formatCredits(var1.getSellItemPrice()),
@@ -906,7 +915,7 @@ public final class SpaceLounge {
                         Status.replaceTokens(
                            var5 + GlobalStatus.gameText.getText(416 + GlobalStatus.random.nextInt(2)), "" + var1.getMission().getCommodityAmount_(), "#Q"
                         ),
-                        GlobalStatus.gameText.particleItemName(569 + var1.getMission().getCommodityIndex()),
+                        GlobalStatus.gameText.itemName(var1.getMission().getCommodityIndex()),
                         "#P"
                      ),
                      Layout.formatCredits(var1.getMission().getReward()),
@@ -975,22 +984,24 @@ public final class SpaceLounge {
       this.hangarUpdate = false;
    }
 
+   private static final int PARTICLE_SELLER_MESSAGE = 16;
+
    private static Agent[] particleLounge(Agent[] var0) {
       if (Status.getStation().getId() == GoF2.ModConfig.SELLER_STATION) {
          if (var0 == null) {
             var0 = new Agent[0];
          }
 
-         if (var0.length != 0 && var0[0].getMessageId() == 16) {
-            var0[0].setOfferAccepted(Status.getBluePrints()[13].unlocked);
+         if (var0.length != 0 && var0[0].getMessageId() == PARTICLE_SELLER_MESSAGE) {
+            var0[0].setOfferAccepted(Status.getBluePrints()[GoF2.ModConfig.PLAN_PARTICLE_SHIELD].unlocked);
             return var0;
          } else {
             Agent[] var1 = new Agent[var0.length + 1];
             System.arraycopy(var0, 0, var1, 1, var0.length);
-            Agent var2 = new Agent(16, GoF2.ModConfig.SELLER_NAME, GoF2.ModConfig.SELLER_STATION,
-                  GoF2.ModConfig.SELLER_SYSTEM, GoF2.ModConfig.SELLER_RACE, true, -1, GoF2.ModConfig.SHIELD_ID, GoF2.ModConfig.SHIELD_PLAN_PRICE);
+            Agent var2 = new Agent(PARTICLE_SELLER_MESSAGE, GoF2.ModConfig.SELLER_NAME, GoF2.ModConfig.SELLER_STATION,
+                  GoF2.ModConfig.SELLER_SYSTEM, GoF2.ModConfig.SELLER_RACE, true, -1, ItemIds.PARTICLE_SHIELD, GoF2.ModConfig.SHIELD_PLAN_PRICE);
             var2.setImageParts(ImageFactory.createChar(true, GoF2.ModConfig.SELLER_RACE));
-            var2.setOfferAccepted(Status.getBluePrints()[13].unlocked);
+            var2.setOfferAccepted(Status.getBluePrints()[GoF2.ModConfig.PLAN_PARTICLE_SHIELD].unlocked);
             var1[0] = var2;
             Status.getStation().setBarAgents(var1);
             return var1;

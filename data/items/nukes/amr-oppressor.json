@@ -1,0 +1,24 @@
+{
+  "name": "AMR Oppressor",
+  "type": "nuke",
+  "descriptionTextId": 346,
+  "techLevel": 5,
+  "price": {
+    "min": 1200,
+    "max": 1557,
+    "minSystem": "union",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": "sporrk"
+  },
+  "stats": {
+    "damage": 560,
+    "rechargeMs": 6500,
+    "lifetimeMs": 6500,
+    "speed": 7,
+    "magnitude": 30000
+  }
+}

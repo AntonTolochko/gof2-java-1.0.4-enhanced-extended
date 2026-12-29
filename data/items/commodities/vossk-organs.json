@@ -1,0 +1,17 @@
+{
+  "name": "Vossk Organs",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 7,
+  "price": {
+    "min": 19000,
+    "max": 30000,
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 7,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

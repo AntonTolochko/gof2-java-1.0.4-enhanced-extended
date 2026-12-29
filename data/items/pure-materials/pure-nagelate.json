@@ -1,0 +1,22 @@
+{
+  "name": "Nagelat Core",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 114,
+    "max": 666,
+    "minSystem": "magnetar",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false,
+    "guaranteedStation": "parrenkk"
+  },
+  "stats": {},
+  "enhanced": {
+    "name": "Pure Nagelate",
+    "description": "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+  }
+}

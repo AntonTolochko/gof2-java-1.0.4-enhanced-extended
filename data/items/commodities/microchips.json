@@ -1,0 +1,17 @@
+{
+  "name": "Microchips",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 7,
+  "price": {
+    "min": 15,
+    "max": 38,
+    "minSystem": "nesla",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,23 @@
+{
+  "name": "K'booskk",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 2,
+  "price": {
+    "min": 14500,
+    "max": 18294,
+    "minSystem": "kontrr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": true,
+    "guaranteedStation": "barrtu"
+  },
+  "stats": {
+    "damage": 12,
+    "rechargeMs": 530,
+    "lifetimeMs": 1500,
+    "speed": 14
+  }
+}

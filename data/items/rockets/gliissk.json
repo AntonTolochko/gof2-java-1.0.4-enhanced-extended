@@ -1,0 +1,23 @@
+{
+  "name": "G'liissk",
+  "type": "rocket",
+  "descriptionTextId": 338,
+  "techLevel": 1,
+  "price": {
+    "min": 20,
+    "max": 22,
+    "minSystem": "mido",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 80,
+    "raceRestricted": true,
+    "guaranteedStation": "narsaxa"
+  },
+  "stats": {
+    "damage": 60,
+    "rechargeMs": 1200,
+    "lifetimeMs": 1200,
+    "speed": 12
+  }
+}

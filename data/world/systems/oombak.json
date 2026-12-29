@@ -1,0 +1,29 @@
+{
+  "name": "Oom'bak",
+  "safety": 2,
+  "visibleByDefault": true,
+  "race": "vossk",
+  "position": [
+    67,
+    55,
+    41
+  ],
+  "starTexture": 0,
+  "starRGB": [
+    10,
+    0,
+    31
+  ],
+  "jumpgate": "kkit-sukk",
+  "stations": [
+    "kkit-sukk",
+    "likirr"
+  ],
+  "connections": [
+    "vikka",
+    "skloptorr",
+    "vulpes",
+    "magnetar"
+  ],
+  "drink": "oombak-gin"
+}

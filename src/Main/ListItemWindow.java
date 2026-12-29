@@ -5,6 +5,8 @@ import AE.GlobalStatus;
 import AE.Group;
 import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
+import GoF2.ItemGroup;
+import GoF2.ItemType;
 import GoF2.Galaxy;
 import GoF2.GameText;
 import GoF2.Globals;
@@ -18,185 +20,10 @@ import GoF2.TextBox;
 import javax.microedition.lcdui.Image;
 
 public final class ListItemWindow {
-   private final short[] descriptions = new short[]{
-      327,
-      327,
-      327,
-      327,
-      327,
-      327,
-      327,
-      327,
-      328,
-      329,
-      329,
-      330,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      331,
-      332,
-      332,
-      333,
-      334,
-      335,
-      336,
-      337,
-      337,
-      337,
-      338,
-      338,
-      339,
-      340,
-      340,
-      341,
-      342,
-      341,
-      343,
-      343,
-      344,
-      344,
-      344,
-      345,
-      346,
-      347,
-      348,
-      348,
-      348,
-      349,
-      349,
-      349,
-      349,
-      350,
-      351,
-      351,
-      351,
-      352,
-      353,
-      0,
-      0,
-      0,
-      354,
-      354,
-      354,
-      354,
-      355,
-      356,
-      356,
-      356,
-      357,
-      357,
-      357,
-      358,
-      359,
-      360,
-      360,
-      360,
-      360,
-      361,
-      362,
-      362,
-      362,
-      362,
-      363,
-      364,
-      364,
-      364,
-      364,
-      365,
-      366,
-      366,
-      366,
-      367,
-      367,
-      368,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      369,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      370,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      371,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372,
-      372
+   private final short[] LISTITEMWINDOW_HIDDEN_ATTRIBUTES = new short[]{
+      Item.ATTR_ID, Item.ATTR_GROUP, Item.ATTR_MIN_SYSTEM, Item.ATTR_MAX_SYSTEM, Item.ATTR_CHANCE,
+      Item.ATTR_MIN_PRICE, Item.ATTR_MAX_PRICE, Item.ATTR_RACE_RESTRICTED, Item.ATTR_STOCK_STATION
    };
-   private final short[] LISTITEMWINDOW_HIDDEN_ATTRIBUTES = new short[]{0, 1, 4, 5, 6, 7, 8, 35, 36};
    private final String[] _LISTITEMWINDOW_UNITS = new String[]{
       null,
       null,
@@ -237,9 +64,7 @@ public final class ListItemWindow {
       null
    };
    private ListItem contextItem;
-   private Image items;
    private Image itemTypes;
-   private Image ships;
    private Image shipsColor;
    private TextBox textBox = new TextBox(10, 40, GlobalStatus.screenWidth - 20, GlobalStatus.screenHeight - 40 - 16 - 20, "");
    private TextBox highlightedText;
@@ -263,11 +88,9 @@ public final class ListItemWindow {
       this.highlightedText.setFont(0);
    }
 
-   public final void setup(ListItem var1, Image var2, Image var3, Image var4, Image var5, boolean var6) {
+   public final void setup(ListItem var1, Image var3, Image var5, boolean var6) {
       this.contextItem = var1;
-      this.items = var2;
       this.itemTypes = var3;
-      this.ships = var4;
       this.shipsColor = var5;
       String var9 = "";
       String var19 = "";
@@ -278,13 +101,13 @@ public final class ListItemWindow {
             String var12 = var11 + "\n" + GlobalStatus.gameText.getText(61);
             String var22 = var21 + "\n" + var1.ship.getBaseLoad();
             String var13 = var12 + "\n" + GlobalStatus.gameText.getText(123);
-            String var23 = var22 + "\n" + var1.ship.getSlots(0);
+            String var23 = var22 + "\n" + var1.ship.getSlots(ItemGroup.PRIMARY);
             String var14 = var13 + "\n" + GlobalStatus.gameText.getText(124);
-            String var24 = var23 + "\n" + var1.ship.getSlots(1);
+            String var24 = var23 + "\n" + var1.ship.getSlots(ItemGroup.SECONDARY);
             String var15 = var14 + "\n" + GlobalStatus.gameText.getText(125);
-            String var25 = var24 + "\n" + var1.ship.getSlots(2);
+            String var25 = var24 + "\n" + var1.ship.getSlots(ItemGroup.TURRET);
             String var16 = var15 + "\n" + GlobalStatus.gameText.getText(127);
-            String var26 = var25 + "\n" + var1.ship.getSlots(3);
+            String var26 = var25 + "\n" + var1.ship.getSlots(ItemGroup.EQUIPMENT);
             String var17 = var16 + "\n" + GlobalStatus.gameText.getText(59);
             String var27 = var26 + "\n" + (int)(var1.ship.getHandling() * 100.0F);
             String var18 = var17 + "\n" + GlobalStatus.gameText.getText(36);
@@ -303,7 +126,7 @@ public final class ListItemWindow {
             ? var1.item
             : (var1.isBluePrint() ? Globals.getItems()[var1.bluePrint.getIndex()] : Globals.getItems()[var1.producedGood.index]);
 
-         for (int var30 = 0; var30 < 37; var30++) {
+         for (int var30 = 0; var30 < Item.ATTR_CORE_YIELD; var30++) {
             boolean hidden = false;
 
             for (int var8 = 0; var8 < this.LISTITEMWINDOW_HIDDEN_ATTRIBUTES.length; var8++) {
@@ -314,30 +137,30 @@ public final class ListItemWindow {
             }
 
             int var37;
-            if (!hidden && (var37 = var29.getAttribute(var30)) != -979797979 && (var30 != 17 || var29.getSort() != Item.SORT_SHIELD)) {
+            if (!hidden && (var37 = var29.getAttribute(var30)) != Item.NO_ATTRIBUTE && (var30 != Item.ATTR_SHIELD_RECHARGE_MS || var29.getSort() != ItemType.SHIELD)) {
                if (!var9.equals("")) {
                   var9 = var9 + "\n";
                   var19 = var19 + "\n";
                }
 
                var9 = var9 + equipmentStatLabel(GlobalStatus.gameText, GameText.LISTITEMWINDOW_KEY_TEXT_IDS[var30], var29, var30);
-               if (var30 == 29 || var30 == 28) {
+               if (var30 == Item.ATTR_SHOW_CARGO || var30 == Item.ATTR_SHOW_CLASS_A) {
                   var19 = var19 + GlobalStatus.gameText.getText(var37 == 0 ? 39 : 38);
-               } else if (var30 == 21) {
+               } else if (var30 == Item.ATTR_BEAM_AUTOMATIC) {
                   var19 = var19 + GlobalStatus.gameText.getText(var37 == 0 ? 39 : 38);
-               } else if (var30 == 2) {
-                  var19 = var19 + GlobalStatus.gameText.getText(var37 + 98);
+               } else if (var30 == Item.ATTR_TYPE) {
+                  var19 = var19 + GlobalStatus.gameText.itemTypeName(var29);
                } else {
                   label137: {
                      int var10000;
-                     if (var30 == 13) {
+                     if (var30 == Item.ATTR_SPEED) {
                         var10000 = var37 * 250;
                      } else {
-                        if (var30 != 12) {
+                        if (var30 != Item.ATTR_LIFETIME_MS) {
                            break label137;
                         }
 
-                        int var38 = (int)(var37 / 3600.0F * (var29.getAttribute(13) * 250));
+                        int var38 = (int)(var37 / 3600.0F * (var29.getAttribute(Item.ATTR_SPEED) * 250));
                         int remainder = var38 % 100;
                         var10000 = (var38 + remainder) % 100 == 0 ? var38 + remainder : var38 - remainder;
                      }
@@ -389,7 +212,7 @@ public final class ListItemWindow {
                this.highPriceSysRow = null;
             }
 
-            String var39 = itemDescription(GlobalStatus.gameText, this.descriptions, var1.getIndex());
+            String var39 = GoF2.ModConfig.description(var1.getIndex(), GlobalStatus.gameText);
             var10 = var10 + "\n\n" + var39;
             if (this.lowPriceSysRow != null) {
                var10 = var10 + "\n\n" + this.lowPriceSysRow;
@@ -399,7 +222,7 @@ public final class ListItemWindow {
                var10 = var10 + "\n\n" + this.highPriceSysRow;
             }
          } else if (var1.isBluePrint() || var1.isPendingProduct()) {
-            String var32 = itemDescription(GlobalStatus.gameText, this.descriptions, var1.getIndex());
+            String var32 = GoF2.ModConfig.description(var1.getIndex(), GlobalStatus.gameText);
             var10 = var10 + "\n\n" + var32;
          }
 
@@ -437,8 +260,8 @@ public final class ListItemWindow {
 
       if (!this.contextItem.isItem() && !this.contextItem.isBluePrint() && !this.contextItem.isPendingProduct()) {
          if (this.contextItem.isShip()) {
-            ImageFactory.drawShip(this.contextItem.ship.getIndex(), this.contextItem.ship.getRace(), this.ships, this.shipsColor, 5, 27, 6);
-            Font.drawString(GlobalStatus.gameText.getText(532 + this.contextItem.ship.getIndex()), 5 + ImageFactory.faceWidth + 5, 21, 1);
+            ImageFactory.drawShip(this.contextItem.ship.getIndex(), this.contextItem.ship.getRace(), this.shipsColor, 5, 27);
+            Font.drawString(GlobalStatus.gameText.shipName(this.contextItem.ship.getIndex()), 5 + ImageFactory.faceWidth + 5, 21, 1);
          }
       } else {
          Item var1;
@@ -452,13 +275,12 @@ public final class ListItemWindow {
                   ))
                .getIndex(),
             var1.getType(),
-            this.items,
             this.itemTypes,
             5,
             27,
             6
          );
-         Font.drawString(GlobalStatus.gameText.particleItemName(569 + var1.getIndex()), 5 + GoF2.ModConfig.CELL_WIDTH + 5, 18, 1);
+         Font.drawString(GlobalStatus.gameText.itemName(var1.getIndex()), 5 + GoF2.ModConfig.CELL_WIDTH + 5, 18, 1);
       }
 
       this.textBox.draw();
@@ -542,16 +364,6 @@ public final class ListItemWindow {
       Layout.drawNonFullScreenWindow(GlobalStatus.gameText.getText(212), false);
    }
 
-   private static String itemDescription(GameText var0, short[] var1, int var2) {
-      if (var2 == GoF2.ModConfig.SHIELD_ID) {
-         return GoF2.ModConfig.SHIELD_DESCRIPTION;
-      } else {
-         return var2 >= 165 && var2 <= 174
-            ? "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
-            : var0.getText(var1[var2]);
-      }
-   }
-
    private static String ratePerSecond(int units, int millis) {
       int hundredths = (units * 100000 + millis / 2) / millis;
       int fraction = hundredths % 100;
@@ -561,7 +373,7 @@ public final class ListItemWindow {
    private static String recoveryRows(Item item, boolean values, String rows) {
       String extra;
       switch (item.getSort()) {
-         case Item.SORT_SHIELD:
+         case ItemType.SHIELD:
             int millis = item.getAttribute(Item.ATTR_SHIELD_RECHARGE_MS);
             int capacity = item.getAttribute(Item.ATTR_SHIELD_CAPACITY);
             if (millis <= 0 || capacity <= 0) {
@@ -569,11 +381,11 @@ public final class ListItemWindow {
             }
             extra = values ? millis + " ms\n" + ratePerSecond(capacity, millis) : "Recharge time\nLoading speed";
             break;
-         case Item.SORT_DRILL:
+         case ItemType.MINING_DRILL:
             extra = values ? String.valueOf(Item.coreYield(item)) : "Core Yield";
             break;
-         case Item.SORT_REPAIR_BOT:
-            extra = values ? ratePerSecond(1, Item.HULL_REPAIR_MS) + "\n" + ratePerSecond(1, Item.ARMOUR_REPAIR_MS)
+         case ItemType.REPAIR_BOT:
+            extra = values ? ratePerSecond(1, item.getHullRepairMs()) + "\n" + ratePerSecond(1, item.getArmorRepairMs())
                            : "Hull repair\nArmor repair";
             break;
          default:
@@ -584,7 +396,7 @@ public final class ListItemWindow {
 
    private static String equipmentStatLabel(GameText text, int textId, Item item, int attribute) {
       if (attribute == Item.ATTR_WEAPON_RECHARGE_MS || attribute == Item.ATTR_BOOST_RECHARGE_MS
-         || (attribute == Item.ATTR_CLOAK_RECHARGE_MS && item.getSort() == Item.SORT_CLOAK)) {
+         || (attribute == Item.ATTR_CLOAK_RECHARGE_MS && item.getSort() == ItemType.CLOAK)) {
          return "Recharge time";
       }
       return text.getText(textId);

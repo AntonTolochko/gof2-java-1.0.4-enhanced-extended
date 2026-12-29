@@ -1,0 +1,19 @@
+{
+  "name": "Retropulse",
+  "type": "emp-protection",
+  "descriptionTextId": 0,
+  "techLevel": 11,
+  "price": {
+    "min": 0,
+    "max": 0,
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 0,
+    "raceRestricted": false
+  },
+  "stats": {
+    "empDefensePercent": 20
+  }
+}

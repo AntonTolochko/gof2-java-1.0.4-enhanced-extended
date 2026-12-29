@@ -1,0 +1,27 @@
+{
+  "name": "Mido",
+  "safety": 0,
+  "visibleByDefault": true,
+  "race": "midorian",
+  "position": [
+    29,
+    10,
+    90
+  ],
+  "starTexture": 9,
+  "starRGB": [
+    8,
+    11,
+    21
+  ],
+  "jumpgate": null,
+  "stations": [
+    "deuter-iv",
+    "yrdal-gedal",
+    "heinsten",
+    "var-hastra",
+    "kernstal"
+  ],
+  "connections": [],
+  "drink": "mido-distillate"
+}

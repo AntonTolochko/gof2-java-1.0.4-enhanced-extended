@@ -1,0 +1,32 @@
+{
+  "name": "Magnetar",
+  "safety": 3,
+  "visibleByDefault": true,
+  "race": "terran",
+  "position": [
+    57,
+    42,
+    39
+  ],
+  "starTexture": 5,
+  "starRGB": [
+    21,
+    18,
+    10
+  ],
+  "jumpgate": "dis",
+  "stations": [
+    "dis",
+    "unotok",
+    "zepar",
+    "lon-nion",
+    "kanado"
+  ],
+  "connections": [
+    "vikka",
+    "union",
+    "oombak",
+    "augmenta"
+  ],
+  "drink": "magnetar-juice"
+}

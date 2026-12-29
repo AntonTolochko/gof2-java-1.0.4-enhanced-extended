@@ -1,0 +1,16 @@
+{
+  "name": "Hernstein",
+  "hull": 210,
+  "cargoCapacity": 180,
+  "price": 327200,
+  "primarySlots": 2,
+  "secondarySlots": 2,
+  "turretSlots": 1,
+  "equipmentSlots": 8,
+  "handlingHundredths": 75,
+  "model": "hernstein",
+  "previewDistance": 1633,
+  "hangarOffset": -381,
+  "randomShop": true,
+  "randomNpc": true
+}

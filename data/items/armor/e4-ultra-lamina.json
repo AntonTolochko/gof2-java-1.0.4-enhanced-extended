@@ -1,0 +1,20 @@
+{
+  "name": "E4 Ultra Lamina",
+  "type": "armor",
+  "descriptionTextId": 351,
+  "techLevel": 3,
+  "price": {
+    "min": 3800,
+    "max": 4576,
+    "minSystem": "nimrrod",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": "poseho"
+  },
+  "stats": {
+    "armor": 80
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Pescal Inartu",
+  "safety": 1,
+  "visibleByDefault": true,
+  "race": "terran",
+  "position": [
+    43,
+    85,
+    81
+  ],
+  "starTexture": 1,
+  "starRGB": [
+    14,
+    10,
+    20
+  ],
+  "jumpgate": "festus",
+  "stations": [
+    "festus",
+    "dima",
+    "fejar",
+    "maissa",
+    "sobotnik"
+  ],
+  "connections": [
+    "pan",
+    "buntta"
+  ],
+  "drink": "pescal-inartu-brew"
+}

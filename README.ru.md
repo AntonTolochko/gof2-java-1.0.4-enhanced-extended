@@ -6,11 +6,13 @@
 
 Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и таблиц JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
+**Руководства** · [Исходники и ресурсы](docs/sources.ru.md) · [План](ROADMAP.md) · [Архитектура](docs/architecture.md) · [Проверки](tests/README.md)
+
 ## Сборка в Windows
 
-Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Сборка использует семь файлов из каталога SDK — `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Оба EXE должны лежать рядом. Собирать другие проекты DeepOpen не требуется.
+Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Сборка использует семь файлов из каталога SDK — `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Оба EXE должны лежать рядом. Собирать другие проекты DeepOpen не требуется. Для Enhanced также нужен `libs/jsr75_file.jar` из того же SDK.
 
-В полном клоне ветки `main` укажите свои пути и запустите команды для нужных вариантов.
+В полном клоне этой ветки укажите свои пути и запустите команды для нужных вариантов.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
@@ -21,7 +23,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Команда | Результат | Классы Java |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 128 исходников и автоматически созданный `GoF2.ModConfig` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` и `StoryData` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 исходников из [коммита чистой V3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP или неполный клон.** Enhanced собирается прямо из распакованного архива ветки. Для Stock скрипт извлекает чистые Java-файлы из локальной истории командой `git archive`. Если этого коммита нет, распакуйте [архив чистых исходников](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) и передайте путь к его каталогу `src` текущему скрипту.
@@ -32,7 +34,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Оба варианта используют текущие штатные таблицы и ресурсы. Для получения чистой версии оставьте эти каталоги без изменений. Другой путь к результату можно задать через `-OutputJar`.
 
-**Запуск в KEmulator.** Для каждой версии используйте отдельную копию папки RMS. Имя и издатель MIDlet совпадают, поэтому в одном профиле игры видят одни и те же слоты. Enhanced читает штатный сейв и при сохранении дописывает прогресс 14-го чертежа и новых компонентов. Открывать в Stock сейв Enhanced с предметом 176 небезопасно.
+**[Сохранения в KEmulator](docs/saves.ru.md).** Enhanced использует только файлы. Существующие `.sav` открываются как раньше. При следующей записи игра сохранит слот в формате G2SV v2. Для переноса RMS из Stock или предыдущих сборок один раз запустите [импорт](tools/ImportSaves.ps1) при закрытой игре.
 
 ## Изменения в игре
 
@@ -40,7 +42,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 - Mashon Redal продаёт чертёж Particle Shield за 160 000 кредитов на K’ane в системе Ni’mrrod. После покупки он остаётся в баре.
 - Ёмкость щита — 380 единиц, время восстановления — 55 000 мс. Для сборки нужны Fluxed Matter Shield, 10 Pure Wueterion, 30 Nanotech, 20 Energy Cells и 25 Microchips.
-- Штатные чертежи оборудования и ракет стоят как в PC Full HD с округлением. Для основного оружия цена составляет четверть округлённой, а для Wolverine установлена цена 30 000 кредитов. Khador Drive выдаётся по сюжету. Цены можно менять в `blueprint.stockPrices` в [content.json](content.json).
+- Штатные чертежи оборудования и ракет стоят как в PC Full HD с округлением. Для основного оружия цена составляет четверть округлённой, а для Wolverine установлена цена 30 000 кредитов. Khador Drive выдаётся по сюжету. Цены можно менять в `blueprintPrice` в [описании предмета](data/items).
 
 ### Добыча
 
@@ -80,20 +82,49 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Что изменить | Где править | Как передать свою копию |
 | --- | --- | --- |
-| Характеристики Particle Shield, чертёж и продавца, золотые пороги Handyman и Engineer, гарантированный корабль в продаже или ширину ячейки | [content.json](content.json) | `-ContentFile` |
-| Выход ядер по моделям буров и множитель цен ядер | [content.json](content.json), `mining` | `-ContentFile` |
-| Время работы, кулдаун и верхняя граница цены маскировок | [content.json](content.json), `cloaks` | `-ContentFile` |
-| Правки шести штатных рецептов, названия чистых материалов и реплики Khador | [tools/EnhancedData.json](tools/EnhancedData.json) | |
-| Штатные корабли, предметы, станции, системы, NPC и игровые тексты | [tables/stock](tables/stock) · [Руководство по таблицам](tables/README.md) | `-TableDirectory` |
+| Предметы, характеристики, рецепты и цены чертежей | [data/items](data/items) · [Формат](docs/item-fields.md) | `-ItemDirectory` |
+| Продавца Particle Shield, множитель цены ядер, медали, продажу Phantom и ширину ячейки | [content.json](content.json) | `-ContentFile` |
+| Реплики Хадора | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Корабли, системы и станции | [data/world](data/world) · [Руководство](docs/world.ru.md) | `-WorldDirectory` для Enhanced |
+| Сюжетные задания, диалоги и награды | [data/missions](data/missions) · [Кампания](docs/story.ru.md) | `-MissionDirectory` для Enhanced |
+| Иконки кораблей в Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
+| Дополнительные модели Mascot в Enhanced | `assets/models/` · [Форматы](docs/world.ru.md#собственные-модели) | `-ModelDirectory` |
+| Агенты, штатные группы деталей и тексты | [tables/stock](tables/stock) · [Руководство](tables/README.md) | `-TableDirectory` |
 | Штатные изображения, звуки, текстуры, модели и анимации | [assets/stock](assets/stock) · [Руководство по ресурсам](assets/README.md) | `-AssetDirectory` |
-| Иконки по классам предметов, включая Particle Shield | [assets/items](assets/items) · [Сборка атласа](assets/README.md#item-icons) | `-IconDirectory` |
+| Иконки по классам предметов, включая Particle Shield | [assets/items](assets/items) · [Упаковка иконок](assets/README.md#item-icons) | `-IconDirectory` |
 | Фон карты мода | [assets/fog-512.png](assets/fog-512.png) | |
 
-Редактируйте PNG размером **37 × 15**. Stock берёт центральный 31 столбец каждой иконки, Enhanced сохраняет полную ширину. Поле `icon` в [items.json](tables/stock/txt/items.json) и [content.json](content.json) задаёт путь относительно `assets/items/`. Порядок файлов в папках на ID не влияет.
+У предмета и PNG **37 × 15** совпадают подпапка и имя файла. Например, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) использует [эту иконку](assets/items/tractor-beams/ab-3-kingfisher.png). Поля `enhanced` меняют только версию мода. Для импорта старых записей сохраняйте исходный порядок предметов и ингредиентов.
 
 В [руководстве по иконкам оборудования](docs/icons/README.ru.md) показано, как меняется рисунок от уровня к уровню и как проверить Particle Shield покоординатным наложением.
 
-Четыре отдельных PNG для Polytron Boost, AB-4 Octopus, Ketar Repair Bot II и Rhoda Vortex подготовлены для будущих предметов. Particle Shield уже добавлен в атлас и доступен в игре.
+### Ключи предметов и порядок в ангаре
+
+- Имя файла без расширения служит постоянным ключом для рецептов, `visualFrom` и сохранений. Ключ нового предмета добавьте один раз в [ids.json](data/items/ids.json). Позиция задаёт номер в двоичных таблицах. Первые 177 записей оставьте на месте. Название на экране можно менять.
+- Для сортировки используйте [order.json](data/items/order.json). Перемещайте типы внутри группы и ключи внутри типа. Новый предмет по умолчанию попадает в конец своего типа. Техуровень на порядок не влияет. Сортировка меняет только отображение в магазине и списке выбора оборудования из груза.
+- В [beam-lasers](data/items/beam-lasers) вынесены Wulf, Cougar и Wolverine. В Info они подписаны **Beam Laser**. У всех трёх сохранены тип лазера V3 и исходная боевая модель.
+
+Четыре отдельных PNG для Polytron Boost, AB-4 Octopus, Ketar Repair Bot II и Rhoda Vortex подготовлены для будущих предметов. Particle Shield доступен в игре. Enhanced загружает отдельные PNG по первому запросу и кеширует их для всех экранов. В Stock сохранён атлас.
+
+### Корабли, системы, станции и сюжет
+
+В [базовом реестре](tools/world-keys.json) закреплены номера 37 кораблей, 22 систем, 100 станций и 46 состояний кампании. Порядок важен для старых сейвов и открытия возможностей V3. У каждого корабля, системы и станции отдельный JSON. Для переименования меняйте `name`. Имя файла служит постоянным ключом.
+
+| Что изменить | Где править |
+| --- | --- |
+| Название, слоты, цену и предпросмотр Phantom | [phantom.json](data/world/ships/phantom.json) · [Иконка 31 × 15](assets/ships/phantom.png) |
+| Продажу корабля на Ko-on | В [content.json](content.json) у `shipStock` указаны `ship` и `station` |
+| Техуровень и планету K’ane | [kane.json](data/world/stations/kane.json) |
+| Орбиты, соседей, врата и региональный напиток | [union.json](data/world/systems/union.json) |
+| Этап сдачи эссенции | [collect-void-essence.json](data/missions/campaign/collect-void-essence.json) |
+
+Сборщик определяет систему станции по списку `stations`. Для Mashon достаточно указать станцию. У штатных агентов сохранены отдельные ссылки на систему и станцию. Например, у Tulant Kheont указаны Behén и Taygete, хотя Taygete находится в Pan. Это исходные данные V3.
+
+Для расширения Enhanced допишите ключ в [data/world/ids.json](data/world/ids.json) и добавьте определение и ресурсы. В [руководстве по миру](docs/world.ru.md) разобраны повторное использование моделей, новые файлы Mascot, продажа кораблей, маршруты, экономика и обычные задания.
+
+### Сюжетные миссии
+
+У каждого из 46 этапов Enhanced есть [свой JSON](data/missions/campaign). В [руководстве по кампании](docs/story.ru.md) описано, как вставить задание, задать цель, написать диалог, выдать кредиты или чертёж и настроить бой. Сейв хранит постоянный ключ этапа. Порядок прохождения задают ссылки `next`. В Stock осталась исходная кампания.
 
 ## Исходники и совместимость
 
@@ -104,27 +135,17 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 ### Где менять логику
 
-- [catalog.json](tools/catalog.json) задаёт размеры штатных таблиц для проверки и генерации констант. [ItemDefinition](src/GoF2/ItemDefinition.java) хранит общие характеристики и рецепты. Цена и количество хранятся в экземпляре предмета.
-- [Generator](src/GoF2/Generator.java) формирует ассортимент. [HangarTransactions](src/GoF2/HangarTransactions.java) рассчитывает цены, проводит сделки и перерабатывает руду. В [HangarWindow](src/Main/HangarWindow.java) остаются отрисовка и управление.
-- [Campaign](src/GoF2/Campaign.java) задаёт начальные условия и награды каждого сюжетного этапа. [Status](src/GoF2/Status.java) хранит номер этапа. [RecordHandler](src/GoF2/RecordHandler.java) сохраняет прежнюю разметку RMS независимо от размеров каталогов и читает старые сейвы без блока прогресса рецептов `RCP1`.
+- [catalog.json](tools/catalog.json) задаёт количество общих ресурсов, число и размеры штатных таблиц для проверки и генерации констант. [ItemDefinition](src/GoF2/ItemDefinition.java) хранит общие характеристики и рецепты. Цена и количество хранятся в экземпляре предмета.
+- [Generator](src/GoF2/Generator.java) формирует ассортимент. Покупку и продажу предметов обрабатывают [HangarList](src/Main/HangarList.java) и [Item.transaction](src/GoF2/Item.java). [HangarTransactions](src/GoF2/HangarTransactions.java) отвечает за цены, обмен кораблей и переработку руды.
+- [Campaign](src/GoF2/Campaign.java) применяет цели и награды из `StoryData`. [Status](src/GoF2/Status.java) отслеживает текущий этап и последнюю достигнутую сюжетную веху V3.
+- [RecordHandler](src/GoF2/RecordHandler.java) управляет слотами. [SaveSerializer](src/GoF2/SaveSerializer.java) описывает формат G2SV, [FileStorage](src/GoF2/FileStorage.java) отвечает за доступ к файлам через JSR-75.
 
-Для совместимости сохраните ID Particle Shield (176), ID продавца (16) и пять позиций рецепта. Игра хранит прогресс производства по позициям. Проверяйте новые рецепты на сейве, где производство по ним ещё не начато. Для добавления кораблей, систем и станций потребуется расширить кодировщик таблиц и Java-код. Логика миссий написана на Java. При смене ID или размеров записей может потребоваться миграция сейвов.
+Позиции Particle Shield и продавца закреплены для совместимости со старыми данными. [G2SV v2](docs/saves.ru.md) хранит прогресс производства по ключам продукта и ингредиентов. Проверяйте изменения рецептов на копии слота с незавершённым производством.
 
 Java-код восстановлен из V3 1.0.4 с помощью [имён из DeepOpen](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) и Vineflower 1.11.2. У части переменных остались имена, присвоенные декомпилятором. Компилятор читает исходники Java 1.3 и создаёт классы формата 1.1 с пустым путём к готовым классам приложения. После проверки CLDC скрипт упаковывает JAR для MIDP 2.0 с фиксированными метками времени. Для сравнения контрольных сумм используйте одинаковые версии инструментов.
 
 ## Проверки
 
-Обе версии проверены в KEmulator nnx64 2.22.1 при 640 × 320 на копиях сейва V3. Проверены загрузка на Thynome, вход в ангар, вылет со станции и ускорение. В Enhanced из 60 т Titan получены 2 т Pure Titanium. Все 634 ресурса и манифест каждой версии побайтно совпали со своим эталоном — оригиналом или предыдущей сборкой мода. Скомпилированные классы отличаются от оригинала. Полное прохождение кампании пока не проверено.
+[Руководство по тестам](tests/README.md) содержит команды для PowerShell 7 и JDK 8. Соберите обе версии и задайте в `$kem` путь к KEmulator nnx64 2.22.1. Начните с [проверки игры](tests/README.md#environment-and-game-smoke-checks). Для Stock понадобится копия `1.rms`, если хотите проверить загрузку сейва.
 
-Для запуска [автотестов](tests/CheckGame.js) без открытия окна соберите обе версии со штатными настройками и укажите папку эмулятора.
-
-```powershell
-$kem = 'C:\path\to\KEmulator'
-foreach ($variant in 'stock', 'enhanced') {
-    $cp = "dist/GOF2-1.0.4-$variant.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar"
-    & "$env:JAVA_HOME/bin/java.exe" -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell tests/CheckGame.js -- $variant
-    if ($LASTEXITCODE) { throw "Failed checks for $variant" }
-}
-```
-
-Для проверки чтения и повторной записи сейва в памяти добавьте в строку запуска Java после `-- $variant` путь к **копии** штатного `1.rms` с данными слота. Файл превью для этой проверки не подходит. Без пути пропускается только проверка сейва. Для Enhanced можно также указать копию слота мода. В обеих версиях тесты сверяют характеристики оборудования и цены. В Enhanced они также проверяют ассортимент станций, переходы по этапам кампании 0–45, награды, прогресс незавершённых рецептов, переработку, приоритет ядер при нехватке места, сдачу задания Khador, покупку у Mashon, сборку Particle Shield, медали за чертежи, открытие VoidX и цену Phantom.
+Отдельно проверяются [перенос и восстановление сейвов](docs/saves.ru.md#проверки), [мир и иконки](docs/world.ru.md#проверки) и [кампания с временными заданиями](docs/story.ru.md#проверки). Проверки без окна охватывают отдельные сценарии. Полное прохождение кампании пока не проверено.

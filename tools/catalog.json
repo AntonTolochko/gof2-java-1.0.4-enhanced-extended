@@ -1,4 +1,8 @@
 {
+  "firstShipName": 532,
+  "firstItemName": 569,
+  "sharedAssets": 612,
+  "tables": 21,
   "agents": 16,
   "items": 176,
   "ships": 37,

@@ -1,0 +1,16 @@
+{
+  "name": "Hatsuyuki",
+  "hull": 115,
+  "cargoCapacity": 28,
+  "price": 186700,
+  "primarySlots": 2,
+  "secondarySlots": 2,
+  "turretSlots": 0,
+  "equipmentSlots": 8,
+  "handlingHundredths": 145,
+  "model": "hatsuyuki",
+  "previewDistance": 1590,
+  "hangarOffset": -206,
+  "randomShop": true,
+  "randomNpc": true
+}

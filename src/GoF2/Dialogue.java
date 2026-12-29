@@ -3,102 +3,6 @@ package GoF2;
 import AE.GlobalStatus;
 
 public final class Dialogue {
-   private static short[][] CAMPAIGN_BRIEFING = new short[][]{
-      {16, 853},
-      {0, 0},
-      {0, 883, 2, 884, 0, 885, 2, 886, 16, 887},
-      {0, 0},
-      {2, 896},
-      {0, 0},
-      {0, 0},
-      {2, 906, 16, 907, 16, 908},
-      {0, 0},
-      {0, 0},
-      {0, 0},
-      {0, 947},
-      {0, 0},
-      {0, 0},
-      {0, 967},
-      {0, 0},
-      {1, 981, 0, 982},
-      {0, 0},
-      {0, 0},
-      {0, 0},
-      {0, 0},
-      {1, 1016, 16, 1017},
-      {0, 0},
-      {5, 1026},
-      {6, 1041, 0, 1042, 19, 1043, 6, 1044, 0, 1045, 6, 1046},
-      {0, 0},
-      {6, 1055, 0, 1056, 6, 1057},
-      {0, 0},
-      {0, 1068, 19, 1069, 0, 1070},
-      {0, 1071, 0, 1072},
-      {0, 0},
-      {0, 0},
-      {0, 1095},
-      {0, 0},
-      {0, 0},
-      {0, 0},
-      {7, 1133, 0, 1134},
-      {0, 0},
-      {0, 1145},
-      {0, 0},
-      {0, 1158, 7, 1159, 0, 1160, 8, 1161, 0, 1162},
-      {0, 1165, 7, 1166},
-      {0, 0},
-      {0, 0},
-      {0, 0},
-      {0, 0}
-   };
-   private static short[][] CAMPAIGN_SUCCESS = new short[][]{
-      {0, 0},
-      {0, 870, 2, 871, 0, 872, 2, 873, 0, 874, 2, 875, 0, 876, 2, 877, 0, 878, 2, 879, 0, 880, 2, 881, 0, 882},
-      {2, 888, 0, 889, 16, 890},
-      {2, 891, 0, 892, 2, 893, 0, 894, 2, 895},
-      {0, 897, 2, 898},
-      {2, 899, 0, 900, 2, 901, 0, 902, 2, 903, 16, 904},
-      {2, 905},
-      {2, 911, 0, 912, 2, 913, 0, 914, 2, 915},
-      {2, 916, 0, 917, 2, 918, 0, 919, 2, 920, 0, 921, 2, 922, 0, 923, 2, 924},
-      {17, 925, 17, 926, 2, 927, 0, 928, 2, 929, 0, 930, 2, 931, 0, 932, 2, 933, 16, 934},
-      {3, 935, 0, 936, 3, 937, 0, 938, 3, 939, 0, 940, 3, 941, 0, 942, 3, 943, 0, 944, 3, 945, 0, 946},
-      {0, 948, 4, 949, 0, 950, 4, 951, 0, 952, 4, 953, 0, 954, 4, 955, 0, 956},
-      {3, 957, 0, 958, 3, 959, 0, 960, 3, 961, 0, 962, 3, 963, 16, 964},
-      {3, 965, 0, 966},
-      {17, 972},
-      {1, 973, 0, 974, 1, 975, 0, 976, 1, 977, 12, 978, 0, 979, 1, 980},
-      {1, 985, 0, 986, 1, 987},
-      {1, 988, 0, 989, 1, 990, 0, 991, 1, 992, 0, 993, 1, 994, 0, 995, 1, 996, 0, 997, 1, 998, 0, 999, 1, 1000, 0, 1001, 1, 1002},
-      {0, 1003, 13, 1004, 0, 1005, 13, 1006, 0, 1007, 1, 1008, 0, 1009},
-      {1, 1010, 0, 1011, 1, 1012, 0, 1013, 1, 1014},
-      {0, 1015},
-      {1, 1021},
-      {5, 1022, 0, 1023, 5, 1024, 16, 1025},
-      {6, 1027, 0, 1028, 6, 1029, 0, 1030, 6, 1031, 0, 1032, 6, 1033, 0, 1034, 6, 1035, 0, 1036, 6, 1037, 0, 1038, 6, 1039, 0, 1040},
-      {0, 0},
-      {6, 1049, 0, 1050, 6, 1051, 0, 1052, 6, 1053, 0, 1054},
-      {6, 1058, 0, 1059},
-      {16, 1060, 0, 1061, 6, 1062, 0, 1063, 6, 1064, 0, 1065, 6, 1066, 0, 1067},
-      {0, 0},
-      {0, 1078},
-      {1, 1079, 0, 1080, 1, 1081},
-      {1, 1083, 0, 1084, 1, 1085, 0, 1086, 1, 1087, 0, 1088, 1, 1089, 0, 1090, 1, 1091, 0, 1092, 1, 1093, 0, 1094},
-      {20, 1096, 0, 1097, 20, 1098, 0, 1099, 20, 1100, 0, 1101, 20, 1102, 0, 1103},
-      {20, 1104, 0, 1105, 6, 1106, 0, 1107, 6, 1108, 0, 1109, 6, 1110, 0, 1111},
-      {1, 1112, 0, 1113, 1, 1114, 0, 1115, 1, 1116, 0, 1117, 1, 1118, 0, 1119, 1, 1120},
-      {7, 1121, 0, 1122, 7, 1123, 0, 1124, 7, 1125, 0, 1126, 7, 1127, 0, 1128, 7, 1129, 0, 1130, 7, 1131, 0, 1132},
-      {7, 1135, 0, 1136},
-      {1, 1137, 0, 1138, 1, 1139, 0, 1140, 1, 1141, 0, 1142, 1, 1143, 0, 1144},
-      {0, 1147, 1, 1148},
-      {1, 1149, 0, 1150, 1, 1151, 0, 1152, 1, 1153, 0, 1154, 1, 1155, 0, 1156, 1, 1157},
-      {0, 0},
-      {0, 1167, 7, 1168, 0, 1169, 7, 1170, 0, 1171},
-      {1, 1172, 0, 1173, 1, 1174, 0, 1175, 1, 1176, 0, 1177, 1, 1178, 0, 1179, 1, 1180},
-      {0, 1181, 1, 1182, 0, 1183, 1, 1184, 0, 1185, 6, 1186, 0, 1187, 6, 1188, 1, 1189, 6, 1190, 1, 1191, 0, 1192, 6, 1193},
-      {0, 1194, 0, 1195, 0, 1196, 0, 1197},
-      {0, 0}
-   };
    private byte[] face;
    private String message;
    private String name;
@@ -139,11 +43,11 @@ public final class Dialogue {
    }
 
    public static boolean hasBriefingDialogue(int var0) {
-      return var0 < CAMPAIGN_BRIEFING.length ? CAMPAIGN_BRIEFING[var0][1] != 0 : false;
+      return var0 >= 0 && var0 < StoryData.BRIEFINGS.length && StoryData.BRIEFINGS[var0][1] != 0;
    }
 
    public static boolean hasSuccessDialogue(int var0) {
-      return var0 < CAMPAIGN_BRIEFING.length ? CAMPAIGN_SUCCESS[var0][1] != 0 : false;
+      return var0 >= 0 && var0 < StoryData.SUCCESSES.length && StoryData.SUCCESSES[var0][1] != 0;
    }
 
    public final void set(Mission var1, int var2) {
@@ -239,15 +143,13 @@ public final class Dialogue {
    }
 
    private int length() {
-      if (this.mission.isCampaignMission()) {
-         if (this.type == 0) {
-            return CAMPAIGN_BRIEFING[Status.getCurrentCampaignMission()].length / 2;
-         } else {
-            return this.type == 1 ? CAMPAIGN_SUCCESS[Status.getCurrentCampaignMission()].length / 2 : 1;
-         }
-      } else {
-         return 1;
-      }
+      return this.mission.isCampaignMission() && this.type < 2 ? pages().length / 2 : 1;
+   }
+
+   private short[] pages() {
+      int id = Status.getCurrentCampaignMission();
+      if (id < 0 || id >= StoryData.BRIEFINGS.length) return new short[]{0, 0};
+      return this.type == 0 ? StoryData.BRIEFINGS[id] : StoryData.SUCCESSES[id];
    }
 
    private boolean firstPageOn() {
@@ -260,19 +162,17 @@ public final class Dialogue {
 
    private void loadContent_() {
       short var1 = -1;
-      if (this.mission.isCampaignMission() || this.type == 2 && Status.getCurrentCampaignMission() == 42) {
-         var1 = this.type == 0
-            ? CAMPAIGN_BRIEFING[Status.getCurrentCampaignMission()][2 * this.page]
-            : (this.type == 1 ? CAMPAIGN_SUCCESS[Status.getCurrentCampaignMission()][2 * this.page] : 16);
+      if (this.mission.isCampaignMission() || this.type == 2 && Status.getCurrentCampaignMission() == StoryStage.ESCAPE_VOID) {
+         short[] script = this.type < 2 ? pages() : null;
+         var1 = script == null ? 16 : script[2 * this.page];
          this.face = Globals.CHAR_IMAGES[var1];
          this.name = GlobalStatus.gameText.getText(var1 + 819);
-         if (this.type == 0) {
-            this.message = GlobalStatus.gameText.getText(CAMPAIGN_BRIEFING[Status.getCurrentCampaignMission()][2 * this.page + 1]);
-         } else if (this.type == 1) {
-            this.message = GlobalStatus.gameText.getText(CAMPAIGN_SUCCESS[Status.getCurrentCampaignMission()][2 * this.page + 1]);
+         if (script != null) {
+            short text = script[2 * this.page + 1];
+            this.message = text < 0 ? StoryData.DIALOGUE_TEXTS[-text - 1] : GlobalStatus.gameText.getText(text);
          } else {
             int var5;
-            String var6 = (var5 = Status.getCurrentCampaignMission()) != 38 && var5 != 40 && var5 != 41 ? "" : GlobalStatus.gameText.getText(256);
+            String var6 = (var5 = Status.getCurrentCampaignMission()) != StoryStage.INTERCEPT_CONVOY && var5 != StoryStage.FIND_WORMHOLE && var5 != StoryStage.ATTACK_MOTHERSHIP ? "" : GlobalStatus.gameText.getText(256);
             this.message = GlobalStatus.gameText.getText(213) + "\n" + var6 + "\n\n" + GlobalStatus.gameText.getText(156);
          }
       } else {

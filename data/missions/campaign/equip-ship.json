@@ -1,0 +1,12 @@
+{
+  "type": "equip-weapon-and-armor",
+  "target": "var-hastra",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "gunant",
+      "text": 905
+    }
+  ],
+  "next": "defend-var-hastra"
+}

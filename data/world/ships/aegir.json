@@ -1,0 +1,16 @@
+{
+  "name": "Aegir",
+  "hull": 195,
+  "cargoCapacity": 70,
+  "price": 2712900,
+  "primarySlots": 4,
+  "secondarySlots": 4,
+  "turretSlots": 0,
+  "equipmentSlots": 11,
+  "handlingHundredths": 100,
+  "model": "aegir",
+  "previewDistance": 1623,
+  "hangarOffset": -347,
+  "randomShop": true,
+  "randomNpc": true
+}

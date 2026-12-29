@@ -1,0 +1,26 @@
+{
+  "type": "kill-contest",
+  "target": "bakka",
+  "description": 385,
+  "briefing": [
+    {
+      "speaker": "errkt",
+      "text": 1133
+    },
+    {
+      "speaker": "keith",
+      "text": 1134
+    }
+  ],
+  "success": [
+    {
+      "speaker": "errkt",
+      "text": 1135
+    },
+    {
+      "speaker": "keith",
+      "text": 1136
+    }
+  ],
+  "next": "leave-bakka"
+}

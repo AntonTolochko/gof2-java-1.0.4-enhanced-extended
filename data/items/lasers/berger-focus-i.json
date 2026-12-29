@@ -1,0 +1,23 @@
+{
+  "name": "Berger Focus I",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 3,
+  "price": {
+    "min": 8800,
+    "max": 10615,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false,
+    "guaranteedStation": "gukkion"
+  },
+  "stats": {
+    "damage": 8,
+    "rechargeMs": 900,
+    "lifetimeMs": 2200,
+    "speed": 17
+  }
+}

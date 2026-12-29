@@ -1,0 +1,17 @@
+{
+  "name": "Mido Distillate",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 453,
+    "max": 668,
+    "minSystem": "mido",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

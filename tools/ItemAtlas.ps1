@@ -1,24 +1,32 @@
 # The item table owns the paths. The order of files on disk never assigns a slot.
-function New-ItemAtlasPng([string]$Tables, [string]$Icons, [string]$EnhancedContent) {
+function New-ItemAtlasPng([string]$Catalog, [string]$Icons) {
     Add-Type -AssemblyName System.Drawing
-    $rows = Get-Content -LiteralPath (Join-Path $Tables 'txt/items.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-    $count = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') -Raw | ConvertFrom-Json).items
-    if ($rows.Count -ne $count) { throw "Expected $count stock items." }
-    $paths = [string[]]::new($count)
-    for ($i = 0; $i -lt $count; $i++) { $paths[$i] = $rows[$i].icon }
     $width = 31
-    if ($EnhancedContent) {
-        $mod = Get-Content -LiteralPath $EnhancedContent -Raw -Encoding UTF8 | ConvertFrom-Json
-        $paths += [string]$mod.particleShield.icon
-        $width = 37
+    if ($Catalog) {
+        $rows = Get-Content -LiteralPath $Catalog -Raw -Encoding UTF8 | ConvertFrom-Json
+    } else {
+        # Standalone stock export checks need only the slot IDs and PNG paths.
+        $count = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') -Raw | ConvertFrom-Json).items
+        $itemRoot = (Resolve-Path (Join-Path $PSScriptRoot '../data/items')).Path
+        $keys = Get-Content -Raw -LiteralPath (Join-Path $itemRoot 'ids.json') | ConvertFrom-Json
+        $rows = [object[]]::new($count)
+        foreach ($file in Get-ChildItem -LiteralPath $itemRoot -Filter '*.json' -Recurse -File) {
+            if ($file.Directory.FullName -eq $itemRoot) { continue }
+            $id = [Array]::IndexOf($keys, $file.BaseName)
+            if ($id -lt 0) { throw "Unregistered item $($file.BaseName)" }
+            if ($id -ge $count) { continue }
+            if ($rows[$id]) { throw "Duplicate item $id" }
+            $rows[$id] = @{itemId=$id; icon="$($file.Directory.Name)/$($file.BaseName).png"}
+        }
     }
+    $count = $rows.Count
     $inset = (37 - $width) / 2
-    $atlas = [Drawing.Bitmap]::new(($paths.Count * $width), 15)
+    $atlas = [Drawing.Bitmap]::new(($count * $width), 15)
     $stream = [IO.MemoryStream]::new()
     try {
-        for ($i = 0; $i -lt $paths.Count; $i++) {
-            if ($i -lt $count -and $rows[$i].itemId -ne $i) { throw "Invalid item ID at slot $i" }
-            $name = $paths[$i]
+        for ($i = 0; $i -lt $count; $i++) {
+            if ($rows[$i].itemId -ne $i) { throw "Invalid item ID at slot $i" }
+            $name = $rows[$i].icon
             if ($name -isnot [string] -or $name -cnotmatch '^[a-z0-9-]+/[a-z0-9-]+\.png$') {
                 throw "Invalid or missing icon for item $i. Use class/item-name.png"
             }
@@ -45,7 +53,7 @@ function New-ItemAtlasPng([string]$Tables, [string]$Icons, [string]$EnhancedCont
             } finally { $image.Dispose() }
         }
         $atlas.Save($stream, [Drawing.Imaging.ImageFormat]::Png)
-        Write-Host "Atlas: $($paths.Count) icons, $($atlas.Width) x 15"
+        Write-Host "Atlas: $($count) icons, $($atlas.Width) x 15"
         return ,$stream.ToArray()
     } finally {
         $stream.Dispose()

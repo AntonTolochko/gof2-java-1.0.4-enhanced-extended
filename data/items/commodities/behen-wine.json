@@ -1,0 +1,17 @@
+{
+  "name": "Behén Wine",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 789,
+    "max": 1624,
+    "minSystem": "behen",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

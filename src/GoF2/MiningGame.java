@@ -31,7 +31,6 @@ public final class MiningGame {
    private Image greenComplete;
    private Image greenEmpty;
    private Image redArea;
-   private Image items;
    private Hud hud;
    private int minedItemId;
    private int boardPosX;
@@ -56,7 +55,6 @@ public final class MiningGame {
       }
 
       this.hud = var3;
-      this.items = var3.items;
       this.boardPosX = GlobalStatus.screenWidth / 2 - this.background.getWidth() / 2;
       this.boardPosY = GlobalStatus.screenHeight / 2 + this.background.getHeight() / 2;
       this.failedBarPosX = this.background.getWidth();
@@ -66,13 +64,13 @@ public final class MiningGame {
       this.succeed = false;
       this.minedItemId = var2;
       this.levels = var1;
-      Item var5 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_DRILL);
+      Item var5 = Status.getShip().getFirstEquipmentOfSort(ItemType.MINING_DRILL);
       this.nextLevelTreshold = 6000;
       if (var5 != null) {
-         float var6 = var5.getAttribute(30) / 100.0F;
+         float var6 = var5.getAttribute(Item.ATTR_DRILL_HANDLING_PERCENT) / 100.0F;
          this.driftSuppress = 25.0F + var6 * 55.0F;
          this.controlability = 50.0F + var6 * 200.0F;
-         this.minigSpeed = var5.getAttribute(31) / 100.0F;
+         this.minigSpeed = var5.getAttribute(Item.ATTR_DRILL_YIELD_PERCENT) / 100.0F;
       }
 
       this.minedIndicatorHighlightCounter = 400;
@@ -181,7 +179,7 @@ public final class MiningGame {
       GlobalStatus.graphics.drawImage(this.cursor, var1, var2 + 2, 33);
       var1 = this.boardPosY - this.background.getHeight();
       if (this.levels == 7) {
-         ImageFactory.drawItemFrameless(this.minedItemId - 154 + 165, this.items, (GlobalStatus.screenWidth >> 1) - 1, var1 + 10, 3);
+         ImageFactory.drawItemFrameless(HangarTransactions.refinedItemId(this.minedItemId), (GlobalStatus.screenWidth >> 1) - 1, var1 + 10, 3);
       }
 
       if ((int)this.miningProgress > (int)this.minedTons) {
@@ -192,7 +190,7 @@ public final class MiningGame {
       boolean var9 = this.minedIndicatorHighlightCounter < 400;
       String var12;
       Font.drawString(
-         var12 = "    t " + GlobalStatus.gameText.particleItemName(569 + this.minedItemId),
+         var12 = "    t " + GlobalStatus.gameText.itemName(this.minedItemId),
          GlobalStatus.screenWidth >> 1,
          this.boardPosY + Font.getFontSpacingY(),
          2,

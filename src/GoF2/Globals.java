@@ -132,7 +132,7 @@ public final class Globals {
    }
 
    public static String getItemName(int var0) {
-      return GlobalStatus.gameText.particleItemName(var0 + 569);
+      return GlobalStatus.gameText.itemName(var0);
    }
 
    public static int[] getRaceUVkeyframeId_(int var0) {
@@ -160,25 +160,25 @@ public final class Globals {
       return new FileRead().loadStation(GlobalStatus.random.nextInt(ModConfig.STATION_COUNT)).getName();
    }
 
-   public static int getRandomEnemyFighter(int var0) {
-      int var1 = 0;
-      if (var0 == 9) {
-         var1 = 8;
-      } else if (var0 == 1) {
-         var1 = 9;
-      } else {
-         do {
-            while ((var1 = GlobalStatus.random.nextInt(ModConfig.SHIP_COUNT)) == 0) {
-            }
-         } while (var1 == 9 || var1 == 8 || var1 == 10 || var1 == 13 || var1 == 14 || var1 == 15);
-      }
+   public static int getRandomEnemyFighter(int race) {
+      return randomFighter(race, ModConfig.RANDOM_NPC);
+   }
 
-      return var1;
+   static int randomFighter(int race, boolean[] allowed) {
+      if (race == 9) return ShipIds.VOIDX;
+      if (race == 1) return ShipIds.HSOC;
+      // Preserve the original rejection sampling and seeded random sequence.
+      int id;
+      do {
+         id = GlobalStatus.random.nextInt(allowed.length);
+      } while (!allowed[id]);
+      return id;
    }
 
    public static Group getShipGroup(int var0, int var1) {
       Group var2 = new Group();
       int[] var3 = FileRead.loadShipParts(var0);
+      var0 = ModConfig.SHIP_MODEL[var0];
       int[] var6 = getRaceUVkeyframeId_(var1);
 
       for (int var4 = 0; var4 < var3.length; var4 += 10) {
@@ -190,14 +190,14 @@ public final class Globals {
             var5.disableAnimation();
          }
 
-         if (var0 == 28 && var5.getID() == 13041 && var3[var4 + 4] == 0 && var3[var4 + 5] == 638 && var3[var4 + 6] == 1023) {
+         if (var0 == ShipIds.VETERAN && var5.getID() == 13041 && var3[var4 + 4] == 0 && var3[var4 + 5] == 638 && var3[var4 + 6] == 1023) {
             var3[var4 + 5] = -1024;
             var3[var4 + 6] = -1024;
-         } else if (var0 == 16 && var5.getID() == 13021 && var3[var4 + 4] == 2048 && var3[var4 + 5] == 552 && var3[var4 + 6] == -2048) {
+         } else if (var0 == ShipIds.KINZER && var5.getID() == 13021 && var3[var4 + 4] == 2048 && var3[var4 + 5] == 552 && var3[var4 + 6] == -2048) {
             var3[var4 + 4] = 0;
             var3[var4 + 5] = 1024;
             var3[var4 + 6] = 0;
-         } else if (var0 == 16 && var5.getID() == 13019 && var3[var4 + 4] == 2048 && var3[var4 + 5] == -552 && var3[var4 + 6] == -2048) {
+         } else if (var0 == ShipIds.KINZER && var5.getID() == 13019 && var3[var4 + 4] == 2048 && var3[var4 + 5] == -552 && var3[var4 + 6] == -2048) {
             var3[var4 + 4] = 0;
             var3[var4 + 5] = -1024;
             var3[var4 + 6] = 0;
@@ -448,6 +448,7 @@ public final class Globals {
       AEResourceManager.addGeometryResource(6801, PATH_MESHES + "cannon3", 2000, 0);
       AEResourceManager.addGeometryResource(6802, PATH_MESHES + "cannon4", 2000, 0);
       AEResourceManager.addGeometryResource(6803, PATH_MESHES + "cannon5", 2000, 0);
+      ModConfig.registerModels();
    }
 
    public static void OnRelease() {

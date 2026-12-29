@@ -1,0 +1,17 @@
+{
+  "name": "Towels",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 2,
+  "price": {
+    "min": 5,
+    "max": 100,
+    "minSystem": "aquila",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 25,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,68 @@
+{
+  "type": "dock",
+  "target": "alioth",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 988
+    },
+    {
+      "speaker": "keith",
+      "text": 989
+    },
+    {
+      "speaker": "brent",
+      "text": 990
+    },
+    {
+      "speaker": "keith",
+      "text": 991
+    },
+    {
+      "speaker": "brent",
+      "text": 992
+    },
+    {
+      "speaker": "keith",
+      "text": 993
+    },
+    {
+      "speaker": "brent",
+      "text": 994
+    },
+    {
+      "speaker": "keith",
+      "text": 995
+    },
+    {
+      "speaker": "brent",
+      "text": 996
+    },
+    {
+      "speaker": "keith",
+      "text": 997
+    },
+    {
+      "speaker": "brent",
+      "text": 998
+    },
+    {
+      "speaker": "keith",
+      "text": 999
+    },
+    {
+      "speaker": "brent",
+      "text": 1000
+    },
+    {
+      "speaker": "keith",
+      "text": 1001
+    },
+    {
+      "speaker": "brent",
+      "text": 1002
+    }
+  ],
+  "next": "reach-suttnar"
+}

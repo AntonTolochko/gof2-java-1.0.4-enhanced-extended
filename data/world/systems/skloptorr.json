@@ -1,0 +1,31 @@
+{
+  "name": "S'kloptorr",
+  "safety": 1,
+  "visibleByDefault": true,
+  "race": "vossk",
+  "position": [
+    64,
+    67,
+    30
+  ],
+  "starTexture": 9,
+  "starRGB": [
+    14,
+    10,
+    20
+  ],
+  "jumpgate": "sinokk",
+  "stations": [
+    "sinokk",
+    "ferr",
+    "bakka",
+    "berrokk",
+    "gakkrr"
+  ],
+  "connections": [
+    "vikka",
+    "oombak",
+    "kontrr"
+  ],
+  "drink": "skloptorr-rum"
+}

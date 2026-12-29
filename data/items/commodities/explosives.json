@@ -1,0 +1,17 @@
+{
+  "name": "Explosives",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 3,
+  "price": {
+    "min": 150,
+    "max": 200,
+    "minSystem": "mido",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Magnetar Juice",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 264,
+    "max": 487,
+    "minSystem": "magnetar",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

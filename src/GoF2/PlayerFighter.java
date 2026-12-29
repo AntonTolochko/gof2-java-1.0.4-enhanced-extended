@@ -95,7 +95,7 @@ public final class PlayerFighter extends KIPlayer {
       if (var1) {
          this.cargo = null;
          this.cargo = new int[2];
-         this.cargo[0] = Status.getMission().getType() == 5 ? 116 : 117;
+         this.cargo[0] = Status.getMission().getType() == 5 ? ItemIds.SECURE_CONTAINER : ItemIds.SECURE_CABIN;
          this.cargo[1] = 1;
       }
    }
@@ -492,7 +492,7 @@ public final class PlayerFighter extends KIPlayer {
                   }
                } else if (this.race == 9) {
                   this.cargo = new int[2];
-                  this.cargo[0] = 131;
+                  this.cargo[0] = ItemIds.ALIEN_REMAINS;
                   this.cargo[1] = 1 + GlobalStatus.random.nextInt(3);
                }
 

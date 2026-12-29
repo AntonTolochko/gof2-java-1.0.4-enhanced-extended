@@ -1,0 +1,39 @@
+{
+  "name": "Khador Drive",
+  "type": "jump-drive",
+  "descriptionTextId": 363,
+  "techLevel": 10,
+  "price": {
+    "min": 270300,
+    "max": 326817,
+    "minSystem": "eanya",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 0,
+    "raceRestricted": false
+  },
+  "stats": {},
+  "recipe": [
+    { "item": "void-crystals", "quantity": 50 },
+    { "item": "hacekaite", "quantity": 10 },
+    { "item": "wolperite", "quantity": 10 },
+    { "item": "wueterion", "quantity": 10 },
+    { "item": "electronics", "quantity": 40 },
+    { "item": "mechanical-supplies", "quantity": 70 },
+    { "item": "microchips", "quantity": 75 },
+    { "item": "optics", "quantity": 40 }
+  ],
+  "enhanced": {
+    "recipe": [
+      { "item": "void-essence", "quantity": 5 },
+      { "item": "pure-hacekaite", "quantity": 1 },
+      { "item": "pure-wolperite", "quantity": 1 },
+      { "item": "pure-wueterion", "quantity": 1 },
+      { "item": "electronics", "quantity": 40 },
+      { "item": "mechanical-supplies", "quantity": 70 },
+      { "item": "microchips", "quantity": 75 },
+      { "item": "optics", "quantity": 40 }
+    ]
+  }
+}

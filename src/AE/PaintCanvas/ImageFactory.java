@@ -9,7 +9,6 @@ import javax.microedition.lcdui.Image;
 public final class ImageFactory {
    public static int itemFrameWidth = 31;
    private static int itemFrameHeight = 15;
-   private static final int ITEM_WIDTH = 37;
    public static int itemHeight = 15;
    public static int faceWidth = 42;
    public static int faceHeight = 52;
@@ -93,28 +92,26 @@ public final class ImageFactory {
       }
    }
 
-   public static void drawItem(int var0, int var1, Image var2, Image var3, int var4, int var5, int var6) {
-      drawWideItem(var0, var1, var2, var3, var4, var5, var6);
-   }
-
-   public static void drawItemFrameless(int id, Image atlas, int x, int y, int anchor) {
+   public static void drawItemFrameless(int id, int x, int y, int anchor) {
       // Preserve the HUD's original left/right edges. Centred anchors need no shift.
-      int inset = (ITEM_WIDTH - 31) / 2;
+      Image icon = ItemIcons.get(id);
+      int inset = (icon.getWidth() - itemFrameWidth) / 2;
       if ((anchor & Graphics.LEFT) != 0) x -= inset;
       if ((anchor & Graphics.RIGHT) != 0) x += inset;
-      GlobalStatus.graphics.drawRegion(atlas, id * ITEM_WIDTH, 0, ITEM_WIDTH, itemHeight, 0, x, y, anchor);
+      GlobalStatus.graphics.drawImage(icon, x, y, anchor);
    }
 
-   public static void drawShip(int var0, int var1, Image var2, Image var3, int var4, int var5, int var6) {
-      var1 = var1 == 0 ? 0 : (var1 == 2 ? 1 : (var1 == 8 ? 3 : 2));
-      GlobalStatus.graphics.drawRegion(var3, var1 * itemFrameWidth, 0, itemFrameWidth, itemFrameHeight, 0, var4, var5, 6);
-      GlobalStatus.graphics.drawRegion(var2, var0 * itemFrameWidth, 0, itemFrameWidth, itemHeight, 0, var4, var5, 6);
+   public static void drawShip(int id, int race, Image frames, int x, int y) {
+      int frame = race == 0 ? 0 : (race == 2 ? 1 : (race == 8 ? 3 : 2));
+      GlobalStatus.graphics.drawRegion(frames, frame * itemFrameWidth, 0, itemFrameWidth, itemFrameHeight, 0, x, y, 6);
+      GlobalStatus.graphics.drawImage(ItemIcons.ship(id), x, y, 6);
    }
 
-   public static void drawWideItem(int id, int type, Image atlas, Image frames, int x, int y, int anchor) {
+   public static void drawWideItem(int id, int type, Image frames, int x, int y, int anchor) {
       int width = GoF2.ModConfig.CELL_WIDTH;
-      int left = x + (width - ITEM_WIDTH) / 2;
+      Image icon = ItemIcons.get(id);
+      int left = x + (width - icon.getWidth()) / 2;
       GlobalStatus.graphics.drawRegion(frames, type * width, 0, width, itemFrameHeight, 0, x, y, anchor);
-      GlobalStatus.graphics.drawRegion(atlas, id * ITEM_WIDTH, 0, ITEM_WIDTH, itemHeight, 0, left, y, anchor);
+      GlobalStatus.graphics.drawImage(icon, left, y, anchor);
    }
 }

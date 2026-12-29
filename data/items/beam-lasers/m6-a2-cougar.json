@@ -1,0 +1,23 @@
+{
+  "name": "M6 A2 \"Cougar\"",
+  "type": "beam-laser",
+  "descriptionTextId": 329,
+  "techLevel": 8,
+  "price": {
+    "min": 22360,
+    "max": 22693,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "gukkion"
+  },
+  "stats": {
+    "damage": 34,
+    "rechargeMs": 1400,
+    "lifetimeMs": 2600,
+    "speed": 20
+  }
+}

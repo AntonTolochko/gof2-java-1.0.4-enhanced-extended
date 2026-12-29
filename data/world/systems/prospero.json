@@ -1,0 +1,30 @@
+{
+  "name": "Prospero",
+  "safety": 1,
+  "visibleByDefault": true,
+  "race": "terran",
+  "position": [
+    77,
+    32,
+    74
+  ],
+  "starTexture": 3,
+  "starRGB": [
+    22,
+    18,
+    0
+  ],
+  "jumpgate": "kumppa",
+  "stations": [
+    "kumppa",
+    "teres",
+    "plural-z",
+    "marktesh",
+    "urda-arcturius"
+  ],
+  "connections": [
+    "union",
+    "vulpes"
+  ],
+  "drink": "prospero-flip"
+}

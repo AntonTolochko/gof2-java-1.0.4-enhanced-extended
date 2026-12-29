@@ -1,0 +1,17 @@
+{
+  "name": "Chemicals",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 7,
+  "price": {
+    "min": 30,
+    "max": 100,
+    "minSystem": "weymire",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 65,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Telta Quickscan",
+  "type": "scanner",
+  "descriptionTextId": 362,
+  "techLevel": 2,
+  "price": {
+    "min": 2300,
+    "max": 2420,
+    "minSystem": "oombak",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": "sporrk"
+  },
+  "stats": {
+    "scanTimeMs": 4000,
+    "showClassA": false,
+    "showCargo": false
+  }
+}

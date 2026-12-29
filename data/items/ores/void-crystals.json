@@ -1,0 +1,17 @@
+{
+  "name": "Void Crystals",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 400,
+    "max": 200,
+    "minSystem": "augmenta",
+    "maxSystem": "augmenta"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

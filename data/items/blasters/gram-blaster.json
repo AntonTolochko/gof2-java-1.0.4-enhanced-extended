@@ -1,0 +1,23 @@
+{
+  "name": "Gram Blaster",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 7,
+  "price": {
+    "min": 38020,
+    "max": 50242,
+    "minSystem": "kontrr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "barrtu"
+  },
+  "stats": {
+    "damage": 15,
+    "rechargeMs": 300,
+    "lifetimeMs": 1400,
+    "speed": 17
+  }
+}

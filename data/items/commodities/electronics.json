@@ -1,0 +1,17 @@
+{
+  "name": "Electronics",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 2,
+  "price": {
+    "min": 50,
+    "max": 90,
+    "minSystem": "skloptorr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

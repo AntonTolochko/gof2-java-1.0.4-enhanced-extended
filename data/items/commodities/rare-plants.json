@@ -1,0 +1,17 @@
+{
+  "name": "Rare Plants",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 1800,
+    "max": 7000,
+    "minSystem": "union",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

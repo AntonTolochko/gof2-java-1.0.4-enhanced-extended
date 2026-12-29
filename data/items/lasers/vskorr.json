@@ -1,0 +1,23 @@
+{
+  "name": "V'skorr",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 6,
+  "price": {
+    "min": 7000,
+    "max": 8717,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": true,
+    "guaranteedStation": "gukkion"
+  },
+  "stats": {
+    "damage": 7,
+    "rechargeMs": 500,
+    "lifetimeMs": 2000,
+    "speed": 16
+  }
+}

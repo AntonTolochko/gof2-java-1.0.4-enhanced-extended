@@ -1,0 +1,59 @@
+{
+  "type": "dock",
+  "target": "alioth",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 1083
+    },
+    {
+      "speaker": "keith",
+      "text": 1084
+    },
+    {
+      "speaker": "brent",
+      "text": 1085
+    },
+    {
+      "speaker": "keith",
+      "text": 1086
+    },
+    {
+      "speaker": "brent",
+      "text": 1087
+    },
+    {
+      "speaker": "keith",
+      "text": 1088
+    },
+    {
+      "speaker": "brent",
+      "text": 1089
+    },
+    {
+      "speaker": "keith",
+      "text": 1090
+    },
+    {
+      "speaker": "brent",
+      "text": 1091
+    },
+    {
+      "speaker": "keith",
+      "text": 1092
+    },
+    {
+      "speaker": "brent",
+      "text": 1093
+    },
+    {
+      "speaker": "keith",
+      "text": 1094
+    }
+  ],
+  "reward": {
+    "credits": 30000
+  },
+  "next": "return-to-thynome"
+}

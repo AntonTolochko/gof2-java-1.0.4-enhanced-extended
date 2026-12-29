@@ -6,11 +6,13 @@ We target **KEmulator on modern PCs**. Support for legacy phones is out of scope
 
 Both **Mascot Capsule V3** variants use Java sources, 612 stock files, individual item icons and JSON tables. Enhanced is the default build. Neither variant requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
+**Guides** · [Sources and assets](docs/sources.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture.md) · [Tests](tests/README.md)
+
 ## Build on Windows
 
-Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required.
+Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). The build uses seven files under the SDK directory – `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Keep the two executables together. No other game or DeepOpen subproject is required. Enhanced also requires `libs/jsr75_file.jar` from the same SDK.
 
-From a full checkout of the `main` branch, replace the example paths and run the commands for the variants you need.
+From a full checkout of this branch, replace the example paths and run the commands for the variants you need.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
@@ -21,7 +23,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Command | Output | Java classes |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 128 sources plus generated `GoF2.ModConfig` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` and `StoryData` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 sources from the [clean V3 snapshot](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP or shallow clone.** Enhanced works directly from the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
@@ -32,7 +34,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Both variants use the current stock tables and assets. Keep those directories unchanged for a clean baseline. Use `-OutputJar` to choose another output path.
 
-**Testing in KEmulator.** Give each variant a separate copy of the RMS directory. The MIDlet name and vendor match, so both games can see the same saves in a shared profile. Enhanced reads stock progress and appends the 14th blueprint and new recipe progress when saving. Stock cannot safely load an Enhanced save containing item 176.
+**[Saves in KEmulator](docs/saves.md).** Enhanced uses files only. It reads existing `.sav` files and writes G2SV v2 on the next save. To migrate RMS from Stock or previous builds, run the [offline importer](tools/ImportSaves.ps1) once with the game closed.
 
 ## Gameplay changes
 
@@ -40,7 +42,7 @@ Both variants use the current stock tables and assets. Keep those directories un
 
 - Mashon Redal sells the Particle Shield blueprint for 160,000 credits on K’ane in the Ni’mrrod system. He stays in the Space Lounge after the sale.
 - The shield has 380 capacity and a recharge time of 55,000 ms. Crafting requires a Fluxed Matter Shield, 10 Pure Wueterion, 30 Nanotech, 20 Energy Cells and 25 Microchips.
-- Stock equipment and missile blueprints use rounded PC Full HD prices. Primary weapon blueprints cost one quarter of their rounded PC Full HD prices, with Wolverine set to 30,000 credits. The Khador Drive remains a story reward. Prices are editable in `blueprint.stockPrices` in [content.json](content.json).
+- Stock equipment and missile blueprints use rounded PC Full HD prices. Primary weapon blueprints cost one quarter of their rounded PC Full HD prices, with Wolverine set to 30,000 credits. The Khador Drive remains a story reward. Prices are editable in `blueprintPrice` in the [item definition](data/items).
 
 ### Mining
 
@@ -80,20 +82,47 @@ Use this section to find the file to edit when making your own build. After edit
 
 | To change | Edit | Alternate input |
 | --- | --- | --- |
-| Particle Shield stats, blueprint and seller, gold requirements for Handyman and Engineer, guaranteed ship stock or item cell width | [content.json](content.json) | `-ContentFile` |
-| Core Yield per drill and the core price multiplier | [content.json](content.json), `mining` | `-ContentFile` |
-| Cloak duration, cooldown and optional maximum item price | [content.json](content.json), `cloaks` | `-ContentFile` |
-| Recipe changes for six existing blueprints, names of pure materials and Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
-| Existing ships, items, stations, systems, agents and game text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
+| Items, stats, recipes and blueprint prices | [data/items](data/items) · [Format](docs/item-fields.md) | `-ItemDirectory` |
+| Particle Shield seller, core price multiplier, medals, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
+| Khador dialogue | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Ships, systems and stations | [data/world](data/world) · [Editing guide](docs/world.md) | `-WorldDirectory` for Enhanced |
+| Story missions, dialogue and rewards | [data/missions](data/missions) · [Campaign guide](docs/story.md) | `-MissionDirectory` for Enhanced |
+| Ship icons in Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
+| Extra Mascot models in Enhanced | `assets/models/` · [File formats](docs/world.md#custom-assemblies-and-models) | `-ModelDirectory` |
+| Agents, stock assemblies and text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
 | Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
-| Item icons by class, including Particle Shield | [assets/items](assets/items) · [Atlas build](assets/README.md#item-icons) | `-IconDirectory` |
+| Item icons by class, including Particle Shield | [assets/items](assets/items) · [Icon packaging](assets/README.md#item-icons) | `-IconDirectory` |
 | Enhanced map background | [assets/fog-512.png](assets/fog-512.png) | |
 
-Edit **37 × 15** PNGs. Stock packs the middle 31 columns of each icon. Enhanced packs the full width. The `icon` fields in [items.json](tables/stock/txt/items.json) and [content.json](content.json) associate artwork with item IDs.
+Match the class folder and filename for each **37 × 15** PNG and its JSON. For example, [AB-3](data/items/tractor-beams/ab-3-kingfisher.json) uses [this icon](assets/items/tractor-beams/ab-3-kingfisher.png). The `enhanced` overrides apply only to the mod. Preserve the original slots for legacy imports.
+
+### Item keys and Hangar order
+
+- Use the filename stem as the permanent key for recipes, `visualFrom` and saves. Add each new key once to [ids.json](data/items/ids.json). The build uses its position for binary tables. Keep the first 177 entries in place. Display names can change.
+- Edit [order.json](data/items/order.json) to move a type within its group or an item within its type. New items default to the end of their type. Technology level has no effect on order. Display changes leave slot order, trading and saves intact.
+- [Beam lasers](data/items/beam-lasers) group the Wulf, Cougar and Wolverine separately. Enhanced shows **Beam Laser** in Info. All three still use the V3 laser slot and their original combat visuals.
 
 The [equipment icon guide](docs/icons/README.md) shows how the designs change across tiers and how to verify Particle Shield with a pixel overlay.
 
-The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex are artwork for future items. Particle Shield is integrated into the item atlas and the game.
+The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II and Rhoda Vortex are artwork for future items. Particle Shield is playable. Enhanced loads separate PNGs on first use and caches them across screens. Stock retains its atlas.
+
+### Ships, systems, stations and story
+
+The [base registry](tools/world-keys.json) fixes the slots of 37 ships, 22 systems, 100 stations and 46 campaign states. Keep this order for legacy saves and V3 unlocks. Each ship, system and station has its own JSON file. Edit `name` to change the displayed name. The filename is its permanent key.
+
+| Change | Edit |
+| --- | --- |
+| Phantom's name, slots, price and preview | [phantom.json](data/world/ships/phantom.json) · [31 × 15 icon](assets/ships/phantom.png) |
+| Ship availability at Ko-on | The `ship` and `station` keys under `shipStock` in [content.json](content.json) |
+| K’ane's tech level and planet | [kane.json](data/world/stations/kane.json) |
+| Orbits, neighbors, jumpgate and regional drink | [union.json](data/world/systems/union.json) |
+| Void Essence delivery | [collect-void-essence.json](data/missions/campaign/collect-void-essence.json) |
+
+To add content to Enhanced, append a key to [data/world/ids.json](data/world/ids.json) and supply its definition and assets. The [world guide](docs/world.md) covers model reuse, new Mascot files, availability, routes, pricing and freelance jobs. Mashon's system comes from his station. Stock agents retain independent system and station references.
+
+### Story missions
+
+All 46 Enhanced stages have [individual JSON files](data/missions/campaign). The [campaign guide](docs/story.md) shows how to insert a mission, set objectives, write dialogue, grant credits or a blueprint and define fighter groups. Saves use stable stage keys. The `next` links control play order. Stock keeps its original campaign.
 
 ## Java source and compatibility
 
@@ -104,27 +133,17 @@ The four standalone PNGs for Polytron Boost, AB-4 Octopus, Ketar Repair Bot II a
 
 ### Where to change game rules
 
-- [catalog.json](tools/catalog.json) defines stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
-- [Generator](src/GoF2/Generator.java) builds station inventories. [HangarTransactions](src/GoF2/HangarTransactions.java) handles prices, trades and refining. [HangarWindow](src/Main/HangarWindow.java) handles drawing and input.
-- [Campaign](src/GoF2/Campaign.java) sets up story stages and grants rewards. [Status](src/GoF2/Status.java) tracks the current stage. [RecordHandler](src/GoF2/RecordHandler.java) keeps the RMS layout independent of catalog sizes and reads saves that predate the `RCP1` recipe progress block.
+- [catalog.json](tools/catalog.json) defines shared asset and table counts and stock table sizes for validation and code generation. [ItemDefinition](src/GoF2/ItemDefinition.java) stores shared attributes and recipes. Each item instance holds its own price and quantity.
+- [Generator](src/GoF2/Generator.java) builds station inventories. For buying and selling items, follow [HangarList](src/Main/HangarList.java) and [Item.transaction](src/GoF2/Item.java). [HangarTransactions](src/GoF2/HangarTransactions.java) handles pricing, ship exchange and refining.
+- [Campaign](src/GoF2/Campaign.java) applies objectives and rewards from `StoryData`. [Status](src/GoF2/Status.java) tracks the current stage and the last V3 milestone.
+- [RecordHandler](src/GoF2/RecordHandler.java) manages slots. [SaveSerializer](src/GoF2/SaveSerializer.java) defines G2SV and [FileStorage](src/GoF2/FileStorage.java) handles JSR-75 file access.
 
-Keep Particle Shield ID 176, seller ID 16 and the five blueprint slots stable. Recipe progress is stored by slot. Test recipe edits with a save where production has yet to start. Adding ships, systems or stations requires extending the table encoder and the Java code. Missions are scripted in Java. Changes to IDs or record sizes may require save migration.
+The original Particle Shield and seller slots remain fixed for legacy data. [G2SV v2](docs/saves.md) tracks production by product and ingredient keys. Test recipe edits with a copy of a slot containing work in progress.
 
 The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming information](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) and Vineflower 1.11.2. Some variable names still come from the decompiler. The compiler targets Java 1.3 source and 1.1 class files with an empty application classpath. CLDC preverification and packaging produce a MIDP 2.0 JAR with fixed timestamps. For repeatable hashes use the same tool versions.
 
 ## Checks
 
-The two builds were tested on KEmulator nnx64 2.22.1 at 640 × 320 with copies of a V3 save. Checks included loading Thynome, entering the Hangar, leaving the station and boosting. In Enhanced, refining 60 t of Titan yielded 2 t of Pure Titanium. All 634 resources and the manifest matched the respective stock and previous enhanced builds byte for byte. Compiled classes differ from the original release. The full campaign has yet to be played through.
+The [test guide](tests/README.md) contains the PowerShell 7 and JDK 8 commands. Build both variants and set `$kem` to the KEmulator nnx64 2.22.1 directory. Start with the [game smoke checks](tests/README.md#environment-and-game-smoke-checks). Supply a copy of `1.rms` to exercise Stock save loading.
 
-To run [the tests](tests/CheckGame.js) without opening a window, build both variants with their default settings, then set the path to the emulator directory.
-
-```powershell
-$kem = 'C:\path\to\KEmulator'
-foreach ($variant in 'stock', 'enhanced') {
-    $cp = "dist/GOF2-1.0.4-$variant.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar"
-    & "$env:JAVA_HOME/bin/java.exe" -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell tests/CheckGame.js -- $variant
-    if ($LASTEXITCODE) { throw "Failed checks for $variant" }
-}
-```
-
-For an in-memory save round trip, append the path to a **copy** of a stock `1.rms` record after `-- $variant` on the Java line. Use the actual slot data, separate from its preview. Without it only the save check is skipped. For Enhanced you can also supply a copy of a modded slot. Both builds check equipment stats and prices. Enhanced also checks station inventories, setup and rewards for story stages 0–45, partial recipe progress, refining, core priority with limited cargo, Khador's hand-in, Mashon's sale, Particle Shield production, blueprint medals, VoidX availability and Phantom pricing.
+Additional checks cover [save migration and recovery](docs/saves.md#checks), [world and icons](docs/world.md#checks) and the [campaign with temporary missions](docs/story.md#checks). The headless tests exercise specific scenarios. A complete playthrough remains unverified.

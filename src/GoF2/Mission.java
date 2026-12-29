@@ -78,11 +78,6 @@ public final class Mission {
    }
 
    public final void setCommodity(int var1, int var2) {
-      if (this.getType() == 8 && var1 == 164 && var2 == 50) {
-         var1 = 175;
-         var2 = 5;
-      }
-
       this.commodityId = var1;
       this.commodityAmmout = var2;
    }
@@ -105,6 +100,15 @@ public final class Mission {
 
    public final int getType() {
       return this.missionType;
+   }
+
+   public final boolean blocksDocking() {
+      if (isEmpty() || missionType == 11 || missionType == 0 || missionType == 23) return false;
+      // V3 locks the player in certain tutorial scenes. Extra objectives may need a shop.
+      if (isCampaignMission() && Status.getCurrentCampaignMission() > StoryStage.COMPLETE) {
+         return missionType != Campaign.EQUIP_ITEM && missionType != 18 && missionType != 22 && missionType != 24;
+      }
+      return true;
    }
 
    public final boolean isOutsideMission() {

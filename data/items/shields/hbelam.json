@@ -1,0 +1,21 @@
+{
+  "name": "H'Belam",
+  "type": "shield",
+  "descriptionTextId": 349,
+  "techLevel": 5,
+  "price": {
+    "min": 12300,
+    "max": 12453,
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": true,
+    "guaranteedStation": "anesa"
+  },
+  "stats": {
+    "capacity": 120,
+    "rechargeMs": 58000
+  }
+}

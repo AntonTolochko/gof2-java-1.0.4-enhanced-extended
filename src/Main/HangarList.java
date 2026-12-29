@@ -4,12 +4,15 @@ import AE.AEFile;
 import AE.GlobalStatus;
 import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
+import GoF2.ItemGroup;
+import GoF2.ItemType;
 import GoF2.BluePrint;
 import GoF2.Globals;
 import GoF2.HangarTransactions;
 import GoF2.Item;
 import GoF2.Layout;
 import GoF2.ListItem;
+import GoF2.ModConfig;
 import GoF2.Popup;
 import GoF2.ProducedGood;
 import GoF2.Ship;
@@ -18,8 +21,6 @@ import javax.microedition.lcdui.Image;
 
 public class HangarList extends TabbedWindow_ {
    public Image itemTypes;
-   public Image items;
-   public Image ships;
    public Image shipsColor;
    protected String unused_2_;
    private Image raceLogo;
@@ -54,24 +55,18 @@ public class HangarList extends TabbedWindow_ {
    }
 
    public final void OnRelease() {
-      this.items = null;
       this.itemTypes = null;
-      this.ships = null;
       this.stationItems = null;
    }
 
    public final void initShipTab(Ship var1) {
       Object var2 = null;
-      if (this.items == null) {
+      if (this.itemTypes == null) {
          try {
-            var2 = "/data/interface/items.png";
-            this.items = AEFile.loadImage("/data/interface/items.png", true);
             var2 = "/data/interface/item_types.png";
             this.itemTypes = AEFile.loadImage("/data/interface/item_types.png", true);
             var2 = "/data/interface/item_types_sel.png";
             this.itemTypesSel = AEFile.loadImage("/data/interface/item_types_sel.png", true);
-            var2 = "/data/interface/ships.png";
-            this.ships = AEFile.loadImage("/data/interface/ships.png", true);
             var2 = "/data/interface/ships_color.png";
             this.shipsColor = AEFile.loadImage("/data/interface/ships_color.png", true);
          } catch (Exception var7) {
@@ -86,7 +81,7 @@ public class HangarList extends TabbedWindow_ {
       var3++;
       ((Object[])var2)[1] = new ListItem(var1);
 
-      for (int var4 = 0; var4 < 4; var4++) {
+      for (int var4 = 0; var4 < ItemGroup.SLOT_COUNT; var4++) {
          if (var1.getSlots(var4) > 0) {
             ((Object[])var2)[var3++] = new ListItem(GlobalStatus.gameText.getText(var4 == 0 ? 123 : (var4 == 1 ? 124 : (var4 == 2 ? 125 : 127))), var4);
             Item[] var5 = var1.getEquipment(var4);
@@ -172,10 +167,11 @@ public class HangarList extends TabbedWindow_ {
    }
 
    public final void initShopTab(Item[] var1) {
-      Item[] var6 = displayOrder(var1);
-      this.stationItems = var6;
+      // Trading writes this array back to cargo and station stock in legacy order.
+      this.stationItems = sortedItems(var1, false);
+      Item[] var6 = sortedItems(this.stationItems, true);
       if (var6 != null) {
-         this.stationItemTypeCounts = new int[5];
+         this.stationItemTypeCounts = new int[ItemGroup.COUNT];
 
          for (int var2 = 0; var2 < var6.length; var2++) {
             this.stationItemTypeCounts[var6[var2].getType()]++;
@@ -205,7 +201,7 @@ public class HangarList extends TabbedWindow_ {
             }
          }
 
-         for (int var12 = 0; var12 < 5; var12++) {
+         for (int var12 = 0; var12 < this.stationItemTypeCounts.length; var12++) {
             int var10;
             if ((var10 = this.stationItemTypeCounts[var12]) > 0) {
                var8[var4++] = new ListItem(
@@ -278,7 +274,7 @@ public class HangarList extends TabbedWindow_ {
                var13[var15++] = new ListItem(var7[var9]);
             }
          } else {
-            Item[] var8 = displayOrder(Status.getShip().getCargo());
+            Item[] var8 = sortedItems(Status.getShip().getCargo(), true);
 
             for (int var10 = 0; var10 < var8.length; var10++) {
                if (var8[var10].getType() == var3) {
@@ -562,7 +558,7 @@ public class HangarList extends TabbedWindow_ {
                this.initShopTab(Item.combineItems(Status.getShip().getCargo(), Status.getStation().getShopItems()));
                this.setCurrentTab(0);
                String message = Status.replaceTokens(
-                  new String(GlobalStatus.gameText.getText(143)), GlobalStatus.gameText.getText(532 + offer.getIndex()), "#N"
+                  new String(GlobalStatus.gameText.getText(143)), GlobalStatus.gameText.shipName(offer.getIndex()), "#N"
                );
                this.popup.setAsWarning(message);
                this.popupOpen = true;
@@ -641,18 +637,18 @@ public class HangarList extends TabbedWindow_ {
                } else {
                   this.trading_ = !this.trading_;
                   if (!this.trading_) {
-                     if (var1.isItem() && var1.item.getType() != 4 && !GlobalStatus.itemMountingHelpShown) {
+                     if (var1.isItem() && var1.item.getType() != ItemGroup.CARGO && !GlobalStatus.itemMountingHelpShown) {
                         this.popup.setAsWarning(GlobalStatus.gameText.getText(303));
                         GlobalStatus.itemMountingHelpShown = true;
                         this.popupOpen = true;
                      }
 
-                     if (var1.getIndex() >= 132 && var1.getIndex() < 154) {
-                        Status.drinkTypesPossesed[var1.getIndex() - 132] = true;
+                     if (var1.getIndex() >= Item.FIRST_DRINK && var1.getIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
+                        Status.drinkTypesPossesed[var1.getIndex() - Item.FIRST_DRINK] = true;
                      }
 
                      Item[] var10;
-                     if (var1.isItem() && var1.item.getType() == 1 && var1.item.getAmount() > 0 && (var10 = Status.getShip().getEquipment(1)) != null) {
+                     if (var1.isItem() && var1.item.getType() == ItemGroup.SECONDARY && var1.item.getAmount() > 0 && (var10 = Status.getShip().getEquipment(ItemGroup.SECONDARY)) != null) {
                         for (int var16 = 0; var16 < var10.length; var16++) {
                            Item var25;
                            if ((var25 = var10[var16]) != null && var25.getIndex() == var1.item.getIndex()) {
@@ -669,7 +665,7 @@ public class HangarList extends TabbedWindow_ {
                               Status.getShip().removeCargo(var31.getIndex(), var31.getAmount());
                               this.initShipTab(Status.getShip());
                               String var36 = Status.replaceTokens(
-                                 new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var31.getIndex()), "#N"
+                                 new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.itemName(var31.getIndex()), "#N"
                               );
                               this.popup.setAsWarning(var36);
                               this.popupOpen = true;
@@ -707,7 +703,7 @@ public class HangarList extends TabbedWindow_ {
                      return 0;
                   }
 
-                  if (var8 != null && var8.getSort() == Item.SORT_CABIN && Status.passengerCount > 0) {
+                  if (var8 != null && var8.getSort() == ItemType.CABIN && Status.passengerCount > 0) {
                      this.popup.setAsWarning(GlobalStatus.gameText.getText(160));
                      this.popupOpen = true;
                      return 0;
@@ -719,10 +715,10 @@ public class HangarList extends TabbedWindow_ {
                   }
 
                   if (var1.isNonFancyHeader()) {
-                     boolean var13 = var8.getType() == 1;
+                     boolean var13 = var8.getType() == ItemGroup.SECONDARY;
                      if (var1.isSellButton()) {
                         String var4 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(88)), GlobalStatus.gameText.particleItemName(569 + var8.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(88)), GlobalStatus.gameText.itemName(var8.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var4);
                         Item var5 = var8.makeItem(var13 ? var8.getAmount() : 1);
@@ -733,7 +729,7 @@ public class HangarList extends TabbedWindow_ {
                         this.setCurrentTab(0);
                      } else if (var1.isMoveToCargoButton()) {
                         String var18 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(86)), GlobalStatus.gameText.particleItemName(569 + var8.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(86)), GlobalStatus.gameText.itemName(var8.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var18);
                         Item var27 = var8.makeItem(var13 ? var8.getAmount() : 1);
@@ -758,9 +754,9 @@ public class HangarList extends TabbedWindow_ {
                      }
 
                      if (var14.isMedal__()) {
-                        boolean var19 = var1.item.getType() == 1;
+                        boolean var19 = var1.item.getType() == ItemGroup.SECONDARY;
                         String var28 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var1.item.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.itemName(var1.item.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var28);
                         Item var6 = var1.item.makeItem(var19 ? var1.item.getAmount() : 1);
@@ -770,9 +766,9 @@ public class HangarList extends TabbedWindow_ {
                         this.initShopTab(Item.combineItems(Status.getShip().getCargo(), Status.getStation().getShopItems()));
                         this.setCurrentTab(0);
                      } else {
-                        boolean var20 = var14.item.getType() == 1;
+                        boolean var20 = var14.item.getType() == ItemGroup.SECONDARY;
                         String var29 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.particleItemName(569 + var1.item.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.itemName(var1.item.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var29);
                         Item var34 = var14.item.makeItem(var20 ? var14.item.getAmount() : 1);
@@ -798,7 +794,7 @@ public class HangarList extends TabbedWindow_ {
                      if (this.bluePrint.getProductionStationId() != Status.getStation().getId()) {
                         String var22 = Status.replaceTokens(
                            Status.replaceTokens(
-                              new String(GlobalStatus.gameText.getText(89)), GlobalStatus.gameText.particleItemName(569 + this.bluePrint.getIndex()), "#N"
+                              new String(GlobalStatus.gameText.getText(89)), GlobalStatus.gameText.itemName(this.bluePrint.getIndex()), "#N"
                            ),
                            this.bluePrint.getProductionStationName(),
                            "#S"
@@ -808,7 +804,7 @@ public class HangarList extends TabbedWindow_ {
                         this.setCurrentTab(2);
                      } else {
                         String var23 = Status.replaceTokens(
-                           new String(GlobalStatus.gameText.getText(90)), GlobalStatus.gameText.particleItemName(569 + this.bluePrint.getIndex()), "#N"
+                           new String(GlobalStatus.gameText.getText(90)), GlobalStatus.gameText.itemName(this.bluePrint.getIndex()), "#N"
                         );
                         this.popup.setAsWarning(var23);
                         Item var30 = Globals.getItems()[this.bluePrint.getIndex()].makeItem(this.bluePrint.getTonsPerProduction2());
@@ -1074,7 +1070,6 @@ public class HangarList extends TabbedWindow_ {
                   ImageFactory.drawWideItem(
                      var9.getIndex(),
                      Globals.getItems()[var9.getIndex()].getType(),
-                     this.items,
                      this.itemTypes,
                      this.innerLeftMargin + 1,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
@@ -1164,14 +1159,12 @@ public class HangarList extends TabbedWindow_ {
                      ImageFactory.drawShip(
                         var9.ship.getIndex(),
                         var9.ship.getRace(),
-                        this.ships,
                         this.shipsColor,
                         this.innerLeftMargin + 3 + 20,
-                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                        6
+                        this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1
                      );
                      Font.drawString(
-                        GlobalStatus.gameText.getText(532 + var9.ship.getIndex()),
+                        GlobalStatus.gameText.shipName(var9.ship.getIndex()),
                         this.innerLeftMargin + 20 + ImageFactory.itemFrameWidth + 6,
                         this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
                         this.selectedEntry == var2 ? 2 : 0
@@ -1196,7 +1189,6 @@ public class HangarList extends TabbedWindow_ {
                   ImageFactory.drawWideItem(
                      var9.item.getIndex(),
                      var9.item.getType(),
-                     this.items,
                      this.itemTypes,
                      this.innerLeftMargin + 3 + 20,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
@@ -1264,14 +1256,12 @@ public class HangarList extends TabbedWindow_ {
                   ImageFactory.drawShip(
                      var9.ship.getIndex(),
                      var9.ship.getRace(),
-                     this.ships,
                      this.shipsColor,
                      this.innerLeftMargin + 1,
-                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
-                     6
+                     this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1
                   );
                   Font.drawString(
-                     GlobalStatus.gameText.getText(532 + var9.ship.getIndex()),
+                     GlobalStatus.gameText.shipName(var9.ship.getIndex()),
                      this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1,
                      this.selectedEntry == var2 ? 2 : 0
@@ -1290,7 +1280,6 @@ public class HangarList extends TabbedWindow_ {
                   ImageFactory.drawWideItem(
                      var9.item.getIndex(),
                      var9.item.getType(),
-                     this.items,
                      this.itemTypes,
                      this.innerLeftMargin + 1,
                      this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + this.getRowHeight() / 2 + 1,
@@ -1307,7 +1296,7 @@ public class HangarList extends TabbedWindow_ {
                   }
 
                   String var3 = Globals.getItemName(var9.item.getIndex());
-                  if (var9.item.getType() == 1) {
+                  if (var9.item.getType() == ItemGroup.SECONDARY) {
                      var3 = var3 + " (" + var9.item.getAmount() + ")";
                   }
 
@@ -1364,35 +1353,28 @@ public class HangarList extends TabbedWindow_ {
       return Font.getFontSpacingY() + 4;
    }
 
-   private static Item[] displayOrder(Item[] var0) {
-      if (var0 != null && var0.length >= 2) {
-         Item[] var1 = new Item[var0.length];
-         System.arraycopy(var0, 0, var1, 0, var0.length);
-
-         for (int var2 = 1; var2 < var1.length; var2++) {
-            Item var3 = var1[var2];
-
-            int var4;
-            for (var4 = var2; var4 != 0; var4--) {
-               Item var5 = var1[var4 - 1];
-               if (itemSortKey(var5) <= itemSortKey(var3)) {
-                  break;
-               }
-
-               var1[var4] = var5;
-            }
-
-            var1[var4] = var3;
+   private static Item[] sortedItems(Item[] items, boolean forDisplay) {
+      if (items == null || items.length < 2) return items;
+      Item[] result = new Item[items.length];
+      System.arraycopy(items, 0, result, 0, items.length);
+      for (int i = 1; i < result.length; i++) {
+         Item item = result[i];
+         int j = i;
+         while (j > 0 && compareItems(result[j - 1], item, forDisplay) > 0) {
+            result[j] = result[j - 1];
+            j--;
          }
-
-         return var1;
-      } else {
-         return var0;
+         result[j] = item;
       }
+      return result;
    }
 
-   private static int itemSortKey(Item var0) {
-      return (var0.getType() << 24) + (var0.getSort() << 16) + var0.getIndex();
+   private static int compareItems(Item a, Item b, boolean forDisplay) {
+      int order = a.getType() - b.getType();
+      if (order != 0) return order;
+      if (forDisplay) return ModConfig.displayRank(a.getIndex()) - ModConfig.displayRank(b.getIndex());
+      order = a.getSort() - b.getSort();
+      return order != 0 ? order : a.getIndex() - b.getIndex();
    }
 
    private boolean drawRefineryTabs() {
@@ -1445,7 +1427,7 @@ public class HangarList extends TabbedWindow_ {
          int var6 = this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight;
          String var10000;
          if (var4 != null) {
-            ImageFactory.drawWideItem(var4.getIndex(), var4.getType(), this.items, this.itemTypes, var5, var6 + this.rowHeight / 2 + 1, 6);
+            ImageFactory.drawWideItem(var4.getIndex(), var4.getType(), this.itemTypes, var5, var6 + this.rowHeight / 2 + 1, 6);
             if (this.selectedEntry == var2) {
                GlobalStatus.graphics.drawImage(this.itemTypesSel, var5, var6 + this.rowHeight / 2 + 1, 6);
             }

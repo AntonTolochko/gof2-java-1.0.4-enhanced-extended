@@ -31,7 +31,7 @@ public final class BluePrint {
 
    public BluePrint(int var1) {
       this.productId = var1;
-      this.tonsPerProduction = Globals.getItems()[var1].getType() == 1 ? 10 : 1;
+      this.tonsPerProduction = Globals.getItems()[var1].getType() == ItemGroup.SECONDARY ? 10 : 1;
       this.productionStationId = -1;
       Item var2 = Globals.getItems()[var1];
       int[] var3 = Globals.getItems()[var1].getBlueprintComponentsQuantities();
@@ -65,6 +65,15 @@ public final class BluePrint {
             }
          }
       }
+   }
+
+   boolean hasProgress() {
+      if (unlocked || timesProduced != 0 || investedCredits != 0 || productionStationId >= 0) return true;
+      int[] required = getQuantityList();
+      for (int i = 0; i < required.length; i++) {
+         if (missingComponentsTons[i] != required[i]) return true;
+      }
+      return false;
    }
 
    public final boolean isComplete() {

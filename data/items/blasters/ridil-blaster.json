@@ -1,0 +1,23 @@
+{
+  "name": "Ridil Blaster",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 8,
+  "price": {
+    "min": 42560,
+    "max": 50212,
+    "minSystem": "kontrr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "barrtu"
+  },
+  "stats": {
+    "damage": 13,
+    "rechargeMs": 250,
+    "lifetimeMs": 1000,
+    "speed": 18
+  }
+}

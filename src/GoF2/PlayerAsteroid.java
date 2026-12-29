@@ -49,7 +49,7 @@ public final class PlayerAsteroid extends KIPlayer {
       this.mainMesh_.getToParentTransform().setOrientation(this.tempVector_);
       this.mainMesh_.moveTo(tempVector2_);
       this.mainMesh_.updateTransform(true);
-      this.mainMesh_.setAnimationRangeInTime(var3 - 154, var3 - 154);
+      this.mainMesh_.setAnimationRangeInTime(var3 - HangarTransactions.FIRST_ORE, var3 - HangarTransactions.FIRST_ORE);
       this.mainMesh_.disableAnimation();
       this.rotationEnabled = true;
       this.isAsteroid = true;
@@ -115,7 +115,7 @@ public final class PlayerAsteroid extends KIPlayer {
             Status.asteroidsDestroyed++;
             if (this.hasCargo
                && (this.tier == 7 && GlobalStatus.random.nextInt(100) < 40 || this.tier < 7 && GlobalStatus.random.nextInt(100) < 20)
-               && this.oreItemId != 164) {
+               && this.oreItemId != ItemIds.VOID_CRYSTALS) {
                this.cargo = new int[2];
                this.cargo[0] = this.oreItemId + (this.tier == 7 ? 11 : 0);
                this.cargo[1] = this.tier == 7 ? 1 : 1 + GlobalStatus.random.nextInt(3);

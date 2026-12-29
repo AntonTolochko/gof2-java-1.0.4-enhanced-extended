@@ -1,0 +1,23 @@
+{
+  "name": "Micro Gun MK I",
+  "type": "autocannon",
+  "descriptionTextId": 332,
+  "techLevel": 1,
+  "price": {
+    "min": 2200,
+    "max": 2304,
+    "minSystem": "prospero",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 70,
+    "raceRestricted": false,
+    "guaranteedStation": "kmirkk"
+  },
+  "stats": {
+    "damage": 2,
+    "rechargeMs": 400,
+    "lifetimeMs": 1000,
+    "speed": 12
+  }
+}

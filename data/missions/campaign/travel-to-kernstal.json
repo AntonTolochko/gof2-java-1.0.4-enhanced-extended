@@ -1,0 +1,56 @@
+{
+  "type": "dock",
+  "target": "kernstal",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "norris",
+      "text": 935
+    },
+    {
+      "speaker": "keith",
+      "text": 936
+    },
+    {
+      "speaker": "norris",
+      "text": 937
+    },
+    {
+      "speaker": "keith",
+      "text": 938
+    },
+    {
+      "speaker": "norris",
+      "text": 939
+    },
+    {
+      "speaker": "keith",
+      "text": 940
+    },
+    {
+      "speaker": "norris",
+      "text": 941
+    },
+    {
+      "speaker": "keith",
+      "text": 942
+    },
+    {
+      "speaker": "norris",
+      "text": 943
+    },
+    {
+      "speaker": "keith",
+      "text": 944
+    },
+    {
+      "speaker": "norris",
+      "text": 945
+    },
+    {
+      "speaker": "keith",
+      "text": 946
+    }
+  ],
+  "next": "visit-yrdal-gedal"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "combat",
+  "target": "sahi",
+  "description": 389,
+  "briefing": [
+    {
+      "speaker": "carla",
+      "text": 1055
+    },
+    {
+      "speaker": "keith",
+      "text": 1056
+    },
+    {
+      "speaker": "carla",
+      "text": 1057
+    }
+  ],
+  "success": [
+    {
+      "speaker": "carla",
+      "text": 1058
+    },
+    {
+      "speaker": "keith",
+      "text": 1059
+    }
+  ],
+  "encounter": [
+    {
+      "ship": "voidx",
+      "race": "void",
+      "relation": "enemy",
+      "count": 2,
+      "formation": "ambush"
+    }
+  ],
+  "next": "deliver-remains"
+}

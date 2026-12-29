@@ -1,0 +1,67 @@
+# Enhanced saves
+
+[Русский](saves.ru.md) · [Build](../README.md)
+
+## Locate and transfer a slot
+
+In KEmulator nnx64 2.22.1, open the emulator profile. Portable installs normally use the emulator directory. Installed Windows builds use `%APPDATA%\KEmulator`. Look for `file/root/private_Main_GOF2MIDlet/` under that profile. The emulator supplies the private directory through `fileconn.dir.private`.
+
+| Path relative to the private directory | Contents |
+| --- | --- |
+| `saves/slot_1.sav`, `saves/slot_2.sav`, `saves/slot_3.sav` | Manual slots 1–3 |
+| `saves/autosave.sav` | Autosave on arrival at a station |
+| `settings.dat` | Shared audio settings and vertical inversion |
+
+**Invert Y-axis** defaults to Off for new profiles. Existing 12-byte settings retain their audio and inversion values. Saving the options or importing RMS writes 11 bytes and drops the obsolete vibration flag.
+
+Close the game and copy the desired `.sav` to the same directory on the other computer. Back up an existing destination first. The slot number comes from the filename, so you can rename the copy to use another manual slot.
+
+## Migrate older saves
+
+G2SV v1 files open directly. Reading a slot leaves its file untouched. Saving or importing writes v2. Older builds cannot read v2. Enhanced requires JSR-75 and uses files only. Deleting a slot leaves it empty even if an old RMS copy exists. Stock still uses RMS.
+
+**Custom catalogs.** V1 and original RMS records contain only slot numbers. Use the same item and world order and recipes as the original build for the first conversion. Keep the old file until you have checked the new one.
+
+To import from KEmulator nnx64 2.22.1, close the game and build Enhanced. Run one of these commands from the repository root in PowerShell 7 with JDK 8.
+
+```powershell
+# Portable emulator
+./tools/ImportSaves.ps1 -EmulatorDirectory 'C:\Games\KEmulator'
+# Installed emulator
+./tools/ImportSaves.ps1 -EmulatorDirectory 'C:\Games\KEmulator' -ProfileDirectory "$env:APPDATA\KEmulator"
+```
+
+The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory. For a custom location, set `-RmsDirectory` to the RMS root or game subdirectory. It checks `G2_Save_0` through `G2_Save_3` and `G2_Settings` first, then looks for missing entries in `GOF2_0` through `GOF2_3` and `GOF2_Options`. It ignores previews, preserves originals and skips occupied slots, including pending `.tmp` or `.bak` files. Running the importer again can refill empty slots from RMS.
+
+## Format and recovery
+
+[SaveSerializer](../src/GoF2/SaveSerializer.java) writes the magic `G2SV`, version 2 and total length, followed by sections with a four-byte tag and byte length. A final CRC32 covers all preceding bytes. Integers are big endian. Each of the ten required sections appears once. Readers skip unknown extra sections.
+
+| Section | Contents |
+| --- | --- |
+| `META` | Elapsed play time in milliseconds (8 bytes) and station key (modified UTF-8 with a two-byte length) |
+| `PLYR` | Credits, rating, reputation, wingmen and passengers |
+| `SHIP`, `CARG` | Equipped ship and cargo |
+| `WRLD`, `ECON` | Discovery and visibility flags, wormholes, price history and station inventories |
+| `MISS`, `PLAN` | Missions, agents, blueprint progress and pending goods |
+| `ACHV`, `HINT` | Statistics, medals and help flags |
+
+V2 stores item, ship, system, station and campaign stage keys with `writeUTF`. An empty key marks an absent optional reference. Display names and catalog positions can change. A missing referenced key, duplicate entry in a keyed set or incompatible recipe stops loading before live state changes.
+
+The [campaign](story.md) stores the current stage key and both mission payloads. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
+
+Price history omits empty entries. Untouched blueprints use catalog defaults. For saved plans, each ingredient key carries the tons already supplied. Reordering the ingredients preserves progress. If a quantity changes, the remaining requirement is the new total minus supplied tons, floored at zero.
+
+The menu checks the entire file checksum and decodes only `META`. It looks up the station name in the catalog. Only `PLYR` stores the balance. [LegacySaveReader](../tools/LegacySaveReader.java) handles older records without a header. The game applies a selected save after decoding and validating it.
+
+[FileStorage](../src/GoF2/FileStorage.java) verifies a staged `.tmp`, moves the old file to `.bak`, installs the new file and checks it again. If interrupted with no primary, the reader uses `.bak`. Successful saves remove the backup. If the primary is corrupt, copy all files for the slot before attempting manual recovery.
+
+## Checks
+
+After building, run this command in PowerShell 7 with JDK 8 and KEmulator nnx64 2.22.1.
+
+```powershell
+./tests/CheckSaves.ps1 -EmulatorDirectory 'C:\path\to\KEmulator'
+```
+
+The tests use a temporary profile to check migration, independence from RMS, four slots, settings, campaign stages, catalog permutations, missing keys, corrupt data and interrupted replacement. Use `-Jar` for a different build and `-LegacySave` for a copy of the main `1.rms` record or a G2SV v1 file.

@@ -175,15 +175,15 @@ public final class Radar {
          Image var34 = AEFile.loadImage("/data/interface/hud_meteor_class.png", true);
          this.meteorClass = new Sprite(var34, 11, 11);
          this.meteorClass.defineReferencePixel(11, 11);
-         Item var35 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_DRILL);
-         Item var38 = Status.getShip().getFirstEquipmentOfSort(17);
-         Item var3 = Status.getShip().getFirstEquipmentOfSort(Item.SORT_TRACTOR_BEAM);
+         Item var35 = Status.getShip().getFirstEquipmentOfSort(ItemType.MINING_DRILL);
+         Item var38 = Status.getShip().getFirstEquipmentOfSort(ItemType.SCANNER);
+         Item var3 = Status.getShip().getFirstEquipmentOfSort(ItemType.TRACTOR_BEAM);
          this.drillPresent = var35 != null;
          if (var38 != null) {
             this.scanerPresent = true;
-            this.showCargo = var38.getAttribute(29) == 1;
-            this.showAasteroids = var38.getAttribute(28) == 1;
-            this.scanTime = var38.getAttribute(27);
+            this.showCargo = var38.getAttribute(Item.ATTR_SHOW_CARGO) == 1;
+            this.showAasteroids = var38.getAttribute(Item.ATTR_SHOW_CLASS_A) == 1;
+            this.scanTime = var38.getAttribute(Item.ATTR_SCANNER_SCAN_MS);
          } else {
             this.scanerPresent = false;
             this.showCargo = false;
@@ -201,7 +201,7 @@ public final class Radar {
             this.tractorBeamAutomatic = false;
          }
 
-         this.pastIntro = Status.getCurrentCampaignMission() > 0;
+         this.pastIntro = Status.getStoryProgress() > StoryStage.INTRO;
          this.activeEnemyEnemiesCount = 0;
          this.draw = true;
          this.asteroidsInFront = new int[5];
@@ -520,12 +520,12 @@ public final class Radar {
                   if (!var24.isDead() && !var24.isDying() || var24.hasCargo) {
                      boolean var40 = var24.equals(this.targetedPlayer);
                      Gun[] var43;
-                     if (!var24.isDead() && this.level.getPlayer().player.hasGunOfType(1) && (var43 = this.level.getPlayer().player.guns[1]) != null) {
+                     if (!var24.isDead() && this.level.getPlayer().player.hasGunOfType(ItemGroup.SECONDARY) && (var43 = this.level.getPlayer().player.guns[ItemGroup.SECONDARY]) != null) {
                         GlobalStatus.graphics.setStrokeStyle(1);
 
                         for (int var50 = 0; var50 < var43.length; var50++) {
                            Gun var55;
-                           if ((var55 = var43[var50]) != null && (var55.subType == 7 || var55.subType == 6) && var55.inAir) {
+                           if ((var55 = var43[var50]) != null && (var55.subType == ItemType.NUKE || var55.subType == ItemType.EMP_BOMB) && var55.inAir) {
                               this.playerPos.set(var55.projectilesPos[0]);
                               this.tempContextPosition = var24.getPosition(this.tempContextPosition);
                               this.tempContextPosition.subtract(this.playerPos);
@@ -922,13 +922,13 @@ public final class Radar {
                   : (this.targetedLandmark == this.landmarks[3] ? this.stationaryPlayersNames[3] : this.stationaryPlayersNames[1]);
                if (var3) {
                   ImageFactory.drawItemFrameless(
-                     ((PlayerAsteroid)var7).oreItemId, var1.items, GlobalStatus.screenWidth - 2, GlobalStatus.screenHeight - Font.getFontSpacingY() - 2, 40
+                     ((PlayerAsteroid)var7).oreItemId, GlobalStatus.screenWidth - 2, GlobalStatus.screenHeight - Font.getFontSpacingY() - 2, 40
                   );
                   this.meteorClass.setFrame(((PlayerAsteroid)var7).getQualityFrameIndex());
                   this.meteorClass.setRefPixelPosition(GlobalStatus.screenWidth - 2, GlobalStatus.screenHeight - 2);
                   this.meteorClass.paint(GlobalStatus.graphics);
                   Font.drawString(
-                     GlobalStatus.gameText.particleItemName(569 + ((PlayerAsteroid)var7).oreItemId),
+                     GlobalStatus.gameText.itemName(((PlayerAsteroid)var7).oreItemId),
                      GlobalStatus.screenWidth - 4 - this.meteorClass.getHeight(),
                      GlobalStatus.screenHeight - Font.getFontSpacingY() - 2,
                      1,

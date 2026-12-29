@@ -1,0 +1,17 @@
+{
+  "name": "Y'mirr Schnaps",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 89,
+    "max": 205,
+    "minSystem": "ymirr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

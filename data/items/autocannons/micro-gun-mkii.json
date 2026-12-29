@@ -1,0 +1,23 @@
+{
+  "name": "Micro Gun MKII",
+  "type": "autocannon",
+  "descriptionTextId": 332,
+  "techLevel": 2,
+  "price": {
+    "min": 4000,
+    "max": 4005,
+    "minSystem": "prospero",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": "kmirkk"
+  },
+  "stats": {
+    "damage": 4,
+    "rechargeMs": 350,
+    "lifetimeMs": 1000,
+    "speed": 11
+  }
+}

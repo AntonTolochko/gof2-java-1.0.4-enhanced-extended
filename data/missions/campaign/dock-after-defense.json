@@ -1,0 +1,44 @@
+{
+  "type": "dock",
+  "target": "var-hastra",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "gunant",
+      "text": 916
+    },
+    {
+      "speaker": "keith",
+      "text": 917
+    },
+    {
+      "speaker": "gunant",
+      "text": 918
+    },
+    {
+      "speaker": "keith",
+      "text": 919
+    },
+    {
+      "speaker": "gunant",
+      "text": 920
+    },
+    {
+      "speaker": "keith",
+      "text": 921
+    },
+    {
+      "speaker": "gunant",
+      "text": 922
+    },
+    {
+      "speaker": "keith",
+      "text": 923
+    },
+    {
+      "speaker": "gunant",
+      "text": 924
+    }
+  ],
+  "next": "finish-tutorial"
+}

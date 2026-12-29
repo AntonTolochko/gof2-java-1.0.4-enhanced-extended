@@ -1,0 +1,20 @@
+{
+  "name": "E6 D-X Plating",
+  "type": "armor",
+  "descriptionTextId": 351,
+  "techLevel": 5,
+  "price": {
+    "min": 16400,
+    "max": 17031,
+    "minSystem": "nimrrod",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": "poseho"
+  },
+  "stats": {
+    "armor": 110
+  }
+}

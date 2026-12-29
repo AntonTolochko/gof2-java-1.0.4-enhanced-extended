@@ -109,7 +109,7 @@ public final class Level {
 
          if (this.currentMod != 23 && this.currentMod != 4) {
             boolean var2 = comingFromAlienWorld || Status.getStation().isAttackedByAliens() || Status.inAlienOrbit();
-            if (Status.getCurrentCampaignMission() > 42) {
+            if (Status.getStoryProgress() > StoryStage.ESCAPE_VOID) {
                var2 = false;
             }
 
@@ -199,9 +199,9 @@ public final class Level {
                Ship var12 = Status.getShip();
                Item[] var14 = Status.getShip().getEquipment();
                int[] var17;
-               (var17 = new int[3])[0] = var12.getUsedSlots(0);
-               var17[1] = var12.getUsedSlots(1);
-               var17[2] = var12.getUsedSlots(2);
+               (var17 = new int[ItemGroup.WEAPON_COUNT])[ItemGroup.PRIMARY] = var12.getUsedSlots(ItemGroup.PRIMARY);
+               var17[ItemGroup.SECONDARY] = var12.getUsedSlots(ItemGroup.SECONDARY);
+               var17[ItemGroup.TURRET] = var12.getUsedSlots(ItemGroup.TURRET);
                Player var21;
                (var21 = new Player(1200.0F, Status.getShip().getBaseArmour(), var17[0], var17[1], var17[2])).setMaxShieldHP(Status.getShip().getShield());
                var21.setMaxArmorHP(Status.getShip().getAdditionalArmour());
@@ -212,9 +212,9 @@ public final class Level {
                int[] var24 = new int[]{0, 0, 0};
                Explosion var22 = new Explosion(var24.length / 3);
                var1.ego.setExplosion(var22);
-               Gun[][] var23 = new Gun[3][];
+               Gun[][] var23 = new Gun[ItemGroup.WEAPON_COUNT][];
 
-               for (int var25 = 0; var25 < 3; var25++) {
+               for (int var25 = 0; var25 < var23.length; var25++) {
                   if (var17[var25] > 0) {
                      var23[var25] = new Gun[var17[var25]];
                   }
@@ -225,30 +225,30 @@ public final class Level {
                      if (var14[var26] != null) {
                         Gun var7 = null;
                         if (var14[var26].isWeapon()) {
-                           int var28 = var14[var26].getType() == 1 ? var14[var26].getAmount() : -1;
+                           int var28 = var14[var26].getType() == ItemGroup.SECONDARY ? var14[var26].getAmount() : -1;
                            (var7 = var1.createGun(
-                                 var14[var26].getIndex(),
+                                 ModConfig.weaponVisual(var14[var26].getIndex()),
                                  var26,
                                  var14[var26].getSort(),
                                  var28,
                                  var14[var26].getAttribute(Item.ATTR_DAMAGE),
                                  var14[var26].getAttribute(Item.ATTR_WEAPON_RECHARGE_MS),
-                                 var14[var26].getAttribute(12),
-                                 var14[var26].getAttribute(13)
+                                 var14[var26].getAttribute(Item.ATTR_LIFETIME_MS),
+                                 var14[var26].getAttribute(Item.ATTR_SPEED)
                               ))
                               .index = var14[var26].getIndex();
                            var7.subType = var14[var26].getSort();
-                           var7.setMagnitude(var14[var26].getAttribute(14));
+                           var7.setMagnitude(var14[var26].getAttribute(Item.ATTR_MAGNITUDE));
                            switch (var14[var26].getType()) {
-                              case 0:
-                                 var7.setOffset(var17[0] - 1, var12.getUsedSlots(0));
-                                 var23[0][var17[0]-- - 1] = var7;
+                              case ItemGroup.PRIMARY:
+                                 var7.setOffset(var17[ItemGroup.PRIMARY] - 1, var12.getUsedSlots(ItemGroup.PRIMARY));
+                                 var23[ItemGroup.PRIMARY][var17[ItemGroup.PRIMARY]-- - 1] = var7;
                                  break;
-                              case 1:
-                                 var23[1][var17[1]-- - 1] = var7;
+                              case ItemGroup.SECONDARY:
+                                 var23[ItemGroup.SECONDARY][var17[ItemGroup.SECONDARY]-- - 1] = var7;
                                  break;
-                              case 2:
-                                 var23[2][var17[2]-- - 1] = var7;
+                              case ItemGroup.TURRET:
+                                 var23[ItemGroup.TURRET][var17[ItemGroup.TURRET]-- - 1] = var7;
                            }
                         }
                      }
@@ -296,7 +296,7 @@ public final class Level {
                this.ego.setPosition_(10, 10, 10000);
             }
 
-            if (Status.getCurrentCampaignMission() == 1) {
+            if (Status.getCurrentCampaignMission() == StoryStage.DOCK_VAR_HASTRA) {
                this.ego.setPosition_(0, 0, -110000);
             }
          }
@@ -351,7 +351,7 @@ public final class Level {
    }
 
    private void createAsteroids() {
-      int var1 = 154;
+      int var1 = ItemIds.GOLD;
       int var2 = 0;
       boolean var3 = false;
       this.asteroids = new KIPlayer[50];
@@ -367,15 +367,15 @@ public final class Level {
 
       for (int var8 = 0; var8 < this.asteroids.length; var8++) {
          if (Status.inAlienOrbit()) {
-            var1 = 164;
+            var1 = ItemIds.VOID_CRYSTALS;
          } else if (Status.inEmptyOrbit()) {
-            var1 = 154;
+            var1 = ItemIds.GOLD;
          } else {
             boolean var16 = false;
 
             while (!var16) {
                if (GlobalStatus.random.nextInt(100) < var4[var2 + 1]) {
-                  if ((var1 = var4[var2]) < 164) {
+                  if ((var1 = var4[var2]) < ItemIds.VOID_CRYSTALS) {
                      var16 = true;
                   }
 
@@ -421,23 +421,23 @@ public final class Level {
       }
    }
 
-   private Gun createGun(int var1, int var2, int var3, int var4, int var5, int var6, int var7, int var8) {
+   private Gun createGun(int visualId, int var2, int var3, int var4, int var5, int var6, int var7, int var8) {
       Gun var9 = null;
       AbstractMesh var10 = null;
       Object var14 = null;
       Sparks var11 = this.gunSparks;
       switch (var3) {
-         case 0:
-         case 1:
-         case 3:
-            if (Globals.TYPE_WEAPONS[var1] >= 0) {
-               int var20 = var3 == 0 ? 800 : 400;
+         case ItemType.LASER:
+         case ItemType.BLASTER:
+         case ItemType.THERMO:
+            if (Globals.TYPE_WEAPONS[visualId] >= 0) {
+               int var20 = var3 == ItemType.LASER ? 800 : 400;
                var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, var20), new AEVector3D());
-               var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var1]);
-               if (var3 == 3) {
-                  var3 = 300 + 70 * (var1 - 28);
+               var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]);
+               if (var3 == ItemType.THERMO) {
+                  var3 = 300 + 70 * (visualId - ItemIds.THERMIC_O5);
                   var10.setScale(var3, var3, var3);
-                  var10.setAnimationRangeInTime(var1 - 28 + 10, var1 - 28 + 10);
+                  var10.setAnimationRangeInTime(visualId - ItemIds.THERMIC_O5 + 10, visualId - ItemIds.THERMIC_O5 + 10);
                   var10.setAnimationMode((byte)1);
                   (var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 200), new AEVector3D())).setSpread(20);
                }
@@ -445,31 +445,31 @@ public final class Level {
                var14 = new ObjectGun(var9, var10);
             } else {
                var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(0, 0, 400), new AEVector3D());
-               var14 = new LaserGun(var9, var1, this);
+               var14 = new LaserGun(var9, visualId, this);
             }
             break;
-         case 2:
+         case ItemType.AUTOCANNON:
             var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 200), new AEVector3D());
-            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var1]));
+            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]));
             break;
-         case 4:
-         case 5:
+         case ItemType.ROCKET:
+         case ItemType.TORPEDO:
             var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(), new AEVector3D());
-            ((AbstractMesh)(var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var1]))).setRenderLayer(2);
-            var14 = new RocketGun(var9, (AbstractMesh)var10, var3 == 5);
+            ((AbstractMesh)(var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]))).setRenderLayer(2);
+            var14 = new RocketGun(var9, (AbstractMesh)var10, var3 == ItemType.TORPEDO);
             var11 = this.missilesSparks;
             break;
-         case 6:
-         case 7:
+         case ItemType.EMP_BOMB:
+         case ItemType.NUKE:
             var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(0, -200, 400), new AEVector3D());
             AbstractMesh var12 = null;
-            if (var3 == 7) {
+            if (var3 == ItemType.NUKE) {
                var12 = AEResourceManager.getGeometryResource(18);
-               int var15 = var1 - 44 + 1 << 9;
+               int var15 = visualId - ItemIds.AMR_TORMENTOR + 1 << 9;
                var12.setScale(var15, var15, var15);
             } else {
                var12 = AEResourceManager.getGeometryResource(16);
-               int var16 = var1 - 41 + 1 << 9;
+               int var16 = visualId - ItemIds.EMP_GL_I + 1 << 9;
                var12.setScale(var16, var16, var16);
             }
 
@@ -477,9 +477,9 @@ public final class Level {
             var14 = new RocketGun(var9, var12, false);
             var11 = this.missilesSparks;
             break;
-         case 8:
+         case ItemType.TURRET:
             var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 0), new AEVector3D());
-            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var1]));
+            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]));
       }
 
       var9.setLevel(this);
@@ -568,8 +568,8 @@ public final class Level {
             this.currentMod = 0;
             this.createScene();
             this.currentMod = 3;
-            boolean var19 = Status.getSystem().getId() == 15 && Status.getCurrentCampaignMission() < 16;
-            boolean var28 = Status.getStation().getId() == 78;
+            boolean var19 = Status.getSystem().getId() == SystemIds.MIDO && Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH;
+            boolean var28 = Status.getStation().getId() == StationIds.VAR_HASTRA;
             int var38 = GlobalStatus.random.nextInt(100);
             int var40 = 0;
             Mission var44;
@@ -586,7 +586,7 @@ public final class Level {
             this.jumperCnt = var28 ? 0 : 0 + GlobalStatus.random.nextInt(2);
             this.bigShipsCnt = !var28 && !var19 ? 0 + GlobalStatus.random.nextInt(5) : 0;
             this.localFightersCnt = (var28 ? 0 : GlobalStatus.random.nextInt(2)) + (var19 ? 0 : var50) + this.bigShipsCnt / 4;
-            if (Status.getStation().getId() == 10 || this.localFightersCnt + this.jumperCnt + this.bigShipsCnt + this.raidersCnt + var40 == 0) {
+            if (Status.getStation().getId() == StationIds.THYNOME || this.localFightersCnt + this.jumperCnt + this.bigShipsCnt + this.raidersCnt + var40 == 0) {
                this.localFightersCnt = 4;
             }
 
@@ -619,14 +619,14 @@ public final class Level {
 
             for (int var52 = this.localFightersCnt + this.jumperCnt; var52 < this.localFightersCnt + this.jumperCnt + this.bigShipsCnt; var52++) {
                if (var46 && var52 == this.localFightersCnt + this.jumperCnt) {
-                  this.ships[var52] = this.createShip(var38, 1, 14, null);
+                  this.ships[var52] = this.createShip(var38, 1, ShipIds.TERRAN_BATTLESHIP, null);
                   ((PlayerFixedObject)this.ships[var52]).setMoving(false);
                   this.ships[var52]
                      .setPosition(
                         -40000 + GlobalStatus.random.nextInt(80000), -5000 + GlobalStatus.random.nextInt(10000), 40000 + GlobalStatus.random.nextInt(80000)
                      );
                } else {
-                  this.ships[var52] = this.createShip(var38, 1, var38 == 1 ? 13 : 15, null);
+                  this.ships[var52] = this.createShip(var38, 1, var38 == 1 ? ShipIds.VOSSK_TRANSPORT : ShipIds.TERRAN_TRANSPORT, null);
                   ((PlayerFixedObject)this.ships[var52]).setMoving(true);
                   this.ships[var52]
                      .setPosition(
@@ -826,8 +826,8 @@ public final class Level {
                         this.ships[var32].setToSleep();
                         this.ships[var32].player.setAlwaysEnemy(true);
                      } else {
-                        this.ships[var32] = this.createShip(var11, 1, var11 == 1 ? 13 : 15, null);
-                        this.ships[var32].player.setMaxHP(100 + (AEMath.min(Status.getLevel(), 20) << 1) + (Status.getCurrentCampaignMission() << 1));
+                        this.ships[var32] = this.createShip(var11, 1, var11 == 1 ? ShipIds.VOSSK_TRANSPORT : ShipIds.TERRAN_TRANSPORT, null);
+                        this.ships[var32].player.setMaxHP(100 + (AEMath.min(Status.getLevel(), 20) << 1) + (Status.getStoryProgress() << 1));
                         ((PlayerFixedObject)this.ships[var32]).setMoving(true);
                         this.ships[var32].player.setAlwaysFriend(true);
                         this.ships[var32].hasCargo = false;
@@ -860,7 +860,7 @@ public final class Level {
                   this.ships = new KIPlayer[var2 + var4];
 
                   for (int var9 = 0; var9 < var2; var9++) {
-                     this.ships[var9] = this.createShip(var3, 1, var3 == 1 ? 13 : 15, this.missionRoute.getWaypoint(1));
+                     this.ships[var9] = this.createShip(var3, 1, var3 == 1 ? ShipIds.VOSSK_TRANSPORT : ShipIds.TERRAN_TRANSPORT, this.missionRoute.getWaypoint(1));
                      this.ships[var9].setToSleep();
                      this.ships[var9].player.setAlwaysEnemy(true);
                      ((PlayerFixedObject)this.ships[var9]).setMoving(false);
@@ -928,14 +928,53 @@ public final class Level {
       }
    }
 
+   // Stock fighter formations. Enemy groups precede escorts, so a victory
+   // counts only the mission targets, never friendly ships or hired wingmen.
+   static final int APPROACH = 0;
+   static final int AMBUSH = 1;
+   static final int ESCORT = 2;
+
+   void startBattle(int total, int targets) {
+      this.ships = new KIPlayer[total];
+      this.successObjective = targets == total ? new Objective(7, targets, this) : new Objective(18, 0, targets, this);
+   }
+
+   void addFighters(int first, int count, int race, int hull, int formation, int hp) {
+      Waypoint center = null;
+      if (formation == APPROACH) {
+         this.enemyRoute_ = new Route(new int[]{0, 0, 130000});
+         center = this.enemyRoute_.getDockingTarget_();
+      }
+      for (int i = first; i < first + count; i++) {
+         KIPlayer fighter = this.createShip(race, 0, hull, center);
+         this.ships[i] = fighter;
+         if (formation == ESCORT) {
+            fighter.player.setAlwaysFriend(true);
+            fighter.setPosition(this.ego.shipGrandGroup_.getPosX() - 2000 + GlobalStatus.random.nextInt(4000),
+                                this.ego.shipGrandGroup_.getPosY() - 1700 + GlobalStatus.random.nextInt(3400),
+                                this.ego.shipGrandGroup_.getPosZ() + GlobalStatus.random.nextInt(4000));
+         } else {
+            // Pirates and Void fighters are already hostile in PlayerFighter.update.
+            if (race != 8 && race != 9) fighter.player.setAlwaysEnemy(true);
+            if (formation == AMBUSH) {
+               fighter.geometry.setTransform(this.ego.shipGrandGroup_.getToParentTransform());
+               fighter.setPosition(this.ego.shipGrandGroup_.getPosX() - 700 + GlobalStatus.random.nextInt(1400),
+                                   this.ego.shipGrandGroup_.getPosY() - 700 + GlobalStatus.random.nextInt(1400),
+                                   this.ego.shipGrandGroup_.getPosZ() + 2000);
+            }
+         }
+         if (hp > 0) fighter.player.setHitPoints(hp);
+      }
+   }
+
    private void createCampaignMission() {
       AEVector3D var1 = new AEVector3D();
       switch (Status.getCurrentCampaignMission()) {
-         case 0:
+         case StoryStage.INTRO:
             this.ships = new KIPlayer[3];
 
             for (int var18 = 0; var18 < this.ships.length; var18++) {
-               this.ships[var18] = this.createShip(8, 0, 10, null);
+               this.ships[var18] = this.createShip(8, 0, ShipIds.PHANTOM, null);
                this.ships[var18].setToSleep();
                this.ships[var18].player.setAlwaysEnemy(true);
                var1 = this.asteroids[this.asteroids.length - 1 - var18].getPosition(var1);
@@ -953,59 +992,32 @@ public final class Level {
             this.ships[2].setRoute(this.enemyRoute_);
             this.ego.player.setHitPoints(9999999);
             break;
-         case 1:
+         case StoryStage.DOCK_VAR_HASTRA:
             this.ships = new KIPlayer[1];
-            this.ships[0] = this.createShip(3, 0, 1, null);
+            this.ships[0] = this.createShip(3, 0, ShipIds.TENETA, null);
             this.ships[0].setPosition(300, 50, -8000);
             this.enemyRoute_ = new Route(new int[]{0, 0, -5000, 0, 0, 0});
             this.ships[0].setRoute(this.enemyRoute_);
             this.ships[0].setSpeed(0);
-         case 2:
-         case 3:
-         case 5:
-         case 6:
-         case 8:
-         case 9:
-         case 10:
-         case 11:
-         case 12:
-         case 13:
-         case 15:
-         case 17:
-         case 18:
-         case 19:
-         case 20:
-         case 22:
-         case 23:
-         case 27:
-         case 30:
-         case 31:
-         case 32:
-         case 33:
-         case 34:
-         case 35:
-         case 37:
-         case 39:
-         default:
             break;
-         case 4:
+         case StoryStage.FILL_CARGO_HOLD:
             this.ships = new KIPlayer[1];
-            this.ships[0] = this.createShip(8, 0, 1, null);
+            this.ships[0] = this.createShip(8, 0, ShipIds.TENETA, null);
             this.ships[0].setInitActive(false);
             this.ships[0].player.setAlwaysEnemy(true);
             this.ships[0].setPosition(0, 0, -200000);
             this.ships[0].setToSleep();
             break;
-         case 7:
+         case StoryStage.DEFEND_VAR_HASTRA:
             this.missionRoute = new Route(new int[]{20000, 7000, 120000});
             this.ships = new KIPlayer[4];
 
             for (int var16 = 0; var16 < 3; var16++) {
-               this.ships[var16] = this.createShip(8, 0, 2, this.missionRoute.getDockingTarget_());
+               this.ships[var16] = this.createShip(8, 0, ShipIds.HIRO, this.missionRoute.getDockingTarget_());
                this.ships[var16].setToSleep();
             }
 
-            this.ships[3] = this.createShip(3, 0, 1, null);
+            this.ships[3] = this.createShip(3, 0, ShipIds.TENETA, null);
             this.ships[3].player.setAlwaysFriend(true);
             this.ships[3]
                .setPosition(this.ego.shipGrandGroup_.getPosX() + 700, this.ego.shipGrandGroup_.getPosY() + 50, this.ego.shipGrandGroup_.getPosZ() + 1000);
@@ -1015,54 +1027,32 @@ public final class Level {
             ((PlayerFighter)this.ships[3]).setBoostProb(0);
             this.successObjective = new Objective(18, 0, 3, this);
             break;
-         case 14:
+         case StoryStage.MEET_TERRAN_CONVOY:
             this.enemyRoute_ = new Route(new int[]{0, 0, 50000});
             this.ships = new KIPlayer[7];
 
             for (int var13 = 0; var13 < 3; var13++) {
-               this.ships[var13] = this.createShip(8, 0, 0, this.enemyRoute_.getDockingTarget_());
+               this.ships[var13] = this.createShip(8, 0, ShipIds.BETTY, this.enemyRoute_.getDockingTarget_());
             }
 
             for (int var14 = 3; var14 < 5; var14++) {
-               this.ships[var14] = this.createShip(0, 0, 1, this.enemyRoute_.getDockingTarget_());
+               this.ships[var14] = this.createShip(0, 0, ShipIds.TENETA, this.enemyRoute_.getDockingTarget_());
             }
 
             for (int var15 = 5; var15 < 7; var15++) {
-               this.ships[var15] = this.createShip(0, 1, 14, this.enemyRoute_.getDockingTarget_());
+               this.ships[var15] = this.createShip(0, 1, ShipIds.TERRAN_BATTLESHIP, this.enemyRoute_.getDockingTarget_());
             }
 
             this.successObjective = new Objective(22, 0, this);
             break;
-         case 16:
-            this.enemyRoute_ = new Route(new int[]{0, 0, 130000});
-            this.ships = new KIPlayer[7];
-
-            for (int var11 = 0; var11 < 4; var11++) {
-               this.ships[var11] = this.createShip(9, 0, 8, this.enemyRoute_.getDockingTarget_());
-            }
-
-            for (int var12 = 4; var12 < 7; var12++) {
-               this.ships[var12] = this.createShip(0, 0, 1, null);
-               this.ships[var12].player.setAlwaysFriend(true);
-               this.ships[var12].player.setHitPoints(600);
-               ((PlayerFighter)this.ships[var12])
-                  .setPosition(
-                     this.ego.shipGrandGroup_.getPosX() + -2000 + GlobalStatus.random.nextInt(4000),
-                     this.ego.shipGrandGroup_.getPosY() + -1700 + GlobalStatus.random.nextInt(3400),
-                     this.ego.shipGrandGroup_.getPosZ() + 2000 + -2000 + GlobalStatus.random.nextInt(4000)
-                  );
-            }
-
-            this.successObjective = new Objective(18, 0, 4, this);
-            break;
-         case 21:
+         case StoryStage.RESCUE_BOYLE:
             this.enemyRoute_ = new Route(new int[]{40000, -40000, 120000});
             this.missionRoute = this.enemyRoute_.clone();
             this.enemyRoute_.setLoop(true);
             this.ships = new KIPlayer[3];
-            this.ships[1] = this.createShip(0, 0, 0, this.enemyRoute_.getDockingTarget_());
-            this.ships[2] = this.createShip(0, 0, 0, this.enemyRoute_.getDockingTarget_());
-            this.ships[0] = this.createShip(0, 0, 1, this.enemyRoute_.getDockingTarget_());
+            this.ships[1] = this.createShip(0, 0, ShipIds.BETTY, this.enemyRoute_.getDockingTarget_());
+            this.ships[2] = this.createShip(0, 0, ShipIds.BETTY, this.enemyRoute_.getDockingTarget_());
+            this.ships[0] = this.createShip(0, 0, ShipIds.TENETA, this.enemyRoute_.getDockingTarget_());
             this.ships[0].name = GlobalStatus.gameText.getText(833);
 
             for (int var10 = 0; var10 < this.ships.length; var10++) {
@@ -1074,65 +1064,49 @@ public final class Level {
             this.successObjective = new Objective(22, 0, this);
             this.failObjective_ = new Objective(7, 1, this);
             break;
-         case 24:
+         case StoryStage.SALVAGE_AT_SAHI:
             this.enemyRoute_ = new Route(new int[]{100000, 0, 0, 100000, 0, -30000});
             this.ships = new KIPlayer[3];
 
             for (int var9 = 0; var9 < 3; var9++) {
-               this.ships[var9] = this.createShip(9, 0, 8, this.enemyRoute_.getDockingTarget_());
+               this.ships[var9] = this.createShip(9, 0, ShipIds.VOIDX, this.enemyRoute_.getDockingTarget_());
                this.ships[var9].setRoute(this.enemyRoute_.clone());
             }
 
             this.stationaries[3].setVisible(false);
             this.successObjective = new Objective(22, 0, this);
             break;
-         case 25:
-         case 29:
+         case StoryStage.WAIT_IN_VOID:
+         case StoryStage.SURVIVE_VOID_SCAN:
             this.ships = new KIPlayer[3];
 
             for (int var8 = 0; var8 < 3; var8++) {
-               this.ships[var8] = this.createShip(9, 0, 8, null);
+               this.ships[var8] = this.createShip(9, 0, ShipIds.VOIDX, null);
                int var17 = (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1) * (20000 + GlobalStatus.random.nextInt(80000));
                int var21 = (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1) * (20000 + GlobalStatus.random.nextInt(80000));
                int var24 = (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1) * (20000 + GlobalStatus.random.nextInt(80000));
                this.ships[var8].setPosition(var17, var21, var24);
             }
             break;
-         case 26:
-            this.ships = new KIPlayer[2];
-
-            for (int var7 = 0; var7 < 2; var7++) {
-               this.ships[var7] = this.createShip(9, 0, 8, null);
-               ((PlayerFighter)this.ships[var7]).geometry.setTransform(this.ego.shipGrandGroup_.getToParentTransform());
-               ((PlayerFighter)this.ships[var7])
-                  .setPosition(
-                     this.ego.shipGrandGroup_.getPosX() + -700 + GlobalStatus.random.nextInt(1400),
-                     this.ego.shipGrandGroup_.getPosY() + -700 + GlobalStatus.random.nextInt(1400),
-                     this.ego.shipGrandGroup_.getPosZ() + 2000
-                  );
-            }
-
-            this.successObjective = new Objective(7, 2, this);
-            break;
-         case 28:
+         case StoryStage.ENTER_DIMA_WORMHOLE:
             this.tempVec = this.stationaries[3].getPosition(this.tempVec);
             this.enemyRoute_ = new Route(new int[]{this.tempVec.x, this.tempVec.y, this.tempVec.z});
             this.ships = new KIPlayer[5];
 
             for (int var6 = 0; var6 < 5; var6++) {
-               this.ships[var6] = this.createShip(9, 0, 8, this.enemyRoute_.getDockingTarget_());
+               this.ships[var6] = this.createShip(9, 0, ShipIds.VOIDX, this.enemyRoute_.getDockingTarget_());
             }
             break;
-         case 36:
+         case StoryStage.BAKKA_KILL_CONTEST:
             Status.getMission().setAgent(new Agent(-1, GlobalStatus.gameText.getText(826), 29, 5, 1, true, -1, -1, -1));
             this.createMission();
             break;
-         case 38:
+         case StoryStage.INTERCEPT_CONVOY:
             this.enemyRoute_ = new Route(new int[]{0, 10000, 50000});
             this.ships = new KIPlayer[7];
 
             for (int var19 = 0; var19 < 2; var19++) {
-               this.ships[var19] = this.createShip(2, 1, 15, this.enemyRoute_.getDockingTarget_());
+               this.ships[var19] = this.createShip(2, 1, ShipIds.TERRAN_TRANSPORT, this.enemyRoute_.getDockingTarget_());
                this.ships[var19].player.setAlwaysFriend(true);
                ((PlayerFixedObject)this.ships[var19]).setMoving(false);
                ((PlayerFixedObject)this.ships[var19])
@@ -1152,11 +1126,11 @@ public final class Level {
             this.successObjective = new Objective(18, 2, 7, this);
             this.failObjective_ = new Objective(7, 2, this);
             break;
-         case 40:
+         case StoryStage.FIND_WORMHOLE:
             this.enemyRoute_ = new Route(new int[]{-20000, -3000, 200000});
             this.kamikazePath = new Route(new int[]{-20000, -3000, 65000, -20000, -3000, 200000});
             this.ships = new KIPlayer[9];
-            this.ships[0] = this.createShip(0, 1, 13, null);
+            this.ships[0] = this.createShip(0, 1, ShipIds.VOSSK_TRANSPORT, null);
             this.ships[0].player.setAlwaysFriend(true);
             this.ships[0].name = GlobalStatus.gameText.getText(826);
             this.ships[0].player.setMaxHP(1200 + 5 * Status.getLevel());
@@ -1174,7 +1148,7 @@ public final class Level {
             }
 
             for (int var23 = 5; var23 < 9; var23++) {
-               this.ships[var23] = this.createShip(9, 0, 8, this.enemyRoute_.getDockingTarget_());
+               this.ships[var23] = this.createShip(9, 0, ShipIds.VOIDX, this.enemyRoute_.getDockingTarget_());
                this.ships[var23].player.setAlwaysEnemy(true);
             }
 
@@ -1186,9 +1160,9 @@ public final class Level {
 
             this.failObjective_ = new Objective(7, 1, this);
             break;
-         case 41:
+         case StoryStage.ATTACK_MOTHERSHIP:
             this.ships = new KIPlayer[5];
-            this.ships[0] = this.createShip(1, 1, 13, null);
+            this.ships[0] = this.createShip(1, 1, ShipIds.VOSSK_TRANSPORT, null);
             this.ships[0].player.setAlwaysFriend(true);
             this.ships[0].name = GlobalStatus.gameText.getText(826);
             this.ships[0].player.setHitPoints(lastMissionFreighterHitpoints);
@@ -1196,7 +1170,7 @@ public final class Level {
             ((PlayerFixedObject)this.ships[0]).setPosition(0, 0, -200000);
 
             for (int var4 = 1; var4 < 5; var4++) {
-               this.ships[var4] = this.createShip(9, 0, 8, null);
+               this.ships[var4] = this.createShip(9, 0, ShipIds.VOIDX, null);
                this.ships[var4].player.setAlwaysEnemy(true);
                int var5 = (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1) * (20000 + GlobalStatus.random.nextInt(80000));
                int var2 = (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1) * (20000 + GlobalStatus.random.nextInt(80000));
@@ -1208,6 +1182,9 @@ public final class Level {
             this.ego.shipGrandGroup_.setRotation(0, 0, 0);
             this.successObjective = new Objective(25, 0, this);
             this.failObjective_ = new Objective(7, 1, this);
+            break;
+         default:
+            StoryData.encounter(this, Status.getCurrentCampaignMission());
       }
 
       this.radioMessages = this.createRadioMessages(Status.getCurrentCampaignMission());
@@ -1307,7 +1284,7 @@ public final class Level {
 
    private void assignGuns() {
       this.enemyGuns = null;
-      int var1 = (int)(AEMath.min(Status.getLevel(), 20) / 1.8F) + (int)(Status.getCurrentCampaignMission() / 5.0F);
+      int var1 = (int)(AEMath.min(Status.getLevel(), 20) / 1.8F) + (int)(Status.getStoryProgress() / 5.0F);
       int var2 = 0;
       if (this.ships != null) {
          for (int var3 = 0; var3 < this.ships.length; var3++) {
@@ -1327,12 +1304,12 @@ public final class Level {
                int var4 = var1 + 2;
                if (Status.getMission().getType() == 12 && this.ships[var6].player.isAlwaysFriend()) {
                   var4 = Status.getShip().getFirePower() + 2;
-               } else if (Status.getCurrentCampaignMission() == 4) {
+               } else if (Status.getCurrentCampaignMission() == StoryStage.FILL_CARGO_HOLD) {
                   var4 = 1;
                }
 
                Gun var8;
-               (var8 = new Gun(0, var4, 4, -1, 3000, 600 - (Status.getCurrentCampaignMission() << 1), 16.0F, null, null)).setFriendGun(true);
+               (var8 = new Gun(0, var4, 4, -1, 3000, 600 - (Status.getStoryProgress() << 1), 16.0F, null, null)).setFriendGun(true);
                var8.setLevel(this);
                var8.setSparks(this.gunSparks);
                int var5 = this.ships[var6].race == 9 ? 7 : (this.ships[var6].race == 0 ? 1 : (this.ships[var6].race == 1 ? 3 : 4));
@@ -1348,7 +1325,7 @@ public final class Level {
                var9.setLevel(this);
                var9.setSparks(this.gunSparks);
                var9.index = 18;
-               var9.subType = 1;
+               var9.subType = ItemType.BLASTER;
                this.enemyGuns[var7] = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[18]));
                this.enemyGuns[var7].setRenderLayer(2);
                var7++;
@@ -1397,8 +1374,8 @@ public final class Level {
                if ((var11 = Status.getMission()).getType() == 12 && var8 % 2 == 1
                   || var11.getType() == 2
                   || var11.getType() == 9
-                  || var11.isCampaignMission() && Status.getCurrentCampaignMission() == 40
-                  || var11.isCampaignMission() && Status.getCurrentCampaignMission() == 41) {
+                  || var11.isCampaignMission() && Status.getCurrentCampaignMission() == StoryStage.FIND_WORMHOLE
+                  || var11.isCampaignMission() && Status.getCurrentCampaignMission() == StoryStage.ATTACK_MOTHERSHIP) {
                   if (this.ships[var8].player.isAlwaysFriend()) {
                      var14 = new Player[1];
                   } else {
@@ -1464,14 +1441,14 @@ public final class Level {
       Object var20 = null;
       Explosion var21 = null;
       Object var16 = null;
-      int var17 = 20 + AEMath.min(Status.getLevel(), 20) * 15 + (Status.getCurrentCampaignMission() << 2);
+      int var17 = 20 + AEMath.min(Status.getLevel(), 20) * 15 + (Status.getStoryProgress() << 2);
       int var10 = 40 + AEMath.min(Status.getLevel(), 20) * 5;
       int var11 = 15000;
       if (var2 == 1) {
          var17 <<= 2;
          var10 *= 3;
          var11 = 15000 * 3;
-         if (var3 == 14) {
+         if (var3 == ShipIds.TERRAN_BATTLESHIP) {
             var17 *= 5;
          }
       }
@@ -1519,7 +1496,7 @@ public final class Level {
    private RadioMessage[] createRadioMessages(int var1) {
       this.radioMessages = null;
       switch (var1) {
-         case 0:
+         case StoryStage.INTRO:
             this.radioMessages = new RadioMessage[22];
             this.radioMessages[0] = new RadioMessage(844, 17, 5, 15000);
             this.radioMessages[1] = new RadioMessage(845, 0, 6, 0);
@@ -1544,73 +1521,30 @@ public final class Level {
             this.radioMessages[20] = new RadioMessage(865, 15, 6, 19);
             this.radioMessages[21] = new RadioMessage(866, 0, 6, 20);
             break;
-         case 1:
-            this.radioMessages = new RadioMessage[3];
-            this.radioMessages[0] = new RadioMessage(867, 2, 5, 10000);
-            this.radioMessages[1] = new RadioMessage(868, 2, 6, 0);
-            this.radioMessages[2] = new RadioMessage(869, 2, 6, 1);
-         case 2:
-         case 3:
-         case 4:
-         case 5:
-         case 6:
-         case 8:
-         case 9:
-         case 10:
-         case 11:
-         case 12:
-         case 13:
-         case 15:
-         case 17:
-         case 18:
-         case 19:
-         case 20:
-         case 22:
-         case 23:
-         case 25:
-         case 26:
-         case 27:
-         case 28:
-         case 30:
-         case 31:
-         case 32:
-         case 33:
-         case 34:
-         case 35:
-         case 36:
-         case 37:
-         case 39:
-         default:
-            break;
-         case 7:
+         case StoryStage.DEFEND_VAR_HASTRA:
             this.radioMessages = new RadioMessage[2];
             this.radioMessages[0] = new RadioMessage(909, 2, 16, 0);
             this.radioMessages[1] = new RadioMessage(910, 0, 6, 0);
             break;
-         case 14:
+         case StoryStage.MEET_TERRAN_CONVOY:
             this.radioMessages = new RadioMessage[4];
             this.radioMessages[0] = new RadioMessage(968, 18, 5, 6000);
             this.radioMessages[1] = new RadioMessage(969, 0, 20, 2);
             this.radioMessages[2] = new RadioMessage(970, 0, 6, 1);
             this.radioMessages[3] = new RadioMessage(971, 18, 6, 2);
             break;
-         case 16:
-            this.radioMessages = new RadioMessage[2];
-            this.radioMessages[0] = new RadioMessage(983, 19, 5, 6000);
-            this.radioMessages[1] = new RadioMessage(984, 0, 6, 0);
-            break;
-         case 21:
+         case StoryStage.RESCUE_BOYLE:
             this.radioMessages = new RadioMessage[3];
             this.radioMessages[0] = new RadioMessage(1018, 14, 8, 0);
             this.radioMessages[1] = new RadioMessage(1019, 0, 6, 0);
             this.radioMessages[2] = new RadioMessage(1020, 14, 21, 0);
             break;
-         case 24:
+         case StoryStage.SALVAGE_AT_SAHI:
             this.radioMessages = new RadioMessage[2];
             this.radioMessages[0] = new RadioMessage(1047, 6, 22, 3);
             this.radioMessages[1] = new RadioMessage(1048, 6, 6, 0);
             break;
-         case 29:
+         case StoryStage.SURVIVE_VOID_SCAN:
             this.radioMessages = new RadioMessage[5];
             this.radioMessages[0] = new RadioMessage(1073, 0, 23, 0);
             this.radioMessages[1] = new RadioMessage(1074, 0, 6, 0);
@@ -1618,18 +1552,17 @@ public final class Level {
             this.radioMessages[3] = new RadioMessage(1076, 19, 5, 120000);
             this.radioMessages[4] = new RadioMessage(1077, 0, 6, 3);
             break;
-         case 38:
-            this.radioMessages = new RadioMessage[1];
-            this.radioMessages[0] = new RadioMessage(1146, 21, 5, 5000);
-            break;
-         case 40:
+         case StoryStage.FIND_WORMHOLE:
             this.radioMessages = new RadioMessage[2];
             this.radioMessages[0] = new RadioMessage(1163, 7, 12, 0);
             this.radioMessages[1] = new RadioMessage(1164, 0, 24, 0);
             break;
-         case 41:
+         case StoryStage.ATTACK_MOTHERSHIP:
             this.radioMessages = new RadioMessage[1];
             this.radioMessages[0] = new RadioMessage(1163, 7, 12, 0);
+            break;
+         default:
+            return StoryData.stageRadio(var1);
       }
 
       return this.radioMessages;

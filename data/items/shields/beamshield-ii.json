@@ -1,0 +1,21 @@
+{
+  "name": "Beamshield II",
+  "type": "shield",
+  "descriptionTextId": 349,
+  "techLevel": 7,
+  "price": {
+    "min": 35800,
+    "max": 43903,
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "anesa"
+  },
+  "stats": {
+    "capacity": 150,
+    "rechargeMs": 45000
+  }
+}

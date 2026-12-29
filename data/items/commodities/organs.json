@@ -1,0 +1,17 @@
+{
+  "name": "Organs",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 4100,
+    "max": 7000,
+    "minSystem": "pan",
+    "maxSystem": "wolf-reiser"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

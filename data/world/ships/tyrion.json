@@ -1,0 +1,16 @@
+{
+  "name": "Tyrion",
+  "hull": 124,
+  "cargoCapacity": 52,
+  "price": 451600,
+  "primarySlots": 1,
+  "secondarySlots": 4,
+  "turretSlots": 0,
+  "equipmentSlots": 8,
+  "handlingHundredths": 130,
+  "model": "tyrion",
+  "previewDistance": 1370,
+  "hangarOffset": -254,
+  "randomShop": true,
+  "randomNpc": true
+}

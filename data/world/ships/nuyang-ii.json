@@ -1,0 +1,16 @@
+{
+  "name": "Nuyang II",
+  "hull": 225,
+  "cargoCapacity": 105,
+  "price": 939200,
+  "primarySlots": 4,
+  "secondarySlots": 2,
+  "turretSlots": 0,
+  "equipmentSlots": 9,
+  "handlingHundredths": 90,
+  "model": "nuyang-ii",
+  "previewDistance": 1205,
+  "hangarOffset": 0,
+  "randomShop": true,
+  "randomNpc": true
+}

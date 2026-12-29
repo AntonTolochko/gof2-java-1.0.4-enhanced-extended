@@ -1,0 +1,18 @@
+{
+  "name": "Brunitium",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 43,
+    "max": 75,
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": "rrostam"
+  },
+  "stats": {}
+}

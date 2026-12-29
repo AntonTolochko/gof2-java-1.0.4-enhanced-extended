@@ -310,7 +310,10 @@ public final class PlayerStation extends PlayerStaticFar {
                this.stationParts[var7].setDraw(false);
             }
 
-            ((V3Mesh)this.stationParts[var7]).loadAnimation(Globals.PATH_MESHES + "stat_all.mtra");
+            // Extra parts use their own optional action table, loaded by V3Mesh.
+            if (this.stationParts[var7].getID() < ModConfig.EXTRA_MODEL_START) {
+               ((V3Mesh)this.stationParts[var7]).loadAnimation(Globals.PATH_MESHES + "stat_all.mtra");
+            }
             this.race = Status.getSystem().getRace();
             int var4 = this.race == 8 ? 0 : (this.race == 0 ? 1 : (this.race == 2 ? 2 : 3));
             this.stationParts[var7].setAnimationRangeInTime(var4, var4);
@@ -323,7 +326,13 @@ public final class PlayerStation extends PlayerStaticFar {
       Matrix var8 = new Matrix();
 
       for (int var11 = 0; var11 < this.stationParts.length; var11++) {
-         int var13 = (this.stationParts[var11].getID() - 3301) * 6;
+         int modelId = this.stationParts[var11].getID();
+         int[] bounds = this.partsCollisions;
+         int var13 = (modelId - 3301) * 6;
+         if (modelId >= ModConfig.EXTRA_MODEL_START) {
+            bounds = ModConfig.EXTRA_STATION_BOUNDS;
+            var13 = (modelId - ModConfig.EXTRA_MODEL_START) * 6;
+         }
          this.tempVector_ = this.stationParts[var11].getPosition(this.tempVector_);
          if (AEMath.abs(this.tempVector_.x) > this.maxPartDeflection) {
             this.maxPartDeflection = AEMath.abs(this.tempVector_.x);
@@ -341,9 +350,9 @@ public final class PlayerStation extends PlayerStaticFar {
          int var5 = this.tempVector_.y;
          int var6 = this.tempVector_.z;
          var8.setRotation(this.stationParts[var11].getEulerX(), this.stationParts[var11].getEulerY(), this.stationParts[var11].getEulerZ());
-         virtDistToCam_.set(this.partsCollisions[var13], this.partsCollisions[var13 + 1], this.partsCollisions[var13 + 2]);
+         virtDistToCam_.set(bounds[var13], bounds[var13 + 1], bounds[var13 + 2]);
          this.position = var8.transformVectorNoScale(virtDistToCam_, this.position);
-         virtDistToCam_.set(this.partsCollisions[var13 + 3] + 5000, this.partsCollisions[var13 + 4] + 5000, this.partsCollisions[var13 + 5] + 5000);
+         virtDistToCam_.set(bounds[var13 + 3] + 5000, bounds[var13 + 4] + 5000, bounds[var13 + 5] + 5000);
          this.tempVector_ = var8.transformVectorNoScale(virtDistToCam_, this.tempVector_);
          this.boundingBoxes[var11] = new BoundingAAB(
             var9, var5, var6, this.position.x, this.position.y, this.position.z, this.tempVector_.x, this.tempVector_.y, this.tempVector_.z
