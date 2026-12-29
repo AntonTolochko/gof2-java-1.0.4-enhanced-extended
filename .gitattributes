@@ -4,3 +4,4 @@ assets/stock/** binary
 *.js text eol=lf
 *.md text eol=lf
 MANIFEST.MF text eol=lf
+tools/git-hooks/* text eol=lf

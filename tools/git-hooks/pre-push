@@ -1,0 +1,10 @@
+#!/bin/sh
+# Git passes one update per line, including deletes and explicit refspecs.
+while read -r local_ref local_oid remote_ref remote_oid
+do
+    if [ "$remote_ref" = refs/heads/main ]; then
+        echo 'Push stopped. Publish a topic branch and open a PR into main. See AGENTS.md.' >&2
+        exit 1
+    fi
+done
+exit 0
