@@ -23,7 +23,7 @@ public final class PlayerJunk extends KIPlayer {
             this.hasCargo = true;
             this.cargo = new int[2];
             this.cargo[1] = 1 + GlobalStatus.random.nextInt(10);
-            this.cargo[0] = 99;
+            this.cargo[0] = ItemIds.SPACE_WASTE;
             this.createCrate(2);
             this.hasCargo = true;
          } else {
