@@ -31,10 +31,10 @@ Use the current Enhanced commit to establish behavior before a refactor. The cle
 | --- | --- |
 | Build-time JSON and compact runtime data | The build resolves references and generates binary tables and Java constants. The MIDlet uses those outputs directly. A new mechanic needs Java code and tests. |
 | Automatic catalog discovery | [ItemCatalog](../tools/ItemCatalog.js) and [World](../tools/World.js) discover items, ships, systems and stations by filename. Enhanced sorts extra keys within each category after the fixed slots. The [Hangar order](../data/items/order.json) controls presentation only. |
-| Stable keys plus legacy slots | [Legacy slots](../tools/legacy-slots.json) preserve the numeric layout for Stock, RMS and G2SV v1. Keep this file unchanged. Extra indices can shift between builds. [G2SV v2](saves.md) stores stable keys, including collected ores, cores and drinks. |
+| Stable keys plus legacy slots | [Legacy slots](../tools/legacy-slots.json) preserve the numeric layout for Stock RMS. Keep this file unchanged. Extra indices can shift between builds. [G2SV v2](saves.md) stores stable keys, including collected ores, cores and drinks. |
 | Separate story identity and progress | The [mission list](../data/missions/ids.json) sets the slot order for extra stages. The current key selects the scene. Named `next` links set play order. The last V3 milestone controls difficulty and unlocks. Keep hand-offs protected by [route validation](story.md#compatibility-and-limits) intact. |
 | Per-item images in Enhanced | Cached PNGs let an item bring its own art. Stock still derives the atlas from the same sources. See the [pixel rules](icons/README.md) before changing the canvas, crop or alpha. |
-| G2SV v2 only in Enhanced | The [desktop converter](../tools/ImportSaves.ps1) reads RMS and G2SV v1 using the matching Enhanced JAR for catalogs, validation and v2 output. The legacy readers stay outside the game. Keep originals for older builds. Preserve file recovery and protect incompatible slots from manual and automatic writes. |
+| G2SV v2 only in Enhanced | The [desktop converter](../tools/ImportSaves.ps1) reads original Stock RMS using the matching Enhanced JAR for catalogs, validation and v2 output. The Stock reader stays outside the game. Keep originals for older builds. Preserve file recovery and protect incompatible slots from manual and automatic writes. |
 
 ## Code conventions
 
