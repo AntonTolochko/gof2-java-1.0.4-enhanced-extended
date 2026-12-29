@@ -1,8 +1,10 @@
 # Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
 
-**Languages** · English · [Русский](README.ru.md)
+**Languages** · English · [Русский](README.ru.md) · [Continue development](AGENTS.md#start-without-chat-history) · [Open pull requests](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls)
 
-Build **Mascot Capsule V3** from Java, 612 stock files, individual item icons and 21 JSON tables. The default build includes the mod. Both variants compile from source without an original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
+We target **KEmulator on modern PCs**. Support for legacy phones is out of scope. We are refactoring the reconstructed source and fixing bugs while preserving original V3 gameplay and the [intentional changes in Enhanced](#gameplay-changes). Content expansion comes after this work. A standalone Windows port is a long-term goal.
+
+Both **Mascot Capsule V3** variants use Java sources, 612 stock files, individual item icons and JSON tables. Enhanced is the default build. Neither variant requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
 ## Build on Windows
 
