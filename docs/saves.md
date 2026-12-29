@@ -50,7 +50,7 @@ The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory.
 
 V2 stores item, ship, system, station and campaign stage keys with `writeUTF`. An empty key marks an absent optional reference. Display names and catalog positions can change. A missing referenced key, duplicate entry in a keyed set or incompatible recipe stops loading before live state changes.
 
-V2 tracks collected ores, cores and drinks by item key. [SaveFields](../src/GoF2/SaveFields.java) reads exactly 11 ore, 11 core and 22 drink flags from numeric saves. Additional types start uncollected.
+V2 tracks collected ores, cores and drinks by item key. [SaveFields](../src/GoF2/SaveFields.java) reads exactly 11 ore, 11 core and 22 drink flags from numeric saves. Additional types start uncollected. The compiler rejects changes to original item types that would shift those flags.
 
 The [campaign](story.md) stores the current stage key and both mission payloads. Only the original Khador objective in numeric saves changes from 50 Void Crystals to 5 Void Essence. Other deliveries of 50 crystals keep their objective. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
 

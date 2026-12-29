@@ -190,6 +190,18 @@ var ItemCatalog = (function() {
                 throw 'Keep Particle Shield and its blueprint at ID 176';
             }
         }
+        // RMS and G2SV v1 store each collection as flags without item keys.
+        // An earlier item entering a collection would shift every flag that follows.
+        function checkLegacyFlags(type, first, last) {
+            var start = byKey[first].id, end = byKey[last].id;
+            for (var i = 0; i <= end; i++) {
+                if ((ordered[i].type === type) !== (i >= start))
+                    throw ordered[i].key + ': changing type would shift legacy ' + type + ' flags';
+            }
+        }
+        checkLegacyFlags('drink', 'suteo-liqueur', 'nimrrod-muck');
+        checkLegacyFlags('ore', 'gold', 'void-crystals');
+        checkLegacyFlags('ore-core', 'pure-gold', 'void-essence');
         // Only the original fourteen plans have fixed positions in existing saves.
         var slots = {
             'm6-a3-wolverine': 6,

@@ -88,6 +88,19 @@ if (arguments.length === 2) {
         expectSlotFailure(missing, enhanced, 'items slot 1: expected nirai-impulse-ex-2, got <missing>');
         expectSlotFailure(entries.concat(copy('gold')), enhanced, 'Duplicate items key: gold');
     });
+    // Numeric saves store the collection flags in the original type order.
+    function retype(key, type) {
+        return entries.map(function(row) {
+            if (row.key !== key) return row;
+            var changed = copy(key);
+            changed.type = type;
+            return changed;
+        });
+    }
+    expectSlotFailure(retype('drinking-water', 'drink'), true, 'legacy drink flags');
+    expectSlotFailure(retype('union-beer', 'commodity'), true, 'legacy drink flags');
+    expectSlotFailure(retype('gold', 'commodity'), true, 'legacy ore flags');
+    expectSlotFailure(retype('void-essence', 'commodity'), true, 'legacy ore-core flags');
     var stock = entries.filter(function(e) { return e.key !== 'particle-shield'; });
     ItemCatalog.compile(stock, false, 1);
     expectSlotFailure(stock, true, 'items slot 176: expected particle-shield, got <missing>');
