@@ -56,7 +56,6 @@ public final class LegacyWriter extends LegacySaveReader {
       writeHints(out);
       out.writeBoolean(GlobalStatus.jumpDriveHelpShown);
       out.writeBoolean(GlobalStatus.cloakHelpShown);
-      writeEnhancedProgress(out, plans);
       return bytes.toByteArray();
    }
 
@@ -133,64 +132,5 @@ public final class LegacyWriter extends LegacySaveReader {
       out.writeInt(recipe.timesProduced);
       out.writeInt(recipe.productionStationId);
       out.writeUTF(recipe.productionStationName == null ? "" : recipe.productionStationName);
-   }
-
-   private static void writeEnhancedProgress(DataOutputStream out, BluePrint[] plans) throws IOException {
-      writeBlueprint(out, plans[LEGACY_BLUEPRINTS]);
-      out.writeInt(RECIPE_PROGRESS);
-      out.writeInt(plans[ModConfig.PLAN_RHODA_BLACKHOLE].missingComponentsTons[4]);
-      out.writeInt(plans[ModConfig.PLAN_YIN_CO_SHADOW_NINJA].missingComponentsTons[6]);
-      writeCatalogProgress(out, plans);
-   }
-
-   // Extra records after RCP1 use tag, byte length, catalog ID, payload.
-   // Nothing is appended until there is state beyond the original slots.
-   private static void writeCatalogProgress(DataOutputStream out, BluePrint[] plans) throws IOException {
-      for (int id = LEGACY_ITEMS; id < Status.highestItemPrices.length; id++) {
-         if (Status.highestItemPrices[id] != 0 || Status.lowestItemPrices[id] != 0) {
-            out.writeInt(PRICE_RECORD);
-            out.writeInt(14);
-            out.writeInt(id);
-            out.writeInt(Status.highestItemPrices[id]);
-            out.writeInt(Status.lowestItemPrices[id]);
-            out.writeByte(Status.highestItemPriceSystems[id]);
-            out.writeByte(Status.lowestItemPriceSystems[id]);
-         }
-      }
-      for (int i = LEGACY_BLUEPRINTS + 1; i < plans.length; i++) {
-         BluePrint plan = plans[i];
-         if (!plan.unlocked && plan.timesProduced == 0 && plan.productionStationId < 0 && plan.investedCredits == 0) {
-            continue;
-         }
-         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-         DataOutputStream block = new DataOutputStream(bytes);
-         block.writeInt(plan.getIndex());
-         int[] parts = plan.getIngredientList();
-         block.writeInt(parts.length);
-         for (int j = 0; j < parts.length; j++) {
-            block.writeInt(parts[j]);
-         }
-         writeBlueprint(block, plan);
-         block.close();
-         out.writeInt(PLAN_RECORD);
-         out.writeInt(bytes.size());
-         out.write(bytes.toByteArray());
-      }
-      for (int id = LEGACY_SYSTEMS; id < Status.systemsVisited.length; id++) {
-         out.writeInt(SYSTEM_RECORD);
-         out.writeInt(6);
-         out.writeInt(id);
-         out.writeBoolean(Status.systemsVisited[id]);
-         out.writeBoolean(Status.visibleSystems[id]);
-      }
-      boolean[] stations = Galaxy.getVisitedStations();
-      for (int id = LEGACY_STATIONS; id < stations.length; id++) {
-         if (stations[id]) {
-            out.writeInt(STATION_RECORD);
-            out.writeInt(5);
-            out.writeInt(id);
-            out.writeBoolean(true);
-         }
-      }
    }
 }

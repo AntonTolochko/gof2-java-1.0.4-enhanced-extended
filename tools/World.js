@@ -14,7 +14,7 @@ var World = (function() {
     var digest = java.security.MessageDigest.getInstance('SHA-256')
         .digest(new java.lang.String(layout).getBytes('UTF-8'));
     if (String(new java.math.BigInteger(1, digest).toString(16)) !==
-        '2d927552d199f5e8701347b4920a88d241c9226316d24ca659808028f2d272f6') throw 'Legacy V3/G2SV v1 slots changed. Add new definitions in data instead.';
+        '2d927552d199f5e8701347b4920a88d241c9226316d24ca659808028f2d272f6') throw 'Legacy V3 slots changed. Add new definitions in data instead.';
 
     var kinds = ['ships', 'stations', 'systems'];
     var keys = {stages:legacy.stages};

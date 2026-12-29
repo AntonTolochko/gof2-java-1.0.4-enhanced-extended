@@ -190,7 +190,7 @@ var ItemCatalog = (function() {
                 throw 'Keep Particle Shield and its blueprint at ID 176';
             }
         }
-        // RMS and G2SV v1 store each collection as flags without item keys.
+        // Stock RMS stores each collection as flags without item keys.
         // An earlier item entering a collection would shift every flag that follows.
         function checkLegacyFlags(type, first, last) {
             var start = byKey[first].id, end = byKey[last].id;

@@ -4,8 +4,8 @@ import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 
-// Desktop converter for G2SV v1 and the older Stock and Enhanced RMS formats.
-class LegacySaveReader extends LegacySaveFields {
+// Original Mascot V3 1.0.4 RMS only.
+class LegacySaveReader extends SaveFields {
    // V3 serializes these blocks positionally, without a count. Keep their sizes
    // independent of the runtime catalog, or every subsequent field moves.
    static final int LEGACY_STATIONS = 100;
@@ -14,62 +14,8 @@ class LegacySaveReader extends LegacySaveFields {
    static final int LEGACY_ITEMS = 176;
    static final int LEGACY_BLUEPRINTS = 13;
 
-   // Enhanced appends the shield plan, then RCP1 and two recipe counters.
-   static final int SHIELD_MIN_BYTES = 35; // 5 slots, credits, unlocked, count, station ID and empty UTF name.
-   static final int RECIPE_PROGRESS = 0x52435031; // RCP1
-   static final int RECIPE_PROGRESS_BYTES = 12;
-   static final int PRICE_RECORD = 0x50524331; // PRC1
-   static final int PLAN_RECORD = 0x42504C31;  // BPL1
-   static final int SYSTEM_RECORD = 0x53595331;  // SYS1
-   static final int STATION_RECORD = 0x53544E31; // STN1
-
-   int version() {
-      return 1;
-   }
-
-   void readExploration(DataInputStream in, GameRecord r) throws IOException {
-      int stations = in.readInt();
-      require(stations >= ModConfig.STOCK_STATION_COUNT && stations <= r.visitedStations.length);
-      readFlags(in, r.visitedStations, stations);
-      int systems = in.readInt();
-      require(systems >= ModConfig.STOCK_SYSTEM_COUNT && systems <= r.systemsVisited.length);
-      readFlags(in, r.systemsVisited, systems);
-      readFlags(in, r.visibleSystems, systems);
-   }
-
-   void readPriceHistory(DataInputStream in, GameRecord r) throws IOException {
-      int n = in.readInt();
-      require(n >= ModConfig.STOCK_ITEM_COUNT + 1);
-      readPrices(in, r, n);
-   }
-
-   // V1 stored the amount still missing in recipe order, not the supplied tons.
-   BluePrint[] readPlans(DataInputStream in) throws IOException {
-      BluePrint[] plans = BluePrint.forItems(Globals.getItems());
-      int count = in.readInt();
-      require(count > ModConfig.PLAN_PARTICLE_SHIELD && count <= plans.length);
-      for (int i = 0; i < count; i++) {
-         BluePrint plan = plans[i];
-         require(readId(in, ItemIds.keys) == plan.getIndex());
-         int[] parts = plan.getIngredientList();
-         require(in.readInt() == parts.length);
-         for (int j = 0; j < parts.length; j++) {
-            require(readId(in, ItemIds.keys) == parts[j]);
-            int missing = in.readInt();
-            require(missing >= 0);
-            plan.missingComponentsTons[j] = Math.min(missing, plan.missingComponentsTons[j]);
-         }
-         plan.unlocked = in.readBoolean();
-         plan.investedCredits = in.readInt();
-         plan.timesProduced = in.readInt();
-         plan.productionStationId = readRef(in, StationIds.keys);
-         in.readUTF();
-         if (plan.productionStationId != -1) {
-            plan.productionStationName = Galaxy.getStation(plan.productionStationId).getName();
-         }
-      }
-      return plans;
-   }
+   static final int LEGACY_MINERALS = 11;
+   static final int LEGACY_DRINKS = 22;
 
    final GameRecord readRecordFromByteArray(byte[] data) throws IOException {
       DataInputStream in = new DataInputStream(new ByteArrayInputStream(data));
@@ -123,10 +69,11 @@ class LegacySaveReader extends LegacySaveFields {
          record.specialAgents[i] = readAgent(in);
       }
       readHints(in, record);
-      // The two newest help flags were missing in early V3 records.
-      if (in.available() > 0) record.jumpDriveHelpShown = in.readBoolean();
-      if (in.available() > 0) record.cloakHelpShown = in.readBoolean();
-      readEnhancedProgress(in, record);
+      record.jumpDriveHelpShown = in.readBoolean();
+      record.cloakHelpShown = in.readBoolean();
+      if (in.available() != 0) throw new IOException("Expected an original 1.0.4 RMS record without extensions");
+      migrateStockRecipes(record.blueprints);
+      checkBlueprintMedals(record.achievements);
       validate(record);
       return record;
    }
@@ -157,115 +104,10 @@ class LegacySaveReader extends LegacySaveFields {
       recipe.productionStationName = name.length() == 0 ? null : name;
    }
 
-
-   private static void readCatalogProgress(DataInputStream in, GameRecord record) throws IOException {
-      while (in.available() >= 8) {
-         int tag = in.readInt();
-         int size = in.readInt();
-         if (size < 0 || size > in.available()) {
-            return; // Truncated tail. Keep the last complete record.
-         }
-         if (tag == PRICE_RECORD && size == 14) {
-            int id = in.readInt();
-            int high = in.readInt();
-            int low = in.readInt();
-            int highSystem = in.readUnsignedByte();
-            int lowSystem = in.readUnsignedByte();
-            if (id >= LEGACY_ITEMS && id < record.highestItemPrices.length && high >= 0 && low >= 0
-               && highSystem < ModConfig.SYSTEM_COUNT && lowSystem < ModConfig.SYSTEM_COUNT) {
-               record.highestItemPrices[id] = high;
-               record.lowestItemPrices[id] = low;
-               record.highestItemPriceSystems[id] = (byte)highSystem;
-               record.lowestItemPriceSystems[id] = (byte)lowSystem;
-            }
-         } else if (tag == PLAN_RECORD && size >= 23) {
-            int id = in.readInt();
-            readExtraPlan(in, record.blueprints, id, size - 4);
-         } else if (tag == SYSTEM_RECORD && size == 6) {
-            int id = in.readInt();
-            boolean visited = in.readBoolean();
-            boolean visible = in.readBoolean();
-            if (id >= LEGACY_SYSTEMS && id < record.systemsVisited.length) {
-               record.systemsVisited[id] = visited;
-               record.visibleSystems[id] = visible;
-            }
-         } else if (tag == STATION_RECORD && size == 5) {
-            int id = in.readInt();
-            boolean visited = in.readBoolean();
-            if (id >= LEGACY_STATIONS && id < record.visitedStations.length) {
-               record.visitedStations[id] = visited;
-            }
-         } else {
-            in.skipBytes(size);
-         }
-      }
-   }
-
-   private static void readExtraPlan(DataInputStream in, BluePrint[] plans, int id, int size) throws IOException {
-      int slot = LEGACY_BLUEPRINTS + 1;
-      while (slot < plans.length && plans[slot].getIndex() != id) slot++;
-      if (slot == plans.length) {
-         in.skipBytes(size);
-         return;
-      }
-      // Count, ingredient IDs and quantities, then 15 fixed bytes plus modified UTF.
-      int min = 19 + 8 * plans[slot].missingComponentsTons.length;
-      if (size < min || size > min + 65535) {
-         in.skipBytes(size);
-         return;
-      }
-      byte[] bytes = new byte[size];
-      in.readFully(bytes);
-      try {
-         BluePrint loaded = decodeExtraPlan(new DataInputStream(new ByteArrayInputStream(bytes)), id);
-         if (loaded != null) {
-            plans[slot] = loaded;
-         }
-      } catch (IOException badRecord) {
-         // Ignore a malformed optional record without consuming the next one.
-      }
-   }
-
-   private static BluePrint decodeExtraPlan(DataInputStream in, int id) throws IOException {
-      BluePrint plan = new BluePrint(id);
-      int[] parts = plan.getIngredientList();
-      if (in.readInt() != parts.length) return null;
-      for (int i = 0; i < parts.length; i++) {
-         if (in.readInt() != parts[i]) return null;
-      }
-      readBlueprint(in, plan);
-      if (in.available() != 0 || plan.investedCredits < 0 || plan.timesProduced < 0
-         || plan.productionStationId < -1 || plan.productionStationId >= ModConfig.STATION_COUNT) return null;
-      for (int i = 0; i < parts.length; i++) {
-         int remaining = plan.missingComponentsTons[i];
-         if (remaining < 0 || remaining > plan.getTotalAmount(parts[i])) return null;
-      }
-      return plan;
-   }
-
    private static void replaceOutstandingSlot(BluePrint plan, int slot) {
       if (plan.missingComponentsTons[slot] > 0) {
          plan.missingComponentsTons[slot] = Globals.getItems()[plan.getIndex()].getBlueprintComponentsQuantities()[slot];
       }
-   }
-
-   private static void readEnhancedProgress(DataInputStream in, GameRecord record) throws IOException {
-      BluePrint[] plans = record.blueprints;
-      BluePrint shield = plans[LEGACY_BLUEPRINTS];
-      if (in.available() >= SHIELD_MIN_BYTES) {
-         readBlueprint(in, shield);
-      }
-
-      // Stock saves end before the shield. Early mod saves end before RCP1.
-      if (in.available() >= RECIPE_PROGRESS_BYTES && in.readInt() == RECIPE_PROGRESS) {
-         plans[ModConfig.PLAN_RHODA_BLACKHOLE].missingComponentsTons[4] = in.readInt();  // Rhoda Blackhole
-         plans[ModConfig.PLAN_YIN_CO_SHADOW_NINJA].missingComponentsTons[6] = in.readInt(); // Shadow Ninja
-         readCatalogProgress(in, record);
-      } else {
-         migrateStockRecipes(plans);
-      }
-      reconcileRecipeAmounts(shield, plans[ModConfig.PLAN_KHADOR_DRIVE]);
-      checkBlueprintMedals(record.achievements, shield);
    }
 
    private static void migrateStockRecipes(BluePrint[] plans) {
@@ -277,16 +119,7 @@ class LegacySaveReader extends LegacySaveFields {
       replaceOutstandingSlot(tyol, 2);
       replaceOutstandingSlot(tyol, 3);
       tyol.missingComponentsTons[1] = Math.max(0, tyol.missingComponentsTons[1] - 5);
-   }
-
-   private static void reconcileRecipeAmounts(BluePrint shield, BluePrint drive) {
-      // Earlier builds required 15 Wueterion cores. Follow the configured position.
-      int[] ingredients = shield.getIngredientList();
-      for (int i = 0; i < ingredients.length; i++) {
-         if (ingredients[i] == ItemIds.PURE_WUETERION) {
-            shield.missingComponentsTons[i] = Math.min(shield.missingComponentsTons[i], shield.getTotalAmount(ItemIds.PURE_WUETERION));
-         }
-      }
+      BluePrint drive = plans[ModConfig.PLAN_KHADOR_DRIVE];
       int[] khador = drive.missingComponentsTons;
       int[] required = Globals.getItems()[drive.getIndex()].getBlueprintComponentsQuantities();
       for (int slot = 0; slot < 4; slot++) {
@@ -294,13 +127,101 @@ class LegacySaveReader extends LegacySaveFields {
       }
    }
 
-   private static void checkBlueprintMedals(int[] medals, BluePrint shield) {
+   private static void checkBlueprintMedals(int[] medals) {
       // Recheck old gold medals when the configured threshold includes the new plan.
-      if (Achievements.VALUES[13][0] > LEGACY_BLUEPRINTS && !shield.unlocked && medals[13] == 1) {
+      if (Achievements.VALUES[13][0] > LEGACY_BLUEPRINTS && medals[13] == 1) {
          medals[13] = 2;
       }
-      if (Achievements.VALUES[14][0] > LEGACY_BLUEPRINTS && shield.timesProduced <= 0 && medals[14] == 1) {
+      if (Achievements.VALUES[14][0] > LEGACY_BLUEPRINTS && medals[14] == 1) {
          medals[14] = 2;
       }
+   }
+
+   int readRef(DataInputStream in, String[] keys) throws IOException {
+      int id = in.readInt();
+      return id == -1 ? -1 : index(id, keys.length);
+   }
+
+   int optionalRefBytes() {
+      return 4;
+   }
+
+   int requiredRefBytes() {
+      return 4;
+   }
+
+   void validate(GameRecord r) throws IOException {
+      super.validate(r);
+      int stage = index(r.currentCampaignMissionIndex, StoryStage.COMPLETE + 1);
+      Mission story = r.storyMission;
+      // Only Khador's original hand-in changes from 50 crystals to 5 essence.
+      if (stage == StoryStage.COLLECT_VOID_ESSENCE && story != null && story.getType() == 8
+            && story.getCommodityIndex() == ItemIds.VOID_CRYSTALS && story.getCommodityAmount_() == 50) {
+         story.setCommodity(StoryData.ITEM[stage], StoryData.GOAL[stage]);
+      }
+   }
+
+   void readWormhole(DataInputStream in, GameRecord record) throws IOException {
+      record.wormholeStation = in.readInt();
+      record.wormholeSystem = in.readInt();
+      record.lastVisitedNonVoidOrbit = readId(in, StationIds.keys);
+      record.wormHoleTick = in.readInt();
+   }
+
+   void readMining(DataInputStream in, GameRecord record) throws IOException {
+      readFlags(in, record.minedOreTypes, LEGACY_MINERALS);
+      readFlags(in, record.minedCoreTypes, LEGACY_MINERALS);
+      record.missionGoodsCarried = in.readInt();
+      record.minedOre = in.readInt();
+      record.minedCores = in.readInt();
+      record.boughtBooze = in.readInt();
+      readFlags(in, record.drinkTypesPossesed, LEGACY_DRINKS);
+      record.destroyedJunk = in.readInt();
+   }
+
+   void readMissionStatistics(DataInputStream in, GameRecord record) throws IOException {
+      in.readInt(); // Reserved after the wingman counter.
+      super.readMissionStatistics(in, record);
+   }
+
+   void readGoods(DataInputStream in, GameRecord record) throws IOException {
+      int n = count(in, 14);
+      record.waitingGoods = n > 0 ? new ProducedGood[n] : null;
+      for (int i = 0; i < n; i++) {
+         int product = readId(in, ItemIds.keys);
+         int quantity = in.readInt();
+         int station = readId(in, StationIds.keys);
+         record.waitingGoods[i] = new ProducedGood(product, optionalText(in), station, quantity);
+      }
+   }
+
+   static void readPrices(DataInputStream in, GameRecord record, int n) throws IOException {
+      require(n >= 0 && n <= ModConfig.ITEM_COUNT);
+      initPrices(record);
+      for (int i = 0; i < n; i++) {
+         record.highestItemPrices[i] = in.readInt();
+      }
+      for (int i = 0; i < n; i++) {
+         record.lowestItemPrices[i] = in.readInt();
+      }
+      in.readFully(record.highestItemPriceSystems, 0, n);
+      in.readFully(record.lowestItemPriceSystems, 0, n);
+   }
+
+   static void readFlags(DataInputStream in, boolean[] flags, int count) throws IOException {
+      for (int i = 0; i < count; i++) {
+         flags[i] = in.readBoolean();
+      }
+   }
+
+   Station readStation(DataInputStream in) throws IOException {
+      int id = in.readShort();
+      return id == -1 ? null : readStationData(in, id);
+   }
+
+   String readMissionTarget(DataInputStream in) throws IOException {
+      String name = super.readMissionTarget(in);
+      in.readUTF(); // Discard the cached station name.
+      return name;
    }
 }

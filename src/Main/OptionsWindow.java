@@ -212,7 +212,7 @@ public final class OptionsWindow {
       String prefix = (slot + 1) + ".  ";
       SaveSummary entry = this.saves[slot];
       if (entry == null) return prefix + GlobalStatus.gameText.getText(26);
-      if (entry == SaveSummary.INCOMPATIBLE) return prefix + "Convert save";
+      if (entry == SaveSummary.INCOMPATIBLE) return prefix + "Unsupported";
       if (entry == SaveSummary.UNREADABLE) return prefix + "Unreadable";
       return prefix + Time.timeToHM(entry.playTime) + (slot == 3 ? " AUTOSAVE" : " " + entry.stationName);
    }
@@ -278,7 +278,7 @@ public final class OptionsWindow {
          return false;
       }
       if ((this.subMenu == 1 || this.subMenu == 2) && this.saves[this.selectedRow] == SaveSummary.INCOMPATIBLE) {
-         notifyPlayer("Use the save converter.");
+         notifyPlayer("Unsupported save format.");
          return false;
       }
       switch (this.subMenu) {

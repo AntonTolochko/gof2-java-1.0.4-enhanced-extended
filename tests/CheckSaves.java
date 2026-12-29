@@ -376,7 +376,6 @@ public final class CheckSaves {
       byte[] converted = Files.readAllBytes(target);
       check(SaveSerializer.fileVersion(converted) == 2 &&
             new SaveSerializer().decode(converted).credits == 137421, "single RMS import");
-      check(Arrays.equals(current, ImportSaves.convert(current)), "v2 repacked");
 
       for (String suffix : new String[]{"", ".tmp", ".bak"}) {
          Path occupied = target.resolveSibling("converted.sav" + suffix);
@@ -408,7 +407,7 @@ public final class CheckSaves {
                Object popup = field(menu, "confirmPopup").get(menu);
                String[] rows = (String[])field(popup, "rows").get(popup);
                check(field(menu, "notice").getBoolean(menu) &&
-                     String.join("", rows).trim().equals("Use the save converter."), "missing conversion notice");
+                     String.join("", rows).trim().equals("Unsupported save format."), "missing conversion notice");
                menu.update();
                check(!field(menu, "confirmPopupOpen").getBoolean(menu), "cannot dismiss conversion notice");
             }
@@ -419,7 +418,8 @@ public final class CheckSaves {
       }
       byte[] bad = current.clone();
       bad[bad.length - 1] ^= 1;
-      for (byte[] bytes : new byte[][]{bad, Arrays.copyOf(rms, 16), new byte[]{1, 2}}) {
+      for (byte[] bytes : new byte[][]{current, previous, bad, Arrays.copyOf(rms, rms.length + 1),
+            Arrays.copyOf(rms, rms.length - 1), Arrays.copyOf(rms, 16), new byte[]{1, 2}}) {
          try {
             ImportSaves.convert(bytes);
             throw new AssertionError("Converted invalid data");
@@ -453,7 +453,7 @@ public final class CheckSaves {
       Status.specialAgents[0].setMission(Status.getFreelanceMission());
       Status.wingmenNames = new String[]{"Wingman"};
       Status.wingmanFace = new byte[5];
-      Status.waitingGoods = new ProducedGood[]{new ProducedGood(176, "Kappa", 55, 1)};
+      Status.waitingGoods = new ProducedGood[]{new ProducedGood(67, "Kappa", 55, 1)};
 
       Method writer = LegacyWriter.class.getDeclaredMethod("recordStoreToByteArray");
       writer.setAccessible(true);
@@ -479,7 +479,6 @@ public final class CheckSaves {
       putRms("GOF2_Options", ByteBuffer.allocate(12).put(2, (byte)1).putInt(3, 35).array());
       putRms("GOF2_0", legacy);
       putRms("GOF2_Preview_1", new byte[]{1,2});
-      putRms("GOF2_2", Arrays.copyOf(legacy, 120));
       putRms("G2_Save_2", new SaveSerializer().encode());
       check(handler.readSummaries()[0] == null && handler.loadGame(0) == null, "automatic RMS fallback");
       GlobalStatus.musicVolume = 20;
@@ -492,13 +491,15 @@ public final class CheckSaves {
       check(GlobalStatus.musicVolume == 35 && GlobalStatus.invertedControlsOn &&
             backend.read(SaveStorage.SETTINGS).length == 11, "import settings");
       checkOptions(handler, backend);
-      check(handler.loadGame(2).credits == 137421, "G2 import");
+      check(handler.loadGame(2) == null, "imported a non-Stock store");
+      Status.highestItemPrices[176] = 301200;
+      Status.getBluePrints()[13].unlocked = true;
       Status.setCredits(5);
       Status.maxFreeCargo = 0;
       Status.standing.getStanding()[0] = 1;
       SaveSummary[] menu = handler.readSummaries();
       check(menu[0] != null && menu[0].playTime == 900000 && menu[0].stationName.equals(Status.getStation().getName()), "missing preview");
-      check(menu[1] == null && menu[2] != null && menu[3] == null, "orphan preview or unexpected slot");
+      check(menu[1] == null && menu[2] == null && menu[3] == null, "orphan preview or unexpected slot");
       GameRecord old = handler.loadGame(0);
       check(old.credits == 137421 && old.standing.getStanding()[0] == 18, "legacy progress");
       check(Status.getCredits() == 5 && Status.maxFreeCargo == 0 && Status.standing.getStanding()[0] == 1, "read mutated state");

@@ -18,7 +18,7 @@ $scratch = Join-Path $temp ('gof2-test-' + [Guid]::NewGuid().ToString('N'))
 $paths = "$scratch;$game;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_64.jar"
 [void](New-Item -ItemType Directory -Path $scratch)
 try {
-    & $javac -encoding UTF-8 -cp $paths -d $scratch "$PSScriptRoot/CheckSaves.java" "$PSScriptRoot/LegacyWriter.java" "$PSScriptRoot/../tools/LegacySaveFields.java" "$PSScriptRoot/../tools/LegacySaveReader.java" "$PSScriptRoot/../tools/ImportSaves.java"
+    & $javac -encoding UTF-8 -cp $paths -d $scratch "$PSScriptRoot/CheckSaves.java" "$PSScriptRoot/LegacyWriter.java" "$PSScriptRoot/../tools/LegacySaveReader.java" "$PSScriptRoot/../tools/ImportSaves.java"
     if ($LASTEXITCODE) { throw 'Save test compilation failed.' }
 
     $fixture = @()
@@ -32,7 +32,7 @@ try {
         }
         $fixture = @($converted)
     }
-    & $java @vm '-Dgof2.checkLegacy=true' -cp $paths jdk.nashorn.tools.Shell "$PSScriptRoot/CheckGame.js" -- enhanced @fixture
+    & $java @vm -cp $paths jdk.nashorn.tools.Shell "$PSScriptRoot/CheckGame.js" -- enhanced @fixture
     if ($LASTEXITCODE) { throw 'Save compatibility check failed.' }
 
     $profile = Join-Path $scratch 'gof2-test-files'
