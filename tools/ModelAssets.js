@@ -41,26 +41,44 @@ var ModelAssets = (function() {
         return models;
     }
 
+    // Globals.buildResourceList registers ship parts (including boosters) and station meshes
+    // in disjoint runs. The station runs also have six-int boxes in PlayerStation.partsCollisions.
+    function stockModel(kind, id) {
+        if (typeof id !== 'number' || id !== Math.floor(id)) return false;
+        if (kind === 'stations') return (id >= 3301 && id <= 3335) || (id >= 3337 && id <= 3343);
+        return (id >= 13001 && id <= 13065) || (id >= 13067 && id <= 13068) ||
+               (id >= 13070 && id <= 13098);
+    }
+
     function resolve(models, source) {
         var ids = {ships:Object.create(null), stations:Object.create(null)};
         models.forEach(function(model) { ids[model.kind][model.key] = model.id; });
-        function assign(kind, row, field) {
-            var key = row[field], numeric = field + 'Id';
+        function assign(kind, row, field, path, group) {
+            var key = row[field], numeric = field + 'Id', id = row[numeric];
             if (key === undefined) {
-                if (row[numeric] >= first) throw 'Use ' + field + ' for an extra model';
-                return;
+                if (stockModel(kind, id)) return;
+                // V3 preserves eight unused rows in group 102. Their placeholder is not a mesh.
+                if (kind === 'stations' && group === 102 && id === 3344) return;
+                var location = path + '.' + numeric + ' = ' + id +
+                    (group === undefined ? '' : ' (group ' + group + ')') + ': ';
+                if (id >= first) throw location + 'Use ' + field + ' for an extra model';
+                throw location + (kind === 'stations' ? 'Expected registered station geometry with collision bounds' :
+                                                        'Expected registered ship geometry');
             }
-            if (row[numeric] !== undefined) throw 'Specify only one of ' + field + ' or ' + numeric;
+            if (id !== undefined) throw path + '.' + field + ': Specify only one of ' + field + ' or ' + numeric;
             if (typeof key !== 'string' || ids[kind][key] === undefined)
-                throw 'Unknown ' + kind + ' model: ' + key;
+                throw path + '.' + field + ': Unknown ' + kind + ' model: ' + key;
             row[numeric] = ids[kind][key];
         }
-        source.shipparts.forEach(function(row) {
-            row.parts.forEach(function(part) { assign('ships', part, 'model'); });
-        });
-        source.stationparts.forEach(function(row) {
-            assign('stations', row, 'baseModel');
-            row.parts.forEach(function(part) { assign('stations', part, 'model'); });
+        ['ships', 'stations'].forEach(function(kind) {
+            var table = kind === 'ships' ? 'shipparts' : 'stationparts';
+            source[table].forEach(function(row, i) {
+                var path = table + '[' + i + ']';
+                if (kind === 'stations') assign(kind, row, 'baseModel', path, row.modelGroupId);
+                row.parts.forEach(function(part, j) {
+                    assign(kind, part, 'model', path + '.parts[' + j + ']', row.modelGroupId);
+                });
+            });
         });
     }
 

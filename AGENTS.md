@@ -6,6 +6,8 @@
 
 **Platform.** Follow the Java ME compiler, API and format requirements of the current JAR. Legacy handset support is out of scope. Base performance decisions on KEmulator tests. A standalone Windows port is a long-term goal.
 
+This is the entry point for contributors and agents. If your client does not load it automatically, open it in the branch you are changing. See the [roadmap](ROADMAP.md) for priorities.
+
 ## Start without chat history
 
 1. Read the current request and any limits on testing or publication. Inspect the checkout before changing branches. Preserve staged, unstaged, untracked and stashed work. Use a separate worktree when another task is in progress.
@@ -34,10 +36,6 @@ gh issue list --state open
 
 The counts show commits unique to `main` and to the checkout, in that order. Compare against the actual PR base as well. If the user supplies a ZIP, record its revision when known and use the [ZIP instructions](README.md#build-on-windows).
 
-**Catalog integration.** When resuming the catalog work, check the live state of [PR #7](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7). It started as `catalog-discovery` targeting `docs/agent-handoff`. Verify its current refs and ancestry before integrating. The PR's test report distinguishes earlier checks from the combined build. Remove this note after integration into `main`.
-
-At `3a1281b`, `tools/Story.js` called a missing `World.checkSlots` during Enhanced generation. `tests/CheckStory.js` also tried to load the deleted item registry. Check both on the current head. Keep `data/missions/ids.json` for the story compiler. Run `jjs tools/World.js tools/Story.js tests/CheckStory.js` with JDK 8 and follow the integration checks in `tests/README.md` before promoting this work.
-
 ## Protect the branch and the next session
 
 - Publish changes to `main` through a pull request, including documentation. Never push directly, force-push, delete `main` or relax its rules to resolve a failure. See [server settings and the optional local guard](docs/branch-protection.md). The same account can open and merge a PR without a second reviewer under the intended policy.
@@ -47,16 +45,17 @@ At `3a1281b`, `tools/Story.js` called a missing `World.checkSlots` during Enhanc
 
 ## Find the right source
 
-Start with the branch's [README](README.md) or [Russian guide](README.ru.md). The build uses PowerShell 7, JDK 8 with Nashorn and Java ME tools. Use the SDK list for the selected revision. Stock may need full Git history or `-StockSource`.
+Use PowerShell 7, JDK 8 with Nashorn and the Java ME SDK listed for this revision. Stock may need full Git history or `-StockSource`. Identify the observable behavior, affected saves and smallest useful test before editing.
 
-| Task | Where to look |
+| Task | Start here |
 | --- | --- |
-| Build inputs and art | [Build switches](README.md#customize-the-build), [assets](assets/README.md), [icons](docs/icons/README.md), [tables](tables/README.md) |
-| Java behavior | `src/GoF2` for game state, `src/Main` for screens, `src/AE` for the engine |
-| Tests | [README checks](README.md#checks) and `tests/CheckGame.js`. Use `tests/README.md` when present. |
-| Catalog branches | Read `ROADMAP.md`, `docs/architecture.md` and the relevant `docs/item-fields.md`, `docs/world.md`, `docs/story.md`, `docs/saves.md` or `docs/sources.md` where available. |
-
-Inspect the actual build scripts and data on this revision before applying instructions from another branch. Identify the observable behavior, affected saves and smallest useful test first.
+| First look, prerequisites, build switches | [README](README.md) · [Русский](README.ru.md) · [source inventory](docs/sources.md) |
+| Java behavior or refactoring | [Architecture and decisions](docs/architecture.md) |
+| Equipment, recipes or icons | [Build inputs](README.md#customize-the-build) · [adding an item](docs/item-fields.md#adding-an-item) · [pixel guide](docs/icons/README.md) |
+| Ships, systems, stations, agents | [World](docs/world.md) · [tables](tables/README.md) |
+| Story missions and dialogue | [Campaign](docs/story.md) |
+| Save formats, recovery or a migration | [Saves](docs/saves.md) |
+| Checks and what they actually prove | [Test guide](tests/README.md) |
 
 ## Protect the player's environment
 
@@ -67,14 +66,14 @@ Inspect the actual build scripts and data on this revision before applying instr
 
 ## Work in reviewable steps
 
-- Use one logical change per commit. Separate mechanical cleanup, behavior-preserving refactoring, bug fixes and content changes. Keep each requested stage independently buildable and tested.
+- Start a focused branch from the agreed base. Use one logical change per commit. Separate mechanical cleanup, behavior-preserving refactoring, bug fixes and content changes. Keep each requested stage independently buildable and tested.
 - For a refactor, capture behavior on the current Enhanced base first. Preserve observable behavior, including integer rounding, random draws, identifiers, save semantics and the order of side effects. Record unexpected existing bugs separately. For a fix, reproduce the failure and add a focused regression check.
-- Prefer an existing data definition or a small named operation. Keep working V3 engine code intact unless the task calls for changing it. Follow the Java constraints for this branch.
-- Run the appropriate checks for this revision after each step. If testing is deferred, keep an explicit list of pending cases. Never report a skipped test as passed.
+- Prefer an existing data definition or a small named operation. Keep working V3 engine code intact unless the task calls for changing it. Follow the [Java constraints](docs/architecture.md#code-conventions).
+- Run the appropriate [checks](tests/README.md) after each step. If testing is deferred, keep an explicit list of pending cases. Never report a skipped test as passed.
 - Review the full diff for behavior and compatibility, then review scope, duplication, documentation and staged artifacts. Use a fresh reviewer for risky changes when available. Run `git diff --cached --check` before committing.
 
 ## Keep the next session independent
 
-Update the guide that owns the changed behavior. When paths or data formats change, check links and examples in both languages against the target branch. Keep English as the default README with the Russian link at the top. Update paired guides together. Keep durable decisions in the architecture guide and priorities in the roadmap where available.
+Update the guide that owns the changed behavior. Link to it from other pages instead of copying instructions. When paths or data formats change, check links and examples in both languages against the target branch. Keep English as the default README and the Russian language link at the top. Update both languages of paired guides together. Record lasting trade-offs in [architecture](docs/architecture.md), priorities in [ROADMAP](ROADMAP.md), and live status in the relevant issue or PR when authorized. Git retains the detailed change history.
 
 Use the [PR template](.github/pull_request_template.md) for a handoff, including when a client skips templates. Keep the current resume point in the PR description when authorized. Before a pause, report the branch, base, pushed and tested revisions, results, skips and the next concrete action. Identify any local-only changes separately. Do not assume the next agent can read this chat.

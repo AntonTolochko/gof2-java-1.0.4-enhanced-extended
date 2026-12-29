@@ -60,6 +60,21 @@ if (systems.length === 22 && Galaxy.getVisitedStations().length === 100) {
     for (var i = 0; i < 10; i++) moves.push(moveWormhole());
     expect(moves.join(',') === '19/95,20/58,4/22,3/19,11/55,4/24,8/42,17/86,11/56,2/32' &&
            GlobalStatus.random.nextInt() === -582756809, 'Wormhole sequence changed');
+
+    // Aquila and Union have a gate to each other, but neither can be reached from Y'mirr.
+    var visible = Status.getVisibleSystems();
+    java.util.Arrays.fill(visible, false);
+    visible[10] = true;
+    var local = jobs(51, 32);
+    expect(local.indexOf('/50/') >= 0, 'Isolated systems must keep local destinations');
+    visible[7] = visible[11] = true;
+    expect(jobs(51, 32) === local, 'Disconnected pair changed local jobs');
+
+    // Buntta -> Behen -> Weymire -> Union -> Aquila. Seed 431 selects station 36 in Aquila.
+    visible[8] = visible[2] = true;
+    expect(jobs(41, 32).indexOf('/36/') < 0, 'Job route crossed hidden Weymire');
+    Status.setSystemVisibility(9, true);
+    expect(jobs(41, 32).indexOf('/36/') >= 0, 'Job route missing after discovering Weymire');
 }
 
 // In-memory edge cases only. The test never opens an RMS store.

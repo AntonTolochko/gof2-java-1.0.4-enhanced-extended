@@ -6,9 +6,9 @@
 
 Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и таблиц JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
-## Сборка в Windows
-
 **Руководства** · [Исходники и ресурсы](docs/sources.ru.md) · [План](ROADMAP.md) · [Архитектура](docs/architecture.md) · [Проверки](tests/README.md)
+
+## Сборка в Windows
 
 Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Для обеих версий нужны `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe` и `tools/preverify2.exe`. Оба EXE должны лежать рядом. Для Enhanced также нужен `libs/jsr75_file.jar` из того же SDK.
 

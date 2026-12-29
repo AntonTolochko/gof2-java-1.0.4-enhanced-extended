@@ -1,4 +1,5 @@
 // JDK 8 from the repository root: jjs tools/World.js tests/CheckWorld.js
+load('tools/ItemCatalog.js');
 (function() {
     var Files = java.nio.file.Files, Paths = java.nio.file.Paths;
     function read(file) {
@@ -34,11 +35,13 @@
     ['ships','systems','stations','agents','shipparts','stationparts'].forEach(function(kind) {
         source[kind] = keys[kind] ? World.base(kind) : read('tables/stock/txt/' + kind + '.json');
     });
-    var items = read('tools/legacy-slots.json').items;
+    var records = ItemCatalog.load('data/items');
+    var stock = ItemCatalog.compile(records, false, 1);
     function resolve(change) {
         var tables = JSON.parse(JSON.stringify(source));
+        tables.items = stock;
         if (change) change(tables);
-        World.resolve(tables, items);
+        World.resolve(tables);
         return tables;
     }
     function reject(change, reason) {
@@ -67,7 +70,16 @@
     reject(function(t) { t.systems[0].stations.push(t.systems[1].stations[0]); }, 'Station assigned twice');
     reject(function(t) { t.systems[0].jumpgate = t.systems[1].stations[0]; }, 'Jumpgate outside');
     reject(function(t) { t.systems[0].connections.push('missing'); }, 'Unknown systems');
-    reject(function(t) { t.agents[0].blueprint = 'missing'; }, 'Unknown blueprint');
+    check(tables.agents[0].blueprintItemId === 11 && tables.agents[12].blueprintItemId === -1,
+          'stock blueprint and coordinate seller');
+    reject(function(t) { t.agents[0].blueprint = 'gold'; }, 'Agent 0: no recipe for gold');
+    reject(function(t) { t.agents[0].blueprint = 'missing'; }, 'Agent 0: unknown blueprint product missing');
+    reject(function(t) { t.agents[1].blueprint = 'particle-shield'; }, 'Agent 1: unknown blueprint product particle-shield');
+    var enhanced = resolve(function(t) {
+        t.items = ItemCatalog.compile(records, true, 1);
+        t.agents[1].blueprint = 'particle-shield';
+    });
+    check(enhanced.agents[1].blueprintItemId === 176, 'Enhanced-only blueprint');
     reject(function(t) { t.systems[0].stations = []; }, '1 to 10 orbits');
     reject(function(t) { t.ships[0].model = 'absent'; }, 'Unknown ships');
     reject(function(t) { t.systems[0].jumpgate = 0; }, 'Unknown stations');

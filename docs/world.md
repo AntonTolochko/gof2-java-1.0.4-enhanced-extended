@@ -33,13 +33,15 @@ The Vossk and Void fighter rules, scripted spawns and the gold medal check for V
 - For a new system, list 1–10 station keys in `stations`. For one new orbit in an existing system, set `system` in the added station instead. Each station needs exactly one owner. New systems use the listed orbit order. V3 keeps its original station file order on the map.
 - Set `jumpgate` to a member station and list neighbors under `connections`. A link involving a new system gets a return route at build time. Both ends need gates. For an isolated system use `null` and `[]`. Give the player a way in. A visible system with a connection to a visible neighbor is the simplest test. A hidden system needs a source of coordinates or a story event.
 - A station can reuse a model group from [stationparts.json](../tables/stock/txt/stationparts.json). Vossk systems use the shared `vossk` group. The system’s optional `drink` field takes the key of an item with `"type": "drink"`, such as [union-beer](../data/items/commodities/union-beer.json). The station tech level, race, item availability and distance from price origins still determine trade. A remote system outside all ore ranges gets the nearest ore at the existing cutoff.
-- The generator uses the expanded tables for ordinary freelance missions. Without an eligible destination it offers a local job. See the [campaign guide](story.md) for story stages, dialogue and encounters. The original achievement thresholds are unchanged.
+- Ordinary freelance missions can target added stations. A destination in another system requires a gate route through visible systems. Isolated systems keep their local destinations. Without an eligible destination the generator offers a job at the current station. See the [campaign guide](story.md) for story stages, dialogue and encounters. The original achievement thresholds are unchanged.
 
 The in-memory price history uses signed bytes and supports **128 systems** including V3. The ten-orbit limit keeps placement within the local map's ten sectors.
 
 ## Custom assemblies and models
 
 An inline ship `model` object contains `parts` in the [ship part format](../tables/stock/txt/shipparts.json). An inline station `model` contains `baseModelId` and `parts` in the [station format](../tables/stock/txt/stationparts.json). Copy the transforms from an existing group. Use either a numeric stock `modelId` or a named `model` for each part. A named base uses `baseModel`. The compiler assigns group numbers. The V3 signed byte allows 90 extra ship groups and 25 extra station groups, with at most 127 parts each. Reusing an original group costs no additional slot.
+
+Numeric IDs must identify [registered geometry](../src/GoF2/Globals.java) of the matching kind. Station bases and parts also need [collision bounds](../src/GoF2/PlayerStation.java). Skip the unused group 102 when copying stock examples. Its `3344` placeholders have no registered mesh.
 
 Place compatible files under `assets/models/ships/` or `assets/models/stations/`. Each stem starts with a lowercase letter and may include lowercase letters, digits, underscores and hyphens.
 
@@ -69,4 +71,17 @@ foreach ($test in 'CheckItemIcons','CheckWorldRuntime','CheckWorldModels') {
 }
 ```
 
-[CheckWorldModels](../tests/CheckWorldModels.js) also accepts an expanded JAR on the classpath. It initializes the ship groups, local maps and station scenes without opening a window. The [game and save checks](../tests/README.md) cover save round trips, combat stats, shops, medals and campaign stages.
+[CheckWorldModels](../tests/CheckWorldModels.js) initializes ship groups, local maps and station scenes. It matches both the player arrow and wormhole position to the station displayed on each planet. Base maps retain V3 file order, including K'ontrr. Added systems use their declared orbit order.
+
+To check a new system with three out-of-order stations, use the same setup and run the [orbit fixture](../tests/OrbitFixture.js) separately. Expect three more orbits and one more map than the default build.
+
+```powershell
+$fixture = Join-Path $env:TEMP ('orbits-' + [guid]::NewGuid())
+& $jjs tools/World.js tests/OrbitFixture.js -- $fixture
+if ($LASTEXITCODE) { throw 'Orbit fixture' }
+./Build.ps1 -WorldDirectory $fixture -OutputJar "$fixture/test.jar"
+$cp = "$fixture/test.jar;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_64.jar"
+& "$env:JAVA_HOME/bin/java.exe" -Xverify:all '-Djava.awt.headless=true' -cp $cp jdk.nashorn.tools.Shell tests/CheckWorldModels.js
+if ($LASTEXITCODE) { throw 'Orbit markers' }
+```
+[Game and save checks](../tests/README.md) cover save round trips, combat stats, shops, medals and campaign stages.

@@ -6,9 +6,9 @@ We target **KEmulator on modern PCs**. Support for legacy phones is out of scope
 
 Both **Mascot Capsule V3** variants use Java sources, 612 stock files, individual item icons and JSON tables. Enhanced is the default build. Neither variant requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
-## Build on Windows
-
 **Guides** · [Sources and assets](docs/sources.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture.md) · [Tests](tests/README.md)
+
+## Build on Windows
 
 Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Both variants need `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe` and `tools/preverify2.exe`. Keep the two executables together. Enhanced also requires `libs/jsr75_file.jar` from the same SDK.
 

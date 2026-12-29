@@ -150,10 +150,11 @@ public final class Generator {
    private int generateStationIndex(SolarSystem[] systems, int origin, int excluded) {
       SolarSystem here = Status.getSystem();
       boolean mido = here.getId() == SystemIds.MIDO;
+      boolean[] reachable = SystemPathFinder.reachableSystems(systems, here.getId());
       boolean[] eligible = new boolean[ModConfig.STATION_COUNT];
       for (int i = 0; i < systems.length; i++) {
          if (!Status.getVisibleSystems()[i]) continue;
-         if (i != here.getId() && (mido || systems[i].getNeighbourSystems() == null)) continue;
+         if (i != here.getId() && (mido || !reachable[i])) continue;
          int[] stations = systems[i].getStations();
          for (int j = 0; j < stations.length; j++) eligible[stations[j]] = true;
       }
