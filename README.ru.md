@@ -1,18 +1,18 @@
 # Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
 
-**Языки** · [English](README.md) · Русский
+**Языки** · [English](README.md) · Русский · [Как продолжить разработку](AGENTS.md#start-without-chat-history) · [Открытые запросы на слияние](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls)
 
-[Исходный код, 3D-модели и другие ресурсы](docs/sources.ru.md)
-
-**Для разработки** · [Старт для агентов](AGENTS.md) · [План](ROADMAP.md) · [Архитектура](docs/architecture.md) · [Проверки](tests/README.md)
+Целевая среда — **KEmulator на современном ПК**. Поддержку старых телефонов не планируем. Сначала приведём в порядок восстановленный код и исправим ошибки, сохранив логику V3 и [намеренные изменения Enhanced](#изменения-в-игре). Затем займёмся новым контентом. Долгосрочная цель — версия для Windows без эмулятора.
 
 Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и таблиц JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
 ## Сборка в Windows
 
-Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Сборка использует семь файлов из каталога SDK — `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe`, `tools/preverify2.exe`. Оба EXE должны лежать рядом. Собирать другие проекты DeepOpen не требуется. Для Enhanced также нужен `libs/jsr75_file.jar` из того же SDK.
+**Руководства** · [Исходники и ресурсы](docs/sources.ru.md) · [План](ROADMAP.md) · [Архитектура](docs/architecture.md) · [Проверки](tests/README.md)
 
-В полном клоне этой ветки укажите свои пути и запустите команды для нужных вариантов.
+Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Для обеих версий нужны `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe` и `tools/preverify2.exe`. Оба EXE должны лежать рядом. Для Enhanced также нужен `libs/jsr75_file.jar` из того же SDK.
+
+Результаты сборки Enhanced и проверок сюжета для конкретных версий указаны в [PR № 7](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7). В полном клоне этой ветки укажите свои пути и запустите команды для нужных вариантов.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
@@ -26,15 +26,15 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` и `StoryData` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 исходников из [коммита чистой V3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
-**ZIP или неполный клон.** Enhanced собирается прямо из распакованного архива ветки. Для Stock скрипт извлекает чистые Java-файлы из локальной истории командой `git archive`. Если этого коммита нет, распакуйте [архив чистых исходников](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) и передайте путь к его каталогу `src` текущему скрипту.
+**ZIP или неполный клон.** Для Enhanced используются файлы из распакованного архива ветки. Для Stock скрипт извлекает чистые Java-файлы из локальной истории командой `git archive`. Если этого коммита нет, распакуйте [архив чистых исходников](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) и передайте путь к его каталогу `src` текущему скрипту.
 
 ```powershell
 ./Build.ps1 -Variant Stock -StockSource 'C:\path\to\clean\src'
 ```
 
-Оба варианта используют текущие штатные таблицы и ресурсы. Для получения чистой версии оставьте эти каталоги без изменений. Другой путь к результату можно задать через `-OutputJar`.
+Обе сборки используют текущие базовые определения из `data/items` и `data/world`, таблицы и ресурсы. Для сравнения с исходной версией Stock оставьте эти данные без изменений. Другой путь к результату можно задать через `-OutputJar`.
 
-**[Сохранения в KEmulator](docs/saves.ru.md).** Enhanced использует только файлы. Существующие `.sav` открываются как раньше. При следующей записи игра сохранит слот в формате G2SV v2. Для переноса RMS из Stock или предыдущих сборок один раз запустите [импорт](tools/ImportSaves.ps1) при закрытой игре.
+**[Сохранения в KEmulator](docs/saves.ru.md).** Enhanced работает только с файлами. Игра читает G2SV v1 и v2, при следующем сохранении записывает v2. Для переноса RMS запустите [импорт](tools/ImportSaves.ps1) при закрытой игре. Для старых сборок с собственными каталогами сначала [сверьте исходный порядок](docs/saves.ru.md#перенос-старых-сохранений).
 
 ## Изменения в игре
 
@@ -84,7 +84,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | --- | --- | --- |
 | Предметы, характеристики, рецепты и цены чертежей | [data/items](data/items) · [Формат](docs/item-fields.md) | `-ItemDirectory` |
 | Продавца Particle Shield, множитель цены ядер, медали, продажу Phantom и ширину ячейки | [content.json](content.json) | `-ContentFile` |
-| Реплики Хадора | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Реплики Хадора и подписи настроек | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Корабли, системы и станции | [data/world](data/world) · [Руководство](docs/world.ru.md) | `-WorldDirectory` для Enhanced |
 | Сюжетные задания, диалоги и награды | [data/missions](data/missions) · [Кампания](docs/story.ru.md) | `-MissionDirectory` для Enhanced |
 | Иконки кораблей в Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
@@ -100,15 +100,15 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 ### Ключи предметов и порядок в ангаре
 
-- Имя файла без расширения служит постоянным ключом для рецептов, `visualFrom` и сохранений. Ключ нового предмета добавьте один раз в [ids.json](data/items/ids.json). Позиция задаёт номер в двоичных таблицах. Первые 177 записей оставьте на месте. Название на экране можно менять.
+- Сборщик Enhanced находит предметы по именам файлов и сортирует дополнительные ключи после [закреплённых позиций](tools/legacy-slots.json). Имя файла без расширения служит постоянным ключом для рецептов, `visualFrom` и сохранений. Для переименования в игре меняйте `name`.
 - Для сортировки используйте [order.json](data/items/order.json). Перемещайте типы внутри группы и ключи внутри типа. Новый предмет по умолчанию попадает в конец своего типа. Техуровень на порядок не влияет. Сортировка меняет только отображение в магазине и списке выбора оборудования из груза.
 - В [beam-lasers](data/items/beam-lasers) вынесены Wulf, Cougar и Wolverine. В Info они подписаны **Beam Laser**. У всех трёх сохранены тип лазера V3 и исходная боевая модель.
 
-Четыре отдельных PNG для Polytron Boost, AB-4 Octopus, Ketar Repair Bot II и Rhoda Vortex подготовлены для будущих предметов. Particle Shield доступен в игре. Enhanced загружает отдельные PNG по первому запросу и кеширует их для всех экранов. В Stock сохранён атлас.
+Для Polytron Boost, AB-4 Octopus, Ketar Repair Bot II и Rhoda Vortex пока есть только эскизы иконок. Particle Shield доступен в игре. Enhanced загружает отдельные PNG по первому запросу и кеширует их для всех экранов. В Stock сохранён атлас.
 
 ### Корабли, системы, станции и сюжет
 
-В [базовом реестре](tools/world-keys.json) закреплены номера 37 кораблей, 22 систем, 100 станций и 46 состояний кампании. Порядок важен для старых сейвов и открытия возможностей V3. У каждого корабля, системы и станции отдельный JSON. Для переименования меняйте `name`. Имя файла служит постоянным ключом.
+В [legacy-slots.json](tools/legacy-slots.json) закреплены номера 37 кораблей, 22 систем, 100 станций и 46 этапов кампании. Оставьте этот файл без изменений. У каждого корабля, системы и станции имя JSON-файла служит постоянным ключом. Для переименования в игре меняйте `name`.
 
 | Что изменить | Где править |
 | --- | --- |
@@ -120,11 +120,11 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Сборщик определяет систему станции по списку `stations`. Для Mashon достаточно указать станцию. У штатных агентов сохранены отдельные ссылки на систему и станцию. Например, у Tulant Kheont указаны Behén и Taygete, хотя Taygete находится в Pan. Это исходные данные V3.
 
-Для расширения Enhanced допишите ключ в [data/world/ids.json](data/world/ids.json) и добавьте определение и ресурсы. В [руководстве по миру](docs/world.ru.md) разобраны повторное использование моделей, новые файлы Mascot, продажа кораблей, маршруты, экономика и обычные задания.
+Сборщик Enhanced автоматически находит корабли, системы и станции в [data/world](data/world) и сортирует дополнительные ключи внутри каждого каталога. В [руководстве по миру](docs/world.ru.md) разобраны модели, продажа кораблей, маршруты, экономика и обычные задания.
 
 ### Сюжетные миссии
 
-У каждого из 46 этапов Enhanced есть [свой JSON](data/missions/campaign). В [руководстве по кампании](docs/story.ru.md) описано, как вставить задание, задать цель, написать диалог, выдать кредиты или чертёж и настроить бой. Сейв хранит постоянный ключ этапа. Порядок прохождения задают ссылки `next`. В Stock осталась исходная кампания.
+У каждого из 46 штатных этапов есть [свой JSON](data/missions/campaign). Ключи [дополнительных этапов](docs/story.ru.md) компилятор читает из [data/missions/ids.json](data/missions/ids.json). Позиция в списке определяет номер этапа. Порядок прохождения задают ссылки `next`. Сохранения используют постоянный ключ этапа. В Stock осталась исходная кампания.
 
 ## Исходники и совместимость
 
