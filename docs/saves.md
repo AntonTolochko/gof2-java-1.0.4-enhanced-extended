@@ -20,7 +20,9 @@ Close the game and copy the desired `.sav` to the same directory on the other co
 
 G2SV v1 files open directly. Reading a slot leaves its file untouched. Saving or importing writes v2. Older builds cannot read v2. Enhanced requires JSR-75 and uses files only. Deleting a slot leaves it empty even if an old RMS copy exists. Stock still uses RMS.
 
-**Custom catalogs.** V1 and original RMS records contain only slot numbers. Use the same item and world order and recipes as the original build for the first conversion. Keep the old file until you have checked the new one.
+**Custom catalogs.** G2SV v1 and RMS store numeric references. Automatic discovery can change the order of extensions. Check the original item and world slots and recipes before converting.
+
+If the order differs, use an isolated profile and a copy of the save. [Revision 18b2c1f](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/18b2c1f2b9f7940aa2c562b4db2bf543c2c4b877) still accepts the original ordered catalogs and limits the crystal conversion to Khador’s mission. The earlier `2cfa9e6` can also change an unrelated 50-crystal delivery. Build the intermediate version with the original catalogs and recipes, then import the RMS copy or load and save the v1 copy. Keep the originals and verify inventory, missions and blueprint progress in the current build before using the v2 file.
 
 To import from KEmulator nnx64 2.22.1, close the game and build Enhanced. Run one of these commands from the repository root in PowerShell 7 with JDK 8.
 
@@ -48,7 +50,9 @@ The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory.
 
 V2 stores item, ship, system, station and campaign stage keys with `writeUTF`. An empty key marks an absent optional reference. Display names and catalog positions can change. A missing referenced key, duplicate entry in a keyed set or incompatible recipe stops loading before live state changes.
 
-The [campaign](story.md) stores the current stage key and both mission payloads. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
+V2 tracks collected ores, cores and drinks by item key. [SaveFields](../src/GoF2/SaveFields.java) reads exactly 11 ore, 11 core and 22 drink flags from numeric saves. Additional types start uncollected.
+
+The [campaign](story.md) stores the current stage key and both mission payloads. Only the original Khador objective in numeric saves changes from 50 Void Crystals to 5 Void Essence. Other deliveries of 50 crystals keep their objective. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
 
 Price history omits empty entries. Untouched blueprints use catalog defaults. For saved plans, each ingredient key carries the tons already supplied. Reordering the ingredients preserves progress. If a quantity changes, the remaining requirement is the new total minus supplied tons, floored at zero.
 

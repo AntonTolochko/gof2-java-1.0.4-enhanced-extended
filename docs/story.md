@@ -41,13 +41,15 @@ All added stages need a description and a station key in `target`, except that `
 ## Dialogue, combat and rewards
 
 - `briefing` and `success` are ordered arrays of pages. Choose a speaker from [StoryDialogue.js](../tools/StoryDialogue.js) and use a text ID or a printable ASCII line of 1–1024 characters. A briefing plays when V3 activates a visible orbital mission. Use `description` for station deliveries and job counters. Ordinary missions receive an Info success page if omitted.
-- Copy [defend-alioth](../data/missions/campaign/defend-alioth.json) for a battle with escorts or [return-to-sahi](../data/missions/campaign/return-to-sahi.json) for an ambush. Each group needs `ship`, `race`, `relation` (`enemy` or `ally`) and positive `count`. Optional `hp` overrides hull strength. Enemies use `approach` by default or `ambush`. The engine places allies near the player. Keep groups small on mobile hardware.
+- Copy [defend-alioth](../data/missions/campaign/defend-alioth.json) for a battle with escorts or [return-to-sahi](../data/missions/campaign/return-to-sahi.json) for an ambush. Each group needs `ship`, `race`, `relation` (`enemy` or `ally`) and positive `count`. Optional `hp` overrides hull strength. Enemies use `approach` by default or `ambush`. The engine places allies near the player.
 - `radio` uses speaker keys and numeric text IDs. A `delay` is measured in milliseconds from level start. Without a delay the first message starts immediately and each later one follows its predecessor. [StoryEncounters.js](../tools/StoryEncounters.js) lists races and validates groups and radio.
 - `reward.credits` pays on completion. The terminal bonus pays once on entering `complete`. `reward.blueprint` takes the product key of a real recipe. Unlocking an owned plan leaves its progress intact. [Khador](../data/missions/campaign/collect-void-essence.json) also applies the delivered essence to production.
 
 ## Compatibility and limits
 
-Keep the V3 keys in [world-keys.json](../tools/world-keys.json) and [released-ids.json](../tools/released-ids.json) fixed. Legacy saves use slots 0–45. G2SV v2 saves keys and snapshots of both missions. Preserve published keys and the meaning of active objectives. The current build supplies dialogue, blueprint rewards and the next transition. Extra stages use slots 46–126 internally. V3 reserves 127.
+[legacy-slots.json](../tools/legacy-slots.json) fixes the original V3 stage keys at slots 0–45. The compiler reads extra stages explicitly from [data/missions/ids.json](../data/missions/ids.json). Their array order assigns slots 46–126. V3 reserves 127. The `next` links determine play order.
+
+G2SV v2 saves the stage key and snapshots of both the campaign and freelance missions. Preserve published keys and the meaning of active objectives. The current build supplies dialogue, blueprint rewards and the next transition.
 
 The single route must visit every stage once in V3 milestone order and end at `complete` with `next: null`. Extra stages inherit the previous milestone for unlocks and difficulty. The compiler rejects breaks in linked camera and wormhole sequences. Keep tutorial and finale sequences together. Special missions such as the Bakka contest, scripted fleets, camera moves, wormholes and the mothership still use [Campaign](../src/GoF2/Campaign.java), [Level](../src/GoF2/Level.java), [LevelScript](../src/GoF2/LevelScript.java) and [MGame](../src/Main/MGame.java). New objective mechanics require Java.
 

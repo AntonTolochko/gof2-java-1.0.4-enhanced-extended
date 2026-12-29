@@ -14,12 +14,12 @@ The optional `models/ships/` and `models/stations/` folders accept additional co
 
 ## Item icons
 
-Edit a **37 × 15** PNG in [items/](items/). Use a transparent background and the full English item name in kebab-case. The 25 stock classes come from attribute 2. M6 weapons use the separate [beam-lasers](items/beam-lasers) directory within the laser family. Rhoda Vortex has a separate [time-extenders](items/time-extenders) folder.
+Edit a **37 × 15** PNG in [items/](items/). Use a transparent background. Match the definition’s folder and filename stem exactly, even if the display name changes.
 
-- Match each [item file](../data/items) with the same relative path under [items](items), replacing `.json` with `.png`. Append the filename stem to [ids.json](../data/items/ids.json) for each new definition. No separate icon ID is needed.
-- **Enhanced** packages each of the 177 referenced images unchanged at `data/items/<class>/<name>.png`. [EnhancedData.js](../tools/EnhancedData.js) generates the path lookup in ModConfig. [ItemIcons](../src/AE/PaintCanvas/ItemIcons.java) decodes each PNG once on demand and retains it for the life of the game. Hangar, Info, Refinery, lounge, HUD, radar and mining share the cache.
+- The [item compiler](../docs/item-fields.md#editing-the-catalog) discovers JSON files and derives their PNG paths automatically. For example, [M6 A1](../data/items/beam-lasers/m6-a1-wulf.json) uses [beam-lasers/m6-a1-wulf.png](items/beam-lasers/m6-a1-wulf.png).
+- **Enhanced** packages each referenced image unchanged at `data/items/<class>/<key>.png` (177 in the default catalog). [EnhancedData.js](../tools/EnhancedData.js) generates the path lookup in ModConfig. [ItemIcons](../src/AE/PaintCanvas/ItemIcons.java) decodes each PNG once on demand and retains it for the life of the game. Hangar, Info, Refinery, lounge, HUD, radar and mining share the cache.
 - **Stock** only — [ItemAtlas.ps1](../tools/ItemAtlas.ps1) generates `data/interface/items.png` in ID order. Stock takes columns 3–33 of 176 images (5456 × 15). No resampling occurs. Keep the outer three columns transparent for art shared with Stock to avoid clipping.
-- To use a different tree, pass `-IconDirectory` pointing to the folder containing the class directories. Adding a file alone leaves the game unchanged. Keep the generated atlas out of `stock/data/interface/`.
+- To use a different tree, pass `-IconDirectory` pointing to the folder containing the class directories. A PNG without a definition stays out of the game. Keep the generated atlas out of `stock/data/interface/`.
 - To check the Stock pixels and exact Enhanced PNG bytes after building both variants with the defaults, run `jjs.exe tests/CheckItemAtlas.js -- dist/GOF2-1.0.4-stock.jar dist/GOF2-1.0.4-enhanced.jar` from the repository root.
 
 To test lazy loading and pixel placement with KEmulator nnx64 2.22.1, set `$kem` to its directory and run from the project root using JDK 8 and the default Enhanced build. The test uses an in-memory AWT image surface.

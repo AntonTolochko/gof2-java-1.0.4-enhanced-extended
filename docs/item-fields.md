@@ -4,7 +4,7 @@ The [field map](../tools/item-fields.json) lists the 25 subtypes and the attribu
 
 | ID | Meaning |
 | --- | --- |
-| 0 | Permanent item ID, also the inventory reference and (Stock only) atlas slot |
+| 0 | Item index in this build, used for inventory and the Stock atlas |
 | 1 | Group. Primary 0, secondary 1, turret 2, equipment 3, goods 4 |
 | 2 | Subtype, from laser 0 to ore core 24. In-game type label at text ID 98 + subtype |
 | 3 | Technology level |
@@ -38,30 +38,35 @@ Names use text IDs 569–744 for stock items. Keep these positions fixed. Recipe
 
 ## Editing the catalog
 
-Each [definition](../data/items) has a matching 37 × 15 PNG at the same relative path under [assets/items](../assets/items). The unique filename stem serves as the recipe key. For example, [Particle Shield](../data/items/shields/particle-shield.json) references `fluxed-matter-shield`. The JDK 8 compiler resolves keys before writing the binary table. Definition files have no numeric ID field.
+[ItemCatalog.js](../tools/ItemCatalog.js) discovers `data/items/<class>/<key>.json` and expects a matching 37 × 15 PNG at `assets/items/<class>/<key>.png`. The filename stem must be unique across classes. Omit `id`, `key` and `icon` from the JSON. For example, [Particle Shield](../data/items/shields/particle-shield.json) uses [this icon](../assets/items/shields/particle-shield.png) and names `fluxed-matter-shield` as an ingredient.
 
 ### Identity and display
 
 | File | Purpose | Editing rule |
 | --- | --- | --- |
-| [ids.json](../data/items/ids.json) | Index of each filename key in the binary catalog | Register each key once. Keep the first 177 entries in place. |
-| [order.json](../data/items/order.json) | Enhanced Shop and equipment selection from cargo | Move a section within a group or a key within its type. Unlisted keys follow their peers in registration order. |
+| [legacy-slots.json](../tools/legacy-slots.json) | Fixed positions for Stock, RMS and G2SV v1 | Leave unchanged. Stock uses items 0–175. Enhanced keeps Particle Shield at 176 and appends additional definitions sorted by key. |
+| [order.json](../data/items/order.json) | Enhanced Shop and equipment selection from cargo | Move a section within a group or a key within its type. Unlisted items follow their peers in compiled order. |
 | [item-fields.json](../tools/item-fields.json) | V3 groups, subtypes and accepted attributes | Preserve serialized indices. Use the display file for sorting. |
 
-The default order matches the original group, subtype and ID sequence. For example, move `particle-shield` within the `shield` section to change its displayed position. Its save key remains `particle-shield`. Technology level, recipe slots, installed equipment and transaction order are independent of this setting.
+Adding a key that sorts earlier can shift other extension indices. Keep published keys stable for recipes and G2SV v2 saves. Edit `name` to change the label or move `particle-shield` within the `shield` section to change its display rank. Neither edit changes the item key.
 
 The compiler generates `ItemIds.GOLD`, `ItemGroup.EQUIPMENT`, `ItemType.SHIELD` and other constants from the catalog. In V3 Java, `getType()` returns the group and `getSort()` returns the subtype. Attribute constants live in [Item.java](../src/GoF2/Item.java). The original RMS block lengths are fixed in [LegacySaveReader.java](../tools/LegacySaveReader.java).
 
-The source type `beam-laser` has its own [folder](../data/items/beam-lasers), display section and Info label. It compiles to the original laser subtype. A new beam must reference an M6 template such as `m6-a1-wulf` through `visualFrom`. Projectile lasers use `laser`.
-
 ### Adding an item
 
-- Keep IDs 0–175 for Stock and 176 for Particle Shield. Append new keys to the registry for Enhanced. Never reuse a published key for a different item. Enhanced resolves the PNG from the JSON path at build time. Its catalog size is independent of the width of a single image. Device memory and Java ME class limits still apply.
-- Set `type` from the [field map](../tools/item-fields.json). Each subtype selects its group and allowed stats. Clone an existing definition of that subtype. Keep the class folder and use a unique lowercase kebab-case filename. The name shown in the game can change independently.
-- For additional equipment give a printable English `name` and `description`. Original descriptions use `descriptionTextId` to share existing strings. Extra names and descriptions are generated in ModConfig and never displace the medal text. Use `visualFrom` for additional weapons or turrets, pointing to an original weapon key of the same subtype.
-- `price.minSystem` and `price.maxSystem` take system keys. `availability.guaranteedStation` takes a station key. See the [base registry](../tools/world-keys.json) and [world additions](world.md). The Enhanced core multiplier is still in [content.json](../content.json). `availability.chance` is a percentage. Omit `guaranteedStation` for ordinary random stock.
+- Copy a definition of the same type and its icon under a new lowercase kebab-case key. Supply printable ASCII `name` (1–64 characters) and `description` (1–250). Stock definitions use `descriptionTextId`. Enhanced generates lookups for extra text in `ModConfig`.
+- Use the [field map](../tools/item-fields.json) for the stats allowed by each subtype. The source types `beam-laser` and `drink` have their own display sections. In the V3 table they compile to `laser` and `commodity`, respectively.
+- `price.minSystem` and `price.maxSystem` take [system keys](../data/world/systems). `availability.chance` is a percentage. Omit `availability.guaranteedStation` for random stock or supply a [station key](../data/world/stations).
 - A per-item `enhanced` block overrides just the supplied fields of `stats`, `price` and `availability`. A recipe override replaces the entire ordered array. Every ingredient has an `item` key and `quantity`. Keep original slot order for RMS imports. A blueprint and a seller are separate concepts. Recipes do not create NPCs or mission rewards.
 - For a different catalog, pass `-ItemDirectory` and `-IconDirectory` to Build.ps1. Run `jjs.exe tools/ItemCatalog.js tests/CheckCatalog.js -- dist/GOF2-1.0.4-stock.jar dist/GOF2-1.0.4-enhanced.jar` to compare the default catalog against the two finished tables.
+
+### Type-specific fields
+
+These fields belong at the top level of the definition, outside `stats`.
+
+- **Ores.** Each `ore` needs a unique `ore-core` key in `core` and an `asteroidFrame` from 0 to 10. Every core must have one matching ore. Mining and refining use this link, as in [Gold](../data/items/ores/gold.json). Void Crystals yield Void Essence only through mining. The Enhanced core price multiplier is in [content.json](../content.json).
+- **Drinks.** Give a regional drink the type `drink`. Set the system’s `drink` field to its key, as in [Union](../data/world/systems/union.json) and [Union Beer](../data/items/commodities/union-beer.json). The key also tracks collection progress.
+- **Weapon visuals.** Original weapons and turrets use `projectileModel` except for beam lasers. Original `beam-laser`, `thermo`, `emp-bomb` and `nuke` definitions select a `visualVariant` (0–2). For an additional weapon or turret, remove both fields and set `visualFrom` to an original weapon key of the same source type. For example, a new beam laser can use [m6-a1-wulf](../data/items/beam-lasers/m6-a1-wulf.json).
 
 ## Save compatibility
 
@@ -80,4 +85,4 @@ Previous Enhanced builds could append records after RCP1. Each begins with a fou
 | SYS1 | System ID from 22 onward, visited and visible flags (6 bytes) |
 | STN1 | Visited station ID from 100 onward and visited flag (5 bytes) |
 
-Unknown tags and unknown optional IDs are skipped. A truncated tail leaves the last complete record intact. A plan with a mismatched ingredient list is ignored. Extra records are not retained by older writers. Use separate RMS copies for Stock and Enhanced. Old builds cannot safely read inventory containing an ID outside their own catalog.
+Unknown tags and unknown optional IDs are skipped. A truncated tail leaves the last complete record intact. A plan with a mismatched ingredient list is ignored. Extra records are not retained by older writers. Stock uses RMS. For Enhanced, follow the [offline migration steps](saves.md) with a copy and the original catalog order. Old builds cannot safely read inventory containing an ID outside their own catalog.
