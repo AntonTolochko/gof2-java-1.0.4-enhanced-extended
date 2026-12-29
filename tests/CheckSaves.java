@@ -348,6 +348,24 @@ public final class CheckSaves {
       System.out.println("PASS: options labels, both legacy inversion values and 11-byte settings");
    }
 
+   private static void checkInterruptedConversion(Path folder, RecordHandler handler) throws Exception {
+      for (String name : new String[]{"slot_1.sav", "autosave.sav"}) {
+         int slot = name.equals("autosave.sav") ? 3 : 0;
+         Path main = folder.resolve(name), backup = folder.resolve(name + ".bak"), temp = folder.resolve(name + ".tmp");
+         byte[] valid = Files.readAllBytes(main);
+         Files.move(main, backup);
+         Files.write(main, Arrays.copyOf(valid, 8)); // Only a valid v2 header survived.
+         check(!handler.saveGame(slot) && Arrays.equals(valid, Files.readAllBytes(backup)), "lost recovery backup");
+         Files.delete(main);
+         Files.move(backup, temp);
+         check(handler.readSummaries()[slot] == SaveSummary.UNREADABLE, "orphan staging file hidden");
+         check(!handler.saveGame(slot) && Arrays.equals(valid, Files.readAllBytes(temp)), "lost only recovery file");
+         Files.move(temp, main);
+         check(handler.saveGame(slot), "unable to save after manual recovery");
+      }
+      System.out.println("PASS: preserved backup under damaged v2 and orphan staging file in manual and auto slots");
+   }
+
    private static void checkConverter(Path dir, byte[] rms, byte[] current, RecordHandler handler, SaveStorage storage)
          throws Exception {
       Path source = dir.resolve("legacy.rms"), target = dir.resolve("converted.sav");
@@ -543,5 +561,6 @@ public final class CheckSaves {
       checkCatalogKeys();
       checkSaveNotices(folder);
       checkConverter(dir, legacy, backend.read(0), handler, backend);
+      checkInterruptedConversion(folder, handler);
    }
 }

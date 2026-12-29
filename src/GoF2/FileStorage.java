@@ -92,7 +92,12 @@ final class FileStorage extends SaveStorage {
       String path = directory(slot) + NAMES[slot];
       byte[] main = readFile(path);
       // A shutdown between the two renames leaves only the previous commit.
-      return main != null ? main : readFile(path + ".bak");
+      if (main != null) return main;
+      byte[] previous = readFile(path + ".bak");
+      // A lone staging file may be the only remaining save. Never load or discard it automatically.
+      if (slot != SETTINGS && previous == null && exists(path + ".tmp"))
+         throw new IOException("Uncommitted save requires recovery");
+      return previous;
    }
 
    void write(int slot, byte[] data) throws IOException {

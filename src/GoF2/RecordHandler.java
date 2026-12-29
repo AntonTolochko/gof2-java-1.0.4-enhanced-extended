@@ -52,9 +52,9 @@ public final class RecordHandler {
    public boolean saveGame(int slot) {
       try {
          SaveFields.index(slot, 4);
-         // An automatic save must never replace a file awaiting conversion.
-         byte[] existing = storage.read(slot);
-         if (existing != null && SaveSerializer.fileVersion(existing) != SaveSerializer.VERSION) return false;
+         // Preserve incompatible files and recovery copies if the current slot fails validation.
+         SaveSummary existing = summary(slot);
+         if (existing == SaveSummary.UNREADABLE || existing == SaveSummary.INCOMPATIBLE) return false;
          byte[] data = new SaveSerializer().encode();
          // Check actual content and catalog references before committing.
          new SaveSerializer().decode(data);
