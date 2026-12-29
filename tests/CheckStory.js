@@ -1,4 +1,5 @@
 // jjs tools/World.js tools/Story.js tests/CheckStory.js
+load('tools/ItemCatalog.js');
 (function() {
     var rows = Story.load(java.nio.file.Paths.get('data/missions'));
     function check(ok, label) { if (!ok) throw 'Story: ' + label; }
@@ -16,6 +17,8 @@
     rows.forEach(function(row, id) {
         check(row.key === World.keys.stages[id] && route.progress[id] === id, 'V3 identity ' + id);
     });
+    reject(function(r) { r.pop(); }, 'Invalid V3 stage at slot 45');
+    reject(function(r) { r[5].key = 'replacement'; }, 'Invalid V3 stage at slot 5');
     reject(function(r) { r[5].next = 'missing'; }, 'Invalid next');
     reject(function(r) { r[5].next = r[2].key; }, 'cycle');
     reject(function(r) { r[5].next = r[7].key; }, 'V3 sequence');
@@ -25,9 +28,17 @@
         r.push({key:'interrupt', next:r[41].key});
         r[40].next = 'interrupt';
     }, 'scripted transition');
-    var items = JSON.parse(String(new java.lang.String(java.nio.file.Files.readAllBytes(
-        java.nio.file.Paths.get('data/items/ids.json')), 'UTF-8'))).map(function(key) { return {key:key, type:'ore', ingredientIds:key === 'khador-drive' ? [1] : []}; });
+    var config = ItemCatalog.read(java.nio.file.Paths.get('content.json'));
+    var items = ItemCatalog.compile(ItemCatalog.load('data/items'), true,
+                                    config.mining ? config.mining.corePriceMultiplier : 1);
     rows.forEach(function(r) { Story.compile(r, items); });
+    var khador = Story.compile(rows[33], items);
+    check(items[khador.item].key === 'void-essence' && khador.goal === 5 &&
+          items[khador.blueprint].key === 'khador-drive', 'Khador objective and reward');
+    var extra = Story.compile({type:'equip-item', target:'kappa', description:375,
+        objective:{item:'ab-3-kingfisher'}, reward:{blueprint:'particle-shield'}}, items);
+    check(items[extra.item].key === 'ab-3-kingfisher' && items[extra.blueprint].key === 'particle-shield',
+          'Enhanced equipment and blueprint');
     function invalid(stage, field, value, reason) {
         var row = JSON.parse(JSON.stringify(rows[stage]));
         row[field] = value;

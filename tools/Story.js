@@ -22,7 +22,10 @@ var Story = (function() {
         var keys = rows.map(function(row) { return row.key; });
         // V3 uses 127 for a separate auto-advance path in MGame.
         if (keys.length > 127) throw 'Story ID 127 is reserved by V3';
-        World.checkSlots('stages', keys);
+        // Only the V3 prefix is fixed. Extra slots follow the mission list.
+        base.forEach(function(key, id) {
+            if (keys[id] !== key) throw 'Invalid V3 stage at slot ' + id + ': expected ' + key;
+        });
         var next = rows.map(function(row) {
             if (row.key === 'complete' && row.next === null) return -1;
             var target = keys.indexOf(row.next);
@@ -33,7 +36,7 @@ var Story = (function() {
         for (var id = 0; id >= 0; id = next[id]) {
             if (progress[id] !== undefined) throw 'Story cycle at ' + keys[id];
             if (id < base.length) {
-                if (id !== last + 1 || keys[id] !== base[id]) throw 'Broken V3 sequence at ' + keys[id];
+                if (id !== last + 1) throw 'Broken V3 sequence at ' + keys[id];
                 last = id;
             }
             progress[id] = last;
