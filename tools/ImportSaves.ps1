@@ -6,6 +6,7 @@ param(
     [Parameter(ParameterSetName='Profile')][string]$RmsDirectory = (Join-Path $ProfileDirectory 'rms'),
     [Parameter(Mandatory, ParameterSetName='File')][string]$InputFile,
     [Parameter(Mandatory, ParameterSetName='File')][string]$OutputFile,
+    [Parameter(Mandatory, ParameterSetName='Package')][string]$PackageDirectory,
     [string]$Jar = (Join-Path $PSScriptRoot '../dist/GOF2-1.0.4-enhanced.jar'),
     [string]$JavaHome = $env:JAVA_HOME
 )
@@ -16,7 +17,7 @@ if ($PSCmdlet.ParameterSetName -eq 'File') {
     $source = (Resolve-Path -LiteralPath $InputFile).Path
     $destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputFile)
     $arguments = @('--file', $source, $destination)
-} else {
+} elseif ($PSCmdlet.ParameterSetName -eq 'Profile') {
     $profile = (Resolve-Path -LiteralPath $ProfileDirectory).Path
     $rms = (Resolve-Path -LiteralPath $RmsDirectory).Path
     $arguments = @($profile, $rms)
@@ -29,6 +30,16 @@ try {
     & "$JavaHome/bin/javac.exe" -encoding UTF-8 -cp $cp -d $classes `
         "$PSScriptRoot/LegacySaveFields.java" "$PSScriptRoot/LegacySaveReader.java" "$PSScriptRoot/ImportSaves.java"
     if ($LASTEXITCODE) { throw 'Importer compilation failed.' }
+    if ($PSCmdlet.ParameterSetName -eq 'Package') {
+        # Create a new directory so a previous package or player file is never replaced.
+        $out = (New-Item -ItemType Directory -Path $PackageDirectory).FullName
+        & "$JavaHome/bin/jar.exe" cf "$out/SaveConverter.jar" -C $classes GoF2
+        if ($LASTEXITCODE) { throw 'Save converter packaging failed.' }
+        Copy-Item -LiteralPath $game -Destination "$out/GOF2-1.0.4-enhanced.jar"
+        Copy-Item -LiteralPath "$PSScriptRoot/Convert.cmd" -Destination $out
+        Write-Host "Created $out. Place this folder inside KEmulator and drop a save on Convert.cmd."
+        return
+    }
     & "$JavaHome/bin/java.exe" '-Djava.awt.headless=true' -cp $cp GoF2.ImportSaves @arguments
     if ($LASTEXITCODE) { throw 'Some records could not be imported. See the messages above.' }
 } finally {
