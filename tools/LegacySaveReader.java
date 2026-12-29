@@ -4,8 +4,8 @@ import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 
-// Read-only compatibility with Stock, early Enhanced and RCP1 catalog extensions.
-class LegacySaveReader extends SaveFields {
+// Desktop converter for G2SV v1 and the older Stock and Enhanced RMS formats.
+class LegacySaveReader extends LegacySaveFields {
    // V3 serializes these blocks positionally, without a count. Keep their sizes
    // independent of the runtime catalog, or every subsequent field moves.
    static final int LEGACY_STATIONS = 100;
@@ -22,6 +22,54 @@ class LegacySaveReader extends SaveFields {
    static final int PLAN_RECORD = 0x42504C31;  // BPL1
    static final int SYSTEM_RECORD = 0x53595331;  // SYS1
    static final int STATION_RECORD = 0x53544E31; // STN1
+
+   int version() {
+      return 1;
+   }
+
+   void readExploration(DataInputStream in, GameRecord r) throws IOException {
+      int stations = in.readInt();
+      require(stations >= ModConfig.STOCK_STATION_COUNT && stations <= r.visitedStations.length);
+      readFlags(in, r.visitedStations, stations);
+      int systems = in.readInt();
+      require(systems >= ModConfig.STOCK_SYSTEM_COUNT && systems <= r.systemsVisited.length);
+      readFlags(in, r.systemsVisited, systems);
+      readFlags(in, r.visibleSystems, systems);
+   }
+
+   void readPriceHistory(DataInputStream in, GameRecord r) throws IOException {
+      int n = in.readInt();
+      require(n >= ModConfig.STOCK_ITEM_COUNT + 1);
+      readPrices(in, r, n);
+   }
+
+   // V1 stored the amount still missing in recipe order, not the supplied tons.
+   BluePrint[] readPlans(DataInputStream in) throws IOException {
+      BluePrint[] plans = BluePrint.forItems(Globals.getItems());
+      int count = in.readInt();
+      require(count > ModConfig.PLAN_PARTICLE_SHIELD && count <= plans.length);
+      for (int i = 0; i < count; i++) {
+         BluePrint plan = plans[i];
+         require(readId(in, ItemIds.keys) == plan.getIndex());
+         int[] parts = plan.getIngredientList();
+         require(in.readInt() == parts.length);
+         for (int j = 0; j < parts.length; j++) {
+            require(readId(in, ItemIds.keys) == parts[j]);
+            int missing = in.readInt();
+            require(missing >= 0);
+            plan.missingComponentsTons[j] = Math.min(missing, plan.missingComponentsTons[j]);
+         }
+         plan.unlocked = in.readBoolean();
+         plan.investedCredits = in.readInt();
+         plan.timesProduced = in.readInt();
+         plan.productionStationId = readRef(in, StationIds.keys);
+         in.readUTF();
+         if (plan.productionStationId != -1) {
+            plan.productionStationName = Galaxy.getStation(plan.productionStationId).getName();
+         }
+      }
+      return plans;
+   }
 
    final GameRecord readRecordFromByteArray(byte[] data) throws IOException {
       DataInputStream in = new DataInputStream(new ByteArrayInputStream(data));

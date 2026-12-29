@@ -60,6 +60,58 @@ public final class LegacyWriter extends LegacySaveReader {
       return bytes.toByteArray();
    }
 
+   void writeRef(DataOutputStream out, String[] keys, int id) throws IOException {
+      out.writeInt(id);
+   }
+
+   void writeWormhole(DataOutputStream out) throws IOException {
+      out.writeInt(Status.wormholeStation);
+      out.writeInt(Status.wormholeSystem);
+      out.writeInt(Status.lastVisitedNonVoidOrbit);
+      out.writeInt(Status.wormHoleTick);
+   }
+
+   void writeMining(DataOutputStream out) throws IOException {
+      writeFlags(out, Status.minedOreTypes, LEGACY_MINERALS);
+      writeFlags(out, Status.minedCoreTypes, LEGACY_MINERALS);
+      out.writeInt(Status.missionGoodsCarried);
+      out.writeInt(Status.minedOre);
+      out.writeInt(Status.minedCores);
+      out.writeInt(Status.boughtBooze);
+      writeFlags(out, Status.drinkTypesPossesed, LEGACY_DRINKS);
+      out.writeInt(Status.destroyedJunk);
+   }
+
+   void writeMissionStatistics(DataOutputStream out) throws IOException {
+      out.writeInt(1);
+      super.writeMissionStatistics(out);
+   }
+
+   void writeGood(DataOutputStream out, ProducedGood good) throws IOException {
+      super.writeGood(out, good);
+      writeText(out, good.stationName);
+   }
+
+   static void writeFlags(DataOutputStream out, boolean[] flags, int count) throws IOException {
+      for (int i = 0; i < count; i++) {
+         out.writeBoolean(flags[i]);
+      }
+   }
+
+   void writeStation(DataOutputStream out, Station station) throws IOException {
+      out.writeShort(station == null ? -1 : station.getId());
+      if (station != null) writeStationData(out, station);
+   }
+
+   int offeredItemId(Agent person) {
+      return person.getSellItemIndex();
+   }
+
+   void writeMissionTarget(DataOutputStream out, Mission task) throws IOException {
+      super.writeMissionTarget(out, task);
+      writeText(out, task.getTargetStationName());
+   }
+
    private static void writePrices(DataOutputStream out, int n) throws IOException {
       for (int i = 0; i < n; i++) {
          out.writeInt(Status.highestItemPrices[i]);

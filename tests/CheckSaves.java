@@ -348,6 +348,86 @@ public final class CheckSaves {
       System.out.println("PASS: options labels, both legacy inversion values and 11-byte settings");
    }
 
+   private static void checkInterruptedConversion(Path folder, RecordHandler handler) throws Exception {
+      for (String name : new String[]{"slot_1.sav", "autosave.sav"}) {
+         int slot = name.equals("autosave.sav") ? 3 : 0;
+         Path main = folder.resolve(name), backup = folder.resolve(name + ".bak"), temp = folder.resolve(name + ".tmp");
+         byte[] valid = Files.readAllBytes(main);
+         Files.move(main, backup);
+         Files.write(main, Arrays.copyOf(valid, 8)); // Only a valid v2 header survived.
+         check(!handler.saveGame(slot) && Arrays.equals(valid, Files.readAllBytes(backup)), "lost recovery backup");
+         Files.delete(main);
+         Files.move(backup, temp);
+         check(handler.readSummaries()[slot] == SaveSummary.UNREADABLE, "orphan staging file hidden");
+         check(!handler.saveGame(slot) && Arrays.equals(valid, Files.readAllBytes(temp)), "lost only recovery file");
+         Files.move(temp, main);
+         check(handler.saveGame(slot), "unable to save after manual recovery");
+      }
+      System.out.println("PASS: preserved backup under damaged v2 and orphan staging file in manual and auto slots");
+   }
+
+   private static void checkConverter(Path dir, byte[] rms, byte[] current, RecordHandler handler, SaveStorage storage)
+         throws Exception {
+      Path source = dir.resolve("legacy.rms"), target = dir.resolve("converted.sav");
+      String[] args = {"--file", source.toString(), target.toString()};
+      Files.write(source, rms);
+      ImportSaves.main(args);
+      check(Arrays.equals(rms, Files.readAllBytes(source)), "converter modified input");
+      byte[] converted = Files.readAllBytes(target);
+      check(SaveSerializer.fileVersion(converted) == 2 &&
+            new SaveSerializer().decode(converted).credits == 137421, "single RMS import");
+      check(Arrays.equals(current, ImportSaves.convert(current)), "v2 repacked");
+
+      for (String suffix : new String[]{"", ".tmp", ".bak"}) {
+         Path occupied = target.resolveSibling("converted.sav" + suffix);
+         if (!suffix.isEmpty()) Files.move(target, occupied);
+         try {
+            ImportSaves.main(args);
+            throw new AssertionError("Replaced " + occupied);
+         } catch (FileAlreadyExistsException expected) {}
+         check(Arrays.equals(converted, Files.readAllBytes(occupied)), "changed occupied output");
+         if (!suffix.isEmpty()) Files.move(occupied, target);
+      }
+
+      // A sealed record with an incompatible version must never reach the v2 parser.
+      byte[] previous = current.clone();
+      ByteBuffer.wrap(previous).putInt(4, 1);
+      seal(previous);
+      reject(previous, "incompatible version");
+      reject(rms, "raw RMS");
+      for (int slot : new int[]{0, 3}) {
+         storage.write(slot, previous);
+         check(handler.readSummaries()[slot] == SaveSummary.INCOMPATIBLE, "version not flagged");
+         check(!handler.saveGame(slot) && Arrays.equals(previous, storage.read(slot)), "replaced older format");
+         if (slot == 0) {
+            for (int action : new int[]{1, 2}) { // Load and save menus.
+               OptionsWindow menu = new OptionsWindow();
+               menu.reset_(action);
+               menu.update();
+               menu.update();
+               Object popup = field(menu, "confirmPopup").get(menu);
+               String[] rows = (String[])field(popup, "rows").get(popup);
+               check(field(menu, "notice").getBoolean(menu) &&
+                     String.join("", rows).trim().equals("Use the save converter."), "missing conversion notice");
+               menu.update();
+               check(!field(menu, "confirmPopupOpen").getBoolean(menu), "cannot dismiss conversion notice");
+            }
+         }
+         storage.write(slot, rms);
+         check(!handler.saveGame(slot) && Arrays.equals(rms, storage.read(slot)), "replaced RMS");
+         storage.write(slot, current);
+      }
+      byte[] bad = current.clone();
+      bad[bad.length - 1] ^= 1;
+      for (byte[] bytes : new byte[][]{bad, Arrays.copyOf(rms, 16), new byte[]{1, 2}}) {
+         try {
+            ImportSaves.convert(bytes);
+            throw new AssertionError("Converted invalid data");
+         } catch (IOException expected) {}
+      }
+      System.out.println("PASS: file conversion, existing targets, invalid records, menu notices and protected manual/auto slots");
+   }
+
    public static void main(String[] args) throws Exception {
       Path dir = Paths.get("").toRealPath();
       init(dir);
@@ -494,5 +574,7 @@ public final class CheckSaves {
       System.out.println("PASS: file recovery and no fallback to RMS");
       checkCatalogKeys();
       checkSaveNotices(folder);
+      checkConverter(dir, legacy, backend.read(0), handler, backend);
+      checkInterruptedConversion(folder, handler);
    }
 }
