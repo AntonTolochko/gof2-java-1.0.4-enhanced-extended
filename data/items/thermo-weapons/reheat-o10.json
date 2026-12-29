@@ -1,6 +1,8 @@
 {
   "name": "ReHeat o10",
   "type": "thermo",
+  "projectileModel": 6781,
+  "visualVariant": 1,
   "descriptionTextId": 337,
   "techLevel": 8,
   "price": {

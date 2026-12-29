@@ -375,9 +375,8 @@ public final class Level {
 
             while (!var16) {
                if (GlobalStatus.random.nextInt(100) < var4[var2 + 1]) {
-                  if ((var1 = var4[var2]) < ItemIds.VOID_CRYSTALS) {
-                     var16 = true;
-                  }
+                  var1 = var4[var2];
+                  var16 = true;
 
                   var2 += 2;
                   if (var2 >= var4.length) {
@@ -430,14 +429,15 @@ public final class Level {
          case ItemType.LASER:
          case ItemType.BLASTER:
          case ItemType.THERMO:
-            if (Globals.TYPE_WEAPONS[visualId] >= 0) {
+            if (ModConfig.PROJECTILE_MODEL[visualId] >= 0) {
                int var20 = var3 == ItemType.LASER ? 800 : 400;
                var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, var20), new AEVector3D());
-               var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]);
+               var10 = AEResourceManager.getGeometryResource(ModConfig.PROJECTILE_MODEL[visualId]);
                if (var3 == ItemType.THERMO) {
-                  var3 = 300 + 70 * (visualId - ItemIds.THERMIC_O5);
+                  int variant = ModConfig.VISUAL_VARIANT[visualId];
+                  var3 = 300 + 70 * variant;
                   var10.setScale(var3, var3, var3);
-                  var10.setAnimationRangeInTime(visualId - ItemIds.THERMIC_O5 + 10, visualId - ItemIds.THERMIC_O5 + 10);
+                  var10.setAnimationRangeInTime(variant + 10, variant + 10);
                   var10.setAnimationMode((byte)1);
                   (var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 200), new AEVector3D())).setSpread(20);
                }
@@ -450,36 +450,28 @@ public final class Level {
             break;
          case ItemType.AUTOCANNON:
             var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 200), new AEVector3D());
-            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]));
+            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(ModConfig.PROJECTILE_MODEL[visualId]));
             break;
          case ItemType.ROCKET:
          case ItemType.TORPEDO:
             var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(), new AEVector3D());
-            ((AbstractMesh)(var10 = AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]))).setRenderLayer(2);
+            ((AbstractMesh)(var10 = AEResourceManager.getGeometryResource(ModConfig.PROJECTILE_MODEL[visualId]))).setRenderLayer(2);
             var14 = new RocketGun(var9, (AbstractMesh)var10, var3 == ItemType.TORPEDO);
             var11 = this.missilesSparks;
             break;
          case ItemType.EMP_BOMB:
          case ItemType.NUKE:
             var9 = new Gun(var2, var5, 1, var4, var7, var6, var8, new AEVector3D(0, -200, 400), new AEVector3D());
-            AbstractMesh var12 = null;
-            if (var3 == ItemType.NUKE) {
-               var12 = AEResourceManager.getGeometryResource(18);
-               int var15 = visualId - ItemIds.AMR_TORMENTOR + 1 << 9;
-               var12.setScale(var15, var15, var15);
-            } else {
-               var12 = AEResourceManager.getGeometryResource(16);
-               int var16 = visualId - ItemIds.EMP_GL_I + 1 << 9;
-               var12.setScale(var16, var16, var16);
-            }
-
+            AbstractMesh var12 = AEResourceManager.getGeometryResource(ModConfig.PROJECTILE_MODEL[visualId]);
+            int scale = (ModConfig.VISUAL_VARIANT[visualId] + 1) << 9;
+            var12.setScale(scale, scale, scale);
             var12.setRenderLayer(2);
             var14 = new RocketGun(var9, var12, false);
             var11 = this.missilesSparks;
             break;
          case ItemType.TURRET:
             var9 = new Gun(var2, var5, 15, var4, var7, var6, var8, new AEVector3D(0, 0, 0), new AEVector3D());
-            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[visualId]));
+            var14 = new ObjectGun(var9, AEResourceManager.getGeometryResource(ModConfig.PROJECTILE_MODEL[visualId]));
       }
 
       var9.setLevel(this);
@@ -1312,8 +1304,10 @@ public final class Level {
                (var8 = new Gun(0, var4, 4, -1, 3000, 600 - (Status.getStoryProgress() << 1), 16.0F, null, null)).setFriendGun(true);
                var8.setLevel(this);
                var8.setSparks(this.gunSparks);
-               int var5 = this.ships[var6].race == 9 ? 7 : (this.ships[var6].race == 0 ? 1 : (this.ships[var6].race == 1 ? 3 : 4));
-               this.enemyGuns[var7] = new ObjectGun(var8, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[var5]));
+               int race = this.ships[var6].race;
+               int var5 = race == 9 ? ItemIds.BERGER_RETRIBUTION : race == 0 ? ItemIds.NIRAI_IMPULSE_EX_2
+                  : race == 1 ? ItemIds.VSKORR : ItemIds.SHKOOM;
+               this.enemyGuns[var7] = new ObjectGun(var8, AEResourceManager.getGeometryResource(ModConfig.PROJECTILE_MODEL[var5]));
                this.enemyGuns[var7].setRenderLayer(2);
                var7++;
                this.ships[var6].addGun(var8, 0);
@@ -1321,12 +1315,12 @@ public final class Level {
 
             if (this.ships[var6].isWingman() && this.ships[var6].armed) {
                Gun var9;
-               (var9 = new Gun(18, 0, 4, -1, 3000, 400, 16.0F, null, null)).setFriendGun(true);
+               (var9 = new Gun(ItemIds.DIA_EMP_MK_III, 0, 4, -1, 3000, 400, 16.0F, null, null)).setFriendGun(true);
                var9.setLevel(this);
                var9.setSparks(this.gunSparks);
-               var9.index = 18;
+               var9.index = ItemIds.DIA_EMP_MK_III;
                var9.subType = ItemType.BLASTER;
-               this.enemyGuns[var7] = new ObjectGun(var9, AEResourceManager.getGeometryResource(Globals.TYPE_WEAPONS[18]));
+               this.enemyGuns[var7] = new ObjectGun(var9, AEResourceManager.getGeometryResource(ModConfig.PROJECTILE_MODEL[ItemIds.DIA_EMP_MK_III]));
                this.enemyGuns[var7].setRenderLayer(2);
                var7++;
                this.ships[var6].addGun(var9, 1);

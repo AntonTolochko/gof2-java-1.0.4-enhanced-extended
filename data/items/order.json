@@ -249,7 +249,12 @@
       "com-devices",
       "optics",
       "hydraulics",
-      "alien-remains",
+      "alien-remains"
+    ]
+  },
+  {
+    "type": "drink",
+    "items": [
       "suteo-liqueur",
       "pan-whiskey",
       "behen-wine",

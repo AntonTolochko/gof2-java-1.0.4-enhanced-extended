@@ -1,6 +1,8 @@
 {
   "name": "Gold",
   "type": "ore",
+  "core": "pure-gold",
+  "asteroidFrame": 0,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

@@ -1,6 +1,7 @@
 {
   "name": "Ridil Blaster",
   "type": "blaster",
+  "projectileModel": 6796,
   "descriptionTextId": 331,
   "techLevel": 8,
   "price": {

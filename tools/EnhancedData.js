@@ -204,7 +204,7 @@ function writeModConfig(path, config) {
     writeConstants(directory, 'ItemIds', catalog.map(function(row) { return row.key; }), true);
     writeConstants(directory, 'ItemType', types);
     writeConstants(directory, 'ItemGroup', groups.map(function(group) { return group.name; }));
-    // BluePrint.forItems enumerates recipes in stable item ID order.
+    // Match BluePrint.forItems in this build.
     catalog.filter(function(row) { return row.ingredientIds.length > 0; }).forEach(function(row, slot) {
         constant('PLAN_' + row.key.toUpperCase().replace(/-/g, '_'), slot);
     });
@@ -216,16 +216,33 @@ function writeModConfig(path, config) {
     constant('SELLER_SYSTEM', seller.systemId);
     ModelAssets.java(models, lines);
     var ships = World.base('ships').concat(World.extra.ships);
-    function array(type, name, values) {
-        lines.push('   static final ' + type + '[] ' + name + ' = {' + values.join(',') + '};');
+    function array(type, name, values, expose) {
+        lines.push('   ' + (expose ? 'public ' : '') + 'static final ' + type + '[] ' + name + ' = {' + values.join(',') + '};');
     }
     array('short', 'PREVIEW_DISTANCE', ships.map(function(s) { return s.previewDistance; }));
     array('short', 'HANGAR_OFFSET', ships.map(function(s) { return s.hangarOffset; }));
+    function ids(type) {
+        return catalog.filter(function(row) { return row.type === type; }).map(function(row) { return row.itemId; });
+    }
+    function lookup(type, name, field) {
+        array(type, name, catalog.map(function(row) {
+            return row[field] === undefined ? -1 : row[field];
+        }));
+    }
+    var ores = ids('ore');
+    array('int', 'ORE_IDS', ores, true);
+    array('int', 'CORE_IDS', ids('ore-core'), true);
+    array('int', 'DRINK_IDS', ids('drink'), true);
+    array('int', 'REFINABLE_ORES', ores.filter(function(id) { return catalog[id].key !== 'void-crystals'; }), true);
+    lookup('int', 'ORE_CORE', 'coreId');
+    lookup('byte', 'ASTEROID_FRAME', 'asteroidFrame');
+    lookup('short', 'PROJECTILE_MODEL', 'projectileModel');
+    lookup('byte', 'VISUAL_VARIANT', 'visualVariant');
     var itemKeys = catalog.map(function(item) { return item.key; });
     array('int', 'SYSTEM_DRINK', World.base('systems').concat(World.extra.systems).map(function(system) {
         if (system.drink === undefined || system.drink === null) return -1;
         var drink = itemKeys.indexOf(system.drink);
-        if (drink < itemKeys.indexOf('suteo-liqueur') || drink > itemKeys.indexOf('nimrrod-muck'))
+        if (drink < 0 || catalog[drink].type !== 'drink')
             throw 'Invalid regional drink: ' + system.drink;
         return drink;
     }));

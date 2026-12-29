@@ -2,8 +2,8 @@
 (function() {
     var sample = {id:70, key:'ab-3-kingfisher', icon:'tractor-beams/ab-3-kingfisher.png',
         type:'tractor-beam', name:'AB-3 "Kingfisher"', descriptionTextId:356, techLevel:7,
-        price:{min:52700, max:61948, minSystem:7, maxSystem:0},
-        availability:{chance:20, raceRestricted:false, guaranteedStation:8},
+        price:{min:52700, max:61948, minSystem:'aquila', maxSystem:'suteo'},
+        availability:{chance:20, raceRestricted:false, guaranteedStation:'taygete'},
         stats:{automatic:true, scanTimeMs:2000}};
     function check(ok, label) { if (!ok) throw 'Catalog: ' + label; }
     var row = ItemCatalog.record(sample, {}, 1);
@@ -20,7 +20,9 @@
     reject(function(i) { i.stats.scanTimeMs = 0; });
     reject(function(i) { i.stats.automatic = 1; });
     reject(function(i) { i.price.min = i.price.max + 1; });
-    reject(function(i) { i.availability.guaranteedStation = 100; });
+    reject(function(i) { i.availability.guaranteedStation = 8; });
+    reject(function(i) { i.price.minSystem = 7; });
+    reject(function(i) { i.core = 'pure-gold'; });
     reject(function(i) { i.recipe = [{item:'missing',quantity:1}]; });
     sample.enhanced = {stats:{scanTimeMs:1234}};
     check(ItemCatalog.variant(sample, true).stats.scanTimeMs === 1234 &&
@@ -59,16 +61,15 @@ if (arguments.length === 2) {
     checkItemTable(arguments[1], true);
 }
 
-// Prove that extensions are append-only and never enter Stock. No new files or game items.
+// No input list can assign IDs. Compile the same records in different orders.
 (function() {
     var entries = ItemCatalog.load('data/items');
-    // Freeze the released prefix independently of filesystem enumeration and future additions.
-    var keys = entries.slice().sort(function(a,b) { return a.id - b.id; }).slice(0,177).map(function(e) { return e.key; });
+    var catalog = ItemCatalog.compile(entries, true, 5);
+    var keys = catalog.slice(0,177).map(function(e) { return e.key; });
     var digest = java.security.MessageDigest.getInstance('SHA-256').digest(new java.lang.String(keys.join('\n')).getBytes('UTF-8'));
     if (String(new java.math.BigInteger(1, digest).toString(16)) !== '9966bb331ee6114ed0d8f76287f15c034b318a18cb8b2768851e97e4a14e0636')
         throw 'Released item keys changed order';
     var order = ItemCatalog.read(java.nio.file.Paths.get('data/items/order.json'));
-    var catalog = ItemCatalog.compile(entries, true, 5);
     var original = JSON.stringify(catalog);
     function expectSlotFailure(rows, enhanced, message) {
         try { ItemCatalog.compile(rows, enhanced, 1); } catch (e) {
@@ -77,20 +78,23 @@ if (arguments.length === 2) {
         }
         throw 'Accepted changed ID: ' + message;
     }
-    var swapped = JSON.parse(JSON.stringify(entries));
-    swapped.forEach(function(entry) { if (entry.id < 2) entry.id = 1 - entry.id; });
+    var shuffled = entries.slice().reverse();
+    if (JSON.stringify(ItemCatalog.compile(shuffled, true, 5)) !== original) throw 'File order changed IDs';
+    var manual = copy('nirai-impulse-ex-1');
+    manual.id = 1;
+    var missing = entries.filter(function(row) { return row.key !== 'nirai-impulse-ex-2'; });
     [false, true].forEach(function(enhanced) {
-        expectSlotFailure(swapped, enhanced, 'items slot 0: expected nirai-impulse-ex-1, got nirai-impulse-ex-2');
-        expectSlotFailure(entries.filter(function(e) { return e.id !== 1; }), enhanced,
-                          'items slot 1: expected nirai-impulse-ex-2, got <missing>');
+        expectSlotFailure(entries.concat(manual), enhanced, 'IDs are automatic');
+        expectSlotFailure(missing, enhanced, 'items slot 1: expected nirai-impulse-ex-2, got <missing>');
+        expectSlotFailure(entries.concat(copy('gold')), enhanced, 'Duplicate items key: gold');
     });
-    var stock = entries.filter(function(e) { return e.id < 176; });
+    var stock = entries.filter(function(e) { return e.key !== 'particle-shield'; });
     ItemCatalog.compile(stock, false, 1);
     expectSlotFailure(stock, true, 'items slot 176: expected particle-shield, got <missing>');
     var renamed = JSON.parse(JSON.stringify(entries));
-    renamed.forEach(function(e) { if (e.id === 0) e.name = 'Renamed'; });
+    renamed.forEach(function(e) { if (e.key === keys[0]) e.name = 'Renamed'; });
     if (ItemCatalog.compile(renamed, true, 5)[0].name !== 'Renamed') throw 'Display name is bound to the ID';
-    print('PASS: item swaps, missing keys, variant-specific IDs and editable names');
+    print('PASS: automatic slots, shuffled definitions, missing/duplicate keys and editable names');
     var ranks = ItemCatalog.displayOrder(catalog, order);
     var first = order[0].items;
     var a = first[0], b = first[1];
@@ -104,38 +108,47 @@ if (arguments.length === 2) {
     try { ItemCatalog.displayOrder(catalog, order); } catch (e) { rejected = true; }
     if (!rejected) throw 'Duplicate display key accepted';
     print('PASS: independent display order and duplicate checks');
-    function copy(id) { return JSON.parse(JSON.stringify(entries.filter(function(e) { return e.id === id; })[0])); }
-    var next = entries.length;
-    var fixture = copy(70);
-    fixture.key = 'temporary-item';
-    fixture.id = next;
-    fixture.description = 'In-memory test';
-    function run() { return ItemCatalog.compile(entries.concat(fixture), true, 5); }
-    function invalid(reason) {
-        try { run(); } catch (e) {
-            if (String(e).indexOf(reason) >= 0) return;
-            throw e;
-        }
-        throw 'Expected failure: ' + reason;
+    function copy(key) { return JSON.parse(JSON.stringify(entries.filter(function(e) { return e.key === key; })[0])); }
+    function extra(key, template) {
+        var item = copy(template);
+        item.key = key;
+        item.description = 'Extension fixture';
+        return item;
     }
-    if (run()[next].name !== fixture.name || ItemCatalog.compile(entries.concat(fixture), false, 1).length !== 176) {
-        throw 'Extension leaked into stock or failed to compile';
-    }
-    fixture.id++;
-    invalid('temporary-item.id');
-    fixture.id = 70;
-    invalid('Duplicate ID');
-    fixture = copy(0);
-    fixture.id = next;
-    fixture.key = 'temporary-weapon';
-    fixture.description = 'Visual check';
-    fixture.visualFrom = copy(70).key;
-    invalid('visualFrom');
-    fixture.visualFrom = copy(0).key;
-    if (run()[next].visualId !== 0) throw 'Visual ID 0 not resolved';
-    fixture.type = 'beam-laser';
-    invalid('visualFrom');
-    fixture.visualFrom = copy(9).key;
-    if (run()[next].visualId !== 9) throw 'Beam template mismatch';
-    print('PASS: released IDs, append-only slots, stock isolation and weapon templates');
+    function find(rows, key) { return rows.filter(function(row) { return row.key === key; })[0]; }
+
+    var weapon = extra('temporary-weapon', 'nirai-impulse-ex-1');
+    delete weapon.projectileModel;
+    weapon.visualFrom = 'ab-3-kingfisher';
+    expectSlotFailure(entries.concat(weapon), true, 'visualFrom');
+    weapon.visualFrom = 'nirai-impulse-ex-1';
+    if (find(ItemCatalog.compile(entries.concat(weapon), true, 1), weapon.key).visualId !== 0)
+        throw 'Visual ID 0 not resolved';
+    weapon.type = 'beam-laser';
+    expectSlotFailure(entries.concat(weapon), true, 'visualFrom');
+    weapon.visualFrom = 'm6-a1-wulf';
+    var ore = extra('a-ore', 'gold'), core = extra('z-core', 'pure-gold');
+    var middle = extra('mid-drink', 'union-beer');
+    ore.core = core.key;
+    weapon.recipe = [{item:core.key, quantity:7}];
+    var all = entries.concat([core, weapon, middle, ore]);
+    var added = ItemCatalog.compile(all, true, 5);
+    if (JSON.stringify(added) !== JSON.stringify(ItemCatalog.compile(all.reverse(), true, 5)))
+        throw 'Extension slots depend on file order';
+    if (ItemCatalog.compile(all, false, 1).length !== 176) throw 'Extension leaked into stock';
+    var product = find(added, core.key).itemId, raw = find(added, ore.key);
+    if (product <= raw.itemId + 1 || raw.coreId !== product || raw.asteroidFrame !== 0 ||
+        find(added, weapon.key).ingredientIds[0] !== product || find(added, weapon.key).visualId !== 9 ||
+        find(added, middle.key).type !== 'drink') throw 'Named extension references changed';
+    ore.core = 'missing';
+    expectSlotFailure(all, true, 'expected an ore-core key');
+    ore.core = 'iron';
+    expectSlotFailure(all, true, 'expected an ore-core key');
+    ore.core = 'pure-gold';
+    expectSlotFailure(all, true, 'duplicate core');
+    ore.core = core.key;
+    ore.asteroidFrame = 11;
+    expectSlotFailure(all, true, 'asteroidFrame');
+    expectSlotFailure(entries.concat(core), true, 'no matching ore');
+    print('PASS: sorted extensions, stock isolation, non-adjacent cores, recipes and weapon visuals');
 })();

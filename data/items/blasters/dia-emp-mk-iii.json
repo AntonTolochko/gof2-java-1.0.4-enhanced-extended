@@ -1,6 +1,7 @@
 {
   "name": "Dia EMP Mk III",
   "type": "blaster",
+  "projectileModel": 6794,
   "descriptionTextId": 331,
   "techLevel": 6,
   "price": {

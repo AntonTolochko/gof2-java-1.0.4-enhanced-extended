@@ -1,6 +1,8 @@
 {
   "name": "AMR Oppressor",
   "type": "nuke",
+  "projectileModel": 18,
+  "visualVariant": 1,
   "descriptionTextId": 346,
   "techLevel": 5,
   "price": {

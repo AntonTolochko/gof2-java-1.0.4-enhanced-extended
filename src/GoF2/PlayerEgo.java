@@ -1046,14 +1046,14 @@ public final class PlayerEgo {
          ship.addCargo(Globals.getItems()[coreId].makeItem(cores));
          this.hud.catchCargo(coreId, cores, false, false, false, false);
          Status.minedCores += cores;
-         Status.minedCoreTypes[coreId - HangarTransactions.FIRST_CORE] = true;
+         Status.minedCoreTypes[Item.slotIn(ModConfig.CORE_IDS, coreId)] = true;
          ore = AEMath.min(ore, ship.getFreeCargo());
       }
       if (ore > 0) {
          ship.addCargo(Globals.getItems()[oreId].makeItem(ore));
          this.hud.catchCargo(oreId, ore, false, false, true, false);
          Status.minedOre += ore;
-         Status.minedOreTypes[oreId - HangarTransactions.FIRST_ORE] = true;
+         Status.minedOreTypes[Item.slotIn(ModConfig.ORE_IDS, oreId)] = true;
       }
       if (ship.getFreeCargo() <= 0) {
          this.hud.catchCargo(oreId, free > 0 ? ore : 0, true, false, true, false);

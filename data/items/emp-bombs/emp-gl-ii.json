@@ -1,6 +1,8 @@
 {
   "name": "EMP GL II",
   "type": "emp-bomb",
+  "projectileModel": 16,
+  "visualVariant": 1,
   "descriptionTextId": 344,
   "techLevel": 5,
   "price": {

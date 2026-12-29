@@ -1,6 +1,7 @@
 {
   "name": "Tyrfing Blaster",
   "type": "blaster",
+  "projectileModel": 6797,
   "descriptionTextId": 331,
   "techLevel": 9,
   "price": {

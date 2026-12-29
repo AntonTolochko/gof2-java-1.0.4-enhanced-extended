@@ -643,9 +643,7 @@ public class HangarList extends TabbedWindow_ {
                         this.popupOpen = true;
                      }
 
-                     if (var1.getIndex() >= Item.FIRST_DRINK && var1.getIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
-                        Status.drinkTypesPossesed[var1.getIndex() - Item.FIRST_DRINK] = true;
-                     }
+                     if (var1.isItem()) Status.recordDrink(var1.getIndex());
 
                      Item[] var10;
                      if (var1.isItem() && var1.item.getType() == ItemGroup.SECONDARY && var1.item.getAmount() > 0 && (var10 = Status.getShip().getEquipment(ItemGroup.SECONDARY)) != null) {

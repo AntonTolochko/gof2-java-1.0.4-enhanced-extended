@@ -1,6 +1,7 @@
 {
   "name": "Intelli Jet",
   "type": "torpedo",
+  "projectileModel": 6794,
   "descriptionTextId": 342,
   "techLevel": 5,
   "price": {

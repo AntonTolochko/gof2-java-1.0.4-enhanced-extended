@@ -1,6 +1,8 @@
 {
   "name": "Hacekaite",
   "type": "ore",
+  "core": "pure-hacekaite",
+  "asteroidFrame": 4,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

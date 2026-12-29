@@ -1,6 +1,6 @@
 {
   "name": "Buntta Apéritif",
-  "type": "commodity",
+  "type": "drink",
   "descriptionTextId": 370,
   "techLevel": 1,
   "price": {

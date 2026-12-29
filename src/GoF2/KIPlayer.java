@@ -173,8 +173,8 @@ public abstract class KIPlayer {
                this.lostMissionCrateToEgo = true;
             } else if (this.race == 9) {
                Status.alienJunkSalvaged = Status.alienJunkSalvaged + var2.getAmount();
-            } else if (var2.getIndex() >= Item.FIRST_DRINK && var2.getIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
-               Status.drinkTypesPossesed[var2.getIndex() - Item.FIRST_DRINK] = true;
+            } else {
+               Status.recordDrink(var2.getIndex());
             }
 
             var1.catchCargo(var2.getIndex(), var2.getAmount(), false, var5, false, false);

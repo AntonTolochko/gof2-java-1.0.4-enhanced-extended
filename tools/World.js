@@ -5,33 +5,36 @@ var World = (function() {
         return JSON.parse(String(new java.lang.String(Files.readAllBytes(path), 'UTF-8')));
     }
     var counts = read(Paths.get(__DIR__, 'catalog.json'));
-    // Frozen numeric slots for V3 and G2SV v1. V2 extensions use their keys directly.
-    var released = read(Paths.get(__DIR__, 'released-ids.json'));
-    function checkSlots(kind, actual, baseOnly) {
-        var expected = released[kind];
-        if (!Array.isArray(expected) || expected.length < (counts[kind] || 1))
-            throw 'Incomplete release record for ' + kind;
-        var count = baseOnly && counts[kind] ? counts[kind] : expected.length;
-        for (var i = 0; i < count; i++) {
-            var key = actual && actual[i];
-            if (key !== expected[i]) throw kind + ' slot ' + i + ': expected ' + expected[i] +
-                ', got ' + (key === undefined ? '<missing>' : key);
-        }
-    }
-
-    var keys = read(Paths.get(__DIR__, 'world-keys.json'));
-    ['ships', 'stations', 'systems', 'stages'].forEach(function(kind) {
-        checkSlots(kind, keys[kind], true);
-    });
-    Object.keys(keys).forEach(function(kind) {
-        var list = keys[kind];
-        if (counts[kind] && list.length !== counts[kind]) throw 'Unexpected slot count for ' + kind;
-        list.forEach(function(key, i) {
-            if (!/^[a-z][a-z0-9-]*$/.test(key) || list.indexOf(key) !== i) throw 'Bad ' + kind + ' key: ' + key;
-        });
-    });
+    // A single, immutable layout is shared with the Stock tables and numeric saves.
+    // Hash the normalized keys so a formatting change cannot break a build.
+    var legacy = read(Paths.get(__DIR__, 'legacy-slots.json'));
+    var layout = Object.keys(legacy).sort().map(function(kind) {
+        return kind + ':' + legacy[kind].join(',');
+    }).join('\n');
+    var digest = java.security.MessageDigest.getInstance('SHA-256')
+        .digest(new java.lang.String(layout).getBytes('UTF-8'));
+    if (String(new java.math.BigInteger(1, digest).toString(16)) !==
+        '2d927552d199f5e8701347b4920a88d241c9226316d24ca659808028f2d272f6') throw 'Legacy V3/G2SV v1 slots changed. Add new definitions in data instead.';
 
     var kinds = ['ships', 'stations', 'systems'];
+    var keys = {stages:legacy.stages};
+    kinds.forEach(function(kind) { keys[kind] = legacy[kind]; });
+
+    // Filesystem order and the UI order have no say in runtime IDs.
+    function catalogKeys(kind, names, stockOnly) {
+        var prefix = legacy[kind].slice(0, stockOnly ? counts[kind] : legacy[kind].length);
+        var found = Object.create(null);
+        names.forEach(function(name) {
+            if (found[name]) throw 'Duplicate ' + kind + ' key: ' + name;
+            found[name] = true;
+        });
+        prefix.forEach(function(key, slot) {
+            if (!found[key]) throw kind + ' slot ' + slot + ': expected ' + key + ', got <missing>';
+            delete found[key];
+        });
+        return stockOnly ? prefix : prefix.concat(Object.keys(found).sort());
+    }
+
     var extra = {ships:[], stations:[], systems:[]};
     var root = Paths.get(__DIR__, '../data/world');
     function definition(kind, key) {
@@ -39,7 +42,7 @@ var World = (function() {
         if (!Files.isRegularFile(path)) throw kind + ' slot ' + keys[kind].indexOf(key) +
             ': expected ' + key + ', got <missing> (' + path + ')';
         var row = read(path);
-        if (row.key !== undefined) throw 'Key is the filename: ' + key;
+        if (row.key !== undefined || row.id !== undefined) throw 'Use the filename as the key: ' + key;
         row.key = key;
         return row;
     }
@@ -48,21 +51,20 @@ var World = (function() {
     }
     function configure(dir) {
         root = Paths.get(String(dir));
-        var additions = read(root.resolve('ids.json'));
-        Object.keys(additions).forEach(function(kind) {
-            if (kinds.indexOf(kind) < 0) throw 'Unknown world catalog: ' + kind;
-        });
         kinds.forEach(function(kind) {
-            checkSlots(kind, keys[kind].concat(additions[kind] || []));
-            if (!Array.isArray(additions[kind])) throw 'Expected an array: ' + kind;
-        });
-        kinds.forEach(function(kind) {
-            extra[kind] = additions[kind].map(function(key) {
-                if (typeof key !== 'string' || !/^[a-z][a-z0-9-]*$/.test(key) || keys[kind].indexOf(key) >= 0)
-                    throw 'Invalid or duplicate ' + kind + ' key: ' + key;
-                keys[kind].push(key);
-                return definition(kind, key);
-            });
+            var files = Files.list(root.resolve(kind)), names = [];
+            try {
+                var it = files.iterator();
+                while (it.hasNext()) {
+                    var path = it.next(), name = String(path.getFileName());
+                    if (!/\.json$/i.test(name)) continue;
+                    if (!/^[a-z][a-z0-9-]*\.json$/.test(name) || !Files.isRegularFile(path))
+                        throw 'Invalid ' + kind + ' definition: ' + path;
+                    names.push(name.slice(0, -5));
+                }
+            } finally { files.close(); }
+            keys[kind] = catalogKeys(kind, names, false);
+            extra[kind] = keys[kind].slice(counts[kind]).map(function(key) { return definition(kind, key); });
         });
         // Runtime price history uses signed bytes. V3 station references use signed shorts.
         if (keys.systems.length > 128 || keys.stations.length > 32768) throw 'World exceeds runtime catalog limits';
@@ -70,9 +72,8 @@ var World = (function() {
 
     function id(kind, key) {
         var list = keys[kind];
-        // Numeric references remain valid for older custom inputs.
-        var index = typeof key === 'number' ? key : list.indexOf(key);
-        if (index < 0 || index >= list.length || index !== Math.floor(index)) throw 'Unknown ' + kind + ' reference: ' + key;
+        var index = list.indexOf(key);
+        if (index < 0) throw 'Unknown ' + kind + ' reference: ' + key;
         return index;
     }
 
@@ -237,5 +238,5 @@ var World = (function() {
             if (!available[slot + 1]) throw 'Missing station model: ' + tables.stations[i].model;
         });
     }
-    return {keys:keys, checkSlots:checkSlots, id:id, resolve:resolve, configure:configure, extra:extra, base:base, modelSlots:modelSlots};
+    return {keys:keys, catalogKeys:catalogKeys, id:id, resolve:resolve, configure:configure, extra:extra, base:base, modelSlots:modelSlots};
 })();

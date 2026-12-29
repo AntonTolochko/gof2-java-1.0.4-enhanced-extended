@@ -1,6 +1,7 @@
 {
   "name": "Luna EMP Mk I",
   "type": "blaster",
+  "projectileModel": 6792,
   "descriptionTextId": 331,
   "techLevel": 4,
   "price": {

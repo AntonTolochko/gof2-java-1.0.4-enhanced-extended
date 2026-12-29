@@ -1,6 +1,7 @@
 {
   "name": "Dephase EMP",
   "type": "torpedo",
+  "projectileModel": 6788,
   "descriptionTextId": 343,
   "techLevel": 8,
   "price": {

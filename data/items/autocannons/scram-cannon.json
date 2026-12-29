@@ -1,6 +1,7 @@
 {
   "name": "Scram Cannon",
   "type": "autocannon",
+  "projectileModel": 6802,
   "descriptionTextId": 335,
   "techLevel": 6,
   "price": {

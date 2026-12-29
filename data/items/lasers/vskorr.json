@@ -1,6 +1,7 @@
 {
   "name": "V'skorr",
   "type": "laser",
+  "projectileModel": 6760,
   "descriptionTextId": 327,
   "techLevel": 6,
   "price": {

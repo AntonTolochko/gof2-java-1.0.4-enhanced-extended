@@ -1,6 +1,7 @@
 {
   "name": "Sh'koom",
   "type": "laser",
+  "projectileModel": 6761,
   "descriptionTextId": 327,
   "techLevel": 6,
   "price": {

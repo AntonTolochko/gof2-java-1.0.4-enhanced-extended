@@ -1,6 +1,8 @@
 {
   "name": "Titan",
   "type": "ore",
+  "core": "pure-titanium",
+  "asteroidFrame": 1,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

@@ -1,6 +1,6 @@
 {
   "name": "Y'mirr Schnaps",
-  "type": "commodity",
+  "type": "drink",
   "descriptionTextId": 370,
   "techLevel": 1,
   "price": {

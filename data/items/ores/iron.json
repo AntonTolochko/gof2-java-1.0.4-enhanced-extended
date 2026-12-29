@@ -1,6 +1,8 @@
 {
   "name": "Iron",
   "type": "ore",
+  "core": "pure-iron",
+  "asteroidFrame": 2,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

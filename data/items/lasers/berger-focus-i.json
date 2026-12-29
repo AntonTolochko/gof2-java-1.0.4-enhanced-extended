@@ -1,6 +1,7 @@
 {
   "name": "Berger Focus I",
   "type": "laser",
+  "projectileModel": 6762,
   "descriptionTextId": 327,
   "techLevel": 3,
   "price": {

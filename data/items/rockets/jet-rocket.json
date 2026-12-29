@@ -1,6 +1,7 @@
 {
   "name": "Jet Rocket",
   "type": "rocket",
+  "projectileModel": 6789,
   "descriptionTextId": 338,
   "techLevel": 3,
   "price": {

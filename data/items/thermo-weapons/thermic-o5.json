@@ -1,6 +1,8 @@
 {
   "name": "Thermic o5",
   "type": "thermo",
+  "projectileModel": 6781,
+  "visualVariant": 0,
   "descriptionTextId": 337,
   "techLevel": 7,
   "price": {

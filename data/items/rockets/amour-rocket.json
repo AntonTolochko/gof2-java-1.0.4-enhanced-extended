@@ -1,6 +1,7 @@
 {
   "name": "Amour Rocket",
   "type": "rocket",
+  "projectileModel": 6788,
   "descriptionTextId": 339,
   "techLevel": 5,
   "price": {

@@ -1,6 +1,7 @@
 {
   "name": "Berger Converge IV",
   "type": "laser",
+  "projectileModel": 6765,
   "descriptionTextId": 328,
   "techLevel": 6,
   "price": {

@@ -1,6 +1,7 @@
 {
   "name": "Hammerhead D1",
   "type": "turret",
+  "projectileModel": 6784,
   "descriptionTextId": 348,
   "techLevel": 5,
   "price": {

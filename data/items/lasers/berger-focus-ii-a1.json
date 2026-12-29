@@ -1,6 +1,7 @@
 {
   "name": "Berger Focus II A1",
   "type": "laser",
+  "projectileModel": 6763,
   "descriptionTextId": 327,
   "techLevel": 4,
   "price": {

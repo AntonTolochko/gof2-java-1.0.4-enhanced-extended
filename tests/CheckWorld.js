@@ -10,56 +10,31 @@
     var digest = java.security.MessageDigest.getInstance('SHA-256').digest(new java.lang.String(stable.join('\n')).getBytes('UTF-8'));
     check(String(new java.math.BigInteger(1, digest).toString(16)) ===
         'f2495b3def6819a4f0bfedd64030e0cf942cbf0a44570bb44cc6a656da5e1f93', 'released slot order');
-    ['ships','systems','stations','stages'].forEach(function(kind) {
-        var changed = keys[kind].slice();
-        changed[0] = 'replacement';
-        try { World.checkSlots(kind, changed, true); } catch (e) {
-            if (String(e).indexOf(kind + ' slot 0: expected ' + keys[kind][0] + ', got replacement') >= 0) return;
-            throw e;
-        }
-        throw 'Accepted replacement ' + kind;
-    });
-    // Model a later release without editing the project's own snapshot or catalogs.
-    var dir = Files.createTempDirectory('gof2-slots-');
+    // Adding files needs no parallel registry, even for custom world roots.
+    var dir = Files.createTempDirectory('gof2-world-');
     dir.toFile().deleteOnExit();
-    function fixture(name) {
-        var path = dir.resolve(name);
+    ['ships','systems','stations'].forEach(function(kind) {
+        var path = Files.createDirectory(dir.resolve(kind));
         path.toFile().deleteOnExit();
-        return path;
-    }
-    function write(name, data) {
-        Files.write(fixture(name), new java.lang.String(JSON.stringify(data)).getBytes('UTF-8'));
-    }
-    ['World.js','catalog.json','world-keys.json'].forEach(function(name) {
-        Files.copy(Paths.get('tools', name), fixture(name));
+        keys[kind].concat('zz-test', 'aa-test').forEach(function(key) {
+            var json = path.resolve(key + '.json');
+            Files.write(json, new java.lang.String('{}').getBytes('UTF-8'));
+            json.toFile().deleteOnExit();
+        });
     });
-    var released = read('tools/released-ids.json'), offset = keys.systems.length;
-    released.ships = keys.ships;
-    released.stations = keys.stations;
-    released.systems = keys.systems.concat('outpost-a', 'outpost-b');
-    write('released-ids.json', released);
-    write('ids.json', {ships:[], stations:[], systems:['outpost-b','outpost-a']});
-    var future = loadWithNewGlobal({name:'future-world', script:'load(arguments[0]); World;'},
-                                   String(dir.resolve('World.js')));
-    var changedSlot = 'systems slot ' + offset + ': expected outpost-a, got outpost-b';
-    var rejected = false;
-    try { future.configure(String(dir)); } catch (e) {
-        if (String(e).indexOf(changedSlot) < 0) throw e;
-        rejected = true;
-    }
-    check(rejected, 'accepted reordered released systems');
-    Files.createDirectory(fixture('systems'));
-    var additions = ['outpost-a', 'outpost-b', 'new-system'];
-    additions.forEach(function(key) { write('systems/' + key + '.json', {name:'Renamed'}); });
-    write('ids.json', {ships:[], stations:[], systems:additions});
-    future.configure(String(dir));
-    check(future.id('systems', 'new-system') === offset + 2, 'new slot after published systems');
-    print('PASS: released world and story slots, including appended systems');
+    var custom = loadWithNewGlobal({name:'custom-world', script:'load(arguments[0]); World;'},
+                                   String(Paths.get('tools/World.js').toAbsolutePath()));
+    custom.configure(String(dir));
+    ['ships','systems','stations'].forEach(function(kind) {
+        check(custom.id(kind, 'aa-test') === keys[kind].length &&
+              custom.id(kind, 'zz-test') === keys[kind].length + 1, 'automatic ' + kind + ' slots');
+    });
+    print('PASS: original slots and automatic world extensions');
     var source = {ru:read('tables/stock/lang/ru/ru.json')};
     ['ships','systems','stations','agents','shipparts','stationparts'].forEach(function(kind) {
         source[kind] = keys[kind] ? World.base(kind) : read('tables/stock/txt/' + kind + '.json');
     });
-    var items = read('data/items/ids.json');
+    var items = read('tools/legacy-slots.json').items;
     function resolve(change) {
         var tables = JSON.parse(JSON.stringify(source));
         if (change) change(tables);
@@ -95,6 +70,7 @@
     reject(function(t) { t.agents[0].blueprint = 'missing'; }, 'Unknown blueprint');
     reject(function(t) { t.systems[0].stations = []; }, '1 to 10 orbits');
     reject(function(t) { t.ships[0].model = 'absent'; }, 'Unknown ships');
+    reject(function(t) { t.systems[0].jumpgate = 0; }, 'Unknown stations');
     reject(function(t) { t.ships[0].previewDistance = -1; }, 'previewDistance');
     reject(function(t) { t.ships.forEach(function(s) { s.randomShop = false; }); }, 'Too few ships');
     check(World.modelSlots('ships', [{model:'phantom'}])[0] === 10, 'reused ship model');

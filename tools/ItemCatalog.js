@@ -54,9 +54,11 @@ var ItemCatalog = (function() {
     function record(item, byKey, multiplier) {
         var id = item.id, key = item.key, p = item.price, shop = item.availability, stats = item.stats;
         fields(item, ['key','icon','id','type','name','descriptionTextId','description','techLevel','price',
-            'availability','stats','recipe','blueprintPrice','enhanced','visualFrom'], key);
-        // M6 beams share the serialized laser slot with projectile lasers.
-        var sort = types.indexOf(item.type === 'beam-laser' ? 'laser' : item.type);
+            'availability','stats','recipe','blueprintPrice','enhanced','visualFrom','projectileModel',
+            'visualVariant','core','asteroidFrame'], key);
+        // Source types with more detail than the original V3 binary table.
+        var subtype = item.type === 'beam-laser' ? 'laser' : item.type === 'drink' ? 'commodity' : item.type;
+        var sort = types.indexOf(subtype);
         if (id < counts.items && (item.type === 'beam-laser') !==
             (['m6-a1-wulf','m6-a2-cougar','m6-a3-wolverine'].indexOf(key) >= 0))
             throw key + ': keep the original V3 beam family';
@@ -115,7 +117,26 @@ var ItemCatalog = (function() {
             if (!item.recipe) throw key + ': a blueprint price requires a recipe';
             row.blueprintPrice = integer(item.blueprintPrice, 1, 10000000, key + '.blueprintPrice');
         }
-        if (id > counts.items && schema.groups[group].name !== 'equipment' && schema.groups[group].name !== 'cargo') {
+        if (item.type === 'ore') {
+            var core = byKey[item.core];
+            if (!core || core.type !== 'ore-core') throw key + ': expected an ore-core key, got ' + item.core;
+            if ((key === 'void-crystals') !== (item.core === 'void-essence'))
+                throw key + ': Void Crystals must produce Void Essence';
+            row.coreId = core.id;
+            row.asteroidFrame = integer(item.asteroidFrame, 0, 10, key + '.asteroidFrame');
+        } else if (item.core !== undefined || item.asteroidFrame !== undefined) {
+            throw key + ': only ores have a core and asteroidFrame';
+        }
+
+        var weapon = schema.groups[group].name !== 'equipment' && schema.groups[group].name !== 'cargo';
+        var stockWeapon = weapon && id < counts.items;
+        if (stockWeapon && item.type !== 'beam-laser') {
+            row.projectileModel = integer(item.projectileModel, 0, 32767, key + '.projectileModel');
+        } else if (item.projectileModel !== undefined) throw key + ': unexpected projectileModel';
+        if (stockWeapon && ['beam-laser','thermo','emp-bomb','nuke'].indexOf(item.type) >= 0) {
+            row.visualVariant = integer(item.visualVariant, 0, 2, key + '.visualVariant');
+        } else if (item.visualVariant !== undefined) throw key + ': unexpected visualVariant';
+        if (weapon && !stockWeapon) {
             var base = byKey[item.visualFrom];
             if (!base || base.id >= counts.items || base.type !== item.type) {
                 throw key + ': visualFrom must name an original weapon of the same subtype';
@@ -130,60 +151,39 @@ var ItemCatalog = (function() {
         return row;
     }
 
-    function load(directory, enhanced) {
-        var root = Paths.get(directory), records = [], registry = root.resolve('ids.json');
-        // Existing custom trees may still carry the ID in each definition.
-        var ids = Files.exists(registry) ? read(registry) : null;
-        var index = Object.create(null);
-        if (ids !== null) {
-            if (!Array.isArray(ids)) throw 'ids.json must be an ordered array of item keys';
-            World.checkSlots('items', ids, !enhanced);
-            ids.forEach(function(key, id) {
-                if (typeof key !== 'string' || !/^[a-z0-9-]+$/.test(key) || index[key] !== undefined)
-                    throw 'Invalid or duplicate key in ids.json: ' + key;
-                index[key] = id;
-            });
-        }
+    function load(directory) {
+        var root = Paths.get(directory), records = [];
         var files = Files.walk(root, 2);
         try {
             var it = files.iterator();
             while (it.hasNext()) {
                 var file = it.next(), relative = String(root.relativize(file)).replace(/\\/g, '/');
-                if (relative === 'ids.json' || relative === 'order.json' || !/\.json$/i.test(relative)) continue;
+                if (relative === 'order.json' || !/\.json$/i.test(relative)) continue;
                 if (!/^[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(relative)) throw 'Invalid item path ' + relative;
                 var entry;
                 try { entry = read(file); } catch (e) { throw relative + ': ' + e; }
-                if (entry.icon !== undefined || entry.key !== undefined) throw relative + ': key and icon come from the file path';
+                if (entry.icon !== undefined || entry.key !== undefined || entry.id !== undefined)
+                    throw relative + ': IDs are automatic. The key and icon come from the file path.';
                 entry.key = relative.split('/')[1].slice(0, -5);
                 entry.icon = relative.slice(0, -5) + '.png';
-                if (ids) {
-                    if (entry.id !== undefined) throw relative + ': IDs belong in ids.json';
-                    if (index[entry.key] === undefined) throw 'Append ' + entry.key + ' to ids.json';
-                    entry.id = index[entry.key];
-                    delete index[entry.key];
-                }
                 records.push(entry);
             }
         } finally { files.close(); }
-        var missing = Object.keys(index)[0];
-        if (missing !== undefined) throw 'items slot ' + index[missing] +
-            ': expected ' + missing + ', got <missing> (definition)';
         return records;
     }
     function compile(records, enhanced, multiplier) {
-        // Older custom directories assign IDs inside the definitions.
-        var keys = [];
-        records.forEach(function(entry) { if (keys[entry.id] === undefined) keys[entry.id] = entry.key; });
-        World.checkSlots('items', keys, !enhanced);
-        var byKey = Object.create(null), ordered = [];
-        records.forEach(function(entry) {
-            var id = integer(entry.id, 0, records.length - 1, entry.key + '.id');
-            if (!enhanced && id >= counts.items) return;
-            if (ordered[id] || byKey[entry.key]) throw 'Duplicate ID or key: ' + id + ', ' + entry.key;
-            ordered[id] = byKey[entry.key] = variant(entry, enhanced);
+        var source = Object.create(null), byKey = Object.create(null);
+        var names = records.map(function(entry) {
+            if (entry.id !== undefined) throw entry.key + ': IDs are automatic';
+            source[entry.key] = entry;
+            return entry.key;
         });
-        if (ordered.length < counts.items + (enhanced ? 1 : 0)) throw 'Incomplete item catalog';
-        for (var i = 0; i < ordered.length; i++) if (!ordered[i]) throw 'Missing item ID ' + i;
+        var ordered = World.catalogKeys('items', names, !enhanced).map(function(key, id) {
+            var item = variant(source[key], enhanced);
+            item.id = id;
+            byKey[key] = item;
+            return item;
+        });
         if (enhanced) {
             var shield = ordered[counts.items];
             if (shield.key !== 'particle-shield' || shield.type !== 'shield' || shield.blueprintPrice === undefined) {
@@ -207,13 +207,22 @@ var ItemCatalog = (function() {
             'yin-co-shadow-ninja': enhanced ? 7 : 6,
             'particle-shield': 5
         };
-        return ordered.map(function(entry) {
+        var cores = Object.create(null);
+        var rows = ordered.map(function(entry) {
             var row = record(entry, byKey, multiplier);
+            if (row.type === 'ore') {
+                if (cores[entry.core]) throw entry.key + ': duplicate core ' + entry.core;
+                cores[entry.core] = true;
+            }
             if (entry.id <= counts.items && row.ingredientIds.length !== (slots[entry.key] || 0)) {
                 throw entry.key + ': keep the original recipe slot count for save compatibility';
             }
             return row;
         });
+        rows.forEach(function(row) {
+            if (row.type === 'ore-core' && !cores[row.key]) throw row.key + ': no matching ore';
+        });
+        return rows;
     }
 
     // Build a display permutation only. Numeric references in items.bin never use it.
@@ -222,7 +231,7 @@ var ItemCatalog = (function() {
         rows.forEach(function(row) { pending[row.key] = row; });
         order.forEach(function(section) {
             var type = section.type;
-            if (seen[type] || (type !== 'beam-laser' && types.indexOf(type) < 0))
+            if (seen[type] || (type !== 'beam-laser' && type !== 'drink' && types.indexOf(type) < 0))
                 throw 'Duplicate or unknown display type: ' + type;
             seen[type] = true;
             section.items.forEach(function(key) {

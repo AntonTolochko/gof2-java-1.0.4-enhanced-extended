@@ -1,6 +1,7 @@
 {
   "name": "Gram Blaster",
   "type": "blaster",
+  "projectileModel": 6795,
   "descriptionTextId": 331,
   "techLevel": 7,
   "price": {

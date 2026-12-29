@@ -8,13 +8,12 @@ function New-ItemAtlasPng([string]$Catalog, [string]$Icons) {
         # Standalone stock export checks need only the slot IDs and PNG paths.
         $count = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') -Raw | ConvertFrom-Json).items
         $itemRoot = (Resolve-Path (Join-Path $PSScriptRoot '../data/items')).Path
-        $keys = Get-Content -Raw -LiteralPath (Join-Path $itemRoot 'ids.json') | ConvertFrom-Json
+        $keys = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'legacy-slots.json') | ConvertFrom-Json).items
         $rows = [object[]]::new($count)
         foreach ($file in Get-ChildItem -LiteralPath $itemRoot -Filter '*.json' -Recurse -File) {
             if ($file.Directory.FullName -eq $itemRoot) { continue }
             $id = [Array]::IndexOf($keys, $file.BaseName)
-            if ($id -lt 0) { throw "Unregistered item $($file.BaseName)" }
-            if ($id -ge $count) { continue }
+            if ($id -lt 0 -or $id -ge $count) { continue }
             if ($rows[$id]) { throw "Duplicate item $id" }
             $rows[$id] = @{itemId=$id; icon="$($file.Directory.Name)/$($file.BaseName).png"}
         }

@@ -1,6 +1,7 @@
 {
   "name": "Mass Driver MD 10",
   "type": "autocannon",
+  "projectileModel": 6803,
   "descriptionTextId": 336,
   "techLevel": 8,
   "price": {

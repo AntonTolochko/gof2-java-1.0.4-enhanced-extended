@@ -27,13 +27,13 @@ public final class GameRecord {
    public Mission storyMission;
    public Station[] lastVisitedStations;
    public int[] achievements;
-   public boolean[] minedOreTypes = new boolean[Item.ORE_COUNT];
-   public boolean[] minedCoreTypes = new boolean[Item.ORE_COUNT];
+   public boolean[] minedOreTypes = new boolean[ModConfig.ORE_IDS.length];
+   public boolean[] minedCoreTypes = new boolean[ModConfig.CORE_IDS.length];
    public int missionGoodsCarried;
    public int minedOre;
    public int minedCores;
    public int boughtBooze;
-   public boolean[] drinkTypesPossesed = new boolean[Item.DRINK_COUNT];
+   public boolean[] drinkTypesPossesed = new boolean[ModConfig.DRINK_IDS.length];
    public int destroyedJunk;
    public boolean[] systemsVisited = new boolean[ModConfig.SYSTEM_COUNT];
    public int passengersCarried;

@@ -1,6 +1,7 @@
 {
   "name": "Edo",
   "type": "torpedo",
+  "projectileModel": 6797,
   "descriptionTextId": 341,
   "techLevel": 1,
   "price": {

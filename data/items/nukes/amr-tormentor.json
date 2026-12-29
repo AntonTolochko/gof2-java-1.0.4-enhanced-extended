@@ -1,6 +1,8 @@
 {
   "name": "AMR Tormentor",
   "type": "nuke",
+  "projectileModel": 18,
+  "visualVariant": 0,
   "descriptionTextId": 345,
   "techLevel": 4,
   "price": {

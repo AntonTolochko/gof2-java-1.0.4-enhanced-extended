@@ -1,6 +1,7 @@
 {
   "name": "Hammerhead D2A2",
   "type": "turret",
+  "projectileModel": 6785,
   "descriptionTextId": 348,
   "techLevel": 6,
   "price": {

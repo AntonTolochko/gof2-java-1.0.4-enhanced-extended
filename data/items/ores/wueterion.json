@@ -1,6 +1,8 @@
 {
   "name": "Wueterion",
   "type": "ore",
+  "core": "pure-wueterion",
+  "asteroidFrame": 9,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

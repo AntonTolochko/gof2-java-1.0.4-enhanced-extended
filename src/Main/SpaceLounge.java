@@ -342,9 +342,7 @@ public final class SpaceLounge {
                         case 2:
                            Status.changeCredits(-var6.getSellItemPrice());
                            Status.getShip().addCargo(Globals.getItems()[var6.getSellItemIndex()].makeItem(var6.getSellItemQuantity()));
-                           if (var6.getSellItemIndex() >= Item.FIRST_DRINK && var6.getSellItemIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
-                              Status.drinkTypesPossesed[var6.getSellItemIndex() - Item.FIRST_DRINK] = true;
-                           }
+                           Status.recordDrink(var6.getSellItemIndex());
 
                            this.hangarUpdate = true;
                            break;
@@ -869,7 +867,7 @@ public final class SpaceLounge {
                      Status.replaceTokens(
                         Status.replaceTokens(GlobalStatus.gameText.getText(var35 + 455), Globals.getRandomPlanetName(), "#S"), var1.getFullName(), "#N"
                      ),
-                     GlobalStatus.gameText.itemName(HangarTransactions.FIRST_ORE + GlobalStatus.random.nextInt(HangarTransactions.ORE_COUNT)),
+                     GlobalStatus.gameText.itemName(HangarTransactions.randomOreId()),
                      "#ORE"
                   );
                   break;

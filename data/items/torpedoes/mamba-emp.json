@@ -1,6 +1,7 @@
 {
   "name": "Mamba EMP",
   "type": "torpedo",
+  "projectileModel": 6796,
   "descriptionTextId": 343,
   "techLevel": 7,
   "price": {

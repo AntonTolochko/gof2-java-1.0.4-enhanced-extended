@@ -1,6 +1,7 @@
 {
   "name": "Berger Retribution",
   "type": "laser",
+  "projectileModel": 6764,
   "descriptionTextId": 327,
   "techLevel": 5,
   "price": {

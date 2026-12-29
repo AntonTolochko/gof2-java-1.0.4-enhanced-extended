@@ -1,6 +1,7 @@
 {
   "name": "Sh'gaal",
   "type": "blaster",
+  "projectileModel": 6790,
   "descriptionTextId": 331,
   "techLevel": 4,
   "price": {
