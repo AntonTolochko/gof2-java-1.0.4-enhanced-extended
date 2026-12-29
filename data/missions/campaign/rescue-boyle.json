@@ -1,0 +1,22 @@
+{
+  "type": "combat",
+  "target": "kappa",
+  "description": 377,
+  "briefing": [
+    {
+      "speaker": "brent",
+      "text": 1016
+    },
+    {
+      "speaker": "info",
+      "text": 1017
+    }
+  ],
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 1021
+    }
+  ],
+  "next": "dock-at-kappa"
+}

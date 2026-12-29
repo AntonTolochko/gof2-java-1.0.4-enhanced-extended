@@ -1,25 +1,32 @@
 package GoF2;
 
 public final class Item {
-   // Equipment subtypes. These values belong to the V3 item format.
-   public static final int SORT_SHIELD = 9;
-   public static final int SORT_ARMOUR = 10;
-   public static final int SORT_COMPRESSOR = 12;
-   public static final int SORT_TRACTOR_BEAM = 13;
-   public static final int SORT_BOOSTER = 14;
-   public static final int SORT_REPAIR_BOT = 15;
-   public static final int SORT_NOZZLE = 16;
-   public static final int SORT_JUMP_DRIVE = 18;
-   public static final int SORT_DRILL = 19;
-   public static final int SORT_CABIN = 20;
-   public static final int SORT_CLOAK = 21;
+   // Positional V3 ranges used by mining, station drinks and RMS flags.
+   public static final int FIRST_DRINK = ItemIds.SUTEO_LIQUEUR;
+   public static final int DRINK_COUNT = ItemIds.NIMRROD_MUCK - FIRST_DRINK + 1;
+   public static final int ORE_COUNT = ItemIds.VOID_CRYSTALS - ItemIds.GOLD + 1;
 
-   // Attribute IDs are independent of subtypes.
+   // Attribute IDs are independent of equipment subtypes.
+   public static final int ATTR_ID = 0;
+   public static final int ATTR_GROUP = 1;
+   public static final int ATTR_TYPE = 2;
+   public static final int ATTR_TECH_LEVEL = 3;
+   public static final int ATTR_MIN_SYSTEM = 4;
+   public static final int ATTR_MAX_SYSTEM = 5;
+   public static final int ATTR_CHANCE = 6;
+   public static final int ATTR_MIN_PRICE = 7;
+   public static final int ATTR_MAX_PRICE = 8;
    public static final int ATTR_DAMAGE = 9;
+   public static final int ATTR_EMP_DAMAGE = 10;
    public static final int ATTR_WEAPON_RECHARGE_MS = 11;
+   public static final int ATTR_LIFETIME_MS = 12;
+   public static final int ATTR_SPEED = 13;
+   public static final int ATTR_MAGNITUDE = 14;
+   public static final int ATTR_ROTATION_SPEED = 15;
    public static final int ATTR_SHIELD_CAPACITY = 16;
    public static final int ATTR_SHIELD_RECHARGE_MS = 17;
    public static final int ATTR_ARMOUR = 18;
+   public static final int ATTR_EMP_DEFENSE_PERCENT = 19;
    public static final int ATTR_CARGO_PERCENT = 20;
    public static final int ATTR_BEAM_AUTOMATIC = 21;
    public static final int ATTR_BEAM_SCAN_MS = 22;
@@ -27,44 +34,22 @@ public final class Item {
    public static final int ATTR_BOOST_RECHARGE_MS = 24;
    public static final int ATTR_BOOST_DURATION_MS = 25;
    public static final int ATTR_HANDLING_PERCENT = 26;
+   public static final int ATTR_SCANNER_SCAN_MS = 27;
+   public static final int ATTR_SHOW_CLASS_A = 28;
+   public static final int ATTR_SHOW_CARGO = 29;
+   public static final int ATTR_DRILL_HANDLING_PERCENT = 30;
+   public static final int ATTR_DRILL_YIELD_PERCENT = 31;
    public static final int ATTR_PASSENGERS = 32;
    public static final int ATTR_CLOAK_DURATION_MS = 33;
    public static final int ATTR_CLOAK_RECHARGE_MS = 34;
+   public static final int ATTR_RACE_RESTRICTED = 35;
    public static final int ATTR_STOCK_STATION = 36;
    public static final int ATTR_CORE_YIELD = 37;
-   // Time between single-point repair ticks, also used to format nominal Info rates.
-   public static final int HULL_REPAIR_MS = 600;
-   public static final int ARMOUR_REPAIR_MS = 1000;
+   public static final int ATTR_HULL_REPAIR_MS = 38;
+   public static final int ATTR_ARMOR_REPAIR_MS = 39;
    public static final int NO_ATTRIBUTE = -979797979;
 
 
-   private static final boolean[] installableMultipleTimes = new boolean[]{
-      true,
-      true,
-      true,
-      true,
-      true,
-      true,
-      true,
-      true,
-      false,
-      false,
-      false,
-      true,
-      true,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      true,
-      false,
-      true,
-      true,
-      true
-   };
    private final ItemDefinition definition;
    private int price;
    private int amount;
@@ -82,23 +67,38 @@ public final class Item {
    }
 
    public final boolean canBeInstalledMultipleTimes() {
-      return installableMultipleTimes[getSort()];
+      switch (getSort()) {
+         case ItemType.TURRET:
+         case ItemType.SHIELD:
+         case ItemType.ARMOR:
+         case ItemType.TRACTOR_BEAM:
+         case ItemType.BOOSTER:
+         case ItemType.REPAIR_BOT:
+         case ItemType.STEERING_NOZZLE:
+         case ItemType.SCANNER:
+         case ItemType.JUMP_DRIVE:
+         case ItemType.MINING_DRILL:
+         case ItemType.CLOAK:
+            return false;
+         default:
+            return true;
+      }
    }
 
    public final int getIndex() {
-      return this.definition.core(0);
+      return this.definition.core(ATTR_ID);
    }
 
    public final int getType() {
-      return this.definition.core(1);
+      return this.definition.core(ATTR_GROUP);
    }
 
    public final int getTecLevel() {
-      return this.definition.core(3);
+      return this.definition.core(ATTR_TECH_LEVEL);
    }
 
    public final int getSort() {
-      return this.definition.core(2);
+      return this.definition.core(ATTR_TYPE);
    }
 
    public final int getSinglePrice() {
@@ -110,19 +110,19 @@ public final class Item {
    }
 
    public final int getMaxPrice() {
-      return this.definition.core(8);
+      return this.definition.core(ATTR_MAX_PRICE);
    }
 
    public final int getMinPrice() {
-      return this.definition.core(7);
+      return this.definition.core(ATTR_MIN_PRICE);
    }
 
    public final int getHighestPriceSystemId() {
-      return this.definition.core(5);
+      return this.definition.core(ATTR_MAX_SYSTEM);
    }
 
    public final int getLowestPriceSystemId() {
-      return this.definition.core(4);
+      return this.definition.core(ATTR_MIN_SYSTEM);
    }
 
    public final void setPrice(int var1) {
@@ -134,7 +134,7 @@ public final class Item {
    }
 
    public final int getOccurance() {
-      return this.definition.core(6);
+      return this.definition.core(ATTR_CHANCE);
    }
 
    public final int getAmount() {
@@ -179,6 +179,17 @@ public final class Item {
 
    public final int getAttribute(int key) {
       return this.definition.attribute(key);
+   }
+
+   // Stock bots predate interval attributes. Combat and Info share the V3 defaults.
+   public final int getHullRepairMs() {
+      int ms = getAttribute(ATTR_HULL_REPAIR_MS);
+      return ms > 0 ? ms : 600;
+   }
+
+   public final int getArmorRepairMs() {
+      int ms = getAttribute(ATTR_ARMOR_REPAIR_MS);
+      return ms > 0 ? ms : 1000;
    }
 
    public final int transaction(boolean var1) {
@@ -383,9 +394,13 @@ public final class Item {
       }
    }
 
+   public final boolean isBeamLaser() {
+      return getSort() == ItemType.LASER && Globals.TYPE_WEAPONS[ModConfig.weaponVisual(getIndex())] < 0;
+   }
+
    public final boolean isWeapon() {
       int type = getType();
-      return type == 0 || type == 1 || type == 2;
+      return type == ItemGroup.PRIMARY || type == ItemGroup.SECONDARY || type == ItemGroup.TURRET;
    }
 
    public final Item makeItem(int amount) {

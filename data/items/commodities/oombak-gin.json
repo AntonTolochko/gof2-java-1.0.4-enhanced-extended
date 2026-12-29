@@ -1,0 +1,17 @@
+{
+  "name": "Oom'bak Gin",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 113,
+    "max": 208,
+    "minSystem": "oombak",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

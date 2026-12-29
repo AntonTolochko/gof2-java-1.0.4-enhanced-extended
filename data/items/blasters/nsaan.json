@@ -1,0 +1,23 @@
+{
+  "name": "N'saan",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 1,
+  "price": {
+    "min": 10580,
+    "max": 12872,
+    "minSystem": "kontrr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": true,
+    "guaranteedStation": "barrtu"
+  },
+  "stats": {
+    "damage": 11,
+    "rechargeMs": 600,
+    "lifetimeMs": 1500,
+    "speed": 14
+  }
+}

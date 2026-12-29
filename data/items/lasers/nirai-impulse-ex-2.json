@@ -1,0 +1,23 @@
+{
+  "name": "Nirai Impulse EX 2",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 2,
+  "price": {
+    "min": 6230,
+    "max": 7709,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 70,
+    "raceRestricted": false,
+    "guaranteedStation": "gukkion"
+  },
+  "stats": {
+    "damage": 5,
+    "rechargeMs": 400,
+    "lifetimeMs": 2000,
+    "speed": 13
+  }
+}

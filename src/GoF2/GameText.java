@@ -12,53 +12,6 @@ public final class GameText {
    public static final short[] helpFull = new short[]{306, 307, 308, 309, 312, 314, 315, 320, 321, 323, 324};
    public static final short[] soundLevels = new short[]{8, 9, 10, 16};
    public static final short[] tips = new short[]{165, 166, 167, 168, 169, 169, 170, 171, 172, 173, 174, 175, 176, 177};
-   public static final short[] CAMPAIGN_MISSION_DESC = new short[]{
-      389,
-      389,
-      389,
-      389,
-      389,
-      389,
-      389,
-      389,
-      389,
-      389,
-      389,
-      389,
-      389,
-      373,
-      374,
-      389,
-      375,
-      389,
-      376,
-      389,
-      377,
-      377,
-      389,
-      378,
-      379,
-      389,
-      389,
-      389,
-      380,
-      389,
-      389,
-      389,
-      381,
-      382,
-      383,
-      384,
-      385,
-      389,
-      386,
-      389,
-      387,
-      389,
-      389,
-      388,
-      389
-   };
    public static final short[] MISSION_START_MSG = new short[]{201, 202, 203, 204, 205};
    public static final short[] MISSION_SUCCESS_MSG = new short[]{195, 196, 197, 198, 199};
    public static final short[] MISSION_LOST_MSG = new short[]{206, 207, 208, 209, 210};
@@ -242,11 +195,26 @@ public final class GameText {
       medals = new String[48];
    }
 
-   public String particleItemName(int var1) {
-      return var1 == 569 + ModConfig.SHIELD_ID ? ModConfig.SHIELD_NAME : this.getText(var1);
+   private static final int FIRST_ITEM_TYPE = 98;
+   private static final int PARTICLE_OFFER_TEXT = 532;
+
+   public final String storyDescription(int stage) {
+      return StoryData.description(this, stage);
+   }
+
+   public String shipName(int id) {
+      return id < ModConfig.STOCK_SHIP_COUNT ? getText(ModConfig.FIRST_SHIP_NAME + id) : ModConfig.extraShipName(id);
+   }
+
+   public String itemTypeName(Item item) {
+      return item.isBeamLaser() ? "Beam Laser" : getText(FIRST_ITEM_TYPE + item.getSort());
+   }
+
+   public String itemName(int id) {
+      return id >= ModConfig.STOCK_ITEM_COUNT ? ModConfig.extraItemName(id) : this.getText(ModConfig.FIRST_ITEM_NAME + id);
    }
 
    public String blueprintSellerLine(int var1) {
-      return var1 == 532 ? ModConfig.SELLER_OFFER : this.getText(var1);
+      return var1 == PARTICLE_OFFER_TEXT ? ModConfig.SELLER_OFFER : this.getText(var1);
    }
 }

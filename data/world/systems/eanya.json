@@ -1,0 +1,29 @@
+{
+  "name": "Eanya",
+  "safety": 0,
+  "visibleByDefault": true,
+  "race": "midorian",
+  "position": [
+    15,
+    15,
+    90
+  ],
+  "starTexture": 8,
+  "starRGB": [
+    14,
+    0,
+    0
+  ],
+  "jumpgate": "kallsta-omba",
+  "stations": [
+    "kallsta-omba",
+    "euclades",
+    "dekato",
+    "psa-tori",
+    "sao-noma"
+  ],
+  "connections": [
+    "nesla"
+  ],
+  "drink": "eanya-tonic"
+}

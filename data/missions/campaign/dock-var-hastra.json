@@ -1,0 +1,75 @@
+{
+  "type": "dock",
+  "target": "var-hastra",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 870
+    },
+    {
+      "speaker": "gunant",
+      "text": 871
+    },
+    {
+      "speaker": "keith",
+      "text": 872
+    },
+    {
+      "speaker": "gunant",
+      "text": 873
+    },
+    {
+      "speaker": "keith",
+      "text": 874
+    },
+    {
+      "speaker": "gunant",
+      "text": 875
+    },
+    {
+      "speaker": "keith",
+      "text": 876
+    },
+    {
+      "speaker": "gunant",
+      "text": 877
+    },
+    {
+      "speaker": "keith",
+      "text": 878
+    },
+    {
+      "speaker": "gunant",
+      "text": 879
+    },
+    {
+      "speaker": "keith",
+      "text": 880
+    },
+    {
+      "speaker": "gunant",
+      "text": 881
+    },
+    {
+      "speaker": "keith",
+      "text": 882
+    }
+  ],
+  "radio": [
+    {
+      "speaker": "gunant",
+      "text": 867,
+      "delay": 10000
+    },
+    {
+      "speaker": "gunant",
+      "text": 868
+    },
+    {
+      "speaker": "gunant",
+      "text": 869
+    }
+  ],
+  "next": "mine-first-load"
+}

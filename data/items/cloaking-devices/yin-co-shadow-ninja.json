@@ -1,0 +1,47 @@
+{
+  "name": "Yin Co. Shadow Ninja",
+  "type": "cloak",
+  "descriptionTextId": 368,
+  "techLevel": 10,
+  "price": {
+    "min": 59800,
+    "max": 71699,
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 10,
+    "raceRestricted": false
+  },
+  "stats": {
+    "durationMs": 46000,
+    "cooldownMs": 40000
+  },
+  "recipe": [
+    { "item": "noble-gas", "quantity": 40 },
+    { "item": "chemicals", "quantity": 15 },
+    { "item": "hydraulics", "quantity": 20 },
+    { "item": "optics", "quantity": 40 },
+    { "item": "microchips", "quantity": 10 },
+    { "item": "radioactive-goods", "quantity": 40 }
+  ],
+  "blueprintPrice": 50000,
+  "enhanced": {
+    "recipe": [
+      { "item": "noble-gas", "quantity": 40 },
+      { "item": "chemicals", "quantity": 15 },
+      { "item": "hydraulics", "quantity": 20 },
+      { "item": "optics", "quantity": 40 },
+      { "item": "microchips", "quantity": 10 },
+      { "item": "radioactive-goods", "quantity": 40 },
+      { "item": "pure-uranium", "quantity": 5 }
+    ],
+    "stats": {
+      "durationMs": 40000,
+      "cooldownMs": 10500
+    },
+    "price": {
+      "max": 91699
+    }
+  }
+}

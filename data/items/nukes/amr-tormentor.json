@@ -1,0 +1,24 @@
+{
+  "name": "AMR Tormentor",
+  "type": "nuke",
+  "descriptionTextId": 345,
+  "techLevel": 4,
+  "price": {
+    "min": 500,
+    "max": 622,
+    "minSystem": "union",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": "sporrk"
+  },
+  "stats": {
+    "damage": 200,
+    "rechargeMs": 6000,
+    "lifetimeMs": 6000,
+    "speed": 6,
+    "magnitude": 20000
+  }
+}

@@ -6,14 +6,22 @@ import AE.PaintCanvas.ImageFactory;
 import java.util.Vector;
 
 public final class Generator {
-   private final int[] GENERATOR_CAMPAIGN_STATIONS = new int[]{10, 22, 27, 29, 30, 48, 55, 56, 76, 79, 91, 98};
+   // The introductory Mido jobs have their own target list, including Yrdal Gedal.
+   private static final int[] MIDO_JOB_STATIONS = {
+      StationIds.DEUTER_IV, StationIds.YRDAL_GEDAL, StationIds.HEINSTEN, StationIds.VAR_HASTRA
+   };
+   private final int[] GENERATOR_CAMPAIGN_STATIONS = new int[]{
+      StationIds.THYNOME, StationIds.DEKATO, StationIds.BAKKA, StationIds.GAKKRR,
+      StationIds.NEHMA, StationIds.SAHI, StationIds.KAPPA, StationIds.SUTTNAR,
+      StationIds.YRDAL_GEDAL, StationIds.KERNSTAL, StationIds.DIMA, StationIds.ALIOTH
+   };
    private final int[] GENERATOR_TYPE_PROBS = new int[]{5, 20, 2, 5, 100};
 
    static Item[] createShopItems(Station station, int campaignStage) {
       Item[] catalog = Globals.getItems();
-      if (station.getId() == 78 && campaignStage < 7) {
+      if (station.getId() == StationIds.VAR_HASTRA && campaignStage < StoryStage.DEFEND_VAR_HASTRA) {
          return new Item[]{
-            catalog[0].getCopyInAmmount(1, 0), catalog[22].getCopyInAmmount(1, 0), catalog[55].getCopyInAmmount(1, 0)
+            catalog[ItemIds.NIRAI_IMPULSE_EX_1].getCopyInAmmount(1, 0), catalog[ItemIds.MICRO_GUN_MK_I].getCopyInAmmount(1, 0), catalog[ItemIds.E2_EXOCLAD].getCopyInAmmount(1, 0)
          };
       }
 
@@ -22,19 +30,19 @@ public final class Generator {
       SolarSystem here = systems[station.getSystemIndex()];
       int tech = station.getTecLevel();
       int minimum = tech < 4 ? 1 : tech / 2;
-      if (campaignStage > 16 && campaignStage < 25 && GlobalStatus.random.nextInt(100) < 40) {
-         stock.addElement(catalog[68].makeItem());
+      if (campaignStage > StoryStage.DEFEND_ALIOTH && campaignStage < StoryStage.WAIT_IN_VOID && GlobalStatus.random.nextInt(100) < 40) {
+         stock.addElement(catalog[ItemIds.AB_1_RETRACTOR].makeItem());
       }
 
       GlobalStatus.random.setSeed(System.currentTimeMillis());
       for (int id = 0; id < catalog.length; id++) {
          Item item = catalog[id];
          if (station.getId() != item.getAttribute(Item.ATTR_STOCK_STATION)) {
-            boolean drink = id >= 132 && id < 154;
-            if (item.getBluePrintComponentsIds() != null || id == 175 || id == 164
+            boolean drink = id >= Item.FIRST_DRINK && id < Item.FIRST_DRINK + Item.DRINK_COUNT;
+            if (item.getBluePrintComponentsIds() != null || id == ItemIds.VOID_ESSENCE || id == ItemIds.VOID_CRYSTALS
                || item.getTecLevel() > tech || item.getOccurance() == 0 || item.getSinglePrice() == 0
-               || (item.getAttribute(35) == 1 && here.getRace() != 1)
-               || (drink ? id != 132 + station.getSystemIndex() : item.getTecLevel() < minimum)
+               || (item.getAttribute(Item.ATTR_RACE_RESTRICTED) == 1 && here.getRace() != 1)
+               || (drink ? id != ModConfig.SYSTEM_DRINK[station.getSystemIndex()] : item.getTecLevel() < minimum)
                || GlobalStatus.random.nextInt(100) >= item.getOccurance()) {
                continue;
             }
@@ -43,9 +51,9 @@ public final class Generator {
          SolarSystem origin = systems[item.getLowestPriceSystemId()];
          int proximity = Galaxy.invDistancePercent(here.getPosX(), here.getPosY(), origin.getPosX(), origin.getPosY());
          int quantity = 5 + GlobalStatus.random.nextInt(15);
-         if (item.getType() != 4 && item.getType() != 1) {
+         if (item.getType() != ItemGroup.CARGO && item.getType() != ItemGroup.SECONDARY) {
             quantity = AEMath.max(1, quantity / 5);
-         } else if (item.getType() == 4 && proximity > 50) {
+         } else if (item.getType() == ItemGroup.CARGO && proximity > 50) {
             quantity *= AEMath.max(1, (int)((proximity - 50) / 50.0F * 20.0F));
          }
          stock.addElement(item.makeItem(quantity));
@@ -56,12 +64,12 @@ public final class Generator {
    }
 
    private static Ship[] originalShipStock(Station var0) {
-      if (var0.getSystemIndex() == 15 && Status.getCurrentCampaignMission() < 16) {
+      if (var0.getSystemIndex() == SystemIds.MIDO && Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
          return null;
       } else {
          Ship[] var1 = null;
          int var2 = Status.getSystem().getRace();
-         boolean var7 = var0.getId() == 10 && Achievements.gotAllGoldMedals();
+         boolean var7 = var0.getId() == StationIds.THYNOME && Achievements.gotAllGoldMedals();
          int var8;
          if ((var8 = var2 != 1 && !var7 ? GlobalStatus.random.nextInt(6) : 1) == 0) {
             return null;
@@ -73,7 +81,7 @@ public final class Generator {
                boolean var5 = false;
 
                while (!var5) {
-                  var4 = var7 ? 8 : Globals.getRandomEnemyFighter(var2);
+                  var4 = var7 ? ShipIds.VOIDX : Globals.randomFighter(var2, ModConfig.RANDOM_SHOP);
                   var5 = true;
 
                   for (int var6 = 0; var6 < var1.length; var6++) {
@@ -115,20 +123,20 @@ public final class Generator {
                   && GlobalStatus.random.nextInt(100) < this.GENERATOR_TYPE_PROBS[var4]
                   && GlobalStatus.random.nextInt(100) < var1[var7].getOccurance()
                   && var3[var7].getSinglePrice() > 0
-                  && var7 != 175
-                  && var7 != 164
-                  && (var4 == 4 || var3[var7].getTecLevel() <= 7)) {
+                  && var7 != ItemIds.VOID_ESSENCE
+                  && var7 != ItemIds.VOID_CRYSTALS
+                  && (var4 == ItemGroup.CARGO || var3[var7].getTecLevel() <= 7)) {
                   var6 = true;
                }
             }
 
             if (!var6) {
-               var7 = 154 + GlobalStatus.random.nextInt(10);
-               var4 = 4;
+               var7 = HangarTransactions.FIRST_ORE + GlobalStatus.random.nextInt(HangarTransactions.ORE_COUNT);
+               var4 = ItemGroup.CARGO;
             }
 
             var9[var5] = var7;
-            if (var4 == 4) {
+            if (var4 == ItemGroup.CARGO) {
                var9[var5 + 1] = 1 + GlobalStatus.random.nextInt(9);
             } else {
                var9[var5 + 1] = 1;
@@ -139,58 +147,46 @@ public final class Generator {
       }
    }
 
-   private int generateStationIndex(SolarSystem[] var1, int var2) {
-      int var3 = 0;
-      boolean var4 = false;
-
-      while (!var4) {
-         if (GlobalStatus.random.nextInt(100) < 20) {
-            var3 = var2;
-         } else if (GlobalStatus.random.nextInt(100) < 40) {
-            int[] var5;
-            var3 = (var5 = var1[Status.getSystem().getId()].getStations())[GlobalStatus.random.nextInt(var5.length)];
-         } else {
-            var3 = GlobalStatus.random.nextInt(ModConfig.STATION_COUNT);
-         }
-
-         if (Status.getSystem().getId() == 15) {
-            var3 = Status.getSystem().getStations()[GlobalStatus.random.nextInt(Status.getSystem().getStations().length)];
-         }
-
-         var4 = true;
-
-         for (int var7 = 0; var7 < this.GENERATOR_CAMPAIGN_STATIONS.length; var7++) {
-            if (var3 == this.GENERATOR_CAMPAIGN_STATIONS[var7]) {
-               var4 = false;
-               break;
-            }
-         }
-
-         int var8 = 0;
-
-         for (int var6 = 0; var6 < var1.length; var6++) {
-            if (var1[var6].stationIsInSystem(var3)) {
-               var8 = var6;
-               break;
-            }
-         }
-
-         if (!Status.getVisibleSystems()[var8]) {
-            var4 = false;
-         }
-
-         if (var1[var8].getNeighbourSystems() == null && var8 != Status.getSystem().getId()) {
-            var4 = false;
-         }
+   private int generateStationIndex(SolarSystem[] systems, int origin, int excluded) {
+      SolarSystem here = Status.getSystem();
+      boolean mido = here.getId() == SystemIds.MIDO;
+      boolean[] reachable = SystemPathFinder.reachableSystems(systems, here.getId());
+      boolean[] eligible = new boolean[ModConfig.STATION_COUNT];
+      for (int i = 0; i < systems.length; i++) {
+         if (!Status.getVisibleSystems()[i]) continue;
+         if (i != here.getId() && (mido || !reachable[i])) continue;
+         int[] stations = systems[i].getStations();
+         for (int j = 0; j < stations.length; j++) eligible[stations[j]] = true;
       }
+      for (int i = 0; i < GENERATOR_CAMPAIGN_STATIONS.length; i++) {
+         eligible[GENERATOR_CAMPAIGN_STATIONS[i]] = false;
+      }
+      if (excluded >= 0) eligible[excluded] = false;
+      int first = 0;
+      while (first < eligible.length && !eligible[first]) first++;
+      if (first == eligible.length) return -1;
 
-      return var3;
+      // Preserve the original weighted draws and rejection order, including
+      // the extra draw in Mido. Never retry an empty set of destinations.
+      int[] local = here.getStations();
+      int target;
+      do {
+         if (GlobalStatus.random.nextInt(100) < 20) {
+            target = origin;
+         } else if (GlobalStatus.random.nextInt(100) < 40) {
+            target = local[GlobalStatus.random.nextInt(local.length)];
+         } else {
+            target = GlobalStatus.random.nextInt(ModConfig.STATION_COUNT);
+         }
+         if (mido) target = local[GlobalStatus.random.nextInt(local.length)];
+      } while (!eligible[target]);
+      return target;
    }
 
    public final Agent[] createAgents(Station var1) {
       Agent[] var2 = Status.getSpecialAgents();
       int var3 = 0;
-      boolean var4 = Status.getCurrentCampaignMission() > 16;
+      boolean var4 = Status.getStoryProgress() > StoryStage.DEFEND_ALIOTH;
 
       for (int var5 = 0; var5 < var2.length; var5++) {
          if (var2[var5].getStationId() == var1.getId() && var4) {
@@ -226,7 +222,7 @@ public final class Generator {
             }
          }
 
-         if (GlobalStatus.random.nextInt(100) < 33 || (var8 == 5 || var8 == 6) && Status.getCurrentCampaignMission() < 16) {
+         if (GlobalStatus.random.nextInt(100) < 33 || (var8 == 5 || var8 == 6) && Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
             var8 = 0;
          }
 
@@ -260,13 +256,13 @@ public final class Generator {
             int itemId = 0;
 
             do {
-               while ((itemId = GlobalStatus.random.nextInt(var17.length)) == 175) {
+               while ((itemId = GlobalStatus.random.nextInt(var17.length)) == ItemIds.VOID_ESSENCE) {
                }
-            } while (itemId == 164 || itemId == 131 || var17[itemId].getBluePrintComponentsIds() != null || var17[itemId].getSinglePrice() == 0);
+            } while (itemId == ItemIds.VOID_CRYSTALS || itemId == ItemIds.ALIEN_REMAINS || var17[itemId].getBluePrintComponentsIds() != null || var17[itemId].getSinglePrice() == 0);
 
             Item var28 = var17[itemId];
             int var18 = 5 + GlobalStatus.random.nextInt(15);
-            if (var28.getType() == 3 || var28.getType() == 0 || var28.getType() == 2) {
+            if (var28.getType() == ItemGroup.EQUIPMENT || var28.getType() == ItemGroup.PRIMARY || var28.getType() == ItemGroup.TURRET) {
                var18 = 1;
             }
 
@@ -307,11 +303,36 @@ public final class Generator {
       return var11;
    }
 
+   private static boolean deliveryCandidate(Item item) {
+      // Particle Shield was already selectable in Enhanced. Preserve that exception.
+      return item.getType() == ItemGroup.CARGO || item.getIndex() == ItemIds.PARTICLE_SHIELD;
+   }
+
+   private static Item chooseDeliveryItem(Item[] items) {
+      // Keep the original RNG order: sample first, then reject restricted goods.
+      int count = 0;
+      for (int i = 0; i < items.length; i++) {
+         if (deliveryCandidate(items[i])) count++;
+      }
+
+      while (true) {
+         int pick = GlobalStatus.random.nextInt(count);
+         for (int i = 0; i < items.length; i++) {
+            Item item = items[i];
+            if (deliveryCandidate(item) && pick-- == 0) {
+               int id = item.getIndex();
+               if (item.getSinglePrice() != 0 && id != ItemIds.VOID_ESSENCE && id != ItemIds.VOID_CRYSTALS && id != ItemIds.ALIEN_REMAINS) return item;
+               break;
+            }
+         }
+      }
+   }
+
    public final Mission createFreelanceMission(Agent var1) {
       SolarSystem[] var2 = Galaxy.getSystems();
-      int var3 = this.generateStationIndex(var2, var1.getStationId());
-      if (Status.getSystem().getId() == 15) {
-         var3 = Status.getSystem().getStations()[0] + GlobalStatus.random.nextInt(4);
+      int var3 = this.generateStationIndex(var2, var1.getStationId(), -1);
+      if (Status.getSystem().getId() == SystemIds.MIDO) {
+         var3 = MIDO_JOB_STATIONS[GlobalStatus.random.nextInt(MIDO_JOB_STATIONS.length)];
       }
 
       boolean validType = false;
@@ -323,7 +344,7 @@ public final class Generator {
          }
       }
 
-      if (Status.getCurrentCampaignMission() < 16) {
+      if (Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
          switch (GlobalStatus.random.nextInt(5)) {
             case 0:
                var5 = 11;
@@ -351,10 +372,14 @@ public final class Generator {
          var3 = var1.getStationId();
       }
 
-      if (var5 == 11 || var5 == 0) {
-         while (var3 == Status.getStation().getId()) {
-            var3 = this.generateStationIndex(var2, var1.getStationId());
-         }
+      if ((var5 == 11 || var5 == 0) && var3 == Status.getStation().getId()) {
+         var3 = this.generateStationIndex(var2, var1.getStationId(), Status.getStation().getId());
+      }
+      if (var3 < 0) {
+         // No eligible destination, e.g. only one visible station. Offer
+         // the same local assignment as an ordinary type 12 roll.
+         var5 = 12;
+         var3 = var1.getStationId();
       }
 
       int var4 = var1.getRace();
@@ -362,26 +387,20 @@ public final class Generator {
       int var7 = 0;
       int var8 = 0;
       int var9 = 0;
-      if (Status.getCurrentCampaignMission() < 16) {
+      if (Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
          var7 = 1 + GlobalStatus.random.nextInt(2);
       } else {
          var7 = 1 + GlobalStatus.random.nextInt(9);
       }
 
       if (var5 == 8) {
-         Item[] var10 = Globals.getItems();
-         int var11 = 0;
-
-         do {
-            var11 = 97 + GlobalStatus.random.nextInt(var10.length - 97);
-         } while (var10[var11].getSinglePrice() == 0 || var11 == 175 || var11 == 164 || var11 == 131);
-
-         var9 = var11;
+         Item delivery = chooseDeliveryItem(Globals.getItems());
+         var9 = delivery.getIndex();
          var8 = 5 + GlobalStatus.random.nextInt(15);
-         var7 = var10[var11].getTecLevel();
+         var7 = delivery.getTecLevel();
       } else if (var5 == 3 || var5 == 5) {
          var8 = 2 + (int)(8.0F * (var7 / 10.0F));
-         var9 = var5 == 3 ? 116 : 117;
+         var9 = var5 == 3 ? ItemIds.SECURE_CONTAINER : ItemIds.SECURE_CABIN;
       } else if (var5 == 0) {
          var8 = 5 + (int)(95.0F * (var7 / 10.0F));
          var9 = GlobalStatus.random.nextInt(7);
@@ -425,34 +444,26 @@ public final class Generator {
    }
 
    public static Ship[] getShipBuyList(Station var0) {
-      return appendKoonPhantom(originalShipStock(var0), var0);
+      Ship[] offers = originalShipStock(var0);
+      for (int id = 0; id < ModConfig.SHIP_STATION.length; id++) {
+         if (ModConfig.SHIP_STATION[id] == var0.getId()) {
+            offers = appendOffer(offers, id);
+         }
+      }
+      return offers;
    }
 
-   private static Ship[] appendKoonPhantom(Ship[] var0, Station var1) {
-      if (var1.getId() == ModConfig.STOCK_STATION) {
-         int var2 = 0;
-         if (var0 != null) {
-            var2 = var0.length;
-
-            for (int var3 = 0; var3 < var2; var3++) {
-               if (var0[var3].getIndex() == ModConfig.STOCK_SHIP) {
-                  return var0;
-               }
-            }
-         }
-
-         Ship[] var5 = new Ship[var2 + 1];
-         if (var0 != null) {
-            System.arraycopy(var0, 0, var5, 0, var2);
-         }
-
-         Ship var4 = Globals.getShips()[ModConfig.STOCK_SHIP].cloneBase();
-         var4.setRace(Status.getSystem().getRace());
-         var4.adjustPrice();
-         var5[var2] = var4;
-         return var5;
-      } else {
-         return var0;
+   private static Ship[] appendOffer(Ship[] offers, int id) {
+      int count = offers == null ? 0 : offers.length;
+      for (int i = 0; i < count; i++) {
+         if (offers[i].getIndex() == id) return offers;
       }
+      Ship[] result = new Ship[count + 1];
+      if (count > 0) System.arraycopy(offers, 0, result, 0, count);
+      Ship ship = Globals.getShips()[id].cloneBase();
+      ship.setRace(Status.getSystem().getRace());
+      ship.adjustPrice();
+      result[count] = ship;
+      return result;
    }
 }

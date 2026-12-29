@@ -1,0 +1,20 @@
+{
+  "name": "Mp'zzzm Thrust",
+  "type": "steering-nozzle",
+  "descriptionTextId": 360,
+  "techLevel": 7,
+  "price": {
+    "min": 6900,
+    "max": 7059,
+    "minSystem": "ymirr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": true,
+    "guaranteedStation": "ekrr-urra"
+  },
+  "stats": {
+    "handlingPercent": 100
+  }
+}

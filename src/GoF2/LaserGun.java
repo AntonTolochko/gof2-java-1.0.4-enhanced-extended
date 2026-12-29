@@ -34,7 +34,7 @@ public final class LaserGun extends AbstractMesh implements AbstractGun {
       aimPoint = new AEVector3D();
       direction = new AEVector3D();
       this.muzzlePos2 = new AEVector3D();
-      int var5 = var2 - 9;
+      int var5 = var2 - ItemIds.M6_A1_WULF;
       this.flash = AEResourceManager.getGeometryResource(6781);
       this.flash.setRenderLayer(2);
       this.flash.setAnimationRangeInTime(FLASH_KEYFRAMES[var5], FLASH_KEYFRAMES[var5]);

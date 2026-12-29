@@ -80,11 +80,12 @@ public final class Galaxy {
       }
 
       Item[] var14 = Globals.getItems();
-      int[] var4 = new int[11];
-      int[] var5 = new int[11];
+      int[] var4 = new int[Item.ORE_COUNT];
+      int[] var5 = new int[Item.ORE_COUNT];
       int var6 = 0;
+      int nearest = 0;
 
-      for (int var7 = 154; var7 < 164; var7++) {
+      for (int var7 = HangarTransactions.FIRST_ORE; var7 < ItemIds.VOID_CRYSTALS; var7++) {
          var5[var6] = var7;
          if (inAlienOrbit) {
             var4[var6] = 0;
@@ -95,16 +96,20 @@ public final class Galaxy {
                var2[var14[var7].getLowestPriceSystemId()].getPosX(),
                var2[var14[var7].getLowestPriceSystemId()].getPosY()
             );
-            if (var4[var6] < 50) {
-               var4[var6] = 0;
-            }
-
+            if (var4[var6] > var4[nearest]) nearest = var6;
             var6++;
          }
       }
 
-      var5[10] = 164;
-      var4[10] = inAlienOrbit ? 100 : 0;
+      // Level.createAsteroids retries until an ore is rolled. A remote system
+      // beyond every ore's radius still needs one possible local material.
+      if (!inAlienOrbit && var4[nearest] < 50) var4[nearest] = 50;
+      for (int i = 0; i < var6; i++) {
+         if (var4[i] < 50) var4[i] = 0;
+      }
+
+      var5[HangarTransactions.ORE_COUNT] = ItemIds.VOID_CRYSTALS;
+      var4[HangarTransactions.ORE_COUNT] = inAlienOrbit ? 100 : 0;
 
       boolean var15;
       do {

@@ -1,0 +1,22 @@
+{
+  "name": "Iron Core",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 30,
+    "max": 360,
+    "minSystem": "suteo",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false,
+    "guaranteedStation": "parrenkk"
+  },
+  "stats": {},
+  "enhanced": {
+    "name": "Pure Iron",
+    "description": "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+  }
+}

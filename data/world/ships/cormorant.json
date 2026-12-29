@@ -1,0 +1,16 @@
+{
+  "name": "Cormorant",
+  "hull": 200,
+  "cargoCapacity": 350,
+  "price": 165000,
+  "primarySlots": 0,
+  "secondarySlots": 4,
+  "turretSlots": 1,
+  "equipmentSlots": 7,
+  "handlingHundredths": 45,
+  "model": "cormorant",
+  "previewDistance": 1738,
+  "hangarOffset": -402,
+  "randomShop": true,
+  "randomNpc": true
+}

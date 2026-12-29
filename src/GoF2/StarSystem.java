@@ -92,6 +92,26 @@ public final class StarSystem {
    public static int currentPlanetEnumIndex;
    private boolean inAlienSpace = Status.getSystem() == null;
 
+   // V3 places distant planets in sectors 7..17. The sun can block five of
+   // these sectors, so larger systems may need the rest of the sky.
+   private static int distantPlanetSector(boolean[] occupied, int sun) {
+      int first = 7;
+      int count = 11;
+      int sector = first;
+      while (sector < first + count && (occupied[sector] || AEMath.abs(sector - sun) <= 2)) {
+         sector++;
+      }
+      if (sector == first + count) {
+         first = 0;
+         count = occupied.length;
+      }
+      // Keep the original sequence of random draws whenever the band has room.
+      do {
+         sector = first + GlobalStatus.random.nextInt(count);
+      } while (occupied[sector] || AEMath.abs(sector - sun) <= 2);
+      return sector;
+   }
+
    public StarSystem() {
       if (!this.inAlienSpace) {
          int[] stationIds = Status.getSystem().getStations();
@@ -133,11 +153,7 @@ public final class StarSystem {
             } else {
                this.localPlanets[var18 - 1] = new PlayerStatic(0, this.starAndPlanets[var18], 0, 0, 0);
                this.starAndPlanets[var18].setDraw(false);
-               boolean var7 = false;
-
-               while (!var7) {
-                  var7 = AEMath.abs((var4 = 7 + GlobalStatus.random.nextInt(11)) - var5) > 2 && !var13[var4];
-               }
+               var4 = distantPlanetSector(var13, var5);
             }
 
             var13[var4] = true;

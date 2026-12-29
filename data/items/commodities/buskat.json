@@ -1,0 +1,17 @@
+{
+  "name": "Buskat",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 4,
+  "price": {
+    "min": 9000,
+    "max": 12000,
+    "minSystem": "kontrr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 5,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

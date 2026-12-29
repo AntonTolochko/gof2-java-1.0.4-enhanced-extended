@@ -1,0 +1,20 @@
+{
+  "name": "Shrinker BT",
+  "type": "cargo-compressor",
+  "descriptionTextId": 354,
+  "techLevel": 7,
+  "price": {
+    "min": 24800,
+    "max": 28563,
+    "minSystem": "prospero",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "emisto"
+  },
+  "stats": {
+    "cargoPercent": 75
+  }
+}

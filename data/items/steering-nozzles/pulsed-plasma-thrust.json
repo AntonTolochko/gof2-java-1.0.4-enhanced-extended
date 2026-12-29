@@ -1,0 +1,20 @@
+{
+  "name": "Pulsed Plasma Thrust",
+  "type": "steering-nozzle",
+  "descriptionTextId": 361,
+  "techLevel": 8,
+  "price": {
+    "min": 8800,
+    "max": 10356,
+    "minSystem": "ymirr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 10,
+    "raceRestricted": false,
+    "guaranteedStation": "ekrr-urra"
+  },
+  "stats": {
+    "handlingPercent": 130
+  }
+}

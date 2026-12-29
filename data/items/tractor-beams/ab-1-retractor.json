@@ -1,0 +1,21 @@
+{
+  "name": "AB-1 \"Retractor\"",
+  "type": "tractor-beam",
+  "descriptionTextId": 356,
+  "techLevel": 4,
+  "price": {
+    "min": 8400,
+    "max": 11067,
+    "minSystem": "aquila",
+    "maxSystem": "suteo"
+  },
+  "availability": {
+    "chance": 80,
+    "raceRestricted": false,
+    "guaranteedStation": "taygete"
+  },
+  "stats": {
+    "automatic": false,
+    "scanTimeMs": 4000
+  }
+}

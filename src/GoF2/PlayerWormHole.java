@@ -71,7 +71,7 @@ public final class PlayerWormHole extends PlayerStaticFar {
             }
          } else if (this.lifeTime > 40000) {
             int var5;
-            if ((var5 = Status.getCurrentCampaignMission()) == 40 || var5 == 42) {
+            if ((var5 = Status.getCurrentCampaignMission()) == StoryStage.FIND_WORMHOLE || var5 == StoryStage.ESCAPE_VOID) {
                this.lifeTime = 40000;
             }
 
@@ -85,7 +85,7 @@ public final class PlayerWormHole extends PlayerStaticFar {
                   int var2 = (20000 + GlobalStatus.random.nextInt(40000)) * (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1);
                   int var3 = (20000 + GlobalStatus.random.nextInt(40000)) * (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1);
                   int var4 = (20000 + GlobalStatus.random.nextInt(40000)) * (GlobalStatus.random.nextInt(2) == 0 ? 1 : -1);
-                  if (var5 == 29 || var5 == 41) {
+                  if (var5 == StoryStage.SURVIVE_VOID_SCAN || var5 == StoryStage.ATTACK_MOTHERSHIP) {
                      this.tempVector_ = this.level.getPlayer().getPosition();
                      var2 += this.tempVector_.x + var2 * 3;
                      var3 += this.tempVector_.y + var3 * 3;

@@ -1,0 +1,56 @@
+{
+  "type": "combat",
+  "target": "alioth",
+  "description": 375,
+  "briefing": [
+    {
+      "speaker": "brent",
+      "text": 981
+    },
+    {
+      "speaker": "keith",
+      "text": 982
+    }
+  ],
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 985
+    },
+    {
+      "speaker": "keith",
+      "text": 986
+    },
+    {
+      "speaker": "brent",
+      "text": 987
+    }
+  ],
+  "encounter": [
+    {
+      "ship": "voidx",
+      "race": "void",
+      "relation": "enemy",
+      "count": 4
+    },
+    {
+      "ship": "teneta",
+      "race": "terran",
+      "relation": "ally",
+      "count": 3,
+      "hp": 600
+    }
+  ],
+  "radio": [
+    {
+      "speaker": "void",
+      "text": 983,
+      "delay": 6000
+    },
+    {
+      "speaker": "keith",
+      "text": 984
+    }
+  ],
+  "next": "dock-at-alioth"
+}

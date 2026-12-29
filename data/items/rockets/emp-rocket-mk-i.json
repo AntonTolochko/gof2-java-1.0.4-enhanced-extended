@@ -1,0 +1,24 @@
+{
+  "name": "EMP Rocket Mk I",
+  "type": "rocket",
+  "descriptionTextId": 340,
+  "techLevel": 6,
+  "price": {
+    "min": 50,
+    "max": 61,
+    "minSystem": "mido",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "narsaxa"
+  },
+  "stats": {
+    "damage": 10,
+    "empDamage": 45,
+    "rechargeMs": 1000,
+    "lifetimeMs": 1000,
+    "speed": 18
+  }
+}

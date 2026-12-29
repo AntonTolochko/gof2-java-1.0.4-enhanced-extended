@@ -1,0 +1,20 @@
+{
+  "name": "D'iol",
+  "type": "armor",
+  "descriptionTextId": 352,
+  "techLevel": 7,
+  "price": {
+    "min": 43000,
+    "max": 53894,
+    "minSystem": "nimrrod",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": true,
+    "guaranteedStation": "poseho"
+  },
+  "stats": {
+    "armor": 160
+  }
+}

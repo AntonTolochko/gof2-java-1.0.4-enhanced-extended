@@ -1,0 +1,23 @@
+{
+  "name": "ReHeat o10",
+  "type": "thermo",
+  "descriptionTextId": 337,
+  "techLevel": 8,
+  "price": {
+    "min": 14000,
+    "max": 17383,
+    "minSystem": "behen",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 25,
+    "raceRestricted": false,
+    "guaranteedStation": "kmirkk"
+  },
+  "stats": {
+    "damage": 4,
+    "rechargeMs": 170,
+    "lifetimeMs": 1000,
+    "speed": 13
+  }
+}

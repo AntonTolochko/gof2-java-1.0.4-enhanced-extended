@@ -1,0 +1,17 @@
+{
+  "name": "Ni'mrrod Muck",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 510,
+    "max": 835,
+    "minSystem": "nimrrod",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

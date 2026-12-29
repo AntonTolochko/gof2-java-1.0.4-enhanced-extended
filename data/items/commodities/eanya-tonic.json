@@ -1,0 +1,17 @@
+{
+  "name": "Eanya Tonic",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 211,
+    "max": 388,
+    "minSystem": "eanya",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

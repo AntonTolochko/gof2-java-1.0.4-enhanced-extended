@@ -1,0 +1,23 @@
+{
+  "name": "Thermic o5",
+  "type": "thermo",
+  "descriptionTextId": 337,
+  "techLevel": 7,
+  "price": {
+    "min": 8000,
+    "max": 8368,
+    "minSystem": "behen",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false,
+    "guaranteedStation": "kmirkk"
+  },
+  "stats": {
+    "damage": 3,
+    "rechargeMs": 300,
+    "lifetimeMs": 1000,
+    "speed": 12
+  }
+}

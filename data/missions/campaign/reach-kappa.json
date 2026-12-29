@@ -1,0 +1,28 @@
+{
+  "type": "wait-in-orbit",
+  "target": "kappa",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 1010
+    },
+    {
+      "speaker": "keith",
+      "text": 1011
+    },
+    {
+      "speaker": "brent",
+      "text": 1012
+    },
+    {
+      "speaker": "keith",
+      "text": 1013
+    },
+    {
+      "speaker": "brent",
+      "text": 1014
+    }
+  ],
+  "next": "equip-emp-bomb"
+}

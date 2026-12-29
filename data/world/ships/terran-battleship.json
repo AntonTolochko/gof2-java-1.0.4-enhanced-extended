@@ -1,0 +1,16 @@
+{
+  "name": "-",
+  "hull": 100,
+  "cargoCapacity": 50,
+  "price": 19600,
+  "primarySlots": 1,
+  "secondarySlots": 2,
+  "turretSlots": 0,
+  "equipmentSlots": 5,
+  "handlingHundredths": 50,
+  "model": "terran-battleship",
+  "previewDistance": 2000,
+  "hangarOffset": 0,
+  "randomShop": false,
+  "randomNpc": false
+}

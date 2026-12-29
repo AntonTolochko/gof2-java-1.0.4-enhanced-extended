@@ -1,0 +1,22 @@
+{
+  "name": "Hiroto Proscan",
+  "type": "scanner",
+  "descriptionTextId": 362,
+  "techLevel": 6,
+  "price": {
+    "min": 33500,
+    "max": 33732,
+    "minSystem": "oombak",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "sporrk"
+  },
+  "stats": {
+    "scanTimeMs": 1800,
+    "showClassA": false,
+    "showCargo": true
+  }
+}

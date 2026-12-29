@@ -1,0 +1,27 @@
+{
+  "name": "U'tool",
+  "type": "cloak",
+  "descriptionTextId": 367,
+  "techLevel": 6,
+  "price": {
+    "min": 38000,
+    "max": 41953,
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": true,
+    "guaranteedStation": "kane"
+  },
+  "stats": {
+    "durationMs": 28000,
+    "cooldownMs": 32000
+  },
+  "enhanced": {
+    "stats": {
+      "durationMs": 10000,
+      "cooldownMs": 5000
+    }
+  }
+}

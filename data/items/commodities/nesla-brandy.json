@@ -1,0 +1,17 @@
+{
+  "name": "Nesla Brandy",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 258,
+    "max": 337,
+    "minSystem": "nesla",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

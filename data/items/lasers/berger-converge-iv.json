@@ -1,0 +1,23 @@
+{
+  "name": "Berger Converge IV",
+  "type": "laser",
+  "descriptionTextId": 328,
+  "techLevel": 6,
+  "price": {
+    "min": 13000,
+    "max": 13217,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "gukkion"
+  },
+  "stats": {
+    "damage": 12,
+    "rechargeMs": 900,
+    "lifetimeMs": 2200,
+    "speed": 20
+  }
+}

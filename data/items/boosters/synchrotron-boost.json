@@ -1,0 +1,22 @@
+{
+  "name": "Synchrotron Boost",
+  "type": "booster",
+  "descriptionTextId": 357,
+  "techLevel": 7,
+  "price": {
+    "min": 14300,
+    "max": 16549,
+    "minSystem": "weymire",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false,
+    "guaranteedStation": "ekrr-urra"
+  },
+  "stats": {
+    "boostPercent": 160,
+    "rechargeMs": 12000,
+    "durationMs": 5600
+  }
+}

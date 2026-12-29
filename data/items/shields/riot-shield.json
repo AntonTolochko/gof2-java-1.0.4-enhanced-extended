@@ -1,0 +1,21 @@
+{
+  "name": "Riot Shield",
+  "type": "shield",
+  "descriptionTextId": 349,
+  "techLevel": 3,
+  "price": {
+    "min": 4600,
+    "max": 5327,
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": "anesa"
+  },
+  "stats": {
+    "capacity": 80,
+    "rechargeMs": 46000
+  }
+}

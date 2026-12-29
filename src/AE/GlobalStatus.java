@@ -12,8 +12,7 @@ import javax.microedition.midlet.MIDlet;
 public final class GlobalStatus {
    public static boolean musicOn = true;
    public static boolean sfxOn = true;
-   public static boolean vibrationOn = true;
-   public static boolean invertedControlsOn = true;
+   public static boolean invertedControlsOn = false;
    public static int musicVolume = 2;
    public static int sfxVolume = 2;
    public static int language = 6;
@@ -62,12 +61,6 @@ public final class GlobalStatus {
    public static boolean paused = false;
    public static ApplicationManager applicationManager;
    public static IApplicationModule[] scenes;
-
-   public static void vibrate(int var0) {
-      if (vibrationOn) {
-         display.vibrate(var0);
-      }
-   }
 
    public static void resetHints() {
       shopHelpShown = false;

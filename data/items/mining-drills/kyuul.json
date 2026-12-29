@@ -1,0 +1,21 @@
+{
+  "name": "K'yuul",
+  "type": "mining-drill",
+  "descriptionTextId": 364,
+  "techLevel": 5,
+  "price": {
+    "min": 31400,
+    "max": 41782,
+    "minSystem": "eanya",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": true,
+    "guaranteedStation": "taygete"
+  },
+  "stats": {
+    "handlingPercent": 80,
+    "yieldPercent": 30
+  }
+}

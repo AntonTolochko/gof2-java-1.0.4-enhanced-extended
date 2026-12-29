@@ -1,0 +1,21 @@
+{
+  "name": "AB-3 \"Kingfisher\"",
+  "type": "tractor-beam",
+  "descriptionTextId": 356,
+  "techLevel": 7,
+  "price": {
+    "min": 52700,
+    "max": 61948,
+    "minSystem": "aquila",
+    "maxSystem": "suteo"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "taygete"
+  },
+  "stats": {
+    "automatic": true,
+    "scanTimeMs": 2000
+  }
+}

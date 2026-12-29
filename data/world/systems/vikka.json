@@ -1,0 +1,33 @@
+{
+  "name": "V'ikka",
+  "safety": 2,
+  "visibleByDefault": true,
+  "race": "vossk",
+  "position": [
+    52,
+    61,
+    45
+  ],
+  "starTexture": 5,
+  "starRGB": [
+    19,
+    16,
+    22
+  ],
+  "jumpgate": "trry-trry",
+  "stations": [
+    "trry-trry",
+    "narrki",
+    "metokka",
+    "perrka",
+    "marrkka"
+  ],
+  "connections": [
+    "skloptorr",
+    "buntta",
+    "oombak",
+    "magnetar",
+    "augmenta"
+  ],
+  "drink": "vikka-fusel"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Cicero",
+  "hull": 125,
+  "cargoCapacity": 25,
+  "price": 52300,
+  "primarySlots": 2,
+  "secondarySlots": 1,
+  "turretSlots": 0,
+  "equipmentSlots": 6,
+  "handlingHundredths": 155,
+  "model": "cicero",
+  "previewDistance": 1024,
+  "hangarOffset": -182,
+  "randomShop": true,
+  "randomNpc": true
+}

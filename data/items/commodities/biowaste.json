@@ -1,0 +1,17 @@
+{
+  "name": "Biowaste",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 1,
+  "price": {
+    "min": 4,
+    "max": 16,
+    "minSystem": "vikka",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

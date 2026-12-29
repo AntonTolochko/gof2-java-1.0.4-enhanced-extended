@@ -174,7 +174,7 @@ public final class Gun {
                var7.projectilesDir[var10].y >>= 12;
                var7.projectilesDir[var10].z >>= 12;
                var7.projectilesTimeLeft[var10] = var7.range;
-               if (!var7.friendGun && var7.ammo > 0 && var3 != null && var3.getType() == 1) {
+               if (!var7.friendGun && var7.ammo > 0 && var3 != null && var3.getType() == ItemGroup.SECONDARY) {
                   var7.ammo--;
                   var3.changeAmount(-1);
                   if (var7.ammo == 0) {
@@ -193,14 +193,14 @@ public final class Gun {
    }
 
    public final void ignite() {
-      if (this.subType == 7) {
+      if (this.subType == ItemType.NUKE) {
          Status.bombsUsed++;
       }
 
       if (this.targets != null) {
          for (int var1 = 0; var1 < this.targets.length; var1++) {
             this.tempTarget = this.targets[var1];
-            if ((this.subType != 6 || !this.tempTarget.isAsteroid()) && this.tempTarget.isActive()) {
+            if ((this.subType != ItemType.EMP_BOMB || !this.tempTarget.isAsteroid()) && this.tempTarget.isActive()) {
                for (int var2 = 0; var2 < this.projectilesPos.length; var2++) {
                   this.tempPos.set(this.projectilesPos[var2]);
                   this.tempVector = this.tempTarget.transform.getPosition(this.tempVector);
@@ -212,9 +212,9 @@ public final class Gun {
                         var6 = 1.0F;
                      }
 
-                     int var4 = Globals.getItems()[this.index].getAttribute(10);
-                     if (this.subType == 7) {
-                        if (var4 != -979797979) {
+                     int var4 = Globals.getItems()[this.index].getAttribute(Item.ATTR_EMP_DAMAGE);
+                     if (this.subType == ItemType.NUKE) {
+                        if (var4 != Item.NO_ATTRIBUTE) {
                            this.tempTarget.setEmpForce_(var4 * var6);
                         }
 
@@ -239,7 +239,7 @@ public final class Gun {
          }
       }
 
-      boolean var5 = this.subType == 7;
+      boolean var5 = this.subType == ItemType.NUKE;
       this.level.flashScreen(var5 ? 3 : 4);
       GlobalStatus.soundManager.playSfx(var5 ? 11 : 12);
       if (this.sparks != null) {
@@ -258,7 +258,7 @@ public final class Gun {
          int var4 = 0;
          if (this.targets != null) {
             boolean var5;
-            boolean var6 = (var5 = this.subType == 7 || this.subType == 6) || this.subType == 4 || this.subType == 5;
+            boolean var6 = (var5 = this.subType == ItemType.NUKE || this.subType == ItemType.EMP_BOMB) || this.subType == ItemType.ROCKET || this.subType == ItemType.TORPEDO;
 
             label95:
             for (int var7 = 0; var7 < var3.targets.length; var7++) {
@@ -291,7 +291,7 @@ public final class Gun {
                            break label95;
                         }
 
-                        if ((var9 = Globals.getItems()[var3.index].getAttribute(10)) != -979797979) {
+                        if ((var9 = Globals.getItems()[var3.index].getAttribute(Item.ATTR_EMP_DAMAGE)) != Item.NO_ATTRIBUTE) {
                            var3.tempTarget.damageEmp(var9, var3.friendGun);
                         }
 
@@ -313,7 +313,7 @@ public final class Gun {
             if (this.projectilesTimeLeft[var12] > 0) {
                this.projectilesTimeLeft[var12] = this.projectilesTimeLeft[var12] - (int)var1;
                this.projectilesPos[var12].add(this.projectilesDir[var12]);
-               if (this.projectilesTimeLeft[var12] <= 0 && (this.subType == 7 || this.subType == 6)) {
+               if (this.projectilesTimeLeft[var12] <= 0 && (this.subType == ItemType.NUKE || this.subType == ItemType.EMP_BOMB)) {
                   this.ignite();
                }
             } else {

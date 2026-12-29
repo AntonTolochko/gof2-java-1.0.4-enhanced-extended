@@ -1,0 +1,23 @@
+{
+  "name": "Sh'koom",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 6,
+  "price": {
+    "min": 13000,
+    "max": 16392,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": true,
+    "guaranteedStation": "gukkion"
+  },
+  "stats": {
+    "damage": 10,
+    "rechargeMs": 600,
+    "lifetimeMs": 2000,
+    "speed": 17
+  }
+}

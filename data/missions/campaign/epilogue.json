@@ -1,0 +1,24 @@
+{
+  "type": "dock",
+  "target": "alioth",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 1194
+    },
+    {
+      "speaker": "keith",
+      "text": 1195
+    },
+    {
+      "speaker": "keith",
+      "text": 1196
+    },
+    {
+      "speaker": "keith",
+      "text": 1197
+    }
+  ],
+  "next": "complete"
+}

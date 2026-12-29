@@ -1,0 +1,40 @@
+{
+  "type": "dock",
+  "target": "alioth",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "brent",
+      "text": 973
+    },
+    {
+      "speaker": "keith",
+      "text": 974
+    },
+    {
+      "speaker": "brent",
+      "text": 975
+    },
+    {
+      "speaker": "keith",
+      "text": 976
+    },
+    {
+      "speaker": "brent",
+      "text": 977
+    },
+    {
+      "speaker": "security-man",
+      "text": 978
+    },
+    {
+      "speaker": "keith",
+      "text": 979
+    },
+    {
+      "speaker": "brent",
+      "text": 980
+    }
+  ],
+  "next": "defend-alioth"
+}

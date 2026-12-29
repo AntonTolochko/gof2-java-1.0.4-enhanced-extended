@@ -1,0 +1,20 @@
+{
+  "name": "ZMI Optistore",
+  "type": "cargo-compressor",
+  "descriptionTextId": 354,
+  "techLevel": 1,
+  "price": {
+    "min": 2100,
+    "max": 2448,
+    "minSystem": "prospero",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 80,
+    "raceRestricted": false,
+    "guaranteedStation": "emisto"
+  },
+  "stats": {
+    "cargoPercent": 15
+  }
+}

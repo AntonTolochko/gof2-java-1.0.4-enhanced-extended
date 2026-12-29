@@ -1,0 +1,17 @@
+{
+  "name": "Hydraulics",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 2,
+  "price": {
+    "min": 56,
+    "max": 77,
+    "minSystem": "pan",
+    "maxSystem": "wolf-reiser"
+  },
+  "availability": {
+    "chance": 70,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,32 @@
+{
+  "type": "combat",
+  "target": "sahi",
+  "description": 379,
+  "briefing": [
+    {
+      "speaker": "carla",
+      "text": 1041
+    },
+    {
+      "speaker": "keith",
+      "text": 1042
+    },
+    {
+      "speaker": "void",
+      "text": 1043
+    },
+    {
+      "speaker": "carla",
+      "text": 1044
+    },
+    {
+      "speaker": "keith",
+      "text": 1045
+    },
+    {
+      "speaker": "carla",
+      "text": 1046
+    }
+  ],
+  "next": "wait-in-void"
+}

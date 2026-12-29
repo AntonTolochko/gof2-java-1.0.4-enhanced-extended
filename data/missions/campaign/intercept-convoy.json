@@ -1,0 +1,29 @@
+{
+  "type": "combat",
+  "target": "dekato",
+  "description": 386,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 1145
+    }
+  ],
+  "success": [
+    {
+      "speaker": "keith",
+      "text": 1147
+    },
+    {
+      "speaker": "brent",
+      "text": 1148
+    }
+  ],
+  "radio": [
+    {
+      "speaker": "midorian",
+      "text": 1146,
+      "delay": 5000
+    }
+  ],
+  "next": "return-to-nehma"
+}

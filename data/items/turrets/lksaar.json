@@ -1,0 +1,24 @@
+{
+  "name": "L'ksaar",
+  "type": "turret",
+  "descriptionTextId": 348,
+  "techLevel": 6,
+  "price": {
+    "min": 140000,
+    "max": 176824,
+    "minSystem": "suteo",
+    "maxSystem": "vulpes"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": true,
+    "guaranteedStation": "nehebru"
+  },
+  "stats": {
+    "damage": 12,
+    "rechargeMs": 100,
+    "lifetimeMs": 3000,
+    "speed": 22,
+    "rotationSpeed": 100
+  }
+}

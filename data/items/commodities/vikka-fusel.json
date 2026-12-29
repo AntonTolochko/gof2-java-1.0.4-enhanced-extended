@@ -1,0 +1,17 @@
+{
+  "name": "V'ikka Fusel",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 237,
+    "max": 322,
+    "minSystem": "vikka",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

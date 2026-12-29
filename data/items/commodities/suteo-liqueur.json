@@ -1,0 +1,17 @@
+{
+  "name": "Suteo Liqueur",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 139,
+    "max": 195,
+    "minSystem": "suteo",
+    "maxSystem": "wolf-reiser"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Union Beer",
+  "type": "commodity",
+  "descriptionTextId": 370,
+  "techLevel": 1,
+  "price": {
+    "min": 105,
+    "max": 178,
+    "minSystem": "union",
+    "maxSystem": "pescal-inartu"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

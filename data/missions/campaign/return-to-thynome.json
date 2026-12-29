@@ -1,0 +1,46 @@
+{
+  "type": "dock",
+  "target": "thynome",
+  "description": 381,
+  "briefing": [
+    {
+      "speaker": "keith",
+      "text": 1095
+    }
+  ],
+  "success": [
+    {
+      "speaker": "khador",
+      "text": 1096
+    },
+    {
+      "speaker": "keith",
+      "text": 1097
+    },
+    {
+      "speaker": "khador",
+      "text": 1098
+    },
+    {
+      "speaker": "keith",
+      "text": 1099
+    },
+    {
+      "speaker": "khador",
+      "text": 1100
+    },
+    {
+      "speaker": "keith",
+      "text": 1101
+    },
+    {
+      "speaker": "khador",
+      "text": 1102
+    },
+    {
+      "speaker": "keith",
+      "text": 1103
+    }
+  ],
+  "next": "collect-void-essence"
+}

@@ -16,7 +16,7 @@ public final class Status {
    private static int jumpgatesUsed;
    private static int cargoSalvaged;
    private static int unused_;
-   private static int currentCampaignMissionIndex;
+   private static int storyId;
    public static Standing standing;
    private static Ship playersShip;
    private static Mission mission;
@@ -44,19 +44,21 @@ public final class Status {
    public static int baseArmour;
    public static long lastLoadingTime;
    public static Station voidStation = new Station();
+   static final int NO_WORMHOLE = -1;
+   static final int WORMHOLES_DISABLED = -10;
    public static int wormholeSystem;
    public static int wormholeStation;
    public static int lastVisitedNonVoidOrbit;
    public static int wormHoleTick;
    public static long loadingTime;
    public static long loadingsCount;
-   public static boolean[] minedOreTypes = new boolean[11];
-   public static boolean[] minedCoreTypes = new boolean[11];
+   public static boolean[] minedOreTypes = new boolean[Item.ORE_COUNT];
+   public static boolean[] minedCoreTypes = new boolean[Item.ORE_COUNT];
    public static int missionGoodsCarried;
    public static int minedOre;
    public static int minedCores;
    public static int boughtBooze;
-   public static boolean[] drinkTypesPossesed = new boolean[22];
+   public static boolean[] drinkTypesPossesed = new boolean[Item.DRINK_COUNT];
    public static int destroyedJunk;
    public static boolean[] systemsVisited = new boolean[ModConfig.SYSTEM_COUNT];
    public static int passengersCarried;
@@ -169,7 +171,7 @@ public final class Status {
 
          if (var1 == null) {
             Generator var5 = new Generator();
-            var0.setShopItems(Generator.createShopItems(var0, currentCampaignMissionIndex));
+            var0.setShopItems(Generator.createShopItems(var0, getStoryProgress()));
             var0.setShopShips(Generator.getShipBuyList(var0));
             var0.setBarAgents(var5.createAgents(var0));
          }
@@ -201,29 +203,33 @@ public final class Status {
          }
       }
 
-      if (!gameWon() && currentCampaignMissionIndex >= 32 && var0.getId() != currentMissions[0].getTargetStation()) {
+      if (!gameWon() && getStoryProgress() >= StoryStage.RETURN_TO_THYNOME && var0.getId() != currentMissions[0].getTargetStation()) {
          if (++wormHoleTick > 10) {
             wormHoleTick = 0;
-            boolean var19 = false;
-
-            while (!var19) {
-               wormholeSystem = GlobalStatus.random.nextInt(ModConfig.SYSTEM_COUNT);
-               if (visibleSystems[wormholeSystem]
-                  && wormholeSystem != 10
-                  && wormholeSystem != 15
-                  && (!mission.isCampaignMission() || mission.getTargetStation() != wormholeStation)) {
-                  var19 = true;
-                  SolarSystem var24;
-                  wormholeStation = (var24 = Galaxy.loadSystem_(wormholeSystem)).getStations()[GlobalStatus.random.nextInt(var24.getStations().length)];
-               }
-            }
-
-            return;
+            relocateWormhole();
          }
       } else if (gameWon()) {
-         wormholeStation = -10;
-         wormholeSystem = -10;
+         wormholeStation = WORMHOLES_DISABLED;
+         wormholeSystem = WORMHOLES_DISABLED;
       }
+   }
+
+   private static boolean wormholeCandidate(int system) {
+      return visibleSystems[system] && system != SystemIds.YMIRR && system != SystemIds.MIDO;
+   }
+
+   private static void relocateWormhole() {
+      // Neither a mission lock nor an empty pool can change during a reroll.
+      if (mission.isCampaignMission() && mission.getTargetStation() == wormholeStation) return;
+      int first = 0;
+      while (first < visibleSystems.length && !wormholeCandidate(first)) first++;
+      if (first == visibleSystems.length) return;
+
+      do {
+         wormholeSystem = GlobalStatus.random.nextInt(ModConfig.SYSTEM_COUNT);
+      } while (!wormholeCandidate(wormholeSystem));
+      int[] stations = Galaxy.loadSystem_(wormholeSystem).getStations();
+      wormholeStation = stations[GlobalStatus.random.nextInt(stations.length)];
    }
 
    public static void setPassengers(int var0) {
@@ -260,23 +266,34 @@ public final class Status {
    }
 
    public static void setCurrentCampaignMission(int var0) {
-      currentCampaignMissionIndex = var0;
+      storyId = var0;
    }
 
    public static int getCurrentCampaignMission() {
-      return currentCampaignMissionIndex;
+      return storyId;
+   }
+
+   // Extra missions inherit the last V3 milestone for unlocks and difficulty.
+   // Scenes, mission data and saves always use the permanent ID instead.
+   public static int getStoryProgress() {
+      return storyId >= 0 && storyId < StoryData.PROGRESS.length ? StoryData.PROGRESS[storyId] : storyId;
    }
 
    public static void nextCampaignMission() {
-      Campaign.enter(++currentCampaignMissionIndex);
+      if (storyId < 0 || storyId >= StoryData.NEXT.length) return;
+      int next = StoryData.NEXT[storyId];
+      if (next < 0) return;
+      Campaign.finish(storyId, getCampaignMission());
+      storyId = next;
+      Campaign.enter(storyId);
    }
 
    public static boolean gameWon() {
-      return currentCampaignMissionIndex > 44;
+      return getStoryProgress() >= StoryStage.COMPLETE;
    }
 
    public static boolean inEmptyOrbit() {
-      return currentCampaignMissionIndex < 2 && currentStation.getId() == 78 || inAlienOrbit() && currentCampaignMissionIndex > 42;
+      return getStoryProgress() < StoryStage.MINE_FIRST_LOAD && currentStation.getId() == StationIds.VAR_HASTRA || inAlienOrbit() && getStoryProgress() > StoryStage.ESCAPE_VOID;
    }
 
    public static boolean inAlienOrbit() {
@@ -329,11 +346,12 @@ public final class Status {
                      return var4;
                   }
                   break;
-               case 15:
+               case Campaign.EQUIP_ITEM:
+                  int required = var4.isCampaignMission() ? var4.getCommodityIndex() : var4.getStatusValue_();
                   Item[] var11 = playersShip.getEquipment();
 
                   for (int var14 = 0; var14 < var11.length; var14++) {
-                     if (var11[var14] != null && var11[var14].getIndex() == var4.getStatusValue_()) {
+                     if (var11[var14] != null && var11[var14].getIndex() == required) {
                         return var4;
                      }
                   }
@@ -376,9 +394,9 @@ public final class Status {
                   boolean var7 = false;
 
                   for (int var8 = 0; var8 < var9.length; var8++) {
-                     if (var9[var8] != null && var9[var8].getType() == 0) {
+                     if (var9[var8] != null && var9[var8].getType() == ItemGroup.PRIMARY) {
                         var12 = true;
-                     } else if (var9[var8] != null && var9[var8].getSort() == Item.SORT_ARMOUR) {
+                     } else if (var9[var8] != null && var9[var8].getSort() == ItemType.ARMOR) {
                         var7 = true;
                      }
                   }
@@ -485,7 +503,7 @@ public final class Status {
          for (int var1 = 0; var1 < currentSolarSystem.getStations().length; var1++) {
             for (int var2 = 0; var2 < var3.length; var2++) {
                if (currentSolarSystem.getStations()[var1] == var3[var2].getId()) {
-                  if (currentCampaignMissionIndex == 0) {
+                  if (storyId == StoryStage.INTRO) {
                      currSysPlanetNames[var1] = "";
                   } else {
                      currSysPlanetNames[var1] = var3[var2].getName();
@@ -720,30 +738,30 @@ public final class Status {
       waitingGoods = null;
       specialAgents = FileRead.loadAgents();
       standing = new Standing();
-      wormholeStation = -1;
-      wormholeSystem = -1;
-      lastVisitedNonVoidOrbit = 0;
+      wormholeStation = NO_WORMHOLE;
+      wormholeSystem = NO_WORMHOLE;
+      lastVisitedNonVoidOrbit = StationIds.NEHEBRU;
       GlobalStatus.resetHints();
       Mission var8 = Mission.emptyMission_;
       currentMissions[1] = var8;
       boolean var9 = false;
-      currentCampaignMissionIndex = 0;
-      startStoryMission(new Mission(4, 0, 78));
+      storyId = StoryStage.INTRO;
+      Campaign.enter(storyId);
       Mission var10;
       mission = var10 = currentMissions[0];
-      (playersShip = Globals.getShips()[10].cloneBase()).setRace(0);
+      (playersShip = Globals.getShips()[ShipIds.PHANTOM].cloneBase()).setRace(0);
       playersShip.setSellingPrice();
-      setCurrentStation_andInitSystem_(Galaxy.getStation(78));
+      setCurrentStation_andInitSystem_(Galaxy.getStation(getCampaignMission().getTargetStation()));
       playersShip.setCargo(null);
-      Item var18 = Globals.getItems()[3].makeItem();
+      Item var18 = Globals.getItems()[ItemIds.VSKORR].makeItem();
       playersShip.setEquipment(var18, 0);
-      Item var16 = Globals.getItems()[3].makeItem();
+      Item var16 = Globals.getItems()[ItemIds.VSKORR].makeItem();
       playersShip.setEquipment(var16, 1);
-      Item var11 = Globals.getItems()[54].makeItem();
+      Item var11 = Globals.getItems()[ItemIds.FLUXED_MATTER_SHIELD].makeItem();
       playersShip.setEquipment(var11, 0);
-      Item var12 = Globals.getItems()[59].makeItem();
+      Item var12 = Globals.getItems()[ItemIds.TYOL].makeItem();
       playersShip.setEquipment(var12, 0);
-      Item var13 = Globals.getItems()[82].makeItem();
+      Item var13 = Globals.getItems()[ItemIds.TELTA_ECOSCAN].makeItem();
       playersShip.setEquipment(var13, 0);
       baseArmour = playersShip.getBaseArmour();
       shield = playersShip.getShield();

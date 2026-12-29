@@ -1,84 +1,8 @@
 package GoF2;
 
 public final class Ship {
-   public static final short[] SHIP_PREVIEW_SCALING = new short[]{
-      622,
-      1338,
-      1066,
-      783,
-      1181,
-      912,
-      939,
-      1471,
-      1199,
-      1192,
-      763,
-      1633,
-      1103,
-      2000,
-      2000,
-      2000,
-      1802,
-      1930,
-      1590,
-      1205,
-      1024,
-      1623,
-      1266,
-      1038,
-      1370,
-      1370,
-      1110,
-      1276,
-      1722,
-      1553,
-      975,
-      1175,
-      627,
-      1185,
-      916,
-      767,
-      1738
-   };
-   public static final short[] SHIP_HANGAR_OFFSETS = new short[]{
-      24,
-      -51,
-      -37,
-      78,
-      -197,
-      8,
-      -14,
-      37,
-      -104,
-      121,
-      -100,
-      -381,
-      -132,
-      0,
-      0,
-      0,
-      -520,
-      -137,
-      -206,
-      0,
-      -182,
-      -347,
-      2,
-      -61,
-      -116,
-      -254,
-      -316,
-      -40,
-      -182,
-      -372,
-      -68,
-      -160,
-      -142,
-      131,
-      -102,
-      -72,
-      -402
-   };
+   public static final short[] SHIP_PREVIEW_SCALING = ModConfig.PREVIEW_DISTANCE;
+   public static final short[] SHIP_HANGAR_OFFSETS = ModConfig.HANGAR_OFFSET;
    private final int id;
    private final int baseHP;
    private int basePrice;
@@ -97,7 +21,8 @@ public final class Ship {
    private int extendedHandlingPercent;
    private int passengersCapacity;
    private int firePower;
-   private boolean repairBot;
+   private int hullRepairMs;
+   private int armorRepairMs;
    private boolean jumpDrive;
    private boolean cloak;
    private int race;
@@ -111,11 +36,11 @@ public final class Ship {
       this.cargo = 0;
       this.price = price;
       this.basePrice = price;
-      this.itemTypeSlots = new int[4];
-      this.itemTypeSlots[0] = primarySlots;
-      this.itemTypeSlots[1] = secondarySlots;
-      this.itemTypeSlots[2] = turretSlots;
-      this.itemTypeSlots[3] = equipmentSlots;
+      this.itemTypeSlots = new int[ItemGroup.SLOT_COUNT];
+      this.itemTypeSlots[ItemGroup.PRIMARY] = primarySlots;
+      this.itemTypeSlots[ItemGroup.SECONDARY] = secondarySlots;
+      this.itemTypeSlots[ItemGroup.TURRET] = turretSlots;
+      this.itemTypeSlots[ItemGroup.EQUIPMENT] = equipmentSlots;
       this.handling = handlingHundredths / 100.0F;
       this.equipped = new Item[primarySlots + secondarySlots + turretSlots + equipmentSlots];
       this.cargoHold = null;
@@ -196,7 +121,15 @@ public final class Ship {
    }
 
    public final boolean hasRepairBot() {
-      return this.repairBot;
+      return this.hullRepairMs > 0;
+   }
+
+   public final int getHullRepairMs() {
+      return this.hullRepairMs;
+   }
+
+   public final int getArmorRepairMs() {
+      return this.armorRepairMs;
    }
 
    public final int getFirePower() {
@@ -223,7 +156,7 @@ public final class Ship {
       return this.cargoHold;
    }
 
-   public final void refreshCargoSpaceUnsafe(Item[] var1) {
+   final void restoreCargo(Item[] var1) {
       this.cargoHold = var1;
       this.cargo = 0;
 
@@ -232,12 +165,10 @@ public final class Ship {
       }
 
       this.refreshValue();
-      if (Status.maxFreeCargo < this.getFreeCargo()) {
-         Status.maxFreeCargo = this.getFreeCargo();
-      }
    }
 
    public final Item getFirstEquipmentOfSort(int var1) {
+      if (this.equipped == null) return null;
       for (int var2 = 0; var2 < this.equipped.length; var2++) {
          if (this.equipped[var2] != null && this.equipped[var2].getSort() == var1) {
             return this.equipped[var2];
@@ -284,7 +215,7 @@ public final class Ship {
    }
 
    public final boolean removeCargo(int var1) {
-      return this.removeCargo(131, 9999999);
+      return this.removeCargo(ItemIds.ALIEN_REMAINS, 9999999);
    }
 
    public final boolean removeCargo(int var1, int var2) {
@@ -398,7 +329,8 @@ public final class Ship {
    }
 
    private void refreshValue() {
-      this.repairBot = false;
+      this.hullRepairMs = 0;
+      this.armorRepairMs = 0;
       this.jumpDrive = false;
       this.cloak = false;
       this.shield = 0;
@@ -432,41 +364,42 @@ public final class Ship {
 
    private void applyEquipment(Item module) {
       switch (module.getSort()) {
-         case 0:
-         case 1:
-         case 2:
-         case 3:
-         case 8:
+         case ItemType.LASER:
+         case ItemType.BLASTER:
+         case ItemType.AUTOCANNON:
+         case ItemType.THERMO:
+         case ItemType.TURRET:
             this.firePower += module.getAttribute(Item.ATTR_DAMAGE);
             break;
-         case Item.SORT_SHIELD:
+         case ItemType.SHIELD:
             this.shield = module.getAttribute(Item.ATTR_SHIELD_CAPACITY);
             this.shieldRegenTime = module.getAttribute(Item.ATTR_SHIELD_RECHARGE_MS);
             break;
-         case Item.SORT_ARMOUR:
+         case ItemType.ARMOR:
             this.additionalArmour = module.getAttribute(Item.ATTR_ARMOUR);
             break;
-         case Item.SORT_COMPRESSOR:
+         case ItemType.CARGO_COMPRESSOR:
             this.extendedCargo += module.getAttribute(Item.ATTR_CARGO_PERCENT);
             break;
-         case Item.SORT_BOOSTER:
+         case ItemType.BOOSTER:
             this.boostPercent = module.getAttribute(Item.ATTR_BOOST_PERCENT);
             this.boostDuration = module.getAttribute(Item.ATTR_BOOST_DURATION_MS);
             this.boostRegenTime = module.getAttribute(Item.ATTR_BOOST_RECHARGE_MS);
             break;
-         case Item.SORT_REPAIR_BOT:
-            this.repairBot = true;
+         case ItemType.REPAIR_BOT:
+            this.hullRepairMs = module.getHullRepairMs();
+            this.armorRepairMs = module.getArmorRepairMs();
             break;
-         case Item.SORT_NOZZLE:
+         case ItemType.STEERING_NOZZLE:
             this.extendedHandlingPercent = module.getAttribute(Item.ATTR_HANDLING_PERCENT);
             break;
-         case Item.SORT_JUMP_DRIVE:
+         case ItemType.JUMP_DRIVE:
             this.jumpDrive = true;
             break;
-         case Item.SORT_CABIN:
+         case ItemType.CABIN:
             this.passengersCapacity += module.getAttribute(Item.ATTR_PASSENGERS);
             break;
-         case Item.SORT_CLOAK:
+         case ItemType.CLOAK:
             this.cloak = true;
             break;
       }
@@ -535,7 +468,7 @@ public final class Ship {
       this.price = hull.price;
       // Preserve the original conversion through hundredths on each clone.
       this.handling = hull.handling * 100.0F / 100.0F;
-      this.equipped = new Item[itemTypeSlots[0] + itemTypeSlots[1] + itemTypeSlots[2] + itemTypeSlots[3]];
+      this.equipped = new Item[itemTypeSlots[ItemGroup.PRIMARY] + itemTypeSlots[ItemGroup.SECONDARY] + itemTypeSlots[ItemGroup.TURRET] + itemTypeSlots[ItemGroup.EQUIPMENT]];
       this.refreshValue();
    }
 

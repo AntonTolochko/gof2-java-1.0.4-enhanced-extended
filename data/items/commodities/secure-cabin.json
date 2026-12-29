@@ -1,0 +1,17 @@
+{
+  "name": "Secure Cabin",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 0,
+    "max": 0,
+    "minSystem": "augmenta",
+    "maxSystem": "augmenta"
+  },
+  "availability": {
+    "chance": 0,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

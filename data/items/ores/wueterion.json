@@ -1,0 +1,18 @@
+{
+  "name": "Wueterion",
+  "type": "ore",
+  "descriptionTextId": 371,
+  "techLevel": 1,
+  "price": {
+    "min": 46,
+    "max": 69,
+    "minSystem": "skloptorr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": "rrostam"
+  },
+  "stats": {}
+}

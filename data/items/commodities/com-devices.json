@@ -1,0 +1,17 @@
+{
+  "name": "Com. Devices",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 75,
+    "max": 230,
+    "minSystem": "nesla",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

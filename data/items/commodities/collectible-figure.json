@@ -1,0 +1,17 @@
+{
+  "name": "Collectible Figure",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 5,
+  "price": {
+    "min": 10,
+    "max": 10000,
+    "minSystem": "nimrrod",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 2,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

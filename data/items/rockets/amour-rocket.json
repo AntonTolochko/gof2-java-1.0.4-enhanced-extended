@@ -1,0 +1,29 @@
+{
+  "name": "Amour Rocket",
+  "type": "rocket",
+  "descriptionTextId": 339,
+  "techLevel": 5,
+  "price": {
+    "min": 50,
+    "max": 63,
+    "minSystem": "mido",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false
+  },
+  "stats": {
+    "damage": 72,
+    "empDamage": 34,
+    "rechargeMs": 2000,
+    "lifetimeMs": 1000,
+    "speed": 16
+  },
+  "recipe": [
+    { "item": "electronics", "quantity": 3 },
+    { "item": "energy-cells", "quantity": 1 },
+    { "item": "plastics", "quantity": 2 }
+  ],
+  "blueprintPrice": 2000
+}

@@ -1,0 +1,47 @@
+{
+  "type": "deliver-goods",
+  "target": "thynome",
+  "objective": {
+    "item": "void-essence",
+    "quantity": 5
+  },
+  "description": 382,
+  "success": [
+    {
+      "speaker": "khador",
+      "text": 1104
+    },
+    {
+      "speaker": "keith",
+      "text": 1105
+    },
+    {
+      "speaker": "carla",
+      "text": 1106
+    },
+    {
+      "speaker": "keith",
+      "text": 1107
+    },
+    {
+      "speaker": "carla",
+      "text": 1108
+    },
+    {
+      "speaker": "keith",
+      "text": 1109
+    },
+    {
+      "speaker": "carla",
+      "text": 1110
+    },
+    {
+      "speaker": "keith",
+      "text": 1111
+    }
+  ],
+  "reward": {
+    "blueprint": "khador-drive"
+  },
+  "next": "meet-brent-at-nehma"
+}

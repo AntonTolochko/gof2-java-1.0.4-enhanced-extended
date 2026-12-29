@@ -1,0 +1,12 @@
+{
+  "type": "combat",
+  "target": "var-hastra",
+  "description": 389,
+  "briefing": [
+    {
+      "speaker": "info",
+      "text": 853
+    }
+  ],
+  "next": "dock-var-hastra"
+}

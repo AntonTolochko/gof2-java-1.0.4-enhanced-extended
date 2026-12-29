@@ -1,0 +1,23 @@
+{
+  "name": "S'koonn",
+  "type": "torpedo",
+  "descriptionTextId": 341,
+  "techLevel": 3,
+  "price": {
+    "min": 170,
+    "max": 172,
+    "minSystem": "magnetar",
+    "maxSystem": "pescal-inartu"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": true,
+    "guaranteedStation": "narsaxa"
+  },
+  "stats": {
+    "damage": 140,
+    "rechargeMs": 4000,
+    "lifetimeMs": 4000,
+    "speed": 10
+  }
+}

@@ -1,6 +1,6 @@
 [
   {
-    "modelGroupId": 1,
+    "ship": "betty",
     "parts": [
       {
         "modelId": 13002,
@@ -101,7 +101,7 @@
     ]
   },
   {
-    "modelGroupId": 2,
+    "ship": "teneta",
     "parts": [
       {
         "modelId": 13007,
@@ -238,7 +238,7 @@
     ]
   },
   {
-    "modelGroupId": 4,
+    "ship": "badger",
     "parts": [
       {
         "modelId": 13025,
@@ -363,7 +363,7 @@
     ]
   },
   {
-    "modelGroupId": 5,
+    "ship": "dace",
     "parts": [
       {
         "modelId": 13030,
@@ -524,7 +524,7 @@
     ]
   },
   {
-    "modelGroupId": 6,
+    "ship": "inflict",
     "parts": [
       {
         "modelId": 13041,
@@ -637,7 +637,7 @@
     ]
   },
   {
-    "modelGroupId": 7,
+    "ship": "hector",
     "parts": [
       {
         "modelId": 13047,
@@ -714,7 +714,7 @@
     ]
   },
   {
-    "modelGroupId": 8,
+    "ship": "anaan",
     "parts": [
       {
         "modelId": 13052,
@@ -875,7 +875,7 @@
     ]
   },
   {
-    "modelGroupId": 3,
+    "ship": "hiro",
     "parts": [
       {
         "modelId": 13016,
@@ -1000,7 +1000,7 @@
     ]
   },
   {
-    "modelGroupId": 12,
+    "ship": "hernstein",
     "parts": [
       {
         "modelId": 13053,
@@ -1269,7 +1269,7 @@
     ]
   },
   {
-    "modelGroupId": 13,
+    "ship": "type-43",
     "parts": [
       {
         "modelId": 13067,
@@ -1502,7 +1502,7 @@
     ]
   },
   {
-    "modelGroupId": 17,
+    "ship": "kinzer",
     "parts": [
       {
         "modelId": 13067,
@@ -1903,7 +1903,7 @@
     ]
   },
   {
-    "modelGroupId": 22,
+    "ship": "aegir",
     "parts": [
       {
         "modelId": 13018,
@@ -2388,7 +2388,7 @@
     ]
   },
   {
-    "modelGroupId": 27,
+    "ship": "hera",
     "parts": [
       {
         "modelId": 13002,
@@ -2681,7 +2681,7 @@
     ]
   },
   {
-    "modelGroupId": 28,
+    "ship": "taipan",
     "parts": [
       {
         "modelId": 13070,
@@ -3190,7 +3190,7 @@
     ]
   },
   {
-    "modelGroupId": 26,
+    "ship": "tyrion",
     "parts": [
       {
         "modelId": 13070,
@@ -3531,7 +3531,7 @@
     ]
   },
   {
-    "modelGroupId": 29,
+    "ship": "veteran",
     "parts": [
       {
         "modelId": 13070,
@@ -3860,7 +3860,7 @@
     ]
   },
   {
-    "modelGroupId": 30,
+    "ship": "mantis",
     "parts": [
       {
         "modelId": 13067,
@@ -4045,7 +4045,7 @@
     ]
   },
   {
-    "modelGroupId": 31,
+    "ship": "berger-crossxt",
     "parts": [
       {
         "modelId": 13071,
@@ -4242,7 +4242,7 @@
     ]
   },
   {
-    "modelGroupId": 21,
+    "ship": "cicero",
     "parts": [
       {
         "modelId": 13014,
@@ -4367,7 +4367,7 @@
     ]
   },
   {
-    "modelGroupId": 25,
+    "ship": "velasco",
     "parts": [
       {
         "modelId": 13002,
@@ -4552,7 +4552,7 @@
     ]
   },
   {
-    "modelGroupId": 23,
+    "ship": "groza",
     "parts": [
       {
         "modelId": 13067,
@@ -4857,7 +4857,7 @@
     ]
   },
   {
-    "modelGroupId": 24,
+    "ship": "azov",
     "parts": [
       {
         "modelId": 13008,
@@ -5054,7 +5054,7 @@
     ]
   },
   {
-    "modelGroupId": 37,
+    "ship": "cormorant",
     "parts": [
       {
         "modelId": 13067,
@@ -5371,7 +5371,7 @@
     ]
   },
   {
-    "modelGroupId": 19,
+    "ship": "hatsuyuki",
     "parts": [
       {
         "modelId": 13067,
@@ -5508,7 +5508,7 @@
     ]
   },
   {
-    "modelGroupId": 18,
+    "ship": "ward",
     "parts": [
       {
         "modelId": 13070,
@@ -5681,7 +5681,7 @@
     ]
   },
   {
-    "modelGroupId": 20,
+    "ship": "nuyang-ii",
     "parts": [
       {
         "modelId": 13064,
@@ -5950,7 +5950,7 @@
     ]
   },
   {
-    "modelGroupId": 32,
+    "ship": "salvehn",
     "parts": [
       {
         "modelId": 13064,
@@ -6195,7 +6195,7 @@
     ]
   },
   {
-    "modelGroupId": 33,
+    "ship": "wasp",
     "parts": [
       {
         "modelId": 13070,
@@ -6284,7 +6284,7 @@
     ]
   },
   {
-    "modelGroupId": 35,
+    "ship": "razor-6",
     "parts": [
       {
         "modelId": 13067,
@@ -6445,7 +6445,7 @@
     ]
   },
   {
-    "modelGroupId": 36,
+    "ship": "night-owl",
     "parts": [
       {
         "modelId": 13071,
@@ -6654,7 +6654,7 @@
     ]
   },
   {
-    "modelGroupId": 34,
+    "ship": "furious-flounder",
     "parts": [
       {
         "modelId": 13064,
@@ -6779,7 +6779,7 @@
     ]
   },
   {
-    "modelGroupId": 15,
+    "ship": "terran-battleship",
     "parts": [
       {
         "modelId": 13067,
@@ -7024,7 +7024,7 @@
     ]
   },
   {
-    "modelGroupId": 10,
+    "ship": "hsoc",
     "parts": [
       {
         "modelId": 13062,
@@ -7041,7 +7041,7 @@
     ]
   },
   {
-    "modelGroupId": 11,
+    "ship": "phantom",
     "parts": [
       {
         "modelId": 13063,
@@ -7082,7 +7082,7 @@
     ]
   },
   {
-    "modelGroupId": 16,
+    "ship": "terran-transport",
     "parts": [
       {
         "modelId": 13095,
@@ -7183,7 +7183,7 @@
     ]
   },
   {
-    "modelGroupId": 9,
+    "ship": "voidx",
     "parts": [
       {
         "modelId": 13061,
@@ -7224,7 +7224,7 @@
     ]
   },
   {
-    "modelGroupId": 14,
+    "ship": "vossk-transport",
     "parts": [
       {
         "modelId": 13072,

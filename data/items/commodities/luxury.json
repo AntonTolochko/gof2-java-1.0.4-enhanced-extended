@@ -1,0 +1,17 @@
+{
+  "name": "Luxury",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 7,
+  "price": {
+    "min": 450,
+    "max": 2500,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Wolf-Reiser",
+  "safety": 0,
+  "visibleByDefault": false,
+  "race": "terran",
+  "position": [
+    75,
+    20,
+    35
+  ],
+  "starTexture": 0,
+  "starRGB": [
+    4,
+    0,
+    40
+  ],
+  "jumpgate": "thynome",
+  "stations": [
+    "thynome"
+  ],
+  "connections": [
+    "aquila"
+  ],
+  "drink": "wolf-reiser-brandy"
+}

@@ -1,0 +1,32 @@
+{
+  "type": "dock",
+  "target": "var-hastra",
+  "description": 389,
+  "success": [
+    {
+      "speaker": "gunant",
+      "text": 899
+    },
+    {
+      "speaker": "keith",
+      "text": 900
+    },
+    {
+      "speaker": "gunant",
+      "text": 901
+    },
+    {
+      "speaker": "keith",
+      "text": 902
+    },
+    {
+      "speaker": "gunant",
+      "text": 903
+    },
+    {
+      "speaker": "info",
+      "text": 904
+    }
+  ],
+  "next": "equip-ship"
+}

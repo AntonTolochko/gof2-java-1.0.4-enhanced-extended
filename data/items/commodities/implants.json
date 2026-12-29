@@ -1,0 +1,17 @@
+{
+  "name": "Implants",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 8,
+  "price": {
+    "min": 5000,
+    "max": 12000,
+    "minSystem": "wolf-reiser",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 25,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

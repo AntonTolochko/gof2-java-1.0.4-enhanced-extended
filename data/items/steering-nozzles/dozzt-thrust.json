@@ -1,0 +1,20 @@
+{
+  "name": "D'ozzt Thrust",
+  "type": "steering-nozzle",
+  "descriptionTextId": 360,
+  "techLevel": 5,
+  "price": {
+    "min": 4700,
+    "max": 5735,
+    "minSystem": "ymirr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": true,
+    "guaranteedStation": "ekrr-urra"
+  },
+  "stats": {
+    "handlingPercent": 70
+  }
+}

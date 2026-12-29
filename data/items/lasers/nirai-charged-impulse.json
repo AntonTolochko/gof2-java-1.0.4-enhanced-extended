@@ -1,0 +1,23 @@
+{
+  "name": "Nirai Charged Impulse",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 3,
+  "price": {
+    "min": 8510,
+    "max": 10685,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false,
+    "guaranteedStation": "gukkion"
+  },
+  "stats": {
+    "damage": 7,
+    "rechargeMs": 380,
+    "lifetimeMs": 2000,
+    "speed": 16
+  }
+}

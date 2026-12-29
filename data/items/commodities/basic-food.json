@@ -1,0 +1,17 @@
+{
+  "name": "Basic Food",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 1,
+  "price": {
+    "min": 3,
+    "max": 10,
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 60,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

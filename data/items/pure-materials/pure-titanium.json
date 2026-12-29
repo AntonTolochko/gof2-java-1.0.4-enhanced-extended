@@ -1,0 +1,22 @@
+{
+  "name": "Titanium Core",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 120,
+    "max": 810,
+    "minSystem": "nimrrod",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false,
+    "guaranteedStation": "parrenkk"
+  },
+  "stats": {},
+  "enhanced": {
+    "name": "Pure Titanium",
+    "description": "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+  }
+}

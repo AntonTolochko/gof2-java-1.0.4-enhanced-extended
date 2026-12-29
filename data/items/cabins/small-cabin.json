@@ -1,0 +1,20 @@
+{
+  "name": "Small Cabin",
+  "type": "cabin",
+  "descriptionTextId": 366,
+  "techLevel": 3,
+  "price": {
+    "min": 2600,
+    "max": 3252,
+    "minSystem": "magnetar",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 70,
+    "raceRestricted": false,
+    "guaranteedStation": "kane"
+  },
+  "stats": {
+    "passengers": 3
+  }
+}

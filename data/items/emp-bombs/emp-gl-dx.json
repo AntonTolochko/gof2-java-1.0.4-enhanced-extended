@@ -1,0 +1,25 @@
+{
+  "name": "EMP GL DX",
+  "type": "emp-bomb",
+  "descriptionTextId": 344,
+  "techLevel": 6,
+  "price": {
+    "min": 330,
+    "max": 360,
+    "minSystem": "weymire",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": false,
+    "guaranteedStation": "sporrk"
+  },
+  "stats": {
+    "damage": 4,
+    "empDamage": 300,
+    "rechargeMs": 5200,
+    "lifetimeMs": 5200,
+    "speed": 10,
+    "magnitude": 37000
+  }
+}

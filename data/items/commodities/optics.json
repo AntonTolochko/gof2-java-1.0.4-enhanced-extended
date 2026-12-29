@@ -1,0 +1,17 @@
+{
+  "name": "Optics",
+  "type": "commodity",
+  "descriptionTextId": 369,
+  "techLevel": 7,
+  "price": {
+    "min": 50,
+    "max": 180,
+    "minSystem": "magnetar",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 50,
+    "raceRestricted": false
+  },
+  "stats": {}
+}

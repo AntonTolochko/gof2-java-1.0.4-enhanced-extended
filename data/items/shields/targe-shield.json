@@ -1,0 +1,21 @@
+{
+  "name": "Targe Shield",
+  "type": "shield",
+  "descriptionTextId": 349,
+  "techLevel": 1,
+  "price": {
+    "min": 1500,
+    "max": 1828,
+    "minSystem": "augmenta",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 80,
+    "raceRestricted": false,
+    "guaranteedStation": "anesa"
+  },
+  "stats": {
+    "capacity": 50,
+    "rechargeMs": 20000
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Ultracompact",
+  "type": "cargo-compressor",
+  "descriptionTextId": 354,
+  "techLevel": 5,
+  "price": {
+    "min": 13000,
+    "max": 17040,
+    "minSystem": "prospero",
+    "maxSystem": "pan"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": false,
+    "guaranteedStation": "emisto"
+  },
+  "stats": {
+    "cargoPercent": 40
+  }
+}

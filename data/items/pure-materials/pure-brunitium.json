@@ -1,0 +1,22 @@
+{
+  "name": "Brunitium Core",
+  "type": "ore-core",
+  "descriptionTextId": 372,
+  "techLevel": 3,
+  "price": {
+    "min": 129,
+    "max": 675,
+    "minSystem": "pescal-inartu",
+    "maxSystem": "mido"
+  },
+  "availability": {
+    "chance": 15,
+    "raceRestricted": false,
+    "guaranteedStation": "parrenkk"
+  },
+  "stats": {},
+  "enhanced": {
+    "name": "Pure Brunitium",
+    "description": "A pure crafting material mined from class A asteroid cores. One ton can also be refined from 30 tons of matching ore at a station."
+  }
+}

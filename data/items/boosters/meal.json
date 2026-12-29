@@ -1,0 +1,22 @@
+{
+  "name": "Me'al",
+  "type": "booster",
+  "descriptionTextId": 358,
+  "techLevel": 7,
+  "price": {
+    "min": 38700,
+    "max": 42656,
+    "minSystem": "weymire",
+    "maxSystem": "nimrrod"
+  },
+  "availability": {
+    "chance": 20,
+    "raceRestricted": true,
+    "guaranteedStation": "ekrr-urra"
+  },
+  "stats": {
+    "boostPercent": 200,
+    "rechargeMs": 16000,
+    "durationMs": 6000
+  }
+}

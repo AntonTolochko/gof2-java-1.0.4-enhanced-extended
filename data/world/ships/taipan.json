@@ -1,0 +1,16 @@
+{
+  "name": "Taipan",
+  "hull": 176,
+  "cargoCapacity": 50,
+  "price": 102100,
+  "primarySlots": 3,
+  "secondarySlots": 2,
+  "turretSlots": 0,
+  "equipmentSlots": 6,
+  "handlingHundredths": 113,
+  "model": "taipan",
+  "previewDistance": 1276,
+  "hangarOffset": -40,
+  "randomShop": true,
+  "randomNpc": true
+}

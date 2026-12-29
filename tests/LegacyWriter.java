@@ -1,0 +1,144 @@
+package GoF2;
+
+import AE.GlobalStatus;
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+
+// Test fixture only. The Enhanced MIDlet never writes V3 records.
+public final class LegacyWriter extends LegacySaveReader {
+   private byte[] recordStoreToByteArray() throws IOException {
+      ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+      DataOutputStream out = new DataOutputStream(bytes);
+      writeFlags(out, Galaxy.getVisitedStations(), LEGACY_STATIONS);
+
+      out.writeInt(Status.getCredits());
+      out.writeInt(Status.getRating());
+      out.writeLong(Status.getPlayingTime());
+      writeExperience(out);
+      out.writeInt(Status.getCurrentCampaignMission());
+      this.writeMission(out, Status.getFreelanceMission());
+      this.writeMission(out, Status.getCampaignMission());
+      writeCounters(out);
+      writeWormhole(out);
+
+      writeMining(out);
+
+      writeFlags(out, Status.systemsVisited, LEGACY_SYSTEMS);
+
+      writeStatistics(out);
+      writeMedals(out);
+
+      writeShip(out);
+
+      writeItems(out, Status.getShip().getCargo());
+      writeRecent(out);
+      writeStation(out, Status.getStation());
+      writeStanding(out);
+      out.writeInt(1);
+      out.writeInt(1);
+      BluePrint[] plans = Status.getBluePrints();
+      for (int i = 0; i < LEGACY_BLUEPRINTS; i++) {
+         writeBlueprint(out, plans[i]);
+      }
+
+      writeGoods(out);
+
+      writeWingmen(out);
+
+      writeFlags(out, Status.visibleSystems, LEGACY_SYSTEMS);
+      writePrices(out, LEGACY_ITEMS);
+      Agent[] agents = Status.getSpecialAgents();
+      for (int i = 0; i < LEGACY_AGENTS; i++) {
+         writeAgent(out, agents[i]);
+      }
+
+      writeHints(out);
+      out.writeBoolean(GlobalStatus.jumpDriveHelpShown);
+      out.writeBoolean(GlobalStatus.cloakHelpShown);
+      writeEnhancedProgress(out, plans);
+      return bytes.toByteArray();
+   }
+
+   private static void writePrices(DataOutputStream out, int n) throws IOException {
+      for (int i = 0; i < n; i++) {
+         out.writeInt(Status.highestItemPrices[i]);
+      }
+      for (int i = 0; i < n; i++) {
+         out.writeInt(Status.lowestItemPrices[i]);
+      }
+      out.write(Status.highestItemPriceSystems, 0, n);
+      out.write(Status.lowestItemPriceSystems, 0, n);
+   }
+
+   private static void writeBlueprint(DataOutputStream out, BluePrint recipe) throws IOException {
+      int slots = stockRecipeWireSlots(recipe);
+      for (int i = 0; i < slots; i++) {
+         out.writeInt(i < recipe.missingComponentsTons.length ? recipe.missingComponentsTons[i] : 0);
+      }
+      out.writeInt(recipe.investedCredits);
+      out.writeBoolean(recipe.unlocked);
+      out.writeInt(recipe.timesProduced);
+      out.writeInt(recipe.productionStationId);
+      out.writeUTF(recipe.productionStationName == null ? "" : recipe.productionStationName);
+   }
+
+   private static void writeEnhancedProgress(DataOutputStream out, BluePrint[] plans) throws IOException {
+      writeBlueprint(out, plans[LEGACY_BLUEPRINTS]);
+      out.writeInt(RECIPE_PROGRESS);
+      out.writeInt(plans[ModConfig.PLAN_RHODA_BLACKHOLE].missingComponentsTons[4]);
+      out.writeInt(plans[ModConfig.PLAN_YIN_CO_SHADOW_NINJA].missingComponentsTons[6]);
+      writeCatalogProgress(out, plans);
+   }
+
+   // Extra records after RCP1 use tag, byte length, catalog ID, payload.
+   // Nothing is appended until there is state beyond the original slots.
+   private static void writeCatalogProgress(DataOutputStream out, BluePrint[] plans) throws IOException {
+      for (int id = LEGACY_ITEMS; id < Status.highestItemPrices.length; id++) {
+         if (Status.highestItemPrices[id] != 0 || Status.lowestItemPrices[id] != 0) {
+            out.writeInt(PRICE_RECORD);
+            out.writeInt(14);
+            out.writeInt(id);
+            out.writeInt(Status.highestItemPrices[id]);
+            out.writeInt(Status.lowestItemPrices[id]);
+            out.writeByte(Status.highestItemPriceSystems[id]);
+            out.writeByte(Status.lowestItemPriceSystems[id]);
+         }
+      }
+      for (int i = LEGACY_BLUEPRINTS + 1; i < plans.length; i++) {
+         BluePrint plan = plans[i];
+         if (!plan.unlocked && plan.timesProduced == 0 && plan.productionStationId < 0 && plan.investedCredits == 0) {
+            continue;
+         }
+         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+         DataOutputStream block = new DataOutputStream(bytes);
+         block.writeInt(plan.getIndex());
+         int[] parts = plan.getIngredientList();
+         block.writeInt(parts.length);
+         for (int j = 0; j < parts.length; j++) {
+            block.writeInt(parts[j]);
+         }
+         writeBlueprint(block, plan);
+         block.close();
+         out.writeInt(PLAN_RECORD);
+         out.writeInt(bytes.size());
+         out.write(bytes.toByteArray());
+      }
+      for (int id = LEGACY_SYSTEMS; id < Status.systemsVisited.length; id++) {
+         out.writeInt(SYSTEM_RECORD);
+         out.writeInt(6);
+         out.writeInt(id);
+         out.writeBoolean(Status.systemsVisited[id]);
+         out.writeBoolean(Status.visibleSystems[id]);
+      }
+      boolean[] stations = Galaxy.getVisitedStations();
+      for (int id = LEGACY_STATIONS; id < stations.length; id++) {
+         if (stations[id]) {
+            out.writeInt(STATION_RECORD);
+            out.writeInt(5);
+            out.writeInt(id);
+            out.writeBoolean(true);
+         }
+      }
+   }
+}

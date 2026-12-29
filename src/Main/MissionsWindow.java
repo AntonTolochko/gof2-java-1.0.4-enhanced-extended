@@ -5,8 +5,9 @@ import AE.GlobalStatus;
 import AE.Math.AEMath;
 import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
+import GoF2.ShipIds;
+import GoF2.ItemIds;
 import GoF2.Achievements;
-import GoF2.GameText;
 import GoF2.Item;
 import GoF2.Layout;
 import GoF2.Mission;
@@ -57,12 +58,12 @@ public final class MissionsWindow {
 
       if (!Status.gameWon()) {
          String var3 = Status.replaceTokens(
-            GlobalStatus.gameText.getText(GameText.CAMPAIGN_MISSION_DESC[Status.getCurrentCampaignMission()]),
+            GlobalStatus.gameText.storyDescription(Status.getCurrentCampaignMission()),
             Status.getCampaignMission().getTargetStationName(),
             "#"
          );
          this.storyMissionRows = Font.splitToLines(var3, GlobalStatus.screenWidth - 2 * this.innerWindowOffsetX - 4);
-      } else if (Achievements.gotAllGoldMedals() && Status.getShip().getIndex() != 8) {
+      } else if (Achievements.gotAllGoldMedals() && Status.getShip().getIndex() != ShipIds.VOIDX) {
          this.alienShipMission = true;
          String var4 = GlobalStatus.gameText.getText(326);
          this.storyMissionRows = Font.splitToLines(var4, GlobalStatus.screenWidth - 2 * this.innerWindowOffsetX - 4);
@@ -233,7 +234,7 @@ public final class MissionsWindow {
                   Item[] var2;
                   if ((var2 = Status.getShip().getCargo()) != null) {
                      for (int var3 = 0; var3 < var2.length; var3++) {
-                        if (var2[var3].setUnsaleable() && var2[var3].getIndex() == 116) {
+                        if (var2[var3].setUnsaleable() && var2[var3].getIndex() == ItemIds.SECURE_CONTAINER) {
                            Status.getShip().removeCargo(var2[var3]);
                            this.hangarNeedsUpdate = true;
                            break;

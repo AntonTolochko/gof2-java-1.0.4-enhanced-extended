@@ -1,0 +1,23 @@
+{
+  "name": "Sh'gaal",
+  "type": "blaster",
+  "descriptionTextId": 331,
+  "techLevel": 4,
+  "price": {
+    "min": 18900,
+    "max": 23918,
+    "minSystem": "kontrr",
+    "maxSystem": "eanya"
+  },
+  "availability": {
+    "chance": 40,
+    "raceRestricted": true,
+    "guaranteedStation": "barrtu"
+  },
+  "stats": {
+    "damage": 10,
+    "rechargeMs": 430,
+    "lifetimeMs": 1000,
+    "speed": 17
+  }
+}

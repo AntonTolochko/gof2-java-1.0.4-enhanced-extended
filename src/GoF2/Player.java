@@ -51,17 +51,17 @@ public final class Player {
       this.hp = var2;
       this.maxHp = var2;
       this.updateDamageRate();
-      this.guns = new Gun[3][];
+      this.guns = new Gun[ItemGroup.WEAPON_COUNT][];
       if (var3 > 0) {
-         this.guns[0] = new Gun[var3];
+         this.guns[ItemGroup.PRIMARY] = new Gun[var3];
       }
 
       if (var4 > 0) {
-         this.guns[1] = new Gun[var4];
+         this.guns[ItemGroup.SECONDARY] = new Gun[var4];
       }
 
       if (var5 > 0) {
-         this.guns[2] = new Gun[var5];
+         this.guns[ItemGroup.TURRET] = new Gun[var5];
       }
 
       this.transform = new Matrix();
@@ -443,9 +443,9 @@ public final class Player {
    }
 
    public final void resetGunDelay(int var1) {
-      if (this.guns != null && 0 < this.guns.length && this.guns[0] != null) {
-         for (int var2 = 0; var2 < this.guns[0].length; var2++) {
-            this.guns[0][var2].timeSinceLastShot = 0;
+      if (this.guns != null && 0 < this.guns.length && this.guns[ItemGroup.PRIMARY] != null) {
+         for (int var2 = 0; var2 < this.guns[ItemGroup.PRIMARY].length; var2++) {
+            this.guns[ItemGroup.PRIMARY][var2].timeSinceLastShot = 0;
          }
       }
    }
@@ -457,16 +457,16 @@ public final class Player {
                this.guns[var1][var6].timeSinceLastShot = 0;
                if (this.playShootSound) {
                   switch (this.guns[var1][var6].subType) {
-                     case 4:
+                     case ItemType.ROCKET:
                         GlobalStatus.soundManager.playSfx(8);
                         break;
-                     case 5:
+                     case ItemType.TORPEDO:
                         GlobalStatus.soundManager.playSfx(9);
                         break;
-                     case 6:
+                     case ItemType.EMP_BOMB:
                         GlobalStatus.soundManager.playSfx(10);
                         break;
-                     case 7:
+                     case ItemType.NUKE:
                         GlobalStatus.soundManager.playSfx(10);
                   }
                }
@@ -490,22 +490,22 @@ public final class Player {
       if (this.guns != null && var1 < this.guns.length && var1 >= 0 && this.guns[var1] != null) {
          for (int var9 = 0; var9 < var11.guns[var2].length; var9++) {
             Gun var10;
-            if (((var10 = var11.guns[var2][var9]).subType == 7 || var10.subType == 6) && var10.projectilesTimeLeft[0] >= 0) {
+            if (((var10 = var11.guns[var2][var9]).subType == ItemType.NUKE || var10.subType == ItemType.EMP_BOMB) && var10.projectilesTimeLeft[0] >= 0) {
                var10.ignite();
             } else if (var10.index == var13 && var10.timeSinceLastShot > var10.reloadTimeMilis) {
                if (var10.shoot(var14, var6, var4)) {
                   if (var11.playShootSound) {
                      switch (var11.guns[var2][var9].subType) {
-                        case 4:
+                        case ItemType.ROCKET:
                            GlobalStatus.soundManager.playSfx(8);
                            break;
-                        case 5:
+                        case ItemType.TORPEDO:
                            GlobalStatus.soundManager.playSfx(9);
                            break;
-                        case 6:
+                        case ItemType.EMP_BOMB:
                            GlobalStatus.soundManager.playSfx(10);
                            break;
-                        case 7:
+                        case ItemType.NUKE:
                            GlobalStatus.soundManager.playSfx(10);
                      }
                   }

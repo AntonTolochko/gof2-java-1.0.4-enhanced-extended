@@ -1,0 +1,16 @@
+{
+  "name": "VoidX",
+  "hull": 450,
+  "cargoCapacity": 30,
+  "price": 8115000,
+  "primarySlots": 4,
+  "secondarySlots": 4,
+  "turretSlots": 0,
+  "equipmentSlots": 15,
+  "handlingHundredths": 155,
+  "model": "voidx",
+  "previewDistance": 1199,
+  "hangarOffset": -104,
+  "randomShop": false,
+  "randomNpc": false
+}

@@ -1,6 +1,7 @@
 var J = Java.type;
 var Files = J('java.nio.file.Files');
 var Paths = J('java.nio.file.Paths');
+load(String(Paths.get(__DIR__, 'World.js')));
 var UTF8 = J('java.nio.charset.StandardCharsets').UTF_8;
 var JavaString = J('java.lang.String');
 var Zip = J('java.util.zip.ZipFile');
@@ -190,7 +191,7 @@ function itemRecord(row, slots, itemId, location) {
     }
     var seenIngredients = {};
     row.ingredientIds.forEach(function(id, index) {
-        if (id < 0 || id >= fixedCounts.items || id === itemId || seenIngredients[id] ||
+        if (id < 0 || id >= (catalog ? catalog.length : fixedCounts.items) || id === itemId || seenIngredients[id] ||
                 row.ingredientQuantities[index] < 1) {
             throw location + ' has an invalid or duplicate recipe ingredient';
         }
@@ -202,9 +203,14 @@ function encode(descriptor, rows, stock, location) {
     if (!Array.isArray(rows)) throw location + ' must contain an array';
     var key = descriptor.key;
     var count = fixedCounts[key];
-    if (stock) count = stock.length;
+    if (World.keys[key]) count = World.keys[key].length;
+    else if (key === 'items' && catalog) count = catalog.length;
+    else if (stock) count = stock.length;
     else if (descriptor.text) count = 1198;
-    else if (groupIds[key]) count = groupIds[key].length;
+    else if (groupIds[key]) {
+        count = groupIds[key].length;
+        if (command === 'create' && enhancedWorld && rows.length > count) count = rows.length;
+    }
     if (!descriptor.names && rows.length !== count) {
         throw location + ' must keep ' + count + ' records in their original order';
     }
@@ -221,11 +227,13 @@ function encode(descriptor, rows, stock, location) {
                 if (key === 'agents' || key === 'ships' || key === 'stations') {
                     if (row.id !== (original ? original.id : i)) throw at + ' must keep its original ID';
                 }
-                if (groupIds[key] && row.modelGroupId !== (original ? original.modelGroupId : groupIds[key][i])) {
+                if (groupIds[key] && row.modelGroupId !== (original ? original.modelGroupId :
+                    i < groupIds[key].length ? groupIds[key][i] :
+                    (key === 'shipparts' ? fixedCounts.ships : fixedCounts.stations + 2) + 1 + i - groupIds[key].length)) {
                     throw at + ' must keep its original modelGroupId';
                 }
                 if (key === 'items') {
-                    var slots = original ? original.ingredientIds.length : (recipeSlots[i] || 0);
+                    var slots = catalog ? row.ingredientIds.length : original ? original.ingredientIds.length : (recipeSlots[i] || 0);
                     row = itemRecord(row, slots, i, at);
                 }
             }
@@ -245,23 +253,38 @@ function buildOverlay(zip, tableDir, command) {
     var create = command === 'create';
     var descriptors = create ? createTableEntries() : tableEntries(zip);
     var rebuilt = {};
+    var source = {};
+    if (command !== 'export') {
+        Object.keys(descriptors).forEach(function(path) {
+            var key = descriptors[path].key;
+            source[key] = catalog && key === 'items' ? catalog :
+                World.keys[key] && !Files.exists(tableDir.resolve(path)) ? World.base(key) :
+                JSON.parse(String(new JavaString(Files.readAllBytes(tableDir.resolve(path)), UTF8)));
+        });
+        // Keyless numeric exports are for standalone round trips only.
+        if (create && catalog) {
+            ['ships', 'systems', 'stations'].forEach(function(kind) {
+                if (!source[kind].length || source[kind][0].key === undefined)
+                    throw kind + ' slot 0: expected ' + World.keys[kind][0] + ', got <missing> (keyless table)';
+            });
+        }
+        World.resolve(source);
+        if (enhancedWorld || (create && catalog)) ModelAssets.resolve(models, source);
+    }
     var tables = [];
     Object.keys(descriptors).sort().forEach(function(path) {
         var descriptor = descriptors[path];
         var stock = create ? null : decode(zip, descriptor);
         var file = tableDir.resolve(path);
         if (command === 'export') {
-            // Paths live only in source. Restore them by ID when exporting a binary table.
-            if (descriptor.key === 'items') {
-                var source = Paths.get(__DIR__, '../tables/stock/txt/items.json');
-                var icons = JSON.parse(String(new JavaString(Files.readAllBytes(source), UTF8)));
-                stock.forEach(function(row) { row.icon = icons[row.itemId].icon; });
-            }
             Files.createDirectories(file.getParent());
             Files.write(file, new JavaString(JSON.stringify(stock, null, 2) + '\n').getBytes(UTF8));
             print(path + ': ' + stock.length);
         } else {
-            var rows = JSON.parse(String(new JavaString(Files.readAllBytes(file), UTF8)));
+            var rows = source[descriptor.key];
+            if (catalog && descriptor.text) {
+                for (var i = 0; i < fixedCounts.items; i++) rows[fixedCounts.firstItemName + i] = catalog[i].name;
+            }
             var bytes = encode(descriptor, rows, stock, path);
             if (command === 'verify' && !Arrays.equals(readBytes(zip, descriptor.entry), bytes)) throw 'Round-trip differs: ' + path;
             rebuilt[String(descriptor.entry.getName())] = bytes;
@@ -286,7 +309,10 @@ function repack(zip, inputPath, overlay, outputPath, create) {
     }
     var entries = zip.entries();
     var changed = create;
-    if (create && zip.size() !== 613) throw 'Expected an archive of 613 stock assets';
+    if (create) {
+        var hasAtlas = zip.getEntry('data/interface/items.png') !== null;
+        if (zip.size() !== fixedCounts.sharedAssets + (hasAtlas ? 1 : 0)) throw 'Incomplete asset archive';
+    }
     while (entries.hasMoreElements()) {
         var entry = entries.nextElement(), name = String(entry.getName());
         if (create) {
@@ -317,12 +343,24 @@ function repack(zip, inputPath, overlay, outputPath, create) {
 
 var command = String(arguments[0]);
 var writesJar = command === 'repack' || command === 'create';
-if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || arguments.length !== (writesJar ? 4 : 3)) {
+if (['export', 'verify', 'repack', 'create'].indexOf(command) < 0 || (!(command === 'create' && (arguments.length === 5 || arguments.length === 7)) && arguments.length !== (writesJar ? 4 : 3))) {
     throw 'Usage: jjs tools/tables.js -- export|verify|repack Base.jar TableDirectory [Output.jar]\n' +
           '       jjs tools/tables.js -- create Assets.jar TableDirectory Output.jar';
 }
 var input = Paths.get(arguments[1]).toAbsolutePath().normalize();
 var tableDir = Paths.get(arguments[2]).toAbsolutePath().normalize();
+// Full builds pass the compiler output. Standalone stock checks also accept raw exported tables.
+var catalog = null;
+var enhancedWorld = arguments.length === 7;
+load(String(Paths.get(__DIR__, 'ModelAssets.js')));
+var models = enhancedWorld ? ModelAssets.scan(Paths.get(arguments[6])) : [];
+if (enhancedWorld) World.configure(arguments[5]);
+if (arguments.length >= 5) {
+    catalog = JSON.parse(String(new JavaString(Files.readAllBytes(Paths.get(arguments[4])), UTF8)));
+} else if (command !== 'export' && !Files.exists(tableDir.resolve('txt/items.json'))) {
+    load(String(Paths.get(__DIR__, 'ItemCatalog.js')));
+    catalog = ItemCatalog.compile(ItemCatalog.load(String(Paths.get(__DIR__, '../data/items'))), false, 1);
+}
 var zip = new Zip(input.toFile());
 try {
     var overlay = buildOverlay(zip, tableDir, command);

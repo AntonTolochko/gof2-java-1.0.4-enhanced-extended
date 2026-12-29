@@ -104,7 +104,7 @@
     "parts": []
   },
   {
-    "modelGroupId": 6,
+    "station": "decimus",
     "baseModelId": 3313,
     "parts": [
       {
@@ -164,7 +164,7 @@
     ]
   },
   {
-    "modelGroupId": 68,
+    "station": "orcon",
     "baseModelId": 3313,
     "parts": [
       {
@@ -314,7 +314,7 @@
     ]
   },
   {
-    "modelGroupId": 84,
+    "station": "marktesh",
     "baseModelId": 3313,
     "parts": [
       {
@@ -356,7 +356,7 @@
     ]
   },
   {
-    "modelGroupId": 43,
+    "station": "epigome",
     "baseModelId": 3313,
     "parts": [
       {
@@ -452,7 +452,7 @@
     ]
   },
   {
-    "modelGroupId": 33,
+    "station": "duhnu",
     "baseModelId": 3313,
     "parts": [
       {
@@ -485,7 +485,7 @@
     ]
   },
   {
-    "modelGroupId": 78,
+    "station": "heinsten",
     "baseModelId": 3313,
     "parts": [
       {
@@ -509,7 +509,7 @@
     ]
   },
   {
-    "modelGroupId": 77,
+    "station": "yrdal-gedal",
     "baseModelId": 3313,
     "parts": [
       {
@@ -533,7 +533,7 @@
     ]
   },
   {
-    "modelGroupId": 46,
+    "station": "ehna",
     "baseModelId": 3314,
     "parts": [
       {
@@ -629,7 +629,7 @@
     ]
   },
   {
-    "modelGroupId": 80,
+    "station": "kernstal",
     "baseModelId": 3314,
     "parts": [
       {
@@ -644,7 +644,7 @@
     ]
   },
   {
-    "modelGroupId": 48,
+    "station": "bosmeh",
     "baseModelId": 3314,
     "parts": [
       {
@@ -722,7 +722,7 @@
     ]
   },
   {
-    "modelGroupId": 88,
+    "station": "gesehn",
     "baseModelId": 3314,
     "parts": [
       {
@@ -872,7 +872,7 @@
     ]
   },
   {
-    "modelGroupId": 87,
+    "station": "hamina",
     "baseModelId": 3314,
     "parts": [
       {
@@ -1013,7 +1013,7 @@
     ]
   },
   {
-    "modelGroupId": 39,
+    "station": "nepis",
     "baseModelId": 3314,
     "parts": [
       {
@@ -1136,7 +1136,7 @@
     ]
   },
   {
-    "modelGroupId": 5,
+    "station": "poseho",
     "baseModelId": 3314,
     "parts": [
       {
@@ -1205,7 +1205,7 @@
     ]
   },
   {
-    "modelGroupId": 56,
+    "station": "kappa",
     "baseModelId": 3314,
     "parts": [
       {
@@ -1301,7 +1301,7 @@
     ]
   },
   {
-    "modelGroupId": 81,
+    "station": "kumppa",
     "baseModelId": 3314,
     "parts": [
       {
@@ -1334,7 +1334,7 @@
     ]
   },
   {
-    "modelGroupId": 98,
+    "station": "nyrand",
     "baseModelId": 3314,
     "parts": [
       {
@@ -1430,7 +1430,7 @@
     ]
   },
   {
-    "modelGroupId": 23,
+    "station": "dekato",
     "baseModelId": 3314,
     "parts": [
       {
@@ -1463,7 +1463,7 @@
     ]
   },
   {
-    "modelGroupId": 24,
+    "station": "psa-tori",
     "baseModelId": 3315,
     "parts": [
       {
@@ -1523,7 +1523,7 @@
     ]
   },
   {
-    "modelGroupId": 4,
+    "station": "gehlon",
     "baseModelId": 3315,
     "parts": [
       {
@@ -1565,7 +1565,7 @@
     ]
   },
   {
-    "modelGroupId": 96,
+    "station": "gome-c",
     "baseModelId": 3315,
     "parts": [
       {
@@ -1706,7 +1706,7 @@
     ]
   },
   {
-    "modelGroupId": 21,
+    "station": "kallsta-omba",
     "baseModelId": 3315,
     "parts": [
       {
@@ -1784,7 +1784,7 @@
     ]
   },
   {
-    "modelGroupId": 89,
+    "station": "aoeh",
     "baseModelId": 3315,
     "parts": [
       {
@@ -1934,7 +1934,7 @@
     ]
   },
   {
-    "modelGroupId": 49,
+    "station": "sahi",
     "baseModelId": 3315,
     "parts": [
       {
@@ -2021,7 +2021,7 @@
     ]
   },
   {
-    "modelGroupId": 31,
+    "station": "nehma",
     "baseModelId": 3315,
     "parts": [
       {
@@ -2108,7 +2108,7 @@
     ]
   },
   {
-    "modelGroupId": 85,
+    "station": "urda-arcturius",
     "baseModelId": 3315,
     "parts": [
       {
@@ -2357,7 +2357,7 @@
     ]
   },
   {
-    "modelGroupId": 57,
+    "station": "suttnar",
     "baseModelId": 3315,
     "parts": [
       {
@@ -2579,7 +2579,7 @@
     ]
   },
   {
-    "modelGroupId": 83,
+    "station": "plural-z",
     "baseModelId": 3315,
     "parts": [
       {
@@ -2621,7 +2621,7 @@
     ]
   },
   {
-    "modelGroupId": 79,
+    "station": "var-hastra",
     "baseModelId": 3315,
     "parts": [
       {
@@ -2672,7 +2672,7 @@
     ]
   },
   {
-    "modelGroupId": 11,
+    "station": "thynome",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3038,7 +3038,7 @@
     ]
   },
   {
-    "modelGroupId": 97,
+    "station": "kalun-amir",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3179,7 +3179,7 @@
     ]
   },
   {
-    "modelGroupId": 2,
+    "station": "mahasa",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3293,7 +3293,7 @@
     ]
   },
   {
-    "modelGroupId": 100,
+    "station": "damarque-i",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3380,7 +3380,7 @@
     ]
   },
   {
-    "modelGroupId": 42,
+    "station": "ko-on",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3485,7 +3485,7 @@
     ]
   },
   {
-    "modelGroupId": 72,
+    "station": "unotok",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3572,7 +3572,7 @@
     ]
   },
   {
-    "modelGroupId": 67,
+    "station": "inari-onu",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3632,7 +3632,7 @@
     ]
   },
   {
-    "modelGroupId": 36,
+    "station": "io-ombak",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3683,7 +3683,7 @@
     ]
   },
   {
-    "modelGroupId": 94,
+    "station": "maissa",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3779,7 +3779,7 @@
     ]
   },
   {
-    "modelGroupId": 82,
+    "station": "teres",
     "baseModelId": 3316,
     "parts": [
       {
@@ -3911,7 +3911,7 @@
     ]
   },
   {
-    "modelGroupId": 40,
+    "station": "tsoj-delev",
     "baseModelId": 3316,
     "parts": [
       {
@@ -4079,7 +4079,7 @@
     ]
   },
   {
-    "modelGroupId": 3,
+    "station": "anesa",
     "baseModelId": 3316,
     "parts": [
       {
@@ -4121,7 +4121,7 @@
     ]
   },
   {
-    "modelGroupId": 44,
+    "station": "arpalys",
     "baseModelId": 3316,
     "parts": [
       {
@@ -4298,7 +4298,7 @@
     ]
   },
   {
-    "modelGroupId": 93,
+    "station": "fejar",
     "baseModelId": 3316,
     "parts": [
       {
@@ -4520,7 +4520,7 @@
     ]
   },
   {
-    "modelGroupId": 71,
+    "station": "dis",
     "baseModelId": 3316,
     "parts": [
       {
@@ -4643,7 +4643,7 @@
     ]
   },
   {
-    "modelGroupId": 69,
+    "station": "sorox",
     "baseModelId": 3316,
     "parts": [
       {
@@ -4856,7 +4856,7 @@
     ]
   },
   {
-    "modelGroupId": 8,
+    "station": "binon",
     "baseModelId": 3316,
     "parts": [
       {
@@ -5078,7 +5078,7 @@
     ]
   },
   {
-    "modelGroupId": 74,
+    "station": "lon-nion",
     "baseModelId": 3316,
     "parts": [
       {
@@ -5273,7 +5273,7 @@
     ]
   },
   {
-    "modelGroupId": 95,
+    "station": "sobotnik",
     "baseModelId": 3316,
     "parts": [
       {
@@ -5378,7 +5378,7 @@
     ]
   },
   {
-    "modelGroupId": 25,
+    "station": "sao-noma",
     "baseModelId": 3316,
     "parts": [
       {
@@ -5501,7 +5501,7 @@
     ]
   },
   {
-    "modelGroupId": 73,
+    "station": "zepar",
     "baseModelId": 3316,
     "parts": [
       {
@@ -5696,7 +5696,7 @@
     ]
   },
   {
-    "modelGroupId": 9,
+    "station": "taygete",
     "baseModelId": 3316,
     "parts": [
       {
@@ -5864,7 +5864,7 @@
     ]
   },
   {
-    "modelGroupId": 41,
+    "station": "valadon",
     "baseModelId": 3317,
     "parts": [
       {
@@ -6122,7 +6122,7 @@
     ]
   },
   {
-    "modelGroupId": 50,
+    "station": "siameh",
     "baseModelId": 3317,
     "parts": [
       {
@@ -6263,7 +6263,7 @@
     ]
   },
   {
-    "modelGroupId": 38,
+    "station": "carme",
     "baseModelId": 3317,
     "parts": [
       {
@@ -6395,7 +6395,7 @@
     ]
   },
   {
-    "modelGroupId": 22,
+    "station": "euclades",
     "baseModelId": 3317,
     "parts": [
       {
@@ -6455,7 +6455,7 @@
     ]
   },
   {
-    "modelGroupId": 76,
+    "station": "deuter-iv",
     "baseModelId": 3317,
     "parts": [
       {
@@ -6479,7 +6479,7 @@
     ]
   },
   {
-    "modelGroupId": 66,
+    "station": "lopat",
     "baseModelId": 3317,
     "parts": [
       {
@@ -6647,7 +6647,7 @@
     ]
   },
   {
-    "modelGroupId": 10,
+    "station": "coppolite",
     "baseModelId": 3317,
     "parts": [
       {
@@ -6833,7 +6833,7 @@
     ]
   },
   {
-    "modelGroupId": 34,
+    "station": "neh-suhnu",
     "baseModelId": 3317,
     "parts": [
       {
@@ -6938,7 +6938,7 @@
     ]
   },
   {
-    "modelGroupId": 92,
+    "station": "dima",
     "baseModelId": 3317,
     "parts": [
       {
@@ -7124,7 +7124,7 @@
     ]
   },
   {
-    "modelGroupId": 90,
+    "station": "ahma-esoh",
     "baseModelId": 3317,
     "parts": [
       {
@@ -7265,7 +7265,7 @@
     ]
   },
   {
-    "modelGroupId": 45,
+    "station": "isonoma",
     "baseModelId": 3317,
     "parts": [
       {
@@ -7388,7 +7388,7 @@
     ]
   },
   {
-    "modelGroupId": 70,
+    "station": "oni",
     "baseModelId": 3317,
     "parts": [
       {
@@ -7484,7 +7484,7 @@
     ]
   },
   {
-    "modelGroupId": 37,
+    "station": "dendra-ekta",
     "baseModelId": 3317,
     "parts": [
       {
@@ -7688,7 +7688,7 @@
     ]
   },
   {
-    "modelGroupId": 32,
+    "station": "neso-aehma",
     "baseModelId": 3317,
     "parts": [
       {
@@ -7748,7 +7748,7 @@
     ]
   },
   {
-    "modelGroupId": 86,
+    "station": "genoh",
     "baseModelId": 3317,
     "parts": [
       {
@@ -7808,7 +7808,7 @@
     ]
   },
   {
-    "modelGroupId": 7,
+    "station": "emisto",
     "baseModelId": 3317,
     "parts": [
       {
@@ -7904,7 +7904,7 @@
     ]
   },
   {
-    "modelGroupId": 99,
+    "station": "alioth",
     "baseModelId": 3317,
     "parts": [
       {
@@ -8009,7 +8009,7 @@
     ]
   },
   {
-    "modelGroupId": 75,
+    "station": "kanado",
     "baseModelId": 3317,
     "parts": [
       {
@@ -8177,7 +8177,7 @@
     ]
   },
   {
-    "modelGroupId": 91,
+    "station": "festus",
     "baseModelId": 3317,
     "parts": [
       {
@@ -8381,7 +8381,7 @@
     ]
   },
   {
-    "modelGroupId": 58,
+    "station": "tornard",
     "baseModelId": 3317,
     "parts": [
       {
@@ -8567,7 +8567,7 @@
     ]
   },
   {
-    "modelGroupId": 1,
+    "station": "nehebru",
     "baseModelId": 3317,
     "parts": [
       {
@@ -8708,7 +8708,7 @@
     ]
   },
   {
-    "modelGroupId": 47,
+    "station": "himo",
     "baseModelId": 3317,
     "parts": [
       {

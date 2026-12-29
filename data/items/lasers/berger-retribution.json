@@ -1,0 +1,23 @@
+{
+  "name": "Berger Retribution",
+  "type": "laser",
+  "descriptionTextId": 327,
+  "techLevel": 5,
+  "price": {
+    "min": 11000,
+    "max": 12912,
+    "minSystem": "buntta",
+    "maxSystem": "aquila"
+  },
+  "availability": {
+    "chance": 30,
+    "raceRestricted": false,
+    "guaranteedStation": "gukkion"
+  },
+  "stats": {
+    "damage": 10,
+    "rechargeMs": 800,
+    "lifetimeMs": 2200,
+    "speed": 19
+  }
+}
