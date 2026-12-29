@@ -464,6 +464,8 @@ function checkShops() {
         setSeed: function () {}
     });
     GlobalStatus.random = new FixedRandom();
+    // A loaded fixture can already have a cached shop at the first test station.
+    Status.setLastVisitedStations(new (Java.type('GoF2.Station[]'))(3));
     Status.startNewGame();
     var snapshot = [];
     [[0, 78], [17, 14], [21, 41], [30, 10], [30, 78]].forEach(function (pair) {

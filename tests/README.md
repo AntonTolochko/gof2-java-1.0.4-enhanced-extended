@@ -69,7 +69,13 @@ if ($LASTEXITCODE) { throw 'Stock RMS' }
 - To test an existing G2SV file, append its copy's path after `-- enhanced` in the game check. Test a v1 file when changing compatibility. For legacy RMS imports use the helper above. Check that the input copy is unchanged and reload the new output in a fresh process.
 - For manual failure testing, use a throwaway profile. Save A, change credits and cargo, simulate an unsuccessful replacement there, check the failure notification and reload A after restarting. Repeat for autosave. Observe the [desktop permission rule](../AGENTS.md#protect-the-players-environment).
 
-For a cross-build check, use a temporary Enhanced catalog. Save progress with extra items, ships and locations, then add keys that sort before them and rebuild. Verify the same equipment, cargo, recipe progress, collection flags, locations and both active missions after loading. Keep the original save copy and record the two catalog revisions. The [earlier experiment](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7) used local fixtures outside this repository.
+### Catalog migration
+
+Run [CheckCatalogMigration.ps1](CheckCatalogMigration.ps1) from the repository root with the build environment above. The script creates two temporary Enhanced builds, writes a synthetic G2SV v2 file with the first and opens it in a fresh JVM with the second. It adds earlier keys and reverses the order of recipe ingredients. [The test](CheckCatalogMigration.java) checks equipment, cargo, recipe progress, collection flags, prices, locations, both missions and a second save after loading. It needs no player files.
+
+```powershell
+./tests/CheckCatalogMigration.ps1 -EmulatorDirectory $kem
+```
 
 ## Baselines and reports
 
