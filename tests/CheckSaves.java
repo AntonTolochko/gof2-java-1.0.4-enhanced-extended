@@ -399,6 +399,20 @@ public final class CheckSaves {
          storage.write(slot, previous);
          check(handler.readSummaries()[slot] == SaveSummary.INCOMPATIBLE, "version not flagged");
          check(!handler.saveGame(slot) && Arrays.equals(previous, storage.read(slot)), "replaced older format");
+         if (slot == 0) {
+            for (int action : new int[]{1, 2}) { // Load and save menus.
+               OptionsWindow menu = new OptionsWindow();
+               menu.reset_(action);
+               menu.update();
+               menu.update();
+               Object popup = field(menu, "confirmPopup").get(menu);
+               String[] rows = (String[])field(popup, "rows").get(popup);
+               check(field(menu, "notice").getBoolean(menu) &&
+                     String.join("", rows).trim().equals("Use the save converter."), "missing conversion notice");
+               menu.update();
+               check(!field(menu, "confirmPopupOpen").getBoolean(menu), "cannot dismiss conversion notice");
+            }
+         }
          storage.write(slot, rms);
          check(!handler.saveGame(slot) && Arrays.equals(rms, storage.read(slot)), "replaced RMS");
          storage.write(slot, current);
@@ -411,7 +425,7 @@ public final class CheckSaves {
             throw new AssertionError("Converted invalid data");
          } catch (IOException expected) {}
       }
-      System.out.println("PASS: file conversion, existing targets, invalid records and protected manual/auto slots");
+      System.out.println("PASS: file conversion, existing targets, invalid records, menu notices and protected manual/auto slots");
    }
 
    public static void main(String[] args) throws Exception {
