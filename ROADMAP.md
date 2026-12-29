@@ -2,7 +2,9 @@
 
 [Working instructions](AGENTS.md) · [Current architecture](docs/architecture.md) · [Issues](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues)
 
-The goal is to extend the Mascot V3 game with equipment, ships, destinations and missions inspired by Valkyrie and Supernova. Preserve existing gameplay and saves during cleanup. Changes to balance or mechanics need their own scope. Replacing the engine, rebuilding physics and recreating production art or audio sources are outside this plan.
+The current priority is to fix defects and refactor the reconstructed game for **KEmulator on modern PCs**. Preserve V3 gameplay, physics, save compatibility and the [intentional changes in Enhanced](README.md#gameplay-changes). The JAR still targets Java ME. Support for legacy phones is outside the project scope.
+
+After stabilization, consider new equipment, ships, destinations and missions inspired by Valkyrie and Supernova. The selection and order remain open. Changes to balance or mechanics need their own scope. A standalone Windows port is a long-term goal. Replacing the engine, rebuilding physics and recreating production art or audio sources are outside this plan.
 
 ## Suggested order
 

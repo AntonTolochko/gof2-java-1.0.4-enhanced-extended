@@ -1,6 +1,10 @@
 # Working on Galaxy on Fire 2 Java ME
 
-This repository targets **Galaxy on Fire 2 Java ME 1.0.4, Mascot Capsule V3**. Enhanced is the editable game. Stock is the clean comparison build. Preserve V3 gameplay, physics, save compatibility and device constraints unless the task specifically changes them. Reply in the user's language. The owner normally works in Russian.
+**Galaxy on Fire 2 Java ME 1.0.4, Mascot Capsule V3** targets KEmulator on modern PCs. Enhanced is the editable game. Stock is the clean comparison build. Reply in the user's language. The owner normally works in Russian.
+
+**Current priority.** Refactor the reconstructed sources and fix defects in the existing game before expanding content. Preserve original V3 logic, physics, save compatibility and intentional Enhanced changes. Keep bug fixes separate from behavior-preserving refactors. No detailed content plan has been agreed.
+
+**Platform.** Follow the Java ME compiler, API and format requirements of the current JAR. Legacy handset support is out of scope. Base performance decisions on KEmulator tests. A standalone Windows port is a long-term goal.
 
 This is the entry point for contributors and agents. If your client does not load it automatically, open it in the branch you are changing. See the [roadmap](ROADMAP.md) for priorities.
 
@@ -32,9 +36,9 @@ gh issue list --state open
 
 The counts show commits unique to `main` and to the checkout, in that order. Compare against the actual PR base as well. If the user supplies a ZIP, record its revision when known and use the [ZIP instructions](README.md#build-on-windows).
 
-**Catalog integration.** When resuming the catalog work, check the live state of [PR #7](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7). It started as `catalog-discovery` targeting `docs/agent-handoff`. Verify its current refs and ancestry before integrating. The PR's test report distinguishes earlier checks from the combined build. Remove this note after integration into `main`.
+**Automatic catalog discovery.** Before continuing [PR #7](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7), check its current head and base. The following two failures concern the draft branch `catalog-discovery` at `2a76c58`. The catalog in `main` still uses explicit registries.
 
-At `3a1281b`, `tools/Story.js` called a missing `World.checkSlots` during Enhanced generation. The next failure in `tests/CheckStory.js` was a reference to the removed `data/items/ids.json`. Check both on the current head. Keep `data/missions/ids.json` for the story compiler. Run `jjs tools/World.js tools/Story.js tests/CheckStory.js` with JDK 8 and follow the integration checks in `tests/README.md` before promoting this work.
+On that branch, `tools/Story.js` calls the missing `World.checkSlots` and `tests/CheckStory.js` reads the removed `data/items/ids.json`. Keep `data/missions/ids.json` for the story compiler. Verify the Enhanced build and run `jjs tools/World.js tools/Story.js tests/CheckStory.js` with JDK 8 before the [integration checks](tests/README.md). Remove this note once #7 reaches `main`.
 
 ## Protect the branch and the next session
 
@@ -74,6 +78,6 @@ Use PowerShell 7, JDK 8 with Nashorn and the Java ME SDK listed for this revisio
 
 ## Keep the next session independent
 
-Update the guide that owns the changed behavior. Link to it from other pages instead of copying instructions. Keep English as the default README and the Russian language link at the top. Update both languages of paired guides together. Record lasting trade-offs in [architecture](docs/architecture.md), priorities in [ROADMAP](ROADMAP.md), and live status in the relevant issue or PR when authorized. Git retains the detailed change history.
+Update the guide that owns the changed behavior. Link to it from other pages instead of copying instructions. When paths or data formats change, check links and examples in both languages against the target branch. Keep English as the default README and the Russian language link at the top. Update both languages of paired guides together. Record lasting trade-offs in [architecture](docs/architecture.md), priorities in [ROADMAP](ROADMAP.md), and live status in the relevant issue or PR when authorized. Git retains the detailed change history.
 
 Use the [PR template](.github/pull_request_template.md) for a handoff, including when a client skips templates. Keep the current resume point in the PR description when authorized. Before a pause, report the branch, base, pushed and tested revisions, results, skips and the next concrete action. Identify any local-only changes separately. Do not assume the next agent can read this chat.
