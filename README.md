@@ -34,7 +34,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Both variants use the current base definitions in `data/items` and `data/world`, tables and assets. Keep these shared inputs unchanged for a clean Stock comparison. Use `-OutputJar` to choose another output path.
 
-**[Saves in KEmulator](docs/saves.md).** Enhanced uses files only. It reads G2SV v1 and v2 and writes v2 on the next save. To migrate RMS, use the [offline importer](tools/ImportSaves.ps1) with the game closed. For older custom catalogs, [verify the original order](docs/saves.md#migrate-older-saves) before conversion.
+**[Saves in KEmulator](docs/saves.md).** Enhanced reads and writes only G2SV v2. Close the game and use the [offline converter](tools/ImportSaves.ps1) once for RMS or G2SV v1. For older custom catalogs, [verify the original order](docs/saves.md#migrate-older-saves) before conversion.
 
 ## Gameplay changes
 
