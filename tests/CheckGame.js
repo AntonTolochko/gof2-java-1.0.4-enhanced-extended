@@ -175,14 +175,9 @@ function checkSave() {
     var write = method(type, enhanced ? 'encode' : 'recordStoreToByteArray', []);
     Status.startNewGame();
     var data = savePath ? java.nio.file.Files.readAllBytes(savePath) : write.invoke(instance(type));
-    var legacy = enhanced && !(data[0] === 71 && data[1] === 50 && data[2] === 83 && data[3] === 86);
-    if (legacy && !java.lang.Boolean.getBoolean('gof2.checkLegacy')) {
-        throw new Error('Use tests/CheckSaves.ps1 -LegacySave for legacy RMS fixtures');
-    }
-    var record = legacy ? method('LegacySaveReader', 'readRecordFromByteArray', [array])
-        .invoke(instance('LegacySaveReader'), data) : read.invoke(instance(type), data);
+    var record = read.invoke(instance(type), data);
     var blueprintCount = enhanced ? 14 : 13;
-    expect(record.currentStation && record.egoShip && record.specialAgents, 'Incomplete RMS load');
+    expect(record.currentStation && record.egoShip && record.specialAgents, 'Incomplete save');
     expect(record.blueprints.length === blueprintCount, 'Restored blueprint count');
     expect(record.achievements.length === 37, 'Legacy medal array');
     restore(record);

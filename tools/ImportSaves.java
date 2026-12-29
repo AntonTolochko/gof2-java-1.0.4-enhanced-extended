@@ -31,61 +31,100 @@ public final class ImportSaves {
             if (count == 0) return null;
          }
       }
-      Path record = store.resolve(latest + ".rms");
+      return readFile(store.resolve(latest + ".rms"));
+   }
+
+   private static byte[] readFile(Path record) throws IOException {
       SaveStorage.checkSize(Files.size(record));
       return Files.readAllBytes(record);
+   }
+
+   // Detect the format from the record, including G2SV files in old RMS stores.
+   static byte[] convert(byte[] data) throws IOException {
+      SaveStorage.checkSize(data.length);
+      DataInputStream header = new DataInputStream(new ByteArrayInputStream(data));
+      GameRecord record;
+      if (header.readInt() == SaveSerializer.MAGIC) { // G2SV
+         int version = header.readInt();
+         if (version == SaveSerializer.VERSION) {
+            new SaveSerializer().decode(data);
+            return data; // Preserve optional sections byte for byte.
+         }
+         if (version != 1) throw new IOException("Unknown G2SV version " + version);
+         record = new LegacySaveReader().decode(data);
+      } else {
+         // V3 starts with boolean station flags. Reject damaged headers before parsing RMS.
+         for (int i = 0; i < 4; i++) {
+            if (data[i] != 0 && data[i] != 1) throw new IOException("Unrecognized save header");
+         }
+         record = new LegacySaveReader().readRecordFromByteArray(data);
+      }
+      record.restore();
+      SaveSerializer serializer = new SaveSerializer();
+      byte[] converted = serializer.encode();
+      serializer.decode(converted);
+      return converted;
+   }
+
+   private static boolean occupied(Path target) {
+      for (String suffix : new String[]{"", ".bak", ".tmp"}) {
+         Path path = target.resolveSibling(target.getFileName() + suffix);
+         if (!Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) return true;
+      }
+      return false;
    }
 
    private static boolean copy(Path suite, Path root, int slot) throws IOException {
       boolean settings = slot == SaveStorage.SETTINGS;
       String name = settings ? "settings.dat" : slot == 3 ? "autosave.sav" : "slot_" + (slot + 1) + ".sav";
       Path target = (settings ? root : root.resolve("saves")).resolve(name);
-      for (String suffix : new String[]{"", ".bak", ".tmp"}) {
-         if (!Files.notExists(target.resolveSibling(name + suffix))) {
-            System.out.println("Keeping existing " + target);
-            return false;
-         }
+      if (occupied(target)) {
+         System.out.println("Keeping existing " + target);
+         return false;
       }
       byte[] data = read(suite, settings ? "G2_Settings" : "G2_Save_" + slot);
-      boolean legacy = data == null;
-      if (legacy) data = read(suite, settings ? "GOF2_Options" : "GOF2_" + slot);
+      if (data == null) data = read(suite, settings ? "GOF2_Options" : "GOF2_" + slot);
       if (data == null) return false;
-      if (settings) {
-         data = RecordHandler.normalizeOptions(data);
-      } else {
-         SaveSerializer serializer = new SaveSerializer();
-         GameRecord record = legacy ? new LegacySaveReader().readRecordFromByteArray(data) : serializer.decode(data);
-         if (legacy || !serializer.keyed) {
-            record.restore();
-            data = serializer.encode();
-            serializer.decode(data);
-         }
-      }
+      write(target, settings ? RecordHandler.normalizeOptions(data) : convert(data));
+      return true;
+   }
+
+   private static void write(Path target, byte[] data) throws IOException {
       Files.createDirectories(target.getParent());
       Path temp = Files.createTempFile(target.getParent(), "import-", ".tmp");
       try {
          Files.write(temp, data);
          SaveStorage.verify(Files.readAllBytes(temp), data);
+         if (occupied(target)) throw new FileAlreadyExistsException(target.toString());
          Files.move(temp, target); // No replacement, including a concurrent save.
       } finally {
          Files.deleteIfExists(temp);
       }
       System.out.println("Imported " + target);
-      return true;
    }
 
    public static void main(String[] args) throws Exception {
-      Path profile = Paths.get(args[0]);
-      Path rms = Paths.get(args[1]);
-      Path standard = rms.resolve(encoded("www.fishlabs.net_Galaxy on Fire 2"));
-      Path suite = Files.isDirectory(standard) ? standard : rms;
-      Path root = profile.resolve("file/root/private_Main_GOF2MIDlet");
+      boolean single = args.length > 0 && "--file".equals(args[0]);
+      if (args.length != (single ? 3 : 2)) throw new IllegalArgumentException("Expected PROFILE RMS or --file INPUT OUTPUT");
       Field resource = FileRead.class.getDeclaredField("varClass");
       resource.setAccessible(true);
       resource.set(null, FileRead.class);
       GlobalStatus.random = new Random(1);
       Globals.OnInitialize();
       Status.startNewGame();
+      if (single) {
+         Path target = Paths.get(args[2]).toAbsolutePath();
+         if (!target.toString().toLowerCase(java.util.Locale.ROOT).endsWith(".sav"))
+            throw new IOException("Output must be a new .sav file");
+         if (occupied(target)) throw new FileAlreadyExistsException(target + " or its backup or temporary file");
+         write(target, convert(readFile(Paths.get(args[1]))));
+         return;
+      }
+      Path profile = Paths.get(args[0]);
+      Path rms = Paths.get(args[1]);
+      Path standard = rms.resolve(encoded("www.fishlabs.net_Galaxy on Fire 2"));
+      Path suite = Files.isDirectory(standard) ? standard : rms;
+      Path root = profile.resolve("file/root/private_Main_GOF2MIDlet");
       int imported = 0, failed = 0;
       for (int slot = 0; slot <= SaveStorage.SETTINGS; slot++) {
          try {

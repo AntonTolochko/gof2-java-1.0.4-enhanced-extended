@@ -8,9 +8,9 @@ import java.io.IOException;
 
 // G2SV. All integers are big endian. Directory entries are tag + byte length.
 // Use array views for decoding so a malformed block cannot consume its neighbor.
-final class SaveSerializer extends SaveFields {
-   private static final int MAGIC = 0x47325356; // G2SV
-   private static final int VERSION = 2;
+class SaveSerializer extends SaveFields {
+   static final int MAGIC = 0x47325356; // G2SV
+   static final int VERSION = 2;
    private static final int META = 0, PLAYER = 1, SHIP = 2, CARGO = 3, WORLD = 4;
    private static final int ECONOMY = 5, MISSIONS = 6, PLANS = 7, MEDALS = 8, HINTS = 9;
    private static final int[] TAGS = {
@@ -19,7 +19,6 @@ final class SaveSerializer extends SaveFields {
    };
 
    byte[] encode() throws IOException {
-      keyed = true;
       SaveBuffer buffer = new SaveBuffer(MAGIC, VERSION);
       DataOutputStream out = buffer.out;
       Station station = Status.getStation();
@@ -39,7 +38,7 @@ final class SaveSerializer extends SaveFields {
       writeItems(out, Status.getShip().getCargo());
 
       buffer.begin(TAGS[WORLD]);
-      writeSet(out, Galaxy.getVisitedStations(), StationIds.keys, 0);
+      writeSet(out, Galaxy.getVisitedStations(), StationIds.keys);
       out.writeInt(Status.systemsVisited.length);
       for (int i = 0; i < Status.systemsVisited.length; i++) {
          writeRef(out, SystemIds.keys, i);
@@ -83,28 +82,22 @@ final class SaveSerializer extends SaveFields {
       for (int i = 0; i < r.visibleSystems.length; i++) {
          r.visibleSystems[i] = Galaxy.getSystems()[i].isVisibleByDeafult();
       }
-      if (!keyed) {
-         int stations = in.readInt();
-         require(stations >= ModConfig.STOCK_STATION_COUNT && stations <= r.visitedStations.length);
-         readFlags(in, r.visitedStations, stations);
-         int systems = in.readInt();
-         require(systems >= ModConfig.STOCK_SYSTEM_COUNT && systems <= r.systemsVisited.length);
-         readFlags(in, r.systemsVisited, systems);
-         readFlags(in, r.visibleSystems, systems);
-      } else {
-         readSet(in, r.visitedStations, StationIds.keys, 0);
-         boolean[] seen = new boolean[ModConfig.SYSTEM_COUNT];
-         int n = in.readInt();
-         require(n >= 0 && n <= seen.length);
-         for (int i = 0; i < n; i++) {
-            int id = readId(in, SystemIds.keys);
-            require(!seen[id]);
-            seen[id] = true;
-            r.systemsVisited[id] = in.readBoolean();
-            r.visibleSystems[id] = in.readBoolean();
-         }
-      }
+      readExploration(in, r);
       readWormhole(in, r);
+   }
+
+   void readExploration(DataInputStream in, GameRecord r) throws IOException {
+      readSet(in, r.visitedStations, StationIds.keys);
+      boolean[] seen = new boolean[ModConfig.SYSTEM_COUNT];
+      int n = in.readInt();
+      require(n >= 0 && n <= seen.length);
+      for (int i = 0; i < n; i++) {
+         int id = readId(in, SystemIds.keys);
+         require(!seen[id]);
+         seen[id] = true;
+         r.systemsVisited[id] = in.readBoolean();
+         r.visibleSystems[id] = in.readBoolean();
+      }
    }
 
    private static boolean hasPrice(int id) {
@@ -126,13 +119,8 @@ final class SaveSerializer extends SaveFields {
       }
    }
 
-   private void readPriceHistory(DataInputStream in, GameRecord r) throws IOException {
+   void readPriceHistory(DataInputStream in, GameRecord r) throws IOException {
       int n = in.readInt();
-      if (!keyed) {
-         require(n >= ModConfig.STOCK_ITEM_COUNT + 1);
-         readPrices(in, r, n);
-         return;
-      }
       require(n >= 0 && n <= ModConfig.ITEM_COUNT);
       initPrices(r);
       boolean[] seen = new boolean[ModConfig.ITEM_COUNT];
@@ -169,17 +157,16 @@ final class SaveSerializer extends SaveFields {
       }
    }
 
-   private BluePrint[] readPlans(DataInputStream in) throws IOException {
+   BluePrint[] readPlans(DataInputStream in) throws IOException {
       BluePrint[] plans = BluePrint.forItems(Globals.getItems());
       int count = in.readInt();
       require(count >= 0 && count <= plans.length);
-      if (!keyed) require(count > ModConfig.PLAN_PARTICLE_SHIELD);
       BluePrint[] byProduct = new BluePrint[ModConfig.ITEM_COUNT];
       for (int i = 0; i < plans.length; i++) byProduct[plans[i].getIndex()] = plans[i];
       for (int i = 0; i < count; i++) {
          int product = readId(in, ItemIds.keys);
          BluePrint plan = byProduct[product];
-         require(plan != null && (keyed || plan == plans[i]));
+         require(plan != null);
          byProduct[product] = null; // Reject duplicate products.
          int[] parts = plan.getIngredientList();
          require(in.readInt() == parts.length);
@@ -188,23 +175,30 @@ final class SaveSerializer extends SaveFields {
             int ingredient = readId(in, ItemIds.keys);
             int k = 0;
             while (k < parts.length && parts[k] != ingredient) k++;
-            require(k < parts.length && !filled[k] && (keyed || k == j));
+            require(k < parts.length && !filled[k]);
             filled[k] = true;
             int tons = in.readInt();
             require(tons >= 0);
             int required = plan.missingComponentsTons[k];
-            plan.missingComponentsTons[k] = keyed ? Math.max(0, required - tons) : Math.min(tons, required);
+            plan.missingComponentsTons[k] = Math.max(0, required - tons);
          }
          plan.unlocked = in.readBoolean();
          plan.investedCredits = in.readInt();
          plan.timesProduced = in.readInt();
          plan.productionStationId = readRef(in, StationIds.keys);
-         if (!keyed) in.readUTF(); // Cached station name.
          if (plan.productionStationId != -1) {
             plan.productionStationName = Galaxy.getStation(plan.productionStationId).getName();
          }
       }
       return plans;
+   }
+
+   int version() {
+      return VERSION;
+   }
+
+   static int fileVersion(byte[] bytes) {
+      return bytes.length >= 8 && word(bytes, 0) == MAGIC ? word(bytes, 4) : 0;
    }
 
    private static int word(byte[] bytes, int offset) {
@@ -216,10 +210,8 @@ final class SaveSerializer extends SaveFields {
    // constructed until the player chooses a slot.
    private int[] directory(byte[] bytes) throws IOException {
       int end = bytes.length - 4;
-      require(end >= 12 && word(bytes, 0) == MAGIC);
-      require(word(bytes, 4) == 1 || word(bytes, 4) == VERSION);
+      require(end >= 12 && fileVersion(bytes) == version());
       require(word(bytes, 8) == bytes.length && word(bytes, end) == SaveBuffer.checksum(bytes, end));
-      keyed = word(bytes, 4) == VERSION;
       int[] offsets = new int[TAGS.length];
       int pos = 12;
       while (pos < end) {

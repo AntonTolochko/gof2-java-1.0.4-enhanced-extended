@@ -348,6 +348,54 @@ public final class CheckSaves {
       System.out.println("PASS: options labels, both legacy inversion values and 11-byte settings");
    }
 
+   private static void checkConverter(Path dir, byte[] rms, byte[] current, RecordHandler handler, SaveStorage storage)
+         throws Exception {
+      Path source = dir.resolve("legacy.rms"), target = dir.resolve("converted.sav");
+      String[] args = {"--file", source.toString(), target.toString()};
+      Files.write(source, rms);
+      ImportSaves.main(args);
+      check(Arrays.equals(rms, Files.readAllBytes(source)), "converter modified input");
+      byte[] converted = Files.readAllBytes(target);
+      check(SaveSerializer.fileVersion(converted) == 2 &&
+            new SaveSerializer().decode(converted).credits == 137421, "single RMS import");
+      check(Arrays.equals(current, ImportSaves.convert(current)), "v2 repacked");
+
+      for (String suffix : new String[]{"", ".tmp", ".bak"}) {
+         Path occupied = target.resolveSibling("converted.sav" + suffix);
+         if (!suffix.isEmpty()) Files.move(target, occupied);
+         try {
+            ImportSaves.main(args);
+            throw new AssertionError("Replaced " + occupied);
+         } catch (FileAlreadyExistsException expected) {}
+         check(Arrays.equals(converted, Files.readAllBytes(occupied)), "changed occupied output");
+         if (!suffix.isEmpty()) Files.move(occupied, target);
+      }
+
+      // A sealed record with an incompatible version must never reach the v2 parser.
+      byte[] previous = current.clone();
+      ByteBuffer.wrap(previous).putInt(4, 1);
+      seal(previous);
+      reject(previous, "incompatible version");
+      reject(rms, "raw RMS");
+      for (int slot : new int[]{0, 3}) {
+         storage.write(slot, previous);
+         check(handler.readSummaries()[slot] == SaveSummary.INCOMPATIBLE, "version not flagged");
+         check(!handler.saveGame(slot) && Arrays.equals(previous, storage.read(slot)), "replaced older format");
+         storage.write(slot, rms);
+         check(!handler.saveGame(slot) && Arrays.equals(rms, storage.read(slot)), "replaced RMS");
+         storage.write(slot, current);
+      }
+      byte[] bad = current.clone();
+      bad[bad.length - 1] ^= 1;
+      for (byte[] bytes : new byte[][]{bad, Arrays.copyOf(rms, 16), new byte[]{1, 2}}) {
+         try {
+            ImportSaves.convert(bytes);
+            throw new AssertionError("Converted invalid data");
+         } catch (IOException expected) {}
+      }
+      System.out.println("PASS: file conversion, existing targets, invalid records and protected manual/auto slots");
+   }
+
    public static void main(String[] args) throws Exception {
       Path dir = Paths.get("").toRealPath();
       init(dir);
@@ -494,5 +542,6 @@ public final class CheckSaves {
       System.out.println("PASS: file recovery and no fallback to RMS");
       checkCatalogKeys();
       checkSaveNotices(folder);
+      checkConverter(dir, legacy, backend.read(0), handler, backend);
    }
 }

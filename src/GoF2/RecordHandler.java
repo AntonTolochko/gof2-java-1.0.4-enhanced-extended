@@ -29,7 +29,10 @@ public final class RecordHandler {
    private SaveSummary summary(int slot) {
       try {
          byte[] data = storage.read(slot);
-         return data == null ? null : SaveSerializer.summary(data);
+         if (data == null) return null;
+         int version = SaveSerializer.fileVersion(data);
+         if (version == 0) return SaveSummary.UNREADABLE;
+         return version == SaveSerializer.VERSION ? SaveSerializer.summary(data) : SaveSummary.INCOMPATIBLE;
       } catch (Exception failure) {
          return SaveSummary.UNREADABLE;
       }
@@ -49,6 +52,9 @@ public final class RecordHandler {
    public boolean saveGame(int slot) {
       try {
          SaveFields.index(slot, 4);
+         // An automatic save must never replace a file awaiting conversion.
+         byte[] existing = storage.read(slot);
+         if (existing != null && SaveSerializer.fileVersion(existing) != SaveSerializer.VERSION) return false;
          byte[] data = new SaveSerializer().encode();
          // Check actual content and catalog references before committing.
          new SaveSerializer().decode(data);
