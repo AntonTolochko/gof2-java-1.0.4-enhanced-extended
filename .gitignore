@@ -7,3 +7,18 @@ property.txt
 midlets.ini
 keyboard-bindings.txt
 dist/
+
+# Local emulator data and build products
+private_Main_GOF2MIDlet/
+*.sav
+*.sav.bak
+*.sav.tmp
+settings.dat
+settings.dat.bak
+settings.dat.tmp
+*.class
+
+# Machine-local configuration
+.env
+.env.*
+!.env.example
