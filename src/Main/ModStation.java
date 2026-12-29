@@ -587,7 +587,7 @@ public final class ModStation extends IApplicationModule {
                Item[] var9;
                if ((var9 = Status.getShip().getCargo()) != null) {
                   for (int var3 = 0; var3 < var9.length; var3++) {
-                     if (var9[var3].getIndex() >= Item.FIRST_DRINK && var9[var3].getIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
+                     if (Item.isDrink(var9[var3].getIndex())) {
                         var6 += var9[var3].getAmount();
                      }
                   }
@@ -699,7 +699,7 @@ public final class ModStation extends IApplicationModule {
                         Item[] var4;
                         if ((var4 = Status.getShip().getCargo()) != null) {
                            for (int var2 = 0; var2 < var4.length; var2++) {
-                              if (var4[var2].getIndex() >= Item.FIRST_DRINK && var4[var2].getIndex() < Item.FIRST_DRINK + Item.DRINK_COUNT) {
+                              if (Item.isDrink(var4[var2].getIndex())) {
                                  this.boozeOwnedAtArrival = this.boozeOwnedAtArrival + var4[var2].getAmount();
                               }
                            }

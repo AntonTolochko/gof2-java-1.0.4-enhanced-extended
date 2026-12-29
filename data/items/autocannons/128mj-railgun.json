@@ -1,6 +1,7 @@
 {
   "name": "128MJ Railgun",
   "type": "autocannon",
+  "projectileModel": 6801,
   "descriptionTextId": 334,
   "techLevel": 5,
   "price": {

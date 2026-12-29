@@ -1,6 +1,8 @@
 {
   "name": "Void Crystals",
   "type": "ore",
+  "core": "void-essence",
+  "asteroidFrame": 10,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

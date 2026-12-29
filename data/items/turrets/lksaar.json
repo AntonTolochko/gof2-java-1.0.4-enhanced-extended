@@ -1,6 +1,7 @@
 {
   "name": "L'ksaar",
   "type": "turret",
+  "projectileModel": 6786,
   "descriptionTextId": 348,
   "techLevel": 6,
   "price": {

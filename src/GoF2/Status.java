@@ -52,13 +52,13 @@ public final class Status {
    public static int wormHoleTick;
    public static long loadingTime;
    public static long loadingsCount;
-   public static boolean[] minedOreTypes = new boolean[Item.ORE_COUNT];
-   public static boolean[] minedCoreTypes = new boolean[Item.ORE_COUNT];
+   public static boolean[] minedOreTypes = new boolean[ModConfig.ORE_IDS.length];
+   public static boolean[] minedCoreTypes = new boolean[ModConfig.CORE_IDS.length];
    public static int missionGoodsCarried;
    public static int minedOre;
    public static int minedCores;
    public static int boughtBooze;
-   public static boolean[] drinkTypesPossesed = new boolean[Item.DRINK_COUNT];
+   public static boolean[] drinkTypesPossesed = new boolean[ModConfig.DRINK_IDS.length];
    public static int destroyedJunk;
    public static boolean[] systemsVisited = new boolean[ModConfig.SYSTEM_COUNT];
    public static int passengersCarried;
@@ -120,6 +120,11 @@ public final class Status {
 
    public static Station[] getLastVisitedStations() {
       return lastVisitedStations;
+   }
+
+   public static void recordDrink(int itemId) {
+      int slot = Item.slotIn(ModConfig.DRINK_IDS, itemId);
+      if (slot >= 0) drinkTypesPossesed[slot] = true;
    }
 
    public static void setLastVisitedStations(Station[] var0) {

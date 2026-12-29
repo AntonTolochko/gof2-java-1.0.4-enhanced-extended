@@ -1,6 +1,7 @@
 {
   "name": "N'saan",
   "type": "blaster",
+  "projectileModel": 6788,
   "descriptionTextId": 331,
   "techLevel": 1,
   "price": {

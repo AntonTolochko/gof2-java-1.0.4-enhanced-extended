@@ -5,9 +5,6 @@ import AE.Math.AEMath;
 
 /** Inventory and credit changes shared by the hangar screens. */
 public final class HangarTransactions {
-   static final int FIRST_CORE = ItemIds.PURE_GOLD;
-   public static final int FIRST_ORE = ItemIds.GOLD;
-   public static final int ORE_COUNT = ItemIds.VOID_CRYSTALS - FIRST_ORE; // Void Crystals are excluded.
    public static final int TONS_PER_BATCH = 30;
 
    private HangarTransactions() {
@@ -44,14 +41,19 @@ public final class HangarTransactions {
       GlobalStatus.random.setSeed(System.currentTimeMillis());
    }
 
+   public static int randomOreId() {
+      int[] ids = ModConfig.REFINABLE_ORES;
+      return ids[GlobalStatus.random.nextInt(ids.length)];
+   }
+
+   // Mining also yields Void Essence. The station refinery only accepts ordinary ores.
    public static int refinedItemId(int oreId) {
-      // The corresponding pure materials start at 165, after Void Crystals.
-      return FIRST_CORE + (oreId - FIRST_ORE);
+      return oreId >= 0 && oreId < ModConfig.ORE_CORE.length ? ModConfig.ORE_CORE[oreId] : -1;
    }
 
    public static Item oreInCargo(int oreId) {
       Ship ship = Status.getShip();
-      if (ship == null || oreId < FIRST_ORE || oreId >= FIRST_ORE + ORE_COUNT) {
+      if (ship == null || oreId == ItemIds.VOID_CRYSTALS || refinedItemId(oreId) < 0) {
          return null;
       }
 

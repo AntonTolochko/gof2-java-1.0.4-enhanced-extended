@@ -1,6 +1,8 @@
 {
   "name": "Uberite",
   "type": "ore",
+  "core": "pure-uberite",
+  "asteroidFrame": 7,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

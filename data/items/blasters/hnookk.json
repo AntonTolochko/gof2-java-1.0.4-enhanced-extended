@@ -1,6 +1,7 @@
 {
   "name": "H'nookk",
   "type": "blaster",
+  "projectileModel": 6791,
   "descriptionTextId": 331,
   "techLevel": 5,
   "price": {

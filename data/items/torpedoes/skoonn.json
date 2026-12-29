@@ -1,6 +1,7 @@
 {
   "name": "S'koonn",
   "type": "torpedo",
+  "projectileModel": 6791,
   "descriptionTextId": 341,
   "techLevel": 3,
   "price": {

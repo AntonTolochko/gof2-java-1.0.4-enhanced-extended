@@ -89,8 +89,8 @@ function New-GameJar([string]$Data, [string]$ClassRoot, [string]$Destination) {
             $iconFiles = if ($Variant -eq 'Stock') { 1 } else { (Get-Content -Raw -LiteralPath $catalog | ConvertFrom-Json).Count }
             $expected = $counts.sharedAssets + $counts.tables + $iconFiles
             if ($Variant -eq 'Enhanced') {
-                $ids = Get-Content -Raw -LiteralPath (Join-Path $WorldDirectory 'ids.json') | ConvertFrom-Json
-                $expected += $counts.ships + $ids.ships.Count - 1
+                $shipFiles = @(Get-ChildItem -LiteralPath (Join-Path $WorldDirectory 'ships') -File -Filter '*.json')
+                $expected += $shipFiles.Count - 1
                 foreach ($kind in 'ships','stations') {
                     $dir = Join-Path $ModelDirectory $kind
                     if (Test-Path -LiteralPath $dir) {

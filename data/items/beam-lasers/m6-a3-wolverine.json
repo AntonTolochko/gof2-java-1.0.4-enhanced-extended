@@ -1,6 +1,7 @@
 {
   "name": "M6 A3 \"Wolverine\"",
   "type": "beam-laser",
+  "visualVariant": 2,
   "descriptionTextId": 330,
   "techLevel": 9,
   "price": {

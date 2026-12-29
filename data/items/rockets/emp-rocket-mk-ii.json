@@ -1,6 +1,7 @@
 {
   "name": "EMP Rocket Mk II",
   "type": "rocket",
+  "projectileModel": 6792,
   "descriptionTextId": 340,
   "techLevel": 7,
   "price": {

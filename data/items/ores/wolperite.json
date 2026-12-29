@@ -1,6 +1,8 @@
 {
   "name": "Wolperite",
   "type": "ore",
+  "core": "pure-wolperite",
+  "asteroidFrame": 6,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

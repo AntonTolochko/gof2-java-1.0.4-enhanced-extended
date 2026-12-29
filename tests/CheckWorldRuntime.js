@@ -31,7 +31,8 @@ if (systems.length === 22 && Galaxy.getVisitedStations().length === 100) {
     drinks.setAccessible(true);
     var stock = drinks.get(null);
     for (var i = 0; i < systems.length; i++) {
-        expect(stock[i] === Java.type('GoF2.Item').FIRST_DRINK + i, 'Regional drink ' + i);
+        expect(stock[i] === Java.type('GoF2.ModConfig').DRINK_IDS[i] &&
+               Java.type('GoF2.Item').isDrink(stock[i]), 'Regional drink ' + i);
     }
     // Recorded with the original generator using the same seed. No extra
     // random draws are allowed on either side of the opening campaign.

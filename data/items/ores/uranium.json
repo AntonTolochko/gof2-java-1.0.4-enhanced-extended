@@ -1,6 +1,8 @@
 {
   "name": "Uranium",
   "type": "ore",
+  "core": "pure-uranium",
+  "asteroidFrame": 3,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

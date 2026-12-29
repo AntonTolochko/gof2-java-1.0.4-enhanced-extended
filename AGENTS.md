@@ -36,10 +36,6 @@ gh issue list --state open
 
 The counts show commits unique to `main` and to the checkout, in that order. Compare against the actual PR base as well. If the user supplies a ZIP, record its revision when known and use the [ZIP instructions](README.md#build-on-windows).
 
-**Automatic catalog discovery.** Before continuing [PR #7](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7), check its current head and base. The following two failures concern the draft branch `catalog-discovery` at `2a76c58`. The catalog in `main` still uses explicit registries.
-
-On that branch, `tools/Story.js` calls the missing `World.checkSlots` and `tests/CheckStory.js` reads the removed `data/items/ids.json`. Keep `data/missions/ids.json` for the story compiler. Verify the Enhanced build and run `jjs tools/World.js tools/Story.js tests/CheckStory.js` with JDK 8 before the [integration checks](tests/README.md). Remove this note once #7 reaches `main`.
-
 ## Protect the branch and the next session
 
 - Publish changes to `main` through a pull request, including documentation. Never push directly, force-push, delete `main` or relax its rules to resolve a failure. See [server settings and the optional local guard](docs/branch-protection.md). The same account can open and merge a PR without a second reviewer under the intended policy.

@@ -7,7 +7,7 @@ var multiplier = config.mining ? config.mining.corePriceMultiplier : 1;
 if (typeof multiplier !== 'number' || multiplier !== Math.floor(multiplier) || multiplier < 1 || multiplier > 100) {
     throw 'corePriceMultiplier must be an integer from 1 to 100';
 }
-var items = ItemCatalog.compile(ItemCatalog.load(arguments[0], enhanced), enhanced, multiplier);
+var items = ItemCatalog.compile(ItemCatalog.load(arguments[0]), enhanced, multiplier);
 if (enhanced) {
     var orderPath = java.nio.file.Paths.get(arguments[0], 'order.json');
     if (java.nio.file.Files.exists(orderPath)) {

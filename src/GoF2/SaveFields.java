@@ -139,58 +139,71 @@ abstract class SaveFields {
       out.writeInt(Status.wormHoleTick);
    }
 
+   // V3 and G2SV v1 have no length prefix here. New types start uncollected.
+   private static final int LEGACY_MINERALS = 11;
+   private static final int LEGACY_DRINKS = 22;
+   private static final String[] ORES = itemKeys(ModConfig.ORE_IDS);
+   private static final String[] CORES = itemKeys(ModConfig.CORE_IDS);
+   private static final String[] DRINKS = itemKeys(ModConfig.DRINK_IDS);
+
+   private static String[] itemKeys(int[] ids) {
+      String[] keys = new String[ids.length];
+      for (int i = 0; i < ids.length; i++) keys[i] = ItemIds.keys[ids[i]];
+      return keys;
+   }
+
    // Keyed sets contain only the flags that have been earned.
-   final void readSet(DataInputStream in, boolean[] flags, String[] keys, int first) throws IOException {
+   final void readSet(DataInputStream in, boolean[] flags, String[] keys, int legacyCount) throws IOException {
       if (!keyed) {
-         readFlags(in, flags, flags.length);
+         readFlags(in, flags, legacyCount);
          return;
       }
       int n = in.readInt();
       require(n >= 0 && n <= flags.length);
       for (int i = 0; i < n; i++) {
-         int slot = index(readId(in, keys) - first, flags.length);
+         int slot = readId(in, keys);
          require(!flags[slot]);
          flags[slot] = true;
       }
    }
 
-   final void writeSet(DataOutputStream out, boolean[] flags, String[] keys, int first) throws IOException {
+   final void writeSet(DataOutputStream out, boolean[] flags, String[] keys, int legacyCount) throws IOException {
       if (!keyed) {
-         writeFlags(out, flags, flags.length);
+         writeFlags(out, flags, legacyCount);
          return;
       }
       int n = 0;
       for (int i = 0; i < flags.length; i++) if (flags[i]) n++;
       out.writeInt(n);
       for (int i = 0; i < flags.length; i++) {
-         if (flags[i]) writeRef(out, keys, first + i);
+         if (flags[i]) writeRef(out, keys, i);
       }
    }
 
    final void readMining(DataInputStream in, GameRecord record) throws IOException {
-      readSet(in, record.minedOreTypes, ItemIds.keys, HangarTransactions.FIRST_ORE);
-      readSet(in, record.minedCoreTypes, ItemIds.keys, HangarTransactions.FIRST_CORE);
+      readSet(in, record.minedOreTypes, ORES, LEGACY_MINERALS);
+      readSet(in, record.minedCoreTypes, CORES, LEGACY_MINERALS);
 
       record.missionGoodsCarried = in.readInt();
       record.minedOre = in.readInt();
       record.minedCores = in.readInt();
       record.boughtBooze = in.readInt();
 
-      readSet(in, record.drinkTypesPossesed, ItemIds.keys, Item.FIRST_DRINK);
+      readSet(in, record.drinkTypesPossesed, DRINKS, LEGACY_DRINKS);
 
       record.destroyedJunk = in.readInt();
    }
 
    final void writeMining(DataOutputStream out) throws IOException {
-      writeSet(out, Status.minedOreTypes, ItemIds.keys, HangarTransactions.FIRST_ORE);
-      writeSet(out, Status.minedCoreTypes, ItemIds.keys, HangarTransactions.FIRST_CORE);
+      writeSet(out, Status.minedOreTypes, ORES, LEGACY_MINERALS);
+      writeSet(out, Status.minedCoreTypes, CORES, LEGACY_MINERALS);
 
       out.writeInt(Status.missionGoodsCarried);
       out.writeInt(Status.minedOre);
       out.writeInt(Status.minedCores);
       out.writeInt(Status.boughtBooze);
 
-      writeSet(out, Status.drinkTypesPossesed, ItemIds.keys, Item.FIRST_DRINK);
+      writeSet(out, Status.drinkTypesPossesed, DRINKS, LEGACY_DRINKS);
 
       out.writeInt(Status.destroyedJunk);
    }

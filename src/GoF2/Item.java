@@ -1,10 +1,16 @@
 package GoF2;
 
 public final class Item {
-   // Positional V3 ranges used by mining, station drinks and RMS flags.
-   public static final int FIRST_DRINK = ItemIds.SUTEO_LIQUEUR;
-   public static final int DRINK_COUNT = ItemIds.NIMRROD_MUCK - FIRST_DRINK + 1;
-   public static final int ORE_COUNT = ItemIds.VOID_CRYSTALS - ItemIds.GOLD + 1;
+   static int slotIn(int[] ids, int itemId) {
+      for (int i = 0; i < ids.length; i++) {
+         if (ids[i] == itemId) return i;
+      }
+      return -1;
+   }
+
+   public static boolean isDrink(int itemId) {
+      return slotIn(ModConfig.DRINK_IDS, itemId) >= 0;
+   }
 
    // Attribute IDs are independent of equipment subtypes.
    public static final int ATTR_ID = 0;
@@ -395,7 +401,7 @@ public final class Item {
    }
 
    public final boolean isBeamLaser() {
-      return getSort() == ItemType.LASER && Globals.TYPE_WEAPONS[ModConfig.weaponVisual(getIndex())] < 0;
+      return getSort() == ItemType.LASER && ModConfig.PROJECTILE_MODEL[ModConfig.weaponVisual(getIndex())] < 0;
    }
 
    public final boolean isWeapon() {

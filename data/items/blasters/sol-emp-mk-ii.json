@@ -1,6 +1,7 @@
 {
   "name": "Sol EMP Mk II",
   "type": "blaster",
+  "projectileModel": 6793,
   "descriptionTextId": 331,
   "techLevel": 5,
   "price": {

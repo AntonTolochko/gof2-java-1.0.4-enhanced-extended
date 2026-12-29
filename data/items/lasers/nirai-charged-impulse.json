@@ -1,6 +1,7 @@
 {
   "name": "Nirai Charged Impulse",
   "type": "laser",
+  "projectileModel": 6756,
   "descriptionTextId": 327,
   "techLevel": 3,
   "price": {

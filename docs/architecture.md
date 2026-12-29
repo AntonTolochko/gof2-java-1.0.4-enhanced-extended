@@ -4,12 +4,12 @@
 
 This page maps the Enhanced source tree. See the [roadmap](../ROADMAP.md) for proposed changes. Public names inherited from decompilation can be misleading. Verify what callers read or mutate before renaming a field.
 
-## From the checkout to the device
+## From the checkout to KEmulator
 
 1. [Build.ps1](../Build.ps1) chooses the source tree. Enhanced compiles [src](../src). Stock extracts only the clean Java tree from the snapshot documented in the [build guide](../README.md#build-on-windows). Both builds consume current shared inputs. A change to a base table, sprite or packing tool can affect Stock even when Stock Java is untouched.
 2. JDK 8 Nashorn runs [CompileItems](../tools/CompileItems.js) and [ItemCatalog](../tools/ItemCatalog.js). They resolve the selected variant’s item records. [World](../tools/World.js) resolves world references. [tables.js](../tools/tables.js) writes the binary tables. [StockAssets](../tools/StockAssets.ps1) packages the shared resources.
 3. Enhanced additionally runs [EnhancedData](../tools/EnhancedData.js). It applies configuration and resource edits and generates Java mappings including `ModConfig` and `StoryData` in a temporary directory. Change the inputs or generators. Generated files disappear after the build.
-4. The build compiles, preverifies and packages the MIDlet. At runtime [GOF2MIDlet](../src/Main/GOF2MIDlet.java) creates [GOF2Canvas](../src/Main/GOF2Canvas.java). The canvas drives [ApplicationManager](../src/GoF2/ApplicationManager.java) and the active screen. [AE](../src/AE) supplies engine support. The device or emulator supplies the Mascot implementation.
+4. The build compiles, preverifies and packages the MIDlet. At runtime [GOF2MIDlet](../src/Main/GOF2MIDlet.java) creates [GOF2Canvas](../src/Main/GOF2Canvas.java). The canvas drives [ApplicationManager](../src/GoF2/ApplicationManager.java) and the active screen. [AE](../src/AE) supplies engine support. KEmulator provides the Mascot implementation on the PC.
 
 Use the current Enhanced commit to establish behavior before a refactor. The clean V3 snapshot is useful for distinguishing a reconstructed behavior from an intentional Enhanced change. DeepOpen names and the PC remake can help interpretation. Verify any proposed backport against the J2ME implementation.
 
@@ -29,9 +29,10 @@ Use the current Enhanced commit to establish behavior before a refactor. The cle
 
 | Choice | Reason and boundary |
 | --- | --- |
-| Build-time JSON and compact runtime data | Content stays editable while CLDC devices avoid a runtime JSON parser. Prefer adding a record of an existing kind. A genuinely new mechanic needs a Java consumer and tests. |
-| Stable keys plus legacy slots | [Released IDs](../tools/released-ids.json) protect numeric references from V3 and G2SV v1. V2 stores keys. Keep published identities stable even if labels or [hangar order](../data/items/order.json) change. Do not regenerate the release record to silence a failed check. |
-| Separate story identity and progress | The current key selects the scene. Named `next` links set play order. The last V3 milestone controls difficulty and unlocks. Keep hand-offs protected by [route validation](story.md#compatibility-and-limits) intact. |
+| Build-time JSON and compact runtime data | The build resolves references and generates binary tables and Java constants. The MIDlet uses those outputs directly. A new mechanic needs Java code and tests. |
+| Automatic catalog discovery | [ItemCatalog](../tools/ItemCatalog.js) and [World](../tools/World.js) discover items, ships, systems and stations by filename. Enhanced sorts extra keys within each category after the fixed slots. The [Hangar order](../data/items/order.json) controls presentation only. |
+| Stable keys plus legacy slots | [Legacy slots](../tools/legacy-slots.json) preserve the numeric layout for Stock, RMS and G2SV v1. Keep this file unchanged. Extra indices can shift between builds. [G2SV v2](saves.md) stores stable keys, including collected ores, cores and drinks. |
+| Separate story identity and progress | The [mission list](../data/missions/ids.json) sets the slot order for extra stages. The current key selects the scene. Named `next` links set play order. The last V3 milestone controls difficulty and unlocks. Keep hand-offs protected by [route validation](story.md#compatibility-and-limits) intact. |
 | Per-item images in Enhanced | Cached PNGs let an item bring its own art. Stock still derives the atlas from the same sources. See the [pixel rules](icons/README.md) before changing the canvas, crop or alpha. |
 | File-only Enhanced storage | Offline [RMS import](../tools/ImportSaves.ps1) prevents old slots from reappearing after deletion. Keep file replacement recoverable. Older builds cannot read G2SV v2, so rolling back code may also require the pre-upgrade save copy. |
 

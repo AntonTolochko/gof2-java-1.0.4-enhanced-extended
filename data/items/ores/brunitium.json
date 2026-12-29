@@ -1,6 +1,8 @@
 {
   "name": "Brunitium",
   "type": "ore",
+  "core": "pure-brunitium",
+  "asteroidFrame": 5,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

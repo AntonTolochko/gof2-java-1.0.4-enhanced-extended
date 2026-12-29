@@ -26,6 +26,8 @@ Use the [test guide](tests/README.md) for commands and fixtures. The issues belo
 - [#6 Orbit markers](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues/6) and [#5 Job destinations](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues/5) cover displayed planet identity and reachable routes.
 - [#3 Station geometry](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues/3) and [#4 Blueprint offers](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues/4) cover invalid additions and protecting the player from an invalid transaction.
 
+Repeat the [catalog migration test](tests/README.md#catalog-migration) when changing how the build assigns slots or how saves refer to catalog entries.
+
 ## Release review
 
 Before a release, verify the path from a clean checkout to a playable build, test a copy of a previous-version save and list unverified scenarios. Update the roadmap when priorities or completion criteria change.

@@ -4,6 +4,7 @@ import AE.GlobalStatus;
 import GoF2.Globals;
 import GoF2.HangarTransactions;
 import GoF2.Item;
+import GoF2.ModConfig;
 import GoF2.Layout;
 import GoF2.ListItem;
 import GoF2.Popup;
@@ -354,11 +355,11 @@ public final class HangarWindow {
    }
 
    private void refineryRows() {
-      Object[] rows = new Object[HangarTransactions.ORE_COUNT];
+      Object[] rows = new Object[ModConfig.REFINABLE_ORES.length];
       int count = 0;
 
       for (int i = 0; i < rows.length; i++) {
-         Item ore = HangarTransactions.oreInCargo(HangarTransactions.FIRST_ORE + i);
+         Item ore = HangarTransactions.oreInCargo(ModConfig.REFINABLE_ORES[i]);
          if (ore != null && ore.getAmount() > 0) {
             rows[count++] = new ListItem(ore);
          }

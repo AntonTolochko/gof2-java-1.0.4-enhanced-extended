@@ -73,74 +73,44 @@ public final class Galaxy {
    }
 
    public static int[] getAsteroidProbabilities(Station var0) {
-      boolean inAlienOrbit = Status.inAlienOrbit();
-      SolarSystem[] var2 = null;
-      if (!inAlienOrbit) {
-         var2 = getSystems();
-      }
+      if (Status.inAlienOrbit()) return new int[]{ItemIds.VOID_CRYSTALS, 100};
 
-      Item[] var14 = Globals.getItems();
-      int[] var4 = new int[Item.ORE_COUNT];
-      int[] var5 = new int[Item.ORE_COUNT];
-      int var6 = 0;
+      SolarSystem[] systems = getSystems();
+      SolarSystem here = systems[var0.getSystemIndex()];
+      Item[] items = Globals.getItems();
+      int[] ores = ModConfig.REFINABLE_ORES;
+      int[] chances = new int[ores.length];
+      int[] ids = new int[ores.length];
       int nearest = 0;
+      for (int i = 0; i < ores.length; i++) {
+         ids[i] = ores[i];
+         SolarSystem origin = systems[items[ores[i]].getLowestPriceSystemId()];
+         chances[i] = invDistancePercent(here.getPosX(), here.getPosY(), origin.getPosX(), origin.getPosY());
+         if (chances[i] > chances[nearest]) nearest = i;
+      }
 
-      for (int var7 = HangarTransactions.FIRST_ORE; var7 < ItemIds.VOID_CRYSTALS; var7++) {
-         var5[var6] = var7;
-         if (inAlienOrbit) {
-            var4[var6] = 0;
-         } else {
-            var4[var6] = (byte)invDistancePercent(
-               var2[var0.getSystemIndex()].getPosX(),
-               var2[var0.getSystemIndex()].getPosY(),
-               var2[var14[var7].getLowestPriceSystemId()].getPosX(),
-               var2[var14[var7].getLowestPriceSystemId()].getPosY()
-            );
-            if (var4[var6] > var4[nearest]) nearest = var6;
-            var6++;
+      // Even remote systems need one reachable roll in Level.createAsteroids.
+      if (chances[nearest] < 50) chances[nearest] = 50;
+      for (int i = 0; i < chances.length; i++) {
+         if (chances[i] < 50) chances[i] = 0;
+      }
+
+      // Keep ties in catalog order. Lower-ranked ores lose two points per place.
+      for (int i = 1; i < chances.length; i++) {
+         int chance = chances[i], id = ids[i], j = i;
+         while (j > 0 && chances[j - 1] < chance) {
+            chances[j] = chances[j - 1];
+            ids[j] = ids[j - 1];
+            j--;
          }
+         chances[j] = chance;
+         ids[j] = id;
       }
-
-      // Level.createAsteroids retries until an ore is rolled. A remote system
-      // beyond every ore's radius still needs one possible local material.
-      if (!inAlienOrbit && var4[nearest] < 50) var4[nearest] = 50;
-      for (int i = 0; i < var6; i++) {
-         if (var4[i] < 50) var4[i] = 0;
+      int[] result = new int[ids.length * 2];
+      for (int i = 0; i < ids.length; i++) {
+         result[2 * i] = ids[i];
+         result[2 * i + 1] = Math.max(0, chances[i] - 2 * i);
       }
-
-      var5[HangarTransactions.ORE_COUNT] = ItemIds.VOID_CRYSTALS;
-      var4[HangarTransactions.ORE_COUNT] = inAlienOrbit ? 100 : 0;
-
-      boolean var15;
-      do {
-         var15 = true;
-
-         for (int var8 = 1; var8 < var4.length; var8++) {
-            if (var4[var8 - 1] < var4[var8]) {
-               int previousProbability = var4[var8 - 1];
-               int var13 = var5[var8 - 1];
-               var4[var8 - 1] = var4[var8];
-               var5[var8 - 1] = var5[var8];
-               var4[var8] = previousProbability;
-               var5[var8] = var13;
-               var15 = false;
-            }
-         }
-      } while (!var15);
-
-      for (int var9 = 0; var9 < var4.length; var9++) {
-         if (var4[var9] > 0) {
-            var4[var9] = (byte)(var4[var9] - var9 * 2);
-         }
-      }
-
-      int[] var10 = new int[var4.length << 1];
-
-      for (int var12 = 0; var12 < var10.length; var12 += 2) {
-         var10[var12] = var5[var12 / 2];
-         var10[var12 + 1] = var4[var12 / 2];
-      }
-
-      return var10;
+      return result;
    }
 }

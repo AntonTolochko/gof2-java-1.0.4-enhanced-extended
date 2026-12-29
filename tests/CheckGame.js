@@ -464,6 +464,8 @@ function checkShops() {
         setSeed: function () {}
     });
     GlobalStatus.random = new FixedRandom();
+    // A loaded fixture can already have a cached shop at the first test station.
+    Status.setLastVisitedStations(new (Java.type('GoF2.Station[]'))(3));
     Status.startNewGame();
     var snapshot = [];
     [[0, 78], [17, 14], [21, 41], [30, 10], [30, 78]].forEach(function (pair) {
@@ -602,27 +604,37 @@ function checkRefinery() {
     var Hangar = Java.type('Main.HangarWindow');
     Status.startNewGame();
     var credits = Status.getCredits();
-    for (var ore = 154; ore <= 163; ore++) {
+    var ids = Java.type('GoF2.ItemIds');
+    // Keep an independent reference for the ten published recipes.
+    var pairs = [
+        [ids.GOLD, ids.PURE_GOLD], [ids.TITAN, ids.PURE_TITANIUM],
+        [ids.IRON, ids.PURE_IRON], [ids.URANIUM, ids.PURE_URANIUM],
+        [ids.HACEKAITE, ids.PURE_HACEKAITE], [ids.BRUNITIUM, ids.PURE_BRUNITIUM],
+        [ids.WOLPERITE, ids.PURE_WOLPERITE], [ids.UBERITE, ids.PURE_UBERITE],
+        [ids.NAGELATE, ids.PURE_NAGELATE], [ids.WUETERION, ids.PURE_WUETERION]
+    ];
+    pairs.forEach(function(pair) {
+        var ore = pair[0], core = pair[1];
         freshShip();
         add(ore, 29);
-        expect(!Hangar.refineCargo(ore, 1) && cargo(ore) === 29 && !cargo(ore + 11),
+        expect(!Hangar.refineCargo(ore, 1) && cargo(ore) === 29 && !cargo(core),
                'Refined less than 30 tons of ore ' + ore);
         add(ore, 1);
-        expect(Hangar.refineCargo(ore, 1) && !cargo(ore) && cargo(ore + 11) === 1,
+        expect(Hangar.refineCargo(ore, 1) && !cargo(ore) && cargo(core) === 1,
                'Wrong 30:1 output for ore ' + ore);
-    }
+    });
     freshShip();
-    add(160, 65);
-    add(171, 2);
-    expect(!Hangar.refineCargo(160, 0) && !Hangar.refineCargo(160, 3) &&
-           cargo(160) === 65 && cargo(171) === 2, 'Invalid batch count changed cargo');
-    expect(Hangar.refineCargo(160, 2) && cargo(160) === 5 && cargo(171) === 4,
+    add(ids.WOLPERITE, 65);
+    add(ids.PURE_WOLPERITE, 2);
+    expect(!Hangar.refineCargo(ids.WOLPERITE, 0) && !Hangar.refineCargo(ids.WOLPERITE, 3) &&
+           cargo(ids.WOLPERITE) === 65 && cargo(ids.PURE_WOLPERITE) === 2, 'Invalid batch count changed cargo');
+    expect(Hangar.refineCargo(ids.WOLPERITE, 2) && cargo(ids.WOLPERITE) === 5 && cargo(ids.PURE_WOLPERITE) === 4,
            'Multi-batch output or remainder');
     freshShip();
-    add(164, 30);
-    add(175, 30);
-    expect(!Hangar.refineCargo(164, 1) && !Hangar.refineCargo(175, 1) &&
-           cargo(164) === 30 && cargo(175) === 30, 'Invalid Void recipe');
+    add(ids.VOID_CRYSTALS, 30);
+    add(ids.VOID_ESSENCE, 30);
+    expect(!Hangar.refineCargo(ids.VOID_CRYSTALS, 1) && !Hangar.refineCargo(ids.VOID_ESSENCE, 1) &&
+           cargo(ids.VOID_CRYSTALS) === 30 && cargo(ids.VOID_ESSENCE) === 30, 'Invalid Void recipe');
     expect(Status.getCredits() === credits, 'Refining changed credits');
     print('PASS: all 10 refinery pairs at 29 and 30 tons, multiple batches, remainder, Void exclusion');
 }
@@ -643,7 +655,8 @@ function field(object, name) {
 
 function checkMining() {
     Status.startNewGame();
-    function mine(ore, drill, free, success, cores, normal) {
+    var ids = Java.type('GoF2.ItemIds');
+    function mine(ore, core, drill, free, success, cores, normal) {
         var ship = freshShip();
         ship.getEquipment()[0] = Globals.getItems()[drill].makeItem(1);
         add(119, ship.getFreeCargo() - free);
@@ -666,20 +679,20 @@ function checkMining() {
         Status.minedOre = 0;
         miner.endMining();
         var scenario = 'ore ' + ore + ', drill ' + drill + ', free ' + free + ', success ' + success;
-        expect(cargo(ore + 11) === cores && cargo(ore) === normal && ship.getFreeCargo() === 0,
+        expect(cargo(core) === cores && cargo(ore) === normal && ship.getFreeCargo() === 0,
                'Mining cargo for ' + scenario);
         expect(Status.minedCores === cores && Status.minedOre === normal, 'Mining counters for ' + scenario);
         if (cores) {
-            expect(messages[1].label === cores + 'x ' + GlobalStatus.gameText.getText(569 + ore + 11),
+            expect(messages[1].label === cores + 'x ' + Globals.getItemName(core),
                    'Mining notification for ' + scenario);
         }
     }
     for (var free = 0; free <= 4; free++) {
-        mine(160, 90, free, true, Math.min(free, 3), Math.max(0, free - 3));
+        mine(ids.WOLPERITE, ids.PURE_WOLPERITE, 90, free, true, Math.min(free, 3), Math.max(0, free - 3));
     }
-    mine(160, 86, 4, true, 1, 3);
-    mine(160, 90, 4, false, 0, 4);
-    mine(164, 90, 4, true, 3, 1);
+    mine(ids.WOLPERITE, ids.PURE_WOLPERITE, 86, 4, true, 1, 3);
+    mine(ids.WOLPERITE, ids.PURE_WOLPERITE, 90, 4, false, 0, 4);
+    mine(ids.VOID_CRYSTALS, ids.VOID_ESSENCE, 90, 4, true, 3, 1);
     print('PASS: core priority at 0-4 tons free, ordinary drill, failed core, Void Essence, HUD counts');
 }
 

@@ -1,6 +1,8 @@
 {
   "name": "Nagelate",
   "type": "ore",
+  "core": "pure-nagelate",
+  "asteroidFrame": 8,
   "descriptionTextId": 371,
   "techLevel": 1,
   "price": {

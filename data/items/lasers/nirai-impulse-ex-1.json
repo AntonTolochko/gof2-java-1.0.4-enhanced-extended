@@ -1,6 +1,7 @@
 {
   "name": "Nirai Impulse EX 1",
   "type": "laser",
+  "projectileModel": 6754,
   "descriptionTextId": 327,
   "techLevel": 1,
   "price": {

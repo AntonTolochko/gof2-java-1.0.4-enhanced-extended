@@ -13,7 +13,6 @@ function write(file, value) {
     });
 });
 var stations = ['orbit-a', 'orbit-b', 'orbit-c'];
-write('ids.json', {ships:[], systems:['orbit-test'], stations:stations});
 stations.forEach(function(key, i) {
     write('stations/' + key + '.json', {name:key, techLevel:5, planetTexture:i, model:'kappa'});
 });

@@ -1,6 +1,7 @@
 {
   "name": "K'booskk",
   "type": "blaster",
+  "projectileModel": 6789,
   "descriptionTextId": 331,
   "techLevel": 2,
   "price": {

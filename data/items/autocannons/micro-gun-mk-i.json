@@ -1,6 +1,7 @@
 {
   "name": "Micro Gun MK I",
   "type": "autocannon",
+  "projectileModel": 6798,
   "descriptionTextId": 332,
   "techLevel": 1,
   "price": {

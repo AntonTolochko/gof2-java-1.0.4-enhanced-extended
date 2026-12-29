@@ -1,6 +1,7 @@
 {
   "name": "64MJ Railgun",
   "type": "autocannon",
+  "projectileModel": 6800,
   "descriptionTextId": 333,
   "techLevel": 3,
   "price": {

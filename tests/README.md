@@ -47,11 +47,11 @@ if ($LASTEXITCODE) { throw 'Item catalog' }
 if ($LASTEXITCODE) { throw 'Icon packaging' }
 ```
 
-[CheckItemAtlas.js](CheckItemAtlas.js) checks Stock sprite pixels and the individual Enhanced PNGs for catalog entries. [CheckItemIcons.js](CheckItemIcons.js) checks runtime loading and reuse via the [world commands](../docs/world.md#checks). Standalone concept PNGs have no in-game coverage until registered. For the Particle Shield pattern also run the [pixel overlay](../docs/icons/README.md). For UI changes compare hangar and Info at native resolution. Keep approved artwork and generated test output separate.
+[CheckItemAtlas.js](CheckItemAtlas.js) checks Stock sprite pixels and the individual Enhanced PNGs for catalog entries. [CheckItemIcons.js](CheckItemIcons.js) checks runtime loading and reuse via the [world commands](../docs/world.md#checks). Standalone PNGs without matching JSON definitions stay outside the game. For the Particle Shield pattern also run the [pixel overlay](../docs/icons/README.md). For UI changes compare hangar and Info at native resolution. Keep approved artwork and generated test output separate.
 
 ## World and campaign
 
-- The [world commands](../docs/world.md#checks) exercise the registry, assemblies, map and station initialization, generator, wormholes and icon caches. A scene that loads can still have a misplaced marker. Compare station identities and positions when changing orbit order.
+- The [world commands](../docs/world.md#checks) exercise automatic discovery, fixed slots, assemblies, map and station initialization, generator, wormholes and icon caches. A scene that loads can still have a misplaced marker. Compare station identities and positions when changing orbit order.
 - The [campaign commands](../docs/story.md#checks) first use the default JAR, then generate a temporary mission tree and a second JAR. Use a new directory and pass `-- fixture` to enable the extra station and combat paths. Check the stage totals in the output. The reference campaign has 46 V3 stages and zero additions. The fixture adds four. Save round trips alone do not exercise objective completion.
 
 ## Saves and migration
@@ -68,6 +68,14 @@ if ($LASTEXITCODE) { throw 'Stock RMS' }
 - [CheckSaves.java](CheckSaves.java) blocks each tested slot’s `.tmp` path with a nonempty directory. It confirms a manual overwrite and triggers station autosave, checks the popup text and offscreen station banner, then retries both writes. It compares the original files after failure and reloads credits and cargo after each attempt in the same JVM. It skips the 3D cutscene.
 - To test an existing G2SV file, append its copy's path after `-- enhanced` in the game check. Test a v1 file when changing compatibility. For legacy RMS imports use the helper above. Check that the input copy is unchanged and reload the new output in a fresh process.
 - For manual failure testing, use a throwaway profile. Save A, change credits and cargo, simulate an unsuccessful replacement there, check the failure notification and reload A after restarting. Repeat for autosave. Observe the [desktop permission rule](../AGENTS.md#protect-the-players-environment).
+
+### Catalog migration
+
+Run [CheckCatalogMigration.ps1](CheckCatalogMigration.ps1) from the repository root with the build environment above. The script creates two temporary Enhanced builds, writes a synthetic G2SV v2 file with the first and opens it in a fresh JVM with the second. It adds earlier keys and reverses the order of recipe ingredients. [The test](CheckCatalogMigration.java) checks equipment, cargo, recipe progress, collection flags, prices, locations, both missions and a second save after loading. It needs no player files.
+
+```powershell
+./tests/CheckCatalogMigration.ps1 -EmulatorDirectory $kem
+```
 
 ## Baselines and reports
 

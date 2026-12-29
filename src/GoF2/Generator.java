@@ -38,7 +38,7 @@ public final class Generator {
       for (int id = 0; id < catalog.length; id++) {
          Item item = catalog[id];
          if (station.getId() != item.getAttribute(Item.ATTR_STOCK_STATION)) {
-            boolean drink = id >= Item.FIRST_DRINK && id < Item.FIRST_DRINK + Item.DRINK_COUNT;
+            boolean drink = Item.isDrink(id);
             if (item.getBluePrintComponentsIds() != null || id == ItemIds.VOID_ESSENCE || id == ItemIds.VOID_CRYSTALS
                || item.getTecLevel() > tech || item.getOccurance() == 0 || item.getSinglePrice() == 0
                || (item.getAttribute(Item.ATTR_RACE_RESTRICTED) == 1 && here.getRace() != 1)
@@ -131,7 +131,7 @@ public final class Generator {
             }
 
             if (!var6) {
-               var7 = HangarTransactions.FIRST_ORE + GlobalStatus.random.nextInt(HangarTransactions.ORE_COUNT);
+               var7 = HangarTransactions.randomOreId();
                var4 = ItemGroup.CARGO;
             }
 

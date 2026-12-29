@@ -1,6 +1,6 @@
 {
   "name": "Pescal Inartu Brew",
-  "type": "commodity",
+  "type": "drink",
   "descriptionTextId": 370,
   "techLevel": 1,
   "price": {
