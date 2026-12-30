@@ -6,6 +6,10 @@
 
 Replace a file at its existing path, keeping its format, dimensions and layout. [StockAssets.ps1](../tools/StockAssets.ps1) packs 287 shared PNGs plus the Stock atlas when applicable for the game loader and leaves the four fonts and MIDlet icon in standard PNG format. To use a separate copy of the tree, pass `-AssetDirectory` to `Build.ps1` with the directory containing `data/`. The build also reads [data tables](../tables/README.md).
 
+## Status portrait
+
+[StatusPanel](../src/Main/StatusPanel.java) draws one of two stock overlays on Keith’s portrait for the [medal rewards](../README.md#medals-and-rewards). Keep [Brille_schwarz.png](stock/data/interface/faces/Brille_schwarz.png) and [Brille_golden.png](stock/data/interface/faces/Brille_golden.png) at 40 × 50 with their transparent margins. The gold overlay also changes Keith’s jacket.
+
 ## Ship icons and models
 
 Enhanced reads **31 × 15** transparent icons from [ships/](ships/) on demand. Each filename matches a [ship definition](../data/world/ships). The stock `ships_color.png` supplies the background. Stock uses the original [ship atlas](stock/data/interface/ships.png). [CheckItemIcons.js](../tests/CheckItemIcons.js) compares all 37 ships on four frames against the original atlas.

@@ -25,7 +25,7 @@ Use [Phantom](../data/world/ships/phantom.json) as a template. Supply a transpar
 | `randomShop`, `randomNpc` | Independent eligibility for ordinary inventory and generic fighters. Keep at least five shop candidates and one NPC. |
 | `guaranteedStation` | Optional station key. Adds an offer only when random selection skipped that hull. The existing `shipStock` entry in [content.json](../content.json) takes precedence for its hull. |
 
-The Vossk and Void fighter rules, scripted spawns and the gold medal check for VoidX remain in Java. Keep those special ships out of ordinary pools. The current slot limits are four primary, four secondary, one turret and fifteen equipment slots.
+Java controls Vossk and Void fighters and scripted spawns. Keep special ships out of ordinary pools. When the hangar opens at Thynome, [Generator.refreshVoidXOffer](../src/GoF2/Generator.java) checks all gold medals and updates the VoidX offer without rerolling other ships. The current slot limits are four primary, four secondary, one turret and fifteen equipment slots.
 
 ## Systems and stations
 
@@ -34,7 +34,7 @@ The Vossk and Void fighter rules, scripted spawns and the gold medal check for V
 - Set `jumpgate` to a member station and list neighbors under `connections`. A link involving a new system gets a return route at build time. Both ends need gates. For an isolated system use `null` and `[]`. Give the player a way in. A visible system with a connection to a visible neighbor is the simplest test. A hidden system needs a source of coordinates or a story event.
 - A station can reuse a model group from [stationparts.json](../tables/stock/txt/stationparts.json). Vossk systems use the shared `vossk` group. The system’s optional `drink` field takes the key of an item with `"type": "drink"`, such as [union-beer](../data/items/commodities/union-beer.json). The station tech level, race, item availability and distance from price origins still determine trade. A remote system outside all ore ranges gets the nearest ore at the existing cutoff.
 - Ordinary freelance missions can target added stations. A destination in another system requires a gate route through visible systems. Isolated systems keep their local destinations. Without an eligible destination the generator offers a job at the current station. See the [campaign guide](story.md) for story stages, dialogue and encounters.
-- [Explorer](saves.md#medals-and-progress) requires a visit to every station in the current catalog, including stations in hidden systems. Test docking at each new station. A system appearing on the map does not count as a visit.
+- [Explorer](../README.md#medals-and-rewards) requires a visit to every station in the current catalog, including stations in hidden systems. Test docking at each new station. A system appearing on the map does not count as a visit.
 
 The in-memory price history uses signed bytes and supports **128 systems** including V3. The ten-orbit limit keeps placement within the local map's ten sectors.
 

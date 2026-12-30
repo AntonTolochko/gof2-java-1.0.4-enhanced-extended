@@ -27,7 +27,9 @@ The [Khador mission](../data/missions/campaign/collect-void-essence.json) illust
 
 [data/medals.json](../data/medals.json) contains an ordered array of records. Each supplies a stable lowercase `key` such as `void-terror`, an English `name` and an English `description`. The build generates `MedalIds` with local indices, keys and text in display order. To rename a medal, edit `name` and keep its key. Reorder rows to change the display order. Stock retains its original language slots. Enhanced reads medal names and descriptions from `MedalIds`.
 
-[Achievements](../src/GoF2/Achievements.java) implements the [award conditions](saves.md#medals-and-progress). To add a medal, register its key in the rule list in [EnhancedData.js](../tools/EnhancedData.js), add its JSON row and implement the condition in Java. Use a progress source that survives saving. Run the check when the event succeeds. The game queues a single notification for the station menu. When adding a blueprint, station or core type, make sure the player can obtain the plan, reach the station or mine the core. Each addition counts toward the corresponding medal.
+[Achievements](../src/GoF2/Achievements.java) implements the [award conditions](../README.md#medals-and-rewards). To add a medal, register its key in the rule list in [EnhancedData.js](../tools/EnhancedData.js), add its JSON row and implement the condition in Java. Use a progress source that survives saving. Run the check when the event succeeds. The game queues a single notification for the station menu. When adding [plans or cores](item-fields.md#adding-an-item) or [stations](world.md#systems-and-stations), check that each new requirement is reachable.
+
+[StatusPanel](../src/Main/StatusPanel.java) selects the portrait overlay from the current medals. The full set takes precedence over Void Terror. [SpaceLounge](../src/Main/SpaceLounge.java) uses `wingmenPayPlayer()` for the offer, balance check and payment. Refreshing a saved offer keeps its wording in sync with the [restored medals](saves.md#medals-and-progress).
 
 ## Follow one behavior end to end
 

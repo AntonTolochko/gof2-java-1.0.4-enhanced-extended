@@ -65,7 +65,7 @@ Both variants use the current base definitions in `data/items` and `data/world`,
 
 ### Medals and rewards
 
-Enhanced has five gold medals. Open **Status → Medals**, select any medal and press **Info** to see its requirements from the start. Use Up and Down to scroll long lists.
+Enhanced has five gold medals. Open **Status → Medals**, select any medal and press **Info** to see its requirements from the start. Use Up and Down to scroll long lists. [Collection progress](docs/saves.md#medals-and-progress) follows the catalogs in the current build.
 
 | Medal | Requirement | Info |
 | --- | --- | --- |
@@ -75,7 +75,8 @@ Enhanced has five gold medals. Open **Status → Medals**, select any medal and 
 | Engineer | Build each of the 14 blueprint products at least once. The campaign grants the Khador Drive blueprint. | Count and one list of unbuilt products, including those whose blueprints you still need |
 | Void Terror | Complete the campaign | Description |
 
-Once you earn **Void Terror**, wingmen in Space Lounges pay you to join your squad. You can accept even at zero credits. Collect all five gold medals to buy the VoidX at Thynome and see Keith wearing gold sunglasses in Status. [Progress](docs/saves.md#medals-and-progress) follows the catalogs in the current build.
+- **Void Terror** gives Keith black sunglasses on the Status screen. Wingmen in Space Lounges now pay you to join your squad, even at zero credits.
+- **All five gold medals** replace the black sunglasses with gold ones and unlock the VoidX for purchase at Thynome.
 
 ### Interface
 
@@ -93,7 +94,7 @@ Use this section to find the file to edit when making your own build. After edit
 | Items, stats, recipes and blueprint prices | [data/items](data/items) · [Format](docs/item-fields.md) | `-ItemDirectory` |
 | Particle Shield seller, core price multiplier, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
 | Medal order and English text | [data/medals.json](data/medals.json) · [Keys and IDs](docs/architecture.md#catalog-keys-and-text-ids) | |
-| Khador dialogue, hints and settings labels | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Khador and wingman dialogue, hints and settings labels | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Ships, systems and stations | [data/world](data/world) · [Editing guide](docs/world.md) | `-WorldDirectory` for Enhanced |
 | Story missions, dialogue and rewards | [data/missions](data/missions) · [Campaign guide](docs/story.md) | `-MissionDirectory` for Enhanced |
 | Ship icons in Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |

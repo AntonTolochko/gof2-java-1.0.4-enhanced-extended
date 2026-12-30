@@ -34,13 +34,13 @@ foreach ($variant in 'stock', 'enhanced') {
 }
 ```
 
-[CheckGame.js](CheckGame.js) exercises data loading, equipment and prices. Enhanced also exercises trading, refining, mining, the campaign, Mashon's sale, crafting, medals and a fresh in-memory save. The direct `Item.transaction` checks leave confirmation and cancellation in `HangarList` untested. Stock prints a save skip unless given a fixture. Read all PASS and SKIP lines. Headless checks cannot establish UI layout, actual controller behavior or a full playthrough.
+[CheckGame.js](CheckGame.js) exercises data loading, equipment and prices. Enhanced also exercises trading, refining, mining, the campaign, Mashon's sale, crafting, medals and a fresh in-memory save. The direct `Item.transaction` checks leave confirmation and cancellation in `HangarList` untested. Stock prints a save skip unless given a fixture. Read all PASS and SKIP lines. Headless checks cover specific screen states. Actual controller behavior and a full playthrough still require manual testing.
 
 ### Medals
 
 The Enhanced game check covers the five medal keys, the full list at zero progress, the final docking, successful core extraction, blueprint purchase and production, VoidX stock and the campaign ending. It checks the wingman fee before Void Terror and the payment to the player after earning it, including a previously declined offer restored from a save and accepted with zero credits.
 
-[CheckMedalUI.js](CheckMedalUI.js) drives Status in an offscreen 640 × 320 window. It opens Info before and after earning a medal, scrolls an oversized list to both limits and checks the gold notification. It also checks that the station announces paying wingmen after Void Terror and the VoidX after all five medals.
+[CheckMedalUI.js](CheckMedalUI.js) renders Status offscreen at 640 × 320. It opens Info for locked and earned medals, scrolls an oversized list to both limits and checks the separate wingman and VoidX notices. It compares Keith’s portrait pixel by pixel before and after Void Terror, with all medals, after a collection becomes incomplete and on starting a new game.
 
 ```powershell
 & $java -Xverify:all '-Djava.awt.headless=true' -cp "$enhanced;$libs" jdk.nashorn.tools.Shell tests/CheckMedalUI.js

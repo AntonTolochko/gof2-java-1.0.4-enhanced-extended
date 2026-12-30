@@ -72,7 +72,7 @@ These fields belong at the top level of the definition, outside `stats`.
 
 [G2SV v3](saves.md) associates price history with item and system keys. It matches each saved blueprint by product key and each delivered quantity by ingredient key. Keep the ingredient set of a published recipe intact. Adding a product or changing the order of its ingredients no longer moves existing progress.
 
-[Engineer and Geologist](saves.md#medals-and-progress) cover all blueprints and core types in the current build. When adding a recipe, give the player a way to unlock it. When adding a core, make sure its ore can appear in class A asteroids. Refining ore in the hangar leaves the mining flag unchanged.
+[Engineer and Geologist](../README.md#medals-and-rewards) cover all blueprints and core types in the current build. When adding a recipe, give the player a way to unlock it. When adding a core, make sure its ore can appear in class A asteroids. Refining ore in the hangar leaves the mining flag unchanged.
 
 ### Legacy RMS import
 

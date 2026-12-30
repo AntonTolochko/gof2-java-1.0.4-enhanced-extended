@@ -96,13 +96,7 @@ The only section layout that changed from v2 is `ACHV`. Its final field used to 
 
 [Achievements](../src/GoF2/Achievements.java) recalculates medals from the player’s progress when the converter migrates RMS, v1 or v2 and whenever the game loads v3. Old grades have no effect. A v3 file with an unknown or duplicate medal key fails validation before this calculation.
 
-| Medal | Required progress |
-| --- | --- |
-| Veteran | Awarded at the start. |
-| Void Terror | Complete the campaign. |
-| Engineer | Finish production at least once for every blueprint, including story rewards. |
-| Explorer | Dock at every station. The game checks each station’s visit flag. |
-| Geologist | Mine every type of core from class A asteroids, including Void Essence. |
+The restored medals determine [Keith’s sunglasses, wingman payments and access to the VoidX](../README.md#medals-and-rewards). The corresponding flags in `HINT` only record whether the player has seen the wingman and VoidX notices.
 
 Each collection uses the current catalog. If the game adds a station, a player who already earned Explorer needs to dock there to regain the medal. All previous visits still count.
 

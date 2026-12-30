@@ -65,7 +65,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 ### Медали и награды
 
-В Enhanced пять золотых медалей. В меню **Status → Medals** выберите медаль и нажмите **Info**. Условия видны сразу. Длинные списки прокручиваются клавишами вверх и вниз.
+В Enhanced пять золотых медалей. В меню **Status → Medals** выберите медаль и нажмите **Info**. Условия видны сразу. Длинные списки прокручиваются клавишами вверх и вниз. [Прогресс](docs/saves.ru.md#медали-и-прогресс) зависит от состава текущих каталогов.
 
 | Медаль | Условие | Что видно в Info |
 | --- | --- | --- |
@@ -75,7 +75,8 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | Engineer | Изготовить хотя бы один предмет по каждому из 14 чертежей. Чертёж Khador Drive выдаётся по сюжету. | Счётчик и единый список ещё не изготовленных предметов, включая те, для которых пока нет чертежа |
 | Void Terror | Завершить кампанию | Описание |
 
-После получения **Void Terror** пилоты сопровождения в залах ожидания сами платят за место в команде. Их можно взять даже при нулевом балансе. За все пять золотых медалей на Thynome открывается продажа VoidX, а на портрете Кита в Status появляются золотые очки. [Прогресс](docs/saves.ru.md#медали-и-прогресс) зависит от состава текущих каталогов.
+- После получения **Void Terror** на портрете Кита в меню Status появляются чёрные очки. Пилоты сопровождения в залах ожидания сами платят за место в команде. Их можно взять даже при нулевом балансе.
+- Когда собраны **все пять золотых медалей**, чёрные очки сменяются золотыми, а на Thynome открывается продажа VoidX.
 
 ### Интерфейс
 
@@ -93,7 +94,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | Предметы, характеристики, рецепты и цены чертежей | [data/items](data/items) · [Формат](docs/item-fields.md) | `-ItemDirectory` |
 | Продавца Particle Shield, множитель цены ядер, продажу Phantom и ширину ячейки | [content.json](content.json) | `-ContentFile` |
 | Порядок медалей и английские тексты | [data/medals.json](data/medals.json) · [Ключи и ID](docs/architecture.md#catalog-keys-and-text-ids) | |
-| Реплики Хадора, подсказки и подписи настроек | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Реплики Хадора и пилотов сопровождения, подсказки и подписи настроек | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Корабли, системы и станции | [data/world](data/world) · [Руководство](docs/world.ru.md) | `-WorldDirectory` для Enhanced |
 | Сюжетные задания, диалоги и награды | [data/missions](data/missions) · [Кампания](docs/story.ru.md) | `-MissionDirectory` для Enhanced |
 | Иконки кораблей в Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |

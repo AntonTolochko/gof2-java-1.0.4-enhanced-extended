@@ -15,7 +15,7 @@ In a string table the array index is the text ID. In the stock language table, s
 
 The null entries at 532–568 and 569–744 reserve space for names from [ship files](../data/world/ships) and the [item catalog](../data/items). Preserve the placeholders. Additional names use generated lookups. See the [field guide](../docs/item-fields.md) for the item format.
 
-The 37 medal names at IDs 745–781 belong to Stock. Keep the shared language table in its original order. Enhanced gets its medal names and descriptions from [data/medals.json](../data/medals.json). See [catalog keys and text IDs](../docs/architecture.md#catalog-keys-and-text-ids) for how these values reach Java and saves.
+Stock uses IDs 745–781 for its 37 medal names and 782–818 for their descriptions. Keep the shared language table in its original order. Enhanced gets its medal names and descriptions from [data/medals.json](../data/medals.json). See [catalog keys and text IDs](../docs/architecture.md#catalog-keys-and-text-ids) for how these values reach Java and saves.
 
 ## World keys
 
