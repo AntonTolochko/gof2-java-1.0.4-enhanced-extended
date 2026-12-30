@@ -7,6 +7,7 @@ import AE.PaintCanvas.ImageFactory;
 import GoF2.ItemGroup;
 import GoF2.ItemType;
 import GoF2.BluePrint;
+import GoF2.Generator;
 import GoF2.Globals;
 import GoF2.HangarTransactions;
 import GoF2.Item;
@@ -167,6 +168,7 @@ public class HangarList extends TabbedWindow_ {
    }
 
    public final void initShopTab(Item[] var1) {
+      Generator.refreshVoidXOffer(Status.getStation());
       // Trading writes this array back to cargo and station stock in legacy order.
       this.stationItems = sortedItems(var1, false);
       Item[] var6 = sortedItems(this.stationItems, true);

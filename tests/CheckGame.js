@@ -975,6 +975,14 @@ function checkBlueprintsAndMedals() {
         return null;
     }
     checkEngineer(false);
+    var generator = Java.type('GoF2.Generator');
+    var cached = Galaxy.getStation(Java.type('GoF2.StationIds').THYNOME);
+    var ships = Java.type('GoF2.ShipIds');
+    var original = Globals.getShips()[ships.BETTY].cloneBase();
+    cached.setShopShips(Java.to([Globals.getShips()[ships.VOIDX].cloneBase(), original], 'GoF2.Ship[]'));
+    generator.refreshVoidXOffer(cached);
+    expect(cached.getShopShips().length === 1 && cached.getShopShips()[0] === original,
+           'Stale VoidX offer after medal migration');
     expect(!findShip(10, 8), 'VoidX available before gold');
     var phantom = findShip(41, 10);
     expect(phantom && phantom.getPrice() > 0, 'Missing Phantom');
@@ -1012,6 +1020,11 @@ function checkBlueprintsAndMedals() {
     shield.finishProduction();
     expect(shield.timesProduced === 1 && !shield.isComplete(), 'Particle Shield production reset');
     checkEngineer(true);
+    Status.setCurrentStation_andInitSystem_(cached);
+    generator.refreshVoidXOffer(cached);
+    generator.refreshVoidXOffer(cached);
+    expect(cached.getShopShips().length === 2 && cached.getShopShips()[0] === original &&
+           cached.getShopShips()[1].getIndex() === ships.VOIDX, 'Refresh cached stock without duplicates or rerolls');
     expect(findShip(10, 8), 'Missing VoidX after five gold medals');
     var after = findShip(41, 10);
     expect(after && after.getPrice() === phantom.getPrice(), 'Phantom price changed after gold');
