@@ -27,7 +27,8 @@ public final class StatusPanel {
    private Sprite standingBarInner;
    private Sprite standingCursor;
    private Sprite standingLogos;
-   private Image allGoldAdornment;
+   private Image blackSunglasses;
+   private Image goldSunglasses;
    private int posY;
    private int scrollRows;
    private int posX;
@@ -103,6 +104,8 @@ public final class StatusPanel {
       this.standingBarInner = null;
       this.standingCursor = null;
       this.standingLogos = null;
+      this.blackSunglasses = null;
+      this.goldSunglasses = null;
    }
 
    public final void init() {
@@ -179,6 +182,21 @@ public final class StatusPanel {
       Font.drawString(var2, this.posX + 6, var1 + 4, 0);
    }
 
+   private Image sunglasses() {
+      if (!Achievements.getMedals()[MedalIds.VOID_TERROR]) return null;
+      if (Achievements.gotAllMedals()) {
+         if (this.goldSunglasses == null) {
+            this.goldSunglasses = AEFile.loadImage("/data/interface/faces/Brille_golden.png", true);
+         }
+         return this.goldSunglasses;
+      }
+
+      if (this.blackSunglasses == null) {
+         this.blackSunglasses = AEFile.loadImage("/data/interface/faces/Brille_schwarz.png", true);
+      }
+      return this.blackSunglasses;
+   }
+
    public final void draw(int var1, int var2) {
       Layout.drawBG();
       if (this.infoMedal != null) {
@@ -219,12 +237,9 @@ public final class StatusPanel {
          }
 
          ImageFactory.drawChar(this.face, this.posX, var10, 20);
-         if (Achievements.gotAllMedals()) {
-            if (this.allGoldAdornment == null) {
-               this.allGoldAdornment = AEFile.loadImage("/data/interface/faces/Brille_golden.png", true);
-            }
-
-            GlobalStatus.graphics.drawImage(this.allGoldAdornment, this.posX + 1, var10 + 1, 20);
+         Image glasses = this.sunglasses();
+         if (glasses != null) {
+            GlobalStatus.graphics.drawImage(glasses, this.posX + 1, var10 + 1, 20);
          }
 
          Font.drawString(GlobalStatus.gameText.getText(80), this.posX + ImageFactory.faceWidth + 4, var10, 1, 17);

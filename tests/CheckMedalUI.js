@@ -15,13 +15,34 @@ function field(object, name) {
 }
 function read(object, name) { return field(object, name).get(object); }
 
+// Compare the Status portrait with Keith and the expected overlay on the same background.
+function checkPortrait(glasses) {
+    var factory = Java.type('AE.PaintCanvas.ImageFactory');
+    var w = factory.faceWidth, h = factory.faceHeight;
+    var x = read(panel, 'posX'), y = read(panel, 'scrollPos') + 22;
+    var Ints = Java.type('int[]'), actual = new Ints(w * h), reference = new Ints(w * h);
+    panel.init();
+    Java.type('GoF2.Layout').drawBG();
+    list.draw();
+    factory.drawChar(factory.faceFromByteArray(Globals.CHAR_KEITH), x, y, 20);
+    if (glasses) {
+        var path = '/data/interface/faces/Brille_' + glasses + '.png';
+        GlobalStatus.graphics.drawImage(Java.type('AE.AEFile').loadImage(path, true), x + 1, y + 1, 20);
+    }
+    screen.getRGB(reference, 0, w, x, y, w, h);
+    panel.draw(0, 16);
+    screen.getRGB(actual, 0, w, x, y, w, h);
+    check(java.util.Arrays.equals(actual, reference), 'Status portrait with ' + (glasses || 'no glasses'));
+}
+
 try {
     GlobalStatus.random = new java.util.Random(1);
     GlobalStatus.screenWidth = 640;
     GlobalStatus.screenHeight = 320;
     GlobalStatus.gameText = new (Java.type('GoF2.GameText'))();
     GlobalStatus.gameText.setLanguage(6);
-    GlobalStatus.graphics = Java.type('javax.microedition.lcdui.Image').createImage(640, 320).getGraphics();
+    var screen = Java.type('javax.microedition.lcdui.Image').createImage(640, 320);
+    GlobalStatus.graphics = screen.getGraphics();
     Font.setGraphics(GlobalStatus.graphics);
     ['w', 'g', 'r'].forEach(function (file, id) {
         Font.addCharMap('/data/interface/font_' + file + '.png', id, 15, 16);
@@ -34,6 +55,7 @@ try {
     Status.startNewGame();
 
     var panel = new (Java.type('Main.StatusPanel'))(), list = read(panel, 'statusWindows');
+    checkPortrait(null);
     var station = new (Java.type('Main.ModStation'))();
     field(station, 'loaded').setBoolean(station, true);
     field(station, 'loadingTick').setLong(station, 6001);
@@ -85,10 +107,12 @@ try {
     print('PASS: medal help, locked and earned Info, bounded scrolling and gold notifications at 640 x 320');
 
     station.handleKeystate(8192);
+    panel.handleKeyPress(4);
     var notify = station.getClass().getDeclaredMethod('showMedalNotice');
     notify.setAccessible(true);
     Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').EPILOGUE);
     Status.nextCampaignMission();
+    checkPortrait('schwarz');
     notify.invoke(station);
     check(read(station, 'medalMsgOpen') && !GlobalStatus.fanWingmenNoticeShown, 'Void Terror medal first');
     station.handleKeystate(256);
@@ -100,9 +124,16 @@ try {
     check(!read(station, 'helpMsgOpen') && !GlobalStatus.voidxNoticeShown, 'No repeat or early VoidX hint');
     // Simulate the remaining medals already awarded and their popups dismissed.
     java.util.Arrays.fill(Achievements.getMedals(), true);
+    checkPortrait('golden');
     notify.invoke(station);
     check(read(station, 'helpMsgOpen') && GlobalStatus.voidxNoticeShown, 'VoidX hint after all gold medals');
     print('PASS: separate wingman and VoidX hints');
+    // A changed catalog can make a collection incomplete again.
+    Achievements.getMedals()[MedalIds.EXPLORER] = false;
+    checkPortrait('schwarz');
+    Status.startNewGame();
+    checkPortrait(null);
+    print('PASS: plain, black and gold Status portraits and new game reset');
 } finally {
     Emulator.midletJar.close();
 }
