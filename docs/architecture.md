@@ -8,10 +8,26 @@ This page maps the Enhanced source tree. See the [roadmap](../ROADMAP.md) for pr
 
 1. [Build.ps1](../Build.ps1) chooses the source tree. Enhanced compiles [src](../src). Stock extracts only the clean Java tree from the snapshot documented in the [build guide](../README.md#build-on-windows). Both builds consume current shared inputs. A change to a base table, sprite or packing tool can affect Stock even when Stock Java is untouched.
 2. JDK 8 Nashorn runs [CompileItems](../tools/CompileItems.js) and [ItemCatalog](../tools/ItemCatalog.js). They resolve the selected variant’s item records. [World](../tools/World.js) resolves world references. [tables.js](../tools/tables.js) writes the binary tables. [StockAssets](../tools/StockAssets.ps1) packages the shared resources.
-3. Enhanced additionally runs [EnhancedData](../tools/EnhancedData.js). It applies configuration and resource edits and generates Java mappings including `ModConfig` and `StoryData` in a temporary directory. Change the inputs or generators. Generated files disappear after the build.
+3. Enhanced additionally runs [EnhancedData](../tools/EnhancedData.js). It applies configuration and resource edits and generates Java mappings including `ModConfig`, `MedalIds` and `StoryData` in a temporary directory. Change the inputs or generators. Generated files disappear after the build.
 4. The build compiles, preverifies and packages the MIDlet. At runtime [GOF2MIDlet](../src/Main/GOF2MIDlet.java) creates [GOF2Canvas](../src/Main/GOF2Canvas.java). The canvas drives [ApplicationManager](../src/GoF2/ApplicationManager.java) and the active screen. [AE](../src/AE) supplies engine support. KEmulator provides the Mascot implementation on the PC.
 
 Use the current Enhanced commit to establish behavior before a refactor. The clean V3 snapshot is useful for distinguishing a reconstructed behavior from an intentional Enhanced change. DeepOpen names and the PC remake can help interpretation. Verify any proposed backport against the J2ME implementation.
+
+## Catalog keys and text IDs
+
+| Identifier | Example | Where it belongs |
+| --- | --- | --- |
+| Catalog key | `khador-drive` | JSON references and [G2SV v3 saves](saves.md). Keep the key stable across releases. A filename supplies the key for an item, ship, system, station or stage. A medal has an explicit `key`. |
+| Runtime index | `ItemIds.KHADOR_DRIVE` | Java code and arrays for the current build. Generated `keys` arrays let [SaveFields](../src/GoF2/SaveFields.java) map each index to its key and back. Reordering additions can change indices. |
+| Text ID | `382` | A zero-based position in the [English strings](../tables/stock/lang/ru/ru.json) read by [GameText.getText](../src/GoF2/GameText.java). Keep the original 1,198 positions fixed. |
+
+The [Khador mission](../data/missions/campaign/collect-void-essence.json) illustrates all three. The key `collect-void-essence` identifies the stage in the save. The build resolves its blueprint reward `khador-drive` to an item index. Its description points to text ID 382. [EnhancedData.json](../tools/EnhancedData.json) overrides the English wording at that position for Enhanced. The JAR keeps the original path `data/lang/ru/ru.lang`. The [table guide](../tables/README.md) explains which name slots the build fills from the catalogs.
+
+### Medal definitions
+
+[data/medals.json](../data/medals.json) contains an ordered array of records. Each supplies a stable lowercase `key` such as `void-terror`, an English `name` and an English `description`. The build generates `MedalIds` with local indices, keys and text in display order. To rename a medal, edit `name` and keep its key. Reorder rows to change the display order. Stock retains its original language slots. Enhanced reads medal names and descriptions from `MedalIds`.
+
+[Achievements](../src/GoF2/Achievements.java) implements the [award conditions](saves.md#medals-and-progress). To add a medal, register its key in the rule list in [EnhancedData.js](../tools/EnhancedData.js), add its JSON row and implement the condition in Java. Use a progress source that survives saving. Run the check when the event succeeds. The game queues a single notification for the station menu. When adding a blueprint, station or core type, make sure the player can obtain the plan, reach the station or mine the core. Each addition counts toward the corresponding medal.
 
 ## Follow one behavior end to end
 
@@ -31,10 +47,10 @@ Use the current Enhanced commit to establish behavior before a refactor. The cle
 | --- | --- |
 | Build-time JSON and compact runtime data | The build resolves references and generates binary tables and Java constants. The MIDlet uses those outputs directly. A new mechanic needs Java code and tests. |
 | Automatic catalog discovery | [ItemCatalog](../tools/ItemCatalog.js) and [World](../tools/World.js) discover items, ships, systems and stations by filename. Enhanced sorts extra keys within each category after the fixed slots. The [Hangar order](../data/items/order.json) controls presentation only. |
-| Stable keys plus legacy slots | [Legacy slots](../tools/legacy-slots.json) preserve the numeric layout for Stock, RMS and G2SV v1. Keep this file unchanged. Extra indices can shift between builds. [G2SV v2](saves.md) stores stable keys, including collected ores, cores and drinks. |
+| Stable keys plus legacy slots | [Legacy slots](../tools/legacy-slots.json) preserve the numeric layout for Stock, RMS and G2SV v1. Keep this file unchanged. Extra indices can shift between builds. [G2SV v3](saves.md) stores stable keys for catalog references, collected ores, cores, drinks and earned medals. |
 | Separate story identity and progress | The [mission list](../data/missions/ids.json) sets the slot order for extra stages. The current key selects the scene. Named `next` links set play order. The last V3 milestone controls difficulty and unlocks. Keep hand-offs protected by [route validation](story.md#compatibility-and-limits) intact. |
 | Per-item images in Enhanced | Cached PNGs let an item bring its own art. Stock still derives the atlas from the same sources. See the [pixel rules](icons/README.md) before changing the canvas, crop or alpha. |
-| G2SV v2 only in Enhanced | The [desktop converter](../tools/ImportSaves.ps1) reads RMS and G2SV v1 using the matching Enhanced JAR for catalogs, validation and v2 output. The legacy readers stay outside the game. Keep originals for older builds. Preserve file recovery and protect incompatible slots from manual and automatic writes. |
+| G2SV v3 only in Enhanced | The [desktop converter](../tools/ImportSaves.ps1) migrates RMS and G2SV v1 or v2 with a matching game JAR. It validates and copies existing v3 files. Legacy readers stay outside the game. Preserve file recovery and protect incompatible slots from manual and automatic writes. |
 
 ## Code conventions
 

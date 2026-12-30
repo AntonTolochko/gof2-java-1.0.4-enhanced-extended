@@ -24,7 +24,7 @@
 
 ## Objective fields
 
-All added stages need a description and a station key in `target`, except that `complete-jobs` omits the station. A description accepts an existing text ID (1–1197) or up to 1024 ASCII characters. The mission list replaces `#` with the station name. Set `visible` to false to hide the map marker. Verify that the player can reach the station and obtain the cargo or equipment at that point in the campaign. The build checks keys, while actual access depends on gates, the story and the ship.
+All added stages need a description and a station key in `target`, except that `complete-jobs` omits the station. A description accepts an existing [text ID](architecture.md#catalog-keys-and-text-ids) (1–1197) or up to 1024 ASCII characters. The mission list replaces `#` with the station name. Set `visible` to false to hide the map marker. Verify that the player can reach the station and obtain the cargo or equipment at that point in the campaign. The build checks keys, while actual access depends on gates, the story and the ship.
 
 | `type` | Completion rule |
 | --- | --- |
@@ -49,7 +49,7 @@ All added stages need a description and a station key in `target`, except that `
 
 [legacy-slots.json](../tools/legacy-slots.json) fixes the original V3 stage keys at slots 0–45. The compiler reads extra stages explicitly from [data/missions/ids.json](../data/missions/ids.json). Their array order assigns slots 46–126. V3 reserves 127. The `next` links determine play order.
 
-G2SV v2 saves the stage key and snapshots of both the campaign and freelance missions. Preserve published keys and the meaning of active objectives. The current build supplies dialogue, blueprint rewards and the next transition.
+[G2SV v3](saves.md) saves the stage key and snapshots of both the campaign and freelance missions. Preserve published keys and the meaning of active objectives. The current build supplies dialogue, blueprint rewards and the next transition.
 
 The single route must visit every stage once in V3 milestone order and end at `complete` with `next: null`. Extra stages inherit the previous milestone for unlocks and difficulty. The compiler rejects breaks in linked camera and wormhole sequences. Keep tutorial and finale sequences together. Special missions such as the Bakka contest, scripted fleets, camera moves, wormholes and the mothership still use [Campaign](../src/GoF2/Campaign.java), [Level](../src/GoF2/Level.java), [LevelScript](../src/GoF2/LevelScript.java) and [MGame](../src/Main/MGame.java). New objective mechanics require Java.
 

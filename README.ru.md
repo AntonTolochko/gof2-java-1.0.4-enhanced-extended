@@ -23,7 +23,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Команда | Результат | Классы Java |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` и `StoryData` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 исходников Java и сгенерированные `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `MedalIds`, `StoryStage` и `StoryData` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 исходников из [коммита чистой V3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP или неполный клон.** Для Enhanced используются файлы из распакованного архива ветки. Для Stock скрипт извлекает чистые Java-файлы из локальной истории командой `git archive`. Если этого коммита нет, распакуйте [архив чистых исходников](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) и передайте путь к его каталогу `src` текущему скрипту.
@@ -34,7 +34,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Обе сборки используют текущие базовые определения из `data/items` и `data/world`, таблицы и ресурсы. Для сравнения с исходной версией Stock оставьте эти данные без изменений. Другой путь к результату можно задать через `-OutputJar`.
 
-**[Сохранения в KEmulator](docs/saves.ru.md).** Enhanced читает и записывает только G2SV v2. Для переноса RMS и G2SV v1 закройте игру и один раз запустите [конвертер](tools/ImportSaves.ps1). Для старых сборок с собственными каталогами сначала [сверьте исходный порядок](docs/saves.ru.md#перенос-старых-сохранений).
+**[Сохранения в KEmulator](docs/saves.ru.md).** Enhanced читает и записывает только G2SV v3. Для переноса RMS, G2SV v1 или v2 закройте игру и один раз запустите [конвертер](tools/ImportSaves.ps1). Для старых сборок с собственными каталогами сначала [сверьте исходный порядок](docs/saves.ru.md#перенос-старых-сохранений).
 
 ## Изменения в игре
 
@@ -65,9 +65,17 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 ### Медали и награды
 
-- Убраны 29 медалей за гринд, тривиальные действия и дублирующие цели. Остались **Veteran, Void Terror, Space Tourist, Explorer, Geologist, Adv. Geologist, Handyman и Engineer**.
-- Для золота Handyman нужно получить все 14 чертежей, для золота Engineer — собрать предметы по всем 14 разным чертежам.
-- Золото по всем восьми медалям открывает продажу VoidX на Thynome и золотой портрет Кита.
+В Enhanced пять золотых медалей. В меню **Status → Medals** выберите медаль и нажмите **Info**. Условия видны сразу. Длинные списки прокручиваются клавишами вверх и вниз.
+
+| Медаль | Условие | Что видно в Info |
+| --- | --- | --- |
+| Veteran | Выдаётся в начале игры | Описание |
+| Geologist | Добыть буром все 11 типов ядер из астероидов класса A, включая Void Essence | Счётчик и недостающие ядра. Переработка руды не засчитывается. |
+| Explorer | Пристыковаться к каждой из 100 станций в 22 системах | Счётчик посещений. Непосещённые станции можно найти на карте. |
+| Engineer | Изготовить хотя бы один предмет по каждому из 14 чертежей. Чертёж Khador Drive выдаётся по сюжету. | Счётчик и единый список ещё не изготовленных предметов, включая те, для которых пока нет чертежа |
+| Void Terror | Завершить кампанию | Описание |
+
+Все пять медалей открывают продажу VoidX на Thynome, золотой портрет Кита и возможность нанимать поклонников, которые сами платят за полёт. [Прогресс](docs/saves.ru.md#медали-и-прогресс) зависит от состава текущих каталогов.
 
 ### Интерфейс
 
@@ -83,8 +91,9 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 | Что изменить | Где править | Как передать свою копию |
 | --- | --- | --- |
 | Предметы, характеристики, рецепты и цены чертежей | [data/items](data/items) · [Формат](docs/item-fields.md) | `-ItemDirectory` |
-| Продавца Particle Shield, множитель цены ядер, медали, продажу Phantom и ширину ячейки | [content.json](content.json) | `-ContentFile` |
-| Реплики Хадора и подписи настроек | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Продавца Particle Shield, множитель цены ядер, продажу Phantom и ширину ячейки | [content.json](content.json) | `-ContentFile` |
+| Порядок медалей и английские тексты | [data/medals.json](data/medals.json) · [Ключи и ID](docs/architecture.md#catalog-keys-and-text-ids) | |
+| Реплики Хадора, подсказки и подписи настроек | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Корабли, системы и станции | [data/world](data/world) · [Руководство](docs/world.ru.md) | `-WorldDirectory` для Enhanced |
 | Сюжетные задания, диалоги и награды | [data/missions](data/missions) · [Кампания](docs/story.ru.md) | `-MissionDirectory` для Enhanced |
 | Иконки кораблей в Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
@@ -140,7 +149,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 - [Campaign](src/GoF2/Campaign.java) применяет цели и награды из `StoryData`. [Status](src/GoF2/Status.java) отслеживает текущий этап и последнюю достигнутую сюжетную веху V3.
 - [RecordHandler](src/GoF2/RecordHandler.java) управляет слотами. [SaveSerializer](src/GoF2/SaveSerializer.java) описывает формат G2SV, [FileStorage](src/GoF2/FileStorage.java) отвечает за доступ к файлам через JSR-75.
 
-Позиции Particle Shield и продавца закреплены для совместимости со старыми данными. [G2SV v2](docs/saves.ru.md) хранит прогресс производства по ключам продукта и ингредиентов. Проверяйте изменения рецептов на копии слота с незавершённым производством.
+Позиции Particle Shield и продавца закреплены для совместимости со старыми данными. [G2SV v3](docs/saves.ru.md) хранит прогресс производства по ключам продукта и ингредиентов. Проверяйте изменения рецептов на копии слота с незавершённым производством.
 
 Java-код восстановлен из V3 1.0.4 с помощью [имён из DeepOpen](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) и Vineflower 1.11.2. У части переменных остались имена, присвоенные декомпилятором. Компилятор читает исходники Java 1.3 и создаёт классы формата 1.1 с пустым путём к готовым классам приложения. После проверки CLDC скрипт упаковывает JAR для MIDP 2.0 с фиксированными метками времени. Для сравнения контрольных сумм используйте одинаковые версии инструментов.
 

@@ -23,7 +23,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Command | Output | Java classes |
 | --- | --- | --- |
-| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `StoryStage` and `StoryData` |
+| `./Build.ps1` | `dist/GOF2-1.0.4-enhanced.jar` | 135 Java sources plus generated `ModConfig`, `ItemIds`, `ItemGroup`, `ItemType`, `ShipIds`, `SystemIds`, `StationIds`, `MedalIds`, `StoryStage` and `StoryData` |
 | `./Build.ps1 -Variant Stock` | `dist/GOF2-1.0.4-stock.jar` | 125 sources from the [clean V3 snapshot](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/696aac30a6c171221c1dfc1f1acd1716dfc7f191) |
 
 **ZIP or shallow clone.** Enhanced uses the files in the branch ZIP. Stock reads the original Java tree from local Git history using `git archive`. If that history is missing, unpack the [clean source ZIP](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/archive/696aac30a6c171221c1dfc1f1acd1716dfc7f191.zip) and pass its `src` directory to the current script.
@@ -34,7 +34,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Both variants use the current base definitions in `data/items` and `data/world`, tables and assets. Keep these shared inputs unchanged for a clean Stock comparison. Use `-OutputJar` to choose another output path.
 
-**[Saves in KEmulator](docs/saves.md).** Enhanced reads and writes only G2SV v2. Close the game and use the [offline converter](tools/ImportSaves.ps1) once for RMS or G2SV v1. For older custom catalogs, [verify the original order](docs/saves.md#migrate-older-saves) before conversion.
+**[Saves in KEmulator](docs/saves.md).** Enhanced reads and writes only G2SV v3. Close the game and use the [offline converter](tools/ImportSaves.ps1) once for RMS, G2SV v1 or v2. For older custom catalogs, [verify the original order](docs/saves.md#migrate-older-saves) before conversion.
 
 ## Gameplay changes
 
@@ -65,9 +65,17 @@ Both variants use the current base definitions in `data/items` and `data/world`,
 
 ### Medals and rewards
 
-- The mod removes 29 medals that rewarded grinding, trivial actions or redundant milestones. The eight remaining medals are **Veteran, Void Terror, Space Tourist, Explorer, Geologist, Adv. Geologist, Handyman and Engineer**.
-- Gold Handyman requires owning all 14 blueprints. Gold Engineer requires completing all 14 distinct blueprints.
-- Gold in all eight medals unlocks VoidX for purchase at Thynome and Keith’s golden portrait.
+Enhanced has five gold medals. Open **Status → Medals**, select any medal and press **Info** to see its requirements from the start. Use Up and Down to scroll long lists.
+
+| Medal | Requirement | Info |
+| --- | --- | --- |
+| Veteran | Start the game | Description |
+| Geologist | Drill all 11 types of cores from class A asteroids, including Void Essence | Count and missing cores. Refining ore does not count. |
+| Explorer | Dock at all 100 stations across 22 systems | Count only. Use the map to find unvisited stations. |
+| Engineer | Build each of the 14 blueprint products at least once. The campaign grants the Khador Drive blueprint. | Count and one list of unbuilt products, including those whose blueprints you still need |
+| Void Terror | Complete the campaign | Description |
+
+All five medals unlock the VoidX at Thynome, Keith’s golden portrait and fans who pay to fly with you. [Progress](docs/saves.md#medals-and-progress) follows the catalogs in the current build.
 
 ### Interface
 
@@ -83,8 +91,9 @@ Use this section to find the file to edit when making your own build. After edit
 | To change | Edit | Alternate input |
 | --- | --- | --- |
 | Items, stats, recipes and blueprint prices | [data/items](data/items) · [Format](docs/item-fields.md) | `-ItemDirectory` |
-| Particle Shield seller, core price multiplier, medals, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
-| Khador dialogue and settings labels | [tools/EnhancedData.json](tools/EnhancedData.json) | |
+| Particle Shield seller, core price multiplier, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
+| Medal order and English text | [data/medals.json](data/medals.json) · [Keys and IDs](docs/architecture.md#catalog-keys-and-text-ids) | |
+| Khador dialogue, hints and settings labels | [tools/EnhancedData.json](tools/EnhancedData.json) | |
 | Ships, systems and stations | [data/world](data/world) · [Editing guide](docs/world.md) | `-WorldDirectory` for Enhanced |
 | Story missions, dialogue and rewards | [data/missions](data/missions) · [Campaign guide](docs/story.md) | `-MissionDirectory` for Enhanced |
 | Ship icons in Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
@@ -138,7 +147,7 @@ All 46 original stages have [individual JSON files](data/missions/campaign). For
 - [Campaign](src/GoF2/Campaign.java) applies objectives and rewards from `StoryData`. [Status](src/GoF2/Status.java) tracks the current stage and the last V3 milestone.
 - [RecordHandler](src/GoF2/RecordHandler.java) manages slots. [SaveSerializer](src/GoF2/SaveSerializer.java) defines G2SV and [FileStorage](src/GoF2/FileStorage.java) handles JSR-75 file access.
 
-The original Particle Shield and seller slots remain fixed for legacy data. [G2SV v2](docs/saves.md) tracks production by product and ingredient keys. Test recipe edits with a copy of a slot containing work in progress.
+The original Particle Shield and seller slots remain fixed for legacy data. [G2SV v3](docs/saves.md) tracks production by product and ingredient keys. Test recipe edits with a copy of a slot containing work in progress.
 
 The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming information](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) and Vineflower 1.11.2. Some variable names still come from the decompiler. The compiler targets Java 1.3 source and 1.1 class files with an empty application classpath. CLDC preverification and packaging produce a MIDP 2.0 JAR with fixed timestamps. For repeatable hashes use the same tool versions.
 
