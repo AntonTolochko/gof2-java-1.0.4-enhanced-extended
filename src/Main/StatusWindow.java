@@ -10,6 +10,10 @@ import GoF2.MedalIds;
 import javax.microedition.lcdui.game.Sprite;
 
 public final class StatusWindow extends HangarList {
+   static final int PROFILE = 0;
+   static final int MEDALS = 1;
+   static final int STATISTICS = 2;
+   private static final int[] TABS = {PROFILE, MEDALS, STATISTICS};
    private final Sprite sprite;
    private String medalCount;
 
@@ -21,7 +25,15 @@ public final class StatusWindow extends HangarList {
       for (int id = 0; id < entries.length; id++) {
          entries[id] = new ListItem(MedalIds.names[id], true, -1);
       }
-      this.setEntries(1, entries);
+      this.setEntries(MEDALS, entries);
+   }
+
+   protected boolean showsTradeColumns() {
+      return false;
+   }
+
+   protected void drawTabs() {
+      drawTabRow(TABS);
    }
 
    void refreshMedalCount() {
@@ -35,7 +47,7 @@ public final class StatusWindow extends HangarList {
 
    public final void draw() {
       super.draw();
-      if (this.selectedTab == 1) {
+      if (this.selectedTab == MEDALS) {
          this.drawFrame();
       }
    }

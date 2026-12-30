@@ -32,7 +32,8 @@ Tasks 1–6 preserve V3 behavior, physics, save compatibility and intentional En
 - [ ] **1. Unify regression checks.** Start by building [Stock and Enhanced](README.md#build-on-windows) and recording the current [test commands](tests/README.md) and outcomes. Add a single `Test.ps1` entry point for frozen reference cases, current catalogs and temporary extensions. Split fixed counts in [CheckGame.js](tests/CheckGame.js) and [CheckStory.js](tests/CheckStory.js) from checks that should scale.
   **Done when** a clean checkout reports passes, failures and skipped prerequisites, failures return a nonzero exit code and an extra item passes without weakening reference coverage.
 - [ ] **2. Separate Hangar operations from input.** Test confirmation and cancellation through [HangarList](src/Main/HangarList.java) before moving shared operations into [HangarTransactions](src/GoF2/HangarTransactions.java), [Ship](src/GoF2/Ship.java) or [BluePrint](src/GoF2/BluePrint.java).
-  **Done when** buying, selling, full holds, insufficient funds and partial ingredient transfers give identical credits, stock, cargo, load and production progress before and after the refactor, including reload.
+  Make [StatusWindow](src/Main/StatusWindow.java) and HangarList direct subclasses of [TabbedWindow_](src/Main/TabbedWindow_.java). Share tab drawing in the base class and keep trading logic in the Hangar. The number of tabs must not determine which screen is open.
+  **Done when** buying, selling, full holds, insufficient funds and partial ingredient transfers give identical credits, stock, cargo, load and production progress before and after the refactor, including reload. Verify tab switching and scrolling in both screens, including medal details and the absence of trade columns in Status.
 - [ ] **3. Make NPC offers editable.** Trace [stock agents](tables/stock/txt/agents.json), [Mashon’s settings](content.json) and [SpaceLounge](src/Main/SpaceLounge.java). Move Mashon to a reusable seller definition.
   **Done when** a second test seller needs only data, invalid offers cannot charge the player, and Mashon keeps his appearance, dialogue and station, stays after purchase and never sells the same plan twice, including after reload.
 - [ ] **4. Audit and simplify equipment effects.** Trace [fields](docs/item-fields/README.md) through Ship, [PlayerEgo](src/GoF2/PlayerEgo.java), [Radar](src/GoF2/Radar.java) and [Info](src/Main/ListItemWindow.java). Extract shared calculations where the same rule is repeated.
@@ -54,6 +55,11 @@ Plan Valkyrie and Supernova additions in small playable groups. Use the approved
   **Done when** its ships, models, stations, routes, map markers, jobs and collection progress work in game and survive reload.
 - [ ] **10. Support separate DLC campaigns.** Start with [story routing](tools/Story.js) and [saved progress](docs/saves/README.md). Define campaign entry and completion independently of the original finale.
   **Done when** a test campaign can start, resume and finish from a completed V3 save without losing Void Terror, replaying rewards or overwriting freelance progress.
+
+### Rebalance progression
+
+- [ ] **11. Remove player levels and rebalance the game.** Trace [level progression](src/GoF2/Status.java), [job payouts](src/GoF2/Generator.java), [encounter difficulty](src/GoF2/Level.java) and [saved level and XP fields](src/GoF2/SaveFields.java). Compare early, midgame and post-campaign scenarios before choosing new reward and difficulty rules.
+  **Done when** Enhanced no longer awards, displays or uses player levels, combat and payouts have been playtested across those scenarios, and existing saves retain their ship, credits, medals and mission progress.
 
 Keep the Java ME engine and physics intact. The current target is KEmulator on modern PCs. A standalone Windows port remains a long-term goal.
 
