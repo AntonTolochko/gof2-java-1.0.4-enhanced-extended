@@ -50,8 +50,9 @@ public final class ImportSaves {
             new SaveSerializer().decode(data);
             return data; // Preserve optional sections byte for byte.
          }
-         if (version != 1) throw new IOException("Unknown G2SV version " + version);
-         record = new LegacySaveReader().decode(data);
+         if (version == 2) record = new LegacySaveV2().decode(data);
+         else if (version == 1) record = new LegacySaveReader().decode(data);
+         else throw new IOException("Unknown G2SV version " + version);
       } else {
          // V3 starts with boolean station flags. Reject damaged headers before parsing RMS.
          for (int i = 0; i < 4; i++) {

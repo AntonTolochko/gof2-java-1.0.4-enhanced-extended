@@ -3,7 +3,13 @@
 var Frontend = Java.type('emulator.ui.IEmulatorFrontend');
 var Awt = Java.type('emulator.graphics2D.awt.ImageAWT');
 var Emulator = Java.type('emulator.Emulator');
+// drawRGB uses the screen size when allocating its offscreen buffer.
+var headlessScreen = new (Java.type('emulator.ui.IScreen'))({
+    getWidth: function() { return Java.type('AE.GlobalStatus').screenWidth; },
+    getHeight: function() { return Java.type('AE.GlobalStatus').screenHeight; }
+});
 var frontend = new Frontend({
+    getScreen: function() { return headlessScreen; },
     newFont: function() { return new (Java.type('emulator.graphics2D.awt.FontAWT'))('Dialog', 0, 12, false); },
     newImage: function(w, h, alpha, color) {
         return h === undefined ? new Awt(w) : new Awt(w, h, alpha, color || 0);

@@ -28,7 +28,8 @@ $cp = "$classes;$game;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_
 [void](New-Item -ItemType Directory -Path $classes)
 try {
     & "$JavaHome/bin/javac.exe" -encoding UTF-8 -cp $cp -d $classes `
-        "$PSScriptRoot/LegacySaveFields.java" "$PSScriptRoot/LegacySaveReader.java" "$PSScriptRoot/ImportSaves.java"
+        "$PSScriptRoot/LegacySaveV2.java" "$PSScriptRoot/LegacySaveFields.java" `
+        "$PSScriptRoot/LegacySaveReader.java" "$PSScriptRoot/ImportSaves.java"
     if ($LASTEXITCODE) { throw 'Importer compilation failed.' }
     if ($PSCmdlet.ParameterSetName -eq 'Package') {
         # Create a new directory so a previous package or player file is never replaced.

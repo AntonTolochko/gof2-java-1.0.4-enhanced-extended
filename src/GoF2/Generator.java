@@ -69,7 +69,7 @@ public final class Generator {
       } else {
          Ship[] var1 = null;
          int var2 = Status.getSystem().getRace();
-         boolean var7 = var0.getId() == StationIds.THYNOME && Achievements.gotAllGoldMedals();
+         boolean var7 = var0.getId() == StationIds.THYNOME && Achievements.gotAllMedals();
          int var8;
          if ((var8 = var2 != 1 && !var7 ? GlobalStatus.random.nextInt(6) : 1) == 0) {
             return null;

@@ -228,8 +228,8 @@ public class HangarList extends TabbedWindow_ {
       this.perTabEntries[3] = null;
       this.listsLengths[3] = 0;
       boolean var2 = var1.isShip();
-      int var3 = var1.medalTier;
-      if (!var2 && !var1.isMedal__()) {
+      int var3 = var1.emptySlotGroup;
+      if (!var2 && !var1.isEmptyEquipmentSlot()) {
          var3 = var1.item.getType();
       }
 
@@ -250,13 +250,13 @@ public class HangarList extends TabbedWindow_ {
          }
       }
 
-      int var12 = !var2 && !var1.isMedal__() ? 2 : 0;
+      int var12 = !var2 && !var1.isEmptyEquipmentSlot() ? 2 : 0;
       int var14 = 2 + (var4 == 0 ? 2 : 1) + (var12 == 0 ? 0 : 1);
       ListItem[] var13;
       (var13 = new ListItem[var4 + var14 + var12])[0] = new ListItem(GlobalStatus.gameText.getText(135));
       var13[1] = new ListItem(var1);
       int var15 = 2;
-      if (!var2 && !var1.isMedal__()) {
+      if (!var2 && !var1.isEmptyEquipmentSlot()) {
          var15++;
          var13[2] = new ListItem(GlobalStatus.gameText.getText(136));
          var15++;
@@ -614,7 +614,7 @@ public class HangarList extends TabbedWindow_ {
                this.preMountingScrollPos = this.scrollPos;
                this.initMountingWindow(var1);
                this.setCurrentTab(3);
-               if (!GlobalStatus.itemMounting2HelpShown && var1.isMedal__()) {
+               if (!GlobalStatus.itemMounting2HelpShown && var1.isEmptyEquipmentSlot()) {
                   this.popup.setAsWarning(GlobalStatus.gameText.getText(301));
                   GlobalStatus.itemMounting2HelpShown = true;
                   this.popupOpen = true;
@@ -751,7 +751,7 @@ public class HangarList extends TabbedWindow_ {
                         return 0;
                      }
 
-                     if (var14.isMedal__()) {
+                     if (var14.isEmptyEquipmentSlot()) {
                         boolean var19 = var1.item.getType() == ItemGroup.SECONDARY;
                         String var28 = Status.replaceTokens(
                            new String(GlobalStatus.gameText.getText(87)), GlobalStatus.gameText.itemName(var1.item.getIndex()), "#N"
@@ -1315,7 +1315,7 @@ public class HangarList extends TabbedWindow_ {
                   return;
                }
 
-               if (var9.isMedal__()) {
+               if (var9.isEmptyEquipmentSlot()) {
                   Font.drawString(
                      GlobalStatus.gameText.getText(69),
                      this.innerLeftMargin + ImageFactory.itemFrameWidth + 5,

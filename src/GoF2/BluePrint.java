@@ -165,6 +165,7 @@ public final class BluePrint {
    public final void finishProduction() {
       this.timesProduced++;
       Status.incGoodsProduced(1);
+      Achievements.check(MedalIds.ENGINEER);
       int[] var1 = this.getQuantityList();
 
       for (int var2 = 0; var2 < this.missingComponentsTons.length; var2++) {

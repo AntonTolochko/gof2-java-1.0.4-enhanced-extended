@@ -98,7 +98,7 @@ public final class CheckSaves {
    private static void checkFormat(byte[] save) throws Exception {
       check(Arrays.equals(save, seal(save.clone())), "CRC32 mismatch");
       ByteBuffer buf = ByteBuffer.wrap(save);
-      check(buf.getInt(4) == 2 && buf.getInt(12) == 0x4D455441, "keyed format");
+      check(buf.getInt(4) == 3 && buf.getInt(12) == 0x4D455441, "keyed format");
       int player = 20 + buf.getInt(16);
       try (DataInputStream meta = new DataInputStream(new ByteArrayInputStream(save, 20, buf.getInt(16)))) {
          check(meta.readLong() == Status.getPlayingTime() &&
@@ -133,6 +133,7 @@ public final class CheckSaves {
       ext.position(save.length - 4);
       ext.putInt(0x584D4F44).putInt(1).put((byte)42);
       check(new SaveSerializer().decode(seal(longer)).credits == Status.getCredits(), "unknown optional block");
+      check(Arrays.equals(longer, ImportSaves.convert(longer.clone())), "v3 converter lost optional block");
       System.out.println("PASS: header, independent CRC32, section bounds, versions, duplicate and unknown blocks");
    }
 
@@ -354,7 +355,7 @@ public final class CheckSaves {
          Path main = folder.resolve(name), backup = folder.resolve(name + ".bak"), temp = folder.resolve(name + ".tmp");
          byte[] valid = Files.readAllBytes(main);
          Files.move(main, backup);
-         Files.write(main, Arrays.copyOf(valid, 8)); // Only a valid v2 header survived.
+         Files.write(main, Arrays.copyOf(valid, 8)); // Only a valid v3 header survived.
          check(!handler.saveGame(slot) && Arrays.equals(valid, Files.readAllBytes(backup)), "lost recovery backup");
          Files.delete(main);
          Files.move(backup, temp);
@@ -363,7 +364,52 @@ public final class CheckSaves {
          Files.move(temp, main);
          check(handler.saveGame(slot), "unable to save after manual recovery");
       }
-      System.out.println("PASS: preserved backup under damaged v2 and orphan staging file in manual and auto slots");
+      System.out.println("PASS: preserved backup under damaged v3 and orphan staging file in manual and auto slots");
+   }
+
+   private static void checkMedalMigration() throws Exception {
+      Status.startNewGame();
+      Status.setCredits(15713);
+      Arrays.fill(Status.minedCoreTypes, true);
+      Arrays.fill(Status.systemsVisited, true);
+      for (BluePrint plan : Status.getBluePrints()) plan.unlock();
+      Status.getBluePrints()[0].timesProduced = 4;
+      byte[] v2 = LegacyWriter.versionTwo(37);
+      byte[] converted = ImportSaves.convert(v2.clone());
+      SaveSerializer codec = new SaveSerializer();
+      GameRecord r = codec.decode(converted);
+      check(SaveSerializer.fileVersion(converted) == 3 && r.credits == 15713 && r.blueprints[0].timesProduced == 4,
+            "v2 progress lost");
+      check(r.achievements[MedalIds.VETERAN] && r.achievements[MedalIds.GEOLOGIST] &&
+            !r.achievements[MedalIds.EXPLORER] && !r.achievements[MedalIds.ENGINEER] &&
+            !r.achievements[MedalIds.VOID_TERROR], "v2 grades overrode progress");
+      check(Arrays.equals(converted, codec.encode()), "converted medal set unstable");
+
+      List<String> keys = Arrays.asList(MedalIds.keys);
+      Collections.swap(keys, MedalIds.GEOLOGIST, MedalIds.ENGINEER);
+      try {
+         boolean[] moved = codec.decode(converted).achievements;
+         check(moved[MedalIds.ENGINEER] && !moved[MedalIds.GEOLOGIST], "medal key did not move");
+      } finally {
+         Collections.swap(keys, MedalIds.GEOLOGIST, MedalIds.ENGINEER);
+      }
+      String coreKey = MedalIds.keys[MedalIds.GEOLOGIST];
+      try {
+         MedalIds.keys[MedalIds.GEOLOGIST] = "removed-medal";
+         reject(converted, "missing medal key");
+         MedalIds.keys[MedalIds.GEOLOGIST] = MedalIds.keys[MedalIds.VETERAN];
+         reject(codec.encode(), "duplicate medal key");
+      } finally {
+         MedalIds.keys[MedalIds.GEOLOGIST] = coreKey;
+      }
+      Arrays.fill(Galaxy.getVisitedStations(), true);
+      for (BluePrint plan : Status.getBluePrints()) plan.timesProduced = 1;
+      Status.setCurrentCampaignMission(StoryStage.COMPLETE);
+      GameRecord complete = codec.decode(ImportSaves.convert(LegacyWriter.versionTwo(37)));
+      for (int i = 0; i < MedalIds.keys.length; i++) {
+         check(complete.achievements[i], "v2 progress did not unlock " + MedalIds.keys[i]);
+      }
+      System.out.println("PASS: medals from v2 progress, keyed v3 medals, reordered, missing and duplicate keys");
    }
 
    private static void checkConverter(Path dir, byte[] rms, byte[] current, RecordHandler handler, SaveStorage storage)
@@ -374,9 +420,11 @@ public final class CheckSaves {
       ImportSaves.main(args);
       check(Arrays.equals(rms, Files.readAllBytes(source)), "converter modified input");
       byte[] converted = Files.readAllBytes(target);
-      check(SaveSerializer.fileVersion(converted) == 2 &&
-            new SaveSerializer().decode(converted).credits == 137421, "single RMS import");
-      check(Arrays.equals(current, ImportSaves.convert(current)), "v2 repacked");
+      GameRecord imported = new SaveSerializer().decode(converted);
+      check(SaveSerializer.fileVersion(converted) == 3 && imported.credits == 137421 &&
+            imported.achievements[MedalIds.VETERAN] && !imported.achievements[MedalIds.ENGINEER] &&
+            !imported.achievements[MedalIds.EXPLORER], "single RMS import with stale gold grades");
+      check(Arrays.equals(current, ImportSaves.convert(current.clone())), "v3 repacked");
 
       for (String suffix : new String[]{"", ".tmp", ".bak"}) {
          Path occupied = target.resolveSibling("converted.sav" + suffix);
@@ -389,16 +437,20 @@ public final class CheckSaves {
          if (!suffix.isEmpty()) Files.move(occupied, target);
       }
 
-      // A sealed record with an incompatible version must never reach the v2 parser.
-      byte[] previous = current.clone();
-      ByteBuffer.wrap(previous).putInt(4, 1);
-      seal(previous);
-      reject(previous, "incompatible version");
+      // Neither previous G2SV version can be loaded or overwritten in the game.
+      byte[] v1 = current.clone();
+      ByteBuffer.wrap(v1).putInt(4, 1);
+      seal(v1);
+      byte[] v2 = LegacyWriter.versionTwo(37);
+      reject(v1, "v1 header");
+      reject(v2, "v2 save");
       reject(rms, "raw RMS");
       for (int slot : new int[]{0, 3}) {
-         storage.write(slot, previous);
-         check(handler.readSummaries()[slot] == SaveSummary.INCOMPATIBLE, "version not flagged");
-         check(!handler.saveGame(slot) && Arrays.equals(previous, storage.read(slot)), "replaced older format");
+         for (byte[] previous : new byte[][]{v1, v2}) {
+            storage.write(slot, previous);
+            check(handler.readSummaries()[slot] == SaveSummary.INCOMPATIBLE, "version not flagged");
+            check(!handler.saveGame(slot) && Arrays.equals(previous, storage.read(slot)), "replaced older format");
+         }
          if (slot == 0) {
             for (int action : new int[]{1, 2}) { // Load and save menus.
                OptionsWindow menu = new OptionsWindow();
@@ -419,7 +471,8 @@ public final class CheckSaves {
       }
       byte[] bad = current.clone();
       bad[bad.length - 1] ^= 1;
-      for (byte[] bytes : new byte[][]{bad, Arrays.copyOf(rms, 16), new byte[]{1, 2}}) {
+      for (byte[] bytes : new byte[][]{bad, Arrays.copyOf(rms, 16), new byte[]{1, 2},
+                                       LegacyWriter.versionTwo(36), LegacyWriter.versionTwo(38)}) {
          try {
             ImportSaves.convert(bytes);
             throw new AssertionError("Converted invalid data");
@@ -576,5 +629,6 @@ public final class CheckSaves {
       checkSaveNotices(folder);
       checkConverter(dir, legacy, backend.read(0), handler, backend);
       checkInterruptedConversion(folder, handler);
+      checkMedalMigration();
    }
 }

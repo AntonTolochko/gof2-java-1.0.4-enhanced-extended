@@ -291,6 +291,7 @@ public final class Status {
       Campaign.finish(storyId, getCampaignMission());
       storyId = next;
       Campaign.enter(storyId);
+      Achievements.check(MedalIds.VOID_TERROR);
    }
 
    public static boolean gameWon() {
@@ -608,7 +609,6 @@ public final class Status {
 
    public static void incKills() {
       kills++;
-      Achievements.incKills();
    }
 
    public static void setPirateKills(int var0) {
@@ -621,7 +621,6 @@ public final class Status {
 
    public static void incPirateKills() {
       pirateKills++;
-      Achievements.incPirateKills();
    }
 
    public static int getMissionCount() {

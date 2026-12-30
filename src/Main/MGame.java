@@ -14,7 +14,6 @@ import GoF2.StationIds;
 import GoF2.StoryStage;
 import GoF2.ItemGroup;
 import GoF2.ItemIds;
-import GoF2.Achievements;
 import GoF2.AutoPilotList;
 import GoF2.Dialogue;
 import GoF2.FileRead;
@@ -778,7 +777,6 @@ public final class MGame extends IApplicationModule {
          } else if ((this.touchesStation || this.playerEgo.getAutoPilotTarget() == this.level.getLandmarks()[0] && this.playerEgo.collidesWithStation())
             && this.playerEgo.goingToStation()
             && !Status.inAlienOrbit()) {
-            Achievements.checkForNewMedal(this.playerEgo);
             GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[1]);
             return true;
          }

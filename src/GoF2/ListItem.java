@@ -9,7 +9,7 @@ public final class ListItem {
    public boolean isSelectable;
    public String label;
    private String unused_description__;
-   public int medalTier = -1;
+   public int emptySlotGroup = -1;
    public int itemId = 0;
    public int showCountItemType = -1;
    boolean hasItemIcon;
@@ -26,7 +26,7 @@ public final class ListItem {
       this.isSelectable = var1.isSelectable;
       this.label = var1.label;
       this.unused_description__ = var1.unused_description__;
-      this.medalTier = var1.medalTier;
+      this.emptySlotGroup = var1.emptySlotGroup;
       this.itemId = var1.itemId;
       this.showCountItemType = var1.showCountItemType;
       this.hasItemIcon = var1.hasItemIcon;
@@ -73,14 +73,8 @@ public final class ListItem {
       this.isSelectable = false;
    }
 
-   public ListItem(int var1) {
-      this.medalTier = var1;
-      this.isSelectable = true;
-   }
-
-   public ListItem(int var1, int var2) {
-      this.itemId = var1;
-      this.medalTier = var2;
+   public ListItem(int group) {
+      this.emptySlotGroup = group;
       this.isSelectable = true;
    }
 
@@ -100,8 +94,8 @@ public final class ListItem {
       return !this.isSelectable && this.label != null && !this.nonFancyLabel;
    }
 
-   public final boolean isMedal__() {
-      return this.medalTier >= 0;
+   public final boolean isEmptyEquipmentSlot() {
+      return this.emptySlotGroup >= 0;
    }
 
    public final boolean isNonFancyHeader() {

@@ -63,7 +63,7 @@ public final class MissionsWindow {
             "#"
          );
          this.storyMissionRows = Font.splitToLines(var3, GlobalStatus.screenWidth - 2 * this.innerWindowOffsetX - 4);
-      } else if (Achievements.gotAllGoldMedals() && Status.getShip().getIndex() != ShipIds.VOIDX) {
+      } else if (Achievements.gotAllMedals() && Status.getShip().getIndex() != ShipIds.VOIDX) {
          this.alienShipMission = true;
          String var4 = GlobalStatus.gameText.getText(326);
          this.storyMissionRows = Font.splitToLines(var4, GlobalStatus.screenWidth - 2 * this.innerWindowOffsetX - 4);

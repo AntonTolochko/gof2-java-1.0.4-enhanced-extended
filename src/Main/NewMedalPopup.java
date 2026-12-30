@@ -3,58 +3,43 @@ package Main;
 import AE.AEFile;
 import AE.GlobalStatus;
 import AE.PaintCanvas.Font;
-import GoF2.Achievements;
 import GoF2.Layout;
-import GoF2.Status;
-import javax.microedition.lcdui.Image;
+import GoF2.MedalIds;
 import javax.microedition.lcdui.game.Sprite;
 
 public final class NewMedalPopup {
-   private int posX = 10;
+   private static final int MARGIN = 10;
+   private final int width = GlobalStatus.screenWidth - 2 * MARGIN;
+   private final Sprite medalImg = new Sprite(AEFile.loadImage("/data/interface/medals.png", true), 31, 15);
    private int posY;
-   private int width;
    private int height;
    private String[] name;
    private String[] description;
+   private int descriptionY;
    private int okPosY;
-   private int tier;
-   private Sprite medalImg;
-
-   private NewMedalPopup(int var1, int var2, int var3) {
-      this.posY = var2;
-      this.width = var3;
-      this.height = GlobalStatus.screenHeight / 2;
-   }
 
    public NewMedalPopup() {
-      this(10, GlobalStatus.screenHeight / 2, GlobalStatus.screenWidth - 20);
+      this.medalImg.setFrame(1);
    }
 
-   public final void set(int var1, int var2) {
-      this.tier = var2;
-      String var3 = "/data/interface/medals.png";
-      Image var4 = AEFile.loadImage("/data/interface/medals.png", true);
-      this.medalImg = new Sprite(var4, 31, 15);
-      this.name = Font.splitToLines(GlobalStatus.gameText.getText(var1 + 745), this.width - 14 - 31 - 4);
-      this.description = Font.splitToLines(
-         Status.replaceToken(GlobalStatus.gameText.getText(var1 + 782), Achievements.VALUES[var1][var2 - 1] + ""), this.width - 14
-      );
-      this.posY = (GlobalStatus.screenHeight >> 1) - (Font.getTotalSpacingY(this.description) + 15 + 4 + 2 * Font.getFontSpacingY() >> 1);
-      this.okPosY = this.posY + this.description.length * Font.getFontSpacingY() + 15 + 4 + 14 + 2;
-      this.height = this.okPosY + Font.getFontSpacingY() + 7 - this.posY;
+   public final void set(int id) {
+      this.name = Font.splitToLines(MedalIds.names[id], this.width - 14 - this.medalImg.getWidth() - 4);
+      this.description = Font.splitToLines(MedalIds.descriptions[id], this.width - 14);
+      int nameHeight = Math.max(this.medalImg.getHeight(), Font.getTotalSpacingY(this.name));
+      int textHeight = Font.getTotalSpacingY(this.description);
+      this.height = 16 + nameHeight + textHeight + 4 + Font.getFontSpacingY() + 7;
+      this.posY = (GlobalStatus.screenHeight - this.height) / 2;
+      this.descriptionY = this.posY + 16 + nameHeight;
+      this.okPosY = this.descriptionY + textHeight + 4;
+      this.medalImg.setPosition(MARGIN + 7, this.posY + 16);
    }
 
    public final void draw() {
       Layout.fillClip();
-      Layout.drawTitleBarWindow(GlobalStatus.gameText.getText(178), this.posX, this.posY, this.width, this.height, true);
-      this.medalImg.setFrame(this.tier);
-      this.medalImg.setPosition(this.posX + 7, this.posY + 14 + 2);
+      Layout.drawTitleBarWindow(GlobalStatus.gameText.getText(178), MARGIN, this.posY, this.width, this.height, true);
       this.medalImg.paint(GlobalStatus.graphics);
-      Font.drawLines(this.name, this.posX + 7 + 31 + 4, this.posY + 14 + 2, 1);
-      Font.drawLines(this.description, this.posX + 7, this.posY + 15 + 2 + 14, 0);
-      GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
-      int var10001 = this.posX + this.width / 2;
-      String var1 = "OK";
-      Font.drawString("OK", var10001 - Font.getTextWidth("OK", 0) / 2, this.okPosY, 2);
+      Font.drawLines(this.name, MARGIN + 7 + this.medalImg.getWidth() + 4, this.posY + 16, 1);
+      Font.drawLines(this.description, MARGIN + 7, this.descriptionY, 0);
+      Font.drawString("OK", GlobalStatus.screenWidth / 2, this.okPosY, 2, 24);
    }
 }

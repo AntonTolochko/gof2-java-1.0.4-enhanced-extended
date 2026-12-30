@@ -26,7 +26,7 @@ public final class GameRecord {
    public Mission freelanceMission;
    public Mission storyMission;
    public Station[] lastVisitedStations;
-   public int[] achievements;
+   public boolean[] achievements = new boolean[MedalIds.keys.length];
    public boolean[] minedOreTypes = new boolean[ModConfig.ORE_IDS.length];
    public boolean[] minedCoreTypes = new boolean[ModConfig.CORE_IDS.length];
    public int missionGoodsCarried;
@@ -146,11 +146,6 @@ public final class GameRecord {
       Status.acceptedNotAskingDifficulty = this.acceptedNotAskingDifficulty;
       Status.acceptedNotAskingLocation = this.acceptedNotAskingLocation;
 
-      Achievements.init();
-      if (this.achievements != null) {
-         Achievements.setMedals(this.achievements);
-      }
-
       Status.setShip(this.egoShip);
       Status.setCurrentStation_andInitSystem_(this.currentStation);
       Status.setMission(Mission.emptyMission_);
@@ -198,6 +193,7 @@ public final class GameRecord {
       GlobalStatus.cloakHelpShown = this.cloakHelpShown;
       Status.loadingsCount = this.loadingsCount;
       Status.loadingTime = this.timeSpentLoading;
+      Achievements.restore(this.achievements);
    }
 
    public final String toString() {

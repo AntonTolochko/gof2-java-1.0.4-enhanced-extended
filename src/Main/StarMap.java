@@ -15,7 +15,6 @@ import AE.Math.AEVector3D;
 import AE.Math.Matrix;
 import AE.PaintCanvas.Font;
 import GoF2.StoryStage;
-import GoF2.Achievements;
 import GoF2.FileRead;
 import GoF2.Galaxy;
 import GoF2.Layout;
@@ -359,7 +358,6 @@ public final class StarMap {
                            Level.driveJumping = true;
                         }
 
-                        Achievements.resetNewMedals();
                      }
 
                      GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[2]);

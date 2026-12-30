@@ -146,7 +146,7 @@ try {
         & $jjs '-J-Duser.timezone=UTC' '-J-Djava.awt.headless=true' $validate $pack -- $dataJar $enhanced $config $art $code $catalog $IconDirectory @world $ShipIconDirectory $MissionDirectory
         if ($LASTEXITCODE) { throw 'Enhanced data generation failed.' }
         $generated = @($code)
-        foreach ($name in 'ItemIds','ItemType','ItemGroup','ShipIds','StationIds','SystemIds','StoryStage','StoryData') {
+        foreach ($name in 'ItemIds','ItemType','ItemGroup','ShipIds','StationIds','SystemIds','MedalIds','StoryStage','StoryData') {
             $generated += Join-Path $work "$name.java"
         }
         $dataJar = $enhanced

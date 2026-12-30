@@ -10,7 +10,7 @@ import java.io.IOException;
 // Use array views for decoding so a malformed block cannot consume its neighbor.
 class SaveSerializer extends SaveFields {
    static final int MAGIC = 0x47325356; // G2SV
-   static final int VERSION = 2;
+   static final int VERSION = 3;
    private static final int META = 0, PLAYER = 1, SHIP = 2, CARGO = 3, WORLD = 4;
    private static final int ECONOMY = 5, MISSIONS = 6, PLANS = 7, MEDALS = 8, HINTS = 9;
    private static final int[] TAGS = {

@@ -1047,6 +1047,7 @@ public final class PlayerEgo {
          this.hud.catchCargo(coreId, cores, false, false, false, false);
          Status.minedCores += cores;
          Status.minedCoreTypes[Item.slotIn(ModConfig.CORE_IDS, coreId)] = true;
+         Achievements.check(MedalIds.GEOLOGIST);
          ore = AEMath.min(ore, ship.getFreeCargo());
       }
       if (ore > 0) {

@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.Random;
 
 // Compile against each fixture JAR separately so Java inlines that build's own ID constants.
@@ -35,17 +36,19 @@ public final class CheckCatalogMigration {
       equip.setCommodity(LASER, 0);
       Status.startStoryMission(equip);
       Status.visibleSystems[SYSTEM] = true;
-      Galaxy.getVisitedStations()[STATION] = true;
+      Arrays.fill(Galaxy.getVisitedStations(), true);
       Status.wormholeSystem = SYSTEM;
       Status.wormholeStation = STATION;
       Status.minedOreTypes[slot(ModConfig.ORE_IDS, ORE)] = true;
-      Status.minedCoreTypes[slot(ModConfig.CORE_IDS, CORE)] = true;
+      Arrays.fill(Status.minedCoreTypes, true);
       Status.drinkTypesPossesed[slot(ModConfig.DRINK_IDS, DRINK)] = true;
       Status.highestItemPrices[DRINK] = 270;
       Status.highestItemPriceSystems[DRINK] = SYSTEM;
-      BluePrint plan = Status.getBluePrints()[PLAN];
-      plan.unlock();
-      plan.startProduction(items[CORE].makeItem(4), 4, STATION);
+      for (BluePrint plan : Status.getBluePrints()) {
+         plan.unlock();
+         plan.timesProduced = 1;
+      }
+      Status.getBluePrints()[PLAN].startProduction(items[CORE].makeItem(4), 4, STATION);
    }
 
    private static void verify(GameRecord r) {
@@ -80,17 +83,23 @@ public final class CheckCatalogMigration {
       SaveSerializer codec = new SaveSerializer();
       if ("write".equals(args[0])) {
          prepare();
+         codec.decode(codec.encode()).restore(); // Award all three collections in the first catalog.
          Files.write(file, codec.encode());
       }
       GameRecord r = codec.decode(Files.readAllBytes(file));
       verify(r);
+      check(r.achievements[MedalIds.EXPLORER] && r.achievements[MedalIds.GEOLOGIST] &&
+            r.achievements[MedalIds.ENGINEER], "completed collections missing from original save");
       if ("read".equals(args[0])) {
          check(!r.minedOreTypes[slot(ModConfig.ORE_IDS, ORE) - 1] &&
                !r.minedCoreTypes[slot(ModConfig.CORE_IDS, CORE) - 1] &&
                !r.drinkTypesPossesed[slot(ModConfig.DRINK_IDS, DRINK) - 1] && !r.blueprints[PLAN - 1].unlocked,
                "new entries inherited progress");
          r.restore();
-         verify(codec.decode(codec.encode()));
+         GameRecord updated = codec.decode(codec.encode());
+         verify(updated);
+         check(!updated.achievements[MedalIds.EXPLORER] && !updated.achievements[MedalIds.GEOLOGIST] &&
+               !updated.achievements[MedalIds.ENGINEER], "collection medals ignored new catalog entries");
       }
       System.out.println("PASS: " + args[0] + " G2SV, laser " + LASER + ", ship " + SHIP +
                          ", system " + SYSTEM + ", station " + STATION + ", plan " + PLAN);

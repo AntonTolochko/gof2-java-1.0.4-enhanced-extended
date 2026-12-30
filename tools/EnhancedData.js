@@ -139,8 +139,8 @@ function enhance(inputPath, outputPath, config, assets, edits) {
     print('Enhanced shared resources, ' + itemCount + ' item icons, ' + width + ' x 15 cells');
 }
 
-// Values come from the same ordered lists that produced items.bin.
-function writeConstants(directory, name, keys, saveKeys) {
+// The order assigns local indices. Persistent references use the keys.
+function writeConstants(directory, name, keys, saveKeys, medals) {
     var used = Object.create(null);
     var lines = ['package GoF2;', '', 'public final class ' + name + ' {', '   private ' + name + '() {}'];
     keys.forEach(function(key, value) {
@@ -150,10 +150,14 @@ function writeConstants(directory, name, keys, saveKeys) {
         used[symbol] = true;
         lines.push('   public static final int ' + symbol + ' = ' + value + ';');
     });
-    if (saveKeys) {
-        lines.push('   static final String[] keys = {' + keys.map(function(key) {
-            return JSON.stringify(key);
-        }).join(',') + '};');
+    function strings(field, values) {
+        lines.push('   ' + (medals ? 'public ' : '') + 'static final String[] ' + field + ' = {' +
+                   values.map(function(value) { return JSON.stringify(value); }).join(',') + '};');
+    }
+    if (saveKeys) strings('keys', keys);
+    if (medals) {
+        strings('names', medals.map(function(m) { return m.name; }));
+        strings('descriptions', medals.map(function(m) { return m.description; }));
     }
     if (name === 'ItemGroup') {
         lines.push('   public static final int COUNT = ' + keys.length + ';',
@@ -201,6 +205,19 @@ function writeModConfig(path, config) {
     writeConstants(directory, 'StationIds', World.keys.stations, true);
     writeConstants(directory, 'SystemIds', World.keys.systems, true);
     writeConstants(directory, 'StoryStage', storyKeys, true);
+    var medals = readContent(String(Paths.get(__DIR__, '../data/medals.json')));
+    // Every entry needs a rule in Achievements. Display order is independent.
+    var rules = ['veteran', 'void-terror', 'engineer', 'geologist', 'explorer'];
+    var medalKeys = medals.map(function(m) {
+        var rule = rules.indexOf(m.key);
+        if (rule < 0) throw 'Unknown or duplicate medal: ' + m.key;
+        rules.splice(rule, 1);
+        assertText(m.name, 32, m.key + '.name');
+        assertText(m.description, 250, m.key + '.description');
+        return m.key;
+    });
+    if (rules.length) throw 'Missing medals: ' + rules.join(', ');
+    writeConstants(directory, 'MedalIds', medalKeys, true, medals);
     writeConstants(directory, 'ItemIds', catalog.map(function(row) { return row.key; }), true);
     writeConstants(directory, 'ItemType', types);
     writeConstants(directory, 'ItemGroup', groups.map(function(group) { return group.name; }));
@@ -255,8 +272,6 @@ function writeModConfig(path, config) {
         return s.guaranteedStation === undefined ? -1 : World.id('stations', s.guaranteedStation);
     }));
     constant('CELL_WIDTH', config.interface.itemCellWidth);
-    constant('HANDYMAN_GOLD', config.medals.handymanGold);
-    constant('ENGINEER_GOLD', config.medals.engineerGold);
     lines.push('   public static String extraShipName(int id) {', '      switch (id) {');
     World.extra.ships.forEach(function(row) {
         lines.push('         case ' + World.id('ships', row.key) + ': return ' + JSON.stringify(row.name) + ';');

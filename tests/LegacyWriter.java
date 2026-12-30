@@ -4,9 +4,43 @@ import AE.GlobalStatus;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
+import java.nio.ByteBuffer;
 
-// Test fixture only. The Enhanced MIDlet never writes V3 records.
+// Test fixtures only. The Enhanced MIDlet never writes legacy records.
 public final class LegacyWriter extends LegacySaveReader {
+   private static void writeGrades(DataOutputStream out, int count) throws IOException {
+      // Deliberately stale. Gold for the systems and plans, no medal for cores.
+      int[] grades = new int[count];
+      grades[0] = grades[12] = grades[14] = 1;
+      grades[2] = 2;
+      grades[11] = 3;
+      out.writeInt(count);
+      for (int grade : grades) out.writeInt(grade);
+   }
+
+   static byte[] versionTwo(int count) throws IOException {
+      // Only ACHV changed from v2 to v3. Keep the other nine sections intact.
+      SaveSerializer writer = new SaveSerializer();
+      byte[] current = writer.encode();
+      ByteBuffer header = ByteBuffer.wrap(current);
+      SaveBuffer old = new SaveBuffer(MAGIC, 2);
+      for (int pos = 12; pos < current.length - 4; ) {
+         int tag = header.getInt(pos), size = header.getInt(pos + 4);
+         old.begin(tag);
+         if (tag == 0x41434856) {
+            writer.writeExperience(old.out);
+            writer.writeCounters(old.out);
+            writer.writeMining(old.out);
+            writer.writeStatistics(old.out);
+            writeGrades(old.out, count);
+         } else {
+            old.out.write(current, pos + 8, size);
+         }
+         pos += 8 + size;
+      }
+      return old.finish();
+   }
+
    private byte[] recordStoreToByteArray() throws IOException {
       ByteArrayOutputStream bytes = new ByteArrayOutputStream();
       DataOutputStream out = new DataOutputStream(bytes);
@@ -27,7 +61,7 @@ public final class LegacyWriter extends LegacySaveReader {
       writeFlags(out, Status.systemsVisited, LEGACY_SYSTEMS);
 
       writeStatistics(out);
-      writeMedals(out);
+      writeGrades(out, 37);
 
       writeShip(out);
 

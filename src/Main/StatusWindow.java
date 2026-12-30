@@ -6,37 +6,31 @@ import AE.PaintCanvas.Font;
 import GoF2.Achievements;
 import GoF2.Layout;
 import GoF2.ListItem;
-import javax.microedition.lcdui.Image;
+import GoF2.MedalIds;
 import javax.microedition.lcdui.game.Sprite;
 
 public final class StatusWindow extends HangarList {
-   private Sprite sprite;
+   private final Sprite sprite;
+   private String medalCount;
 
-   public StatusWindow(String[] var1, String var2) {
-      super(var1, var2);
-      String var5 = "/data/interface/medals.png";
-      Image var6 = AEFile.loadImage("/data/interface/medals.png", true);
-      this.sprite = new Sprite(var6, 31, 15);
+   public StatusWindow(String[] tabs, String title) {
+      super(tabs, title);
+      this.sprite = new Sprite(AEFile.loadImage("/data/interface/medals.png", true), 31, 15);
       this.setRowHeight(17);
-      int[] var7 = Achievements.retainedMedalLevels();
-      int var8 = 0;
-      if (var7 != null) {
-         for (int var3 = 0; var3 < var7.length; var3++) {
-            if (var7[var3] > 0) {
-               var8++;
-            }
-         }
-
-         ListItem[] var9 = new ListItem[var7.length];
-
-         for (int var4 = 0; var4 < var7.length; var4++) {
-            var9[var4] = new ListItem(Achievements.retainedMedalIds[var4], var7[var4]);
-         }
-
-         super.setEntries(1, var9);
+      ListItem[] entries = new ListItem[MedalIds.names.length];
+      for (int id = 0; id < entries.length; id++) {
+         entries[id] = new ListItem(MedalIds.names[id], true, -1);
       }
+      this.setEntries(1, entries);
+   }
 
-      this.unused_2_ = GlobalStatus.gameText.getText(63) + ": " + var8 + "/" + Achievements.retainedMedalIds.length;
+   void refreshMedalCount() {
+      boolean[] medals = Achievements.getMedals();
+      int earned = 0;
+      for (int id = 0; id < medals.length; id++) {
+         if (medals[id]) earned++;
+      }
+      this.medalCount = GlobalStatus.gameText.getText(63) + ": " + earned + "/" + medals.length;
    }
 
    public final void draw() {
@@ -55,20 +49,20 @@ public final class StatusWindow extends HangarList {
       GlobalStatus.graphics.drawRect(this.posX + 3, this.posY + this.height - 13, this.width - 6, 10);
       GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
       GlobalStatus.graphics.drawRect(this.posX + 2, this.posY + this.height - 14, this.width - 4, 12);
-      Font.drawString(this.unused_2_, this.posX + this.width - 3, this.posY + this.height - 13, 1, 18);
+      Font.drawString(this.medalCount, this.posX + this.width - 3, this.posY + this.height - 13, 1, 18);
    }
 
-   public final void drawItem(Object var1, int var2) {
-      ListItem medal = (ListItem)var1;
-      this.sprite.setFrame(medal.medalTier);
-      this.sprite.setPosition(this.innerLeftMargin + 4, this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 1);
+   public final void drawItem(Object entry, int id) {
+      this.sprite.setFrame(Achievements.getMedals()[id] ? 1 : 0);
+      int y = this.itemListPosY + (id - this.scrollPos) * this.rowHeight;
+      this.sprite.setPosition(this.innerLeftMargin + 4, y + 1);
       this.sprite.paint(GlobalStatus.graphics);
       Layout.drawStringWidthLimited(
-         GlobalStatus.gameText.getText(745 + medal.itemId),
+         ((ListItem)entry).label,
          this.innerLeftMargin + 4 + 31 + 5,
-         this.itemListPosY + (var2 - this.scrollPos) * this.rowHeight + 2,
+         y + 2,
          this.width - this.innerLeftMargin - 31 - 4 - 5 - this.listRightPadding - 2,
-         this.selectedEntry == var2 ? 2 : 1
+         this.selectedEntry == id ? 2 : 1
       );
    }
 }

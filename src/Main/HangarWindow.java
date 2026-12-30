@@ -205,7 +205,7 @@ public final class HangarWindow {
                   }
 
                   if (this.selectedItem != null) {
-                     if (this.selectedItem.isMedal__()) {
+                     if (this.selectedItem.isEmptyEquipmentSlot()) {
                         Popup var10000 = this.freeSlotInfoPopup;
                         String var2 = GlobalStatus.gameText.getText(82);
                         var10000.set(var2, false);

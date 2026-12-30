@@ -1,4 +1,4 @@
-// G2SV v2 saves the key. V3 slots remain fixed. Only next links define play order.
+// G2SV saves the key. V3 slots remain fixed. Only next links define play order.
 var Story = (function() {
     var Files = java.nio.file.Files, Paths = java.nio.file.Paths;
     var base = World.keys.stages;
