@@ -4,6 +4,7 @@
 
 - [Исходники и готовые ресурсы](sources/README.ru.md)
 - [Сборка, устройство игры и стиль кода](architecture/README.ru.md)
+- [Вкладки, разметка и прокрутка в ангаре и Status](interface/README.ru.md)
 - [Поля предметов, рецепты и эффекты оборудования](item-fields/README.ru.md)
 - [Иконки оборудования и сравнение по пикселям](icons/README.ru.md)
 - [Корабли, системы, станции и модели](world/README.ru.md)
