@@ -9,6 +9,7 @@ import GoF2.Achievements;
 import GoF2.Globals;
 import GoF2.Layout;
 import GoF2.MedalIds;
+import GoF2.Ship;
 import GoF2.Standing;
 import GoF2.Status;
 import GoF2.TextBox;
@@ -21,6 +22,7 @@ public final class StatusPanel {
    private StatusWindow statusWindows = new StatusWindow(
       new String[]{GlobalStatus.gameText.getText(64), GlobalStatus.gameText.getText(63)}, GlobalStatus.gameText.getText(64)
    );
+   private static final int PLAYING_TIME_ROW = 1;
    private String[] statsLeftColumn;
    private String[] statsRightColumn;
    private Sprite standingBarOutter;
@@ -111,30 +113,25 @@ public final class StatusPanel {
    public final void init() {
       this.infoMedal = null;
       this.statusWindows.refreshMedalCount();
-      this.statsLeftColumn = new String[11];
-      this.statsRightColumn = new String[11];
-      this.statsLeftColumn[0] = GlobalStatus.gameText.getText(77);
-      this.statsRightColumn[0] = GlobalStatus.gameText.shipName(Status.getShip().getIndex());
-      this.statsLeftColumn[1] = GlobalStatus.gameText.getText(290);
-      this.statsRightColumn[1] = "" + Status.getShip().getFirePower();
-      this.statsLeftColumn[2] = GlobalStatus.gameText.getText(291);
-      this.statsRightColumn[2] = "" + Status.getShip().getCombinedHP();
-      this.statsLeftColumn[3] = GlobalStatus.gameText.getText(33);
-      this.statsRightColumn[3] = "" + Status.getMissionCount();
-      this.statsLeftColumn[4] = GlobalStatus.gameText.getText(71);
-      this.statsRightColumn[4] = "" + Status.getKills();
-      this.statsLeftColumn[5] = GlobalStatus.gameText.getText(282);
-      this.statsRightColumn[5] = "" + Status.getCargoSalvaged();
-      this.statsLeftColumn[6] = GlobalStatus.gameText.getText(280);
-      this.statsRightColumn[6] = "" + Status.getStationsVisited();
-      this.statsLeftColumn[7] = GlobalStatus.gameText.getText(287);
-      this.statsRightColumn[7] = "" + Status.getJumpgateUsed();
-      this.statsLeftColumn[8] = GlobalStatus.gameText.getText(281);
-      this.statsRightColumn[8] = "" + Status.getGoodsProduced();
-      this.statsLeftColumn[9] = GlobalStatus.gameText.getText(283);
-      this.statsRightColumn[9] = "" + Status.minedOre;
-      this.statsLeftColumn[10] = GlobalStatus.gameText.getText(284);
-      this.statsRightColumn[10] = "" + Status.minedCores;
+      this.statsLeftColumn = new String[9];
+      this.statsRightColumn = new String[this.statsLeftColumn.length];
+      this.statsLeftColumn[0] = GlobalStatus.gameText.getText(158);
+      this.statsRightColumn[0] = "" + Status.getLevel();
+      this.statsLeftColumn[PLAYING_TIME_ROW] = GlobalStatus.gameText.getText(70);
+      this.statsLeftColumn[2] = GlobalStatus.gameText.getText(33);
+      this.statsRightColumn[2] = "" + Status.getMissionCount();
+      this.statsLeftColumn[3] = GlobalStatus.gameText.getText(71);
+      this.statsRightColumn[3] = "" + Status.getKills();
+      this.statsLeftColumn[4] = GlobalStatus.gameText.getText(282);
+      this.statsRightColumn[4] = "" + Status.getCargoSalvaged();
+      this.statsLeftColumn[5] = GlobalStatus.gameText.getText(287);
+      this.statsRightColumn[5] = "" + Status.getJumpgateUsed();
+      this.statsLeftColumn[6] = GlobalStatus.gameText.getText(281);
+      this.statsRightColumn[6] = "" + Status.getGoodsProduced();
+      this.statsLeftColumn[7] = GlobalStatus.gameText.getText(283);
+      this.statsRightColumn[7] = "" + Status.minedOre;
+      this.statsLeftColumn[8] = GlobalStatus.gameText.getText(284);
+      this.statsRightColumn[8] = "" + Status.minedCores;
    }
 
    public final boolean handleKeyPress(int key) {
@@ -180,6 +177,11 @@ public final class StatusPanel {
       GlobalStatus.graphics.drawRect(this.posX, var1, var3 - 1, 18);
       Layout.drawMenuPanelCorner(this.posX, var1, false);
       Font.drawString(var2, this.posX + 6, var1 + 4, 0);
+   }
+
+   private void drawProfileRow(int y, int labelId, String value) {
+      Font.drawString(GlobalStatus.gameText.getText(labelId), this.posX + ImageFactory.faceWidth + 4, y, 1, 17);
+      Font.drawString(value, this.posX + this.width, y, 1, 18);
    }
 
    private Image sunglasses() {
@@ -242,15 +244,13 @@ public final class StatusPanel {
             GlobalStatus.graphics.drawImage(glasses, this.posX + 1, var10 + 1, 20);
          }
 
-         Font.drawString(GlobalStatus.gameText.getText(80), this.posX + ImageFactory.faceWidth + 4, var10, 1, 17);
-         Font.drawString(Layout.formatCredits(Status.getCredits()), this.posX + this.width, var10, 1, 18);
-         var3 = var10 + var2 + 2;
-         Font.drawString(GlobalStatus.gameText.getText(158), this.posX + ImageFactory.faceWidth + 4, var3, 1, 17);
-         Font.drawString(Status.getLevel() + "", this.posX + this.width, var3, 1, 18);
-         var3 += var2 + 2;
-         Font.drawString(GlobalStatus.gameText.getText(70), this.posX + ImageFactory.faceWidth + 4, var3, 1, 17);
-         Font.drawString(Time.timeToHMS(Status.getPlayingTime()), this.posX + this.width, var3, 1, 18);
-         var3 = this.scrollPos + 18 + 4 + ImageFactory.faceHeight + 4;
+         Ship ship = Status.getShip();
+         int rowHeight = var2 + 2;
+         drawProfileRow(var10, 80, Layout.formatCredits(Status.getCredits()));
+         drawProfileRow(var10 + rowHeight, 77, GlobalStatus.gameText.shipName(ship.getIndex()));
+         drawProfileRow(var10 + 2 * rowHeight, 290, String.valueOf(ship.getFirePower()));
+         drawProfileRow(var10 + 3 * rowHeight, 291, String.valueOf(ship.getCombinedHP()));
+         var3 = var10 + ImageFactory.faceHeight + 4;
          this.drawSubHeader(var3, GlobalStatus.gameText.getText(298));
          int var14 = var3 + 26;
          Standing var19 = Status.getStanding();
@@ -293,11 +293,12 @@ public final class StatusPanel {
 
          var7.drawSubHeader(var14, GlobalStatus.gameText.getText(299));
          int var15 = var14 + 22;
+         this.statsRightColumn[PLAYING_TIME_ROW] = Time.timeToHMS(Status.getPlayingTime());
 
          for (int var21 = 0; var21 < var7.statsLeftColumn.length; var21++) {
             Font.drawString(var7.statsLeftColumn[var21], var7.posX + 2, var15, 1, 17);
             Font.drawString(var7.statsRightColumn[var21], var7.posX + var7.width, var15, 0, 18);
-            var15 += var2 + 2;
+            var15 += rowHeight;
          }
 
          GlobalStatus.graphics.setClip(0, 0, GlobalStatus.screenWidth, GlobalStatus.screenHeight);
