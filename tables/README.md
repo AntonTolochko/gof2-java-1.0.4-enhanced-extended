@@ -15,9 +15,11 @@ In a string table the array index is the text ID. In the stock language table, s
 
 The null entries at 532–568 and 569–744 reserve space for names from [ship files](../data/world/ships) and the [item catalog](../data/items). Preserve the placeholders. Additional names use generated lookups. See the [field guide](../docs/item-fields.md) for the item format.
 
+Stock uses IDs 745–781 for its 37 medal names and 782–818 for their descriptions. Keep the shared language table in its original order. Enhanced gets its medal names and descriptions from [data/medals.json](../data/medals.json). See [catalog keys and text IDs](../docs/architecture.md#catalog-keys-and-text-ids) for how these values reach Java and saves.
+
 ## World keys
 
-[World.js](../tools/World.js) preserves the original zero-based slots in [legacy-slots.json](../tools/legacy-slots.json). Leave this file unchanged. Enhanced discovers additional ship, system and station definitions by filename and appends them in sorted key order within each catalog. Numeric positions of additions can change between builds. Use keys in definitions and G2SV v2 saves. In Java, use generated constants such as `ShipIds.PHANTOM` and `StationIds.KANE`.
+[World.js](../tools/World.js) preserves the original zero-based slots in [legacy-slots.json](../tools/legacy-slots.json). Leave this file unchanged. Enhanced discovers additional ship, system and station definitions by filename and appends them in sorted key order within each catalog. Numeric positions of additions can change between builds. Use keys in definitions and G2SV v3 saves. In Java, use generated constants such as `ShipIds.PHANTOM` and `StationIds.KANE`.
 
 - Keep each filename key stable and edit the display name independently. The three unnamed NPC hulls use internal keys based on the V3 model families VT, TB and TT. Their displayed names stay unchanged.
 - Each station belongs to one system. An added station can name its parent via `system` or be listed in a new system's `stations` array. Use a member station for `jumpgate` or `null` for no gate. Preserve stock orbit and connection order.
@@ -28,7 +30,7 @@ The null entries at 532–568 and 569–744 reserve space for names from [ship f
 
 Run `jjs.exe tools/World.js tests/CheckWorld.js` at the repository root. This checks fixed slots, automatic discovery, shuffled rows, names, station membership and invalid links. Raw exports keep the numeric V3 format for round-trip checks.
 
-Keep the base part and agent records in their original order. Keep the ingredient slot count of stock recipes for legacy saves. G2SV v2 tracks supplied materials by key. Name dictionaries can grow. See [extending the world](../docs/world.md) for ships, systems, stations, resources and freelance jobs. [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. Special scenes remain in Java.
+Keep the base part and agent records in their original order. Keep the ingredient slot count of stock recipes for legacy saves. G2SV v3 tracks supplied materials by key. Name dictionaries can grow. See [extending the world](../docs/world.md) for ships, systems, stations, resources and freelance jobs. [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. Special scenes remain in Java.
 
 ## Enhanced overrides
 

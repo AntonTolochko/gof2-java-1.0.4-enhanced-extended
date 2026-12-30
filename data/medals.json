@@ -1,0 +1,27 @@
+[
+  {
+    "key": "veteran",
+    "name": "Veteran",
+    "description": "You got this medal from Admiral Smith for your great services to the Terran Navy."
+  },
+  {
+    "key": "geologist",
+    "name": "Geologist",
+    "description": "Extract every type of core from class A asteroids."
+  },
+  {
+    "key": "explorer",
+    "name": "Explorer",
+    "description": "Dock at every station in every system."
+  },
+  {
+    "key": "engineer",
+    "name": "Engineer",
+    "description": "Obtain every blueprint and build each item at least once."
+  },
+  {
+    "key": "void-terror",
+    "name": "Void Terror",
+    "description": "Defeat the Voids and complete the campaign. Wingmen will pay to fly with you."
+  }
+]

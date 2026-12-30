@@ -65,13 +65,10 @@ public final class ModStation extends IApplicationModule {
    private boolean autoSaved = false;
    private boolean autosaveFailed;
    private boolean leaveStationWarnOpen;
-   private int[][] newMedals;
-   private int newMedalCollected;
    private int unused_b98;
    private int boozeOwnedAtArrival;
    private int bribe;
    private boolean paidBribe;
-   private boolean medalsChecked;
    private boolean goodsCollected;
    private boolean loaded;
 
@@ -132,6 +129,7 @@ public final class ModStation extends IApplicationModule {
          this.unused_b98 = 50;
          long var1 = Status.lastLoadingTime;
          Status.departStation(Status.getStation());
+         Status.getStation().visit();
          if (Status.getPlayingTime() - var1 > 30000L) {
             new Generator();
             Object var3 = null;
@@ -147,9 +145,8 @@ public final class ModStation extends IApplicationModule {
             }
          }
 
-         Status.getStation().visit();
-         Achievements.applyNewMedals();
          this.popupOpen = false;
+         this.medalMsgOpen = false;
          this.optionsOpen = false;
          this.missionsOpen = false;
          this.barOpen = false;
@@ -188,7 +185,6 @@ public final class ModStation extends IApplicationModule {
          this.boozeOwnedAtArrival = 0;
          this.bribe = 0;
          this.paidBribe = false;
-         this.medalsChecked = false;
          this.goodsCollected = false;
          this.autoSaved = false;
          this.autosaveFailed = false;
@@ -253,40 +249,20 @@ public final class ModStation extends IApplicationModule {
       }
    }
 
-   private void checkMedals_() {
-      if (!this.medalMsgOpen && !this.helpMsgOpen) {
-         this.newMedals = null;
-         int[] var1 = Achievements.getNewMedals();
-         int var2 = 0;
-
-         for (int var3 = 0; var3 < var1.length; var3++) {
-            if (var1[var3] > 0) {
-               var2++;
-            }
-         }
-
-         if (var2 > 0) {
-            this.newMedals = new int[var2][2];
-            int var4 = 0;
-
-            for (int var5 = 0; var5 < var1.length; var5++) {
-               if (var1[var5] > 0) {
-                  this.newMedals[var4++] = new int[]{var5, var1[var5]};
-               }
-            }
-
-            this.medalMsgOpen = true;
-            this.newMedalCollected = 0;
-            this.medalPopup = new NewMedalPopup();
-            this.medalPopup.set(this.newMedals[0][0], this.newMedals[0][1]);
-         }
-      } else {
-         this.newMedalCollected++;
-         if (this.newMedalCollected >= this.newMedals.length) {
-            this.medalMsgOpen = false;
-         } else {
-            this.medalPopup.set(this.newMedals[this.newMedalCollected][0], this.newMedals[this.newMedalCollected][1]);
-         }
+   private void showMedalNotice() {
+      int id = Achievements.takeNewMedal();
+      if (id >= 0) {
+         if (this.medalPopup == null) this.medalPopup = new NewMedalPopup();
+         this.medalPopup.set(id);
+         this.medalMsgOpen = true;
+      } else if (!GlobalStatus.fanWingmenNoticeShown && Achievements.wingmenPayPlayer()) {
+         this.help = new Dialogue(GlobalStatus.gameText.getText(325));
+         GlobalStatus.fanWingmenNoticeShown = true;
+         this.helpMsgOpen = true;
+      } else if (!GlobalStatus.voidxNoticeShown && Achievements.gotAllMedals()) {
+         this.help = new Dialogue(GlobalStatus.gameText.getText(326));
+         GlobalStatus.voidxNoticeShown = true;
+         this.helpMsgOpen = true;
       }
    }
 
@@ -303,7 +279,6 @@ public final class ModStation extends IApplicationModule {
          this.barTick = this.barTick + this.frameTime;
          this.loadingTick = this.loadingTick + this.frameTime;
          Status.incPlayingTime(this.frameTime);
-         Achievements.updateMaxCredits(Status.getCredits());
          if (!this.missionsOpen && !this.barOpen && !this.hangarOpen && !this.mapOpen && !this.statusOpen && this.cutScene != null) {
             this.cutScene.renderScene(!this.optionsOpen && !this.bribeMsgOpen && !this.helpMsgOpen && !this.popupOpen ? var1 : 0);
          }
@@ -342,25 +317,13 @@ public final class ModStation extends IApplicationModule {
                   this.goodsCollected = true;
                }
 
-               if (!this.medalsChecked) {
-                  this.checkMedals_();
-                  this.medalsChecked = true;
-               }
-
-               if (!this.medalMsgOpen && this.help == null && !GlobalStatus.fanWingmenNoticeShown && Achievements.gotAllMedals()) {
-                  this.help = new Dialogue(GlobalStatus.gameText.getText(325));
-                  GlobalStatus.fanWingmenNoticeShown = true;
-                  this.helpMsgOpen = true;
-               }
-
-               if (!this.medalMsgOpen && this.help == null && !GlobalStatus.voidxNoticeShown && Achievements.gotAllGoldMedals()) {
-                  this.help = new Dialogue(GlobalStatus.gameText.getText(326));
-                  GlobalStatus.voidxNoticeShown = true;
-                  this.helpMsgOpen = true;
+               if (!this.popupOpen && !this.medalMsgOpen && !this.helpMsgOpen && !this.hangarOpen
+                  && !this.optionsOpen && !this.barOpen && !this.mapOpen && !this.statusOpen && !this.missionsOpen) {
+                  this.showMedalNotice();
                }
             }
 
-            if (!this.popupOpen && !this.missionMsgOpen) {
+            if (!this.popupOpen && !this.missionMsgOpen && !this.medalMsgOpen && !this.helpMsgOpen) {
                Mission var8;
                if ((var8 = Status.missionCompleted_(true, 0L)) != null) {
                   this.activeMission__ = var8;
@@ -620,7 +583,7 @@ public final class ModStation extends IApplicationModule {
             }
          } else if (this.medalMsgOpen) {
             if (var1 == 256) {
-               this.checkMedals_();
+               this.medalMsgOpen = false;
             }
          } else if (this.popupOpen) {
             if (var1 == 4) {
@@ -638,7 +601,6 @@ public final class ModStation extends IApplicationModule {
                   Status.baseArmour = -1;
                   Status.shield = -1;
                   Status.additionalArmour = -1;
-                  Achievements.resetNewMedals();
                   GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[2]);
                   return;
                }
@@ -664,7 +626,6 @@ public final class ModStation extends IApplicationModule {
                      Status.baseArmour = -1;
                      Status.shield = -1;
                      Status.additionalArmour = -1;
-                     Achievements.resetNewMedals();
                      GlobalStatus.applicationManager.SetCurrentApplicationModule(GlobalStatus.scenes[2]);
                   }
                }

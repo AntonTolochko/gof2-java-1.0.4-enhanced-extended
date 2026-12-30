@@ -69,7 +69,7 @@ public final class Generator {
       } else {
          Ship[] var1 = null;
          int var2 = Status.getSystem().getRace();
-         boolean var7 = var0.getId() == StationIds.THYNOME && Achievements.gotAllGoldMedals();
+         boolean var7 = var0.getId() == StationIds.THYNOME && Achievements.gotAllMedals();
          int var8;
          if ((var8 = var2 != 1 && !var7 ? GlobalStatus.random.nextInt(6) : 1) == 0) {
             return null;
@@ -451,6 +451,27 @@ public final class Generator {
          }
       }
       return offers;
+   }
+
+   // Station stock can predate the final docking, a build in the hangar
+   // or a catalog change. Reconcile just the reward without rerolling stock.
+   public static void refreshVoidXOffer(Station station) {
+      if (station.getId() != StationIds.THYNOME) return;
+      Ship[] offers = station.getShopShips();
+      if (Achievements.gotAllMedals()) {
+         if (Status.getShip().getIndex() != ShipIds.VOIDX) {
+            station.setShopShips(appendOffer(offers, ShipIds.VOIDX));
+         }
+      } else if (offers != null) {
+         for (int i = 0; i < offers.length; i++) {
+            if (offers[i].getIndex() != ShipIds.VOIDX) continue;
+            Ship[] remaining = new Ship[offers.length - 1];
+            System.arraycopy(offers, 0, remaining, 0, i);
+            System.arraycopy(offers, i + 1, remaining, i, remaining.length - i);
+            station.setShopShips(remaining.length == 0 ? null : remaining);
+            return;
+         }
+      }
    }
 
    private static Ship[] appendOffer(Ship[] offers, int id) {

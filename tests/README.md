@@ -34,7 +34,18 @@ foreach ($variant in 'stock', 'enhanced') {
 }
 ```
 
-[CheckGame.js](CheckGame.js) exercises data loading, equipment and prices. Enhanced also exercises trading, refining, mining, the campaign, Mashon's sale, crafting, medals and a fresh in-memory save. The direct `Item.transaction` checks leave confirmation and cancellation in `HangarList` untested. Stock prints a save skip unless given a fixture. Read all PASS and SKIP lines. Headless checks cannot establish UI layout, actual controller behavior or a full playthrough.
+[CheckGame.js](CheckGame.js) exercises data loading, equipment and prices. Enhanced also exercises trading, refining, mining, the campaign, Mashon's sale, crafting, medals and a fresh in-memory save. The direct `Item.transaction` checks leave confirmation and cancellation in `HangarList` untested. Stock prints a save skip unless given a fixture. Read all PASS and SKIP lines. Headless checks cover specific screen states. Actual controller behavior and a full playthrough still require manual testing.
+
+### Medals
+
+The Enhanced game check covers the five medal keys, the full list at zero progress, the final docking, successful core extraction, blueprint purchase and production, VoidX stock and the campaign ending. It checks the wingman fee before Void Terror and the payment to the player after earning it, including a previously declined offer restored from a save and accepted with zero credits.
+
+[CheckMedalUI.js](CheckMedalUI.js) renders Status offscreen at 640 × 320. It opens Info for locked and earned medals, scrolls an oversized list to both limits and checks the separate wingman and VoidX notices. It compares Keith’s portrait pixel by pixel before and after Void Terror, with all medals, after a collection becomes incomplete and on starting a new game.
+
+```powershell
+& $java -Xverify:all '-Djava.awt.headless=true' -cp "$enhanced;$libs" jdk.nashorn.tools.Shell tests/CheckMedalUI.js
+if ($LASTEXITCODE) { throw 'Medal UI' }
+```
 
 ## Catalog and packaging
 
@@ -66,12 +77,12 @@ if ($LASTEXITCODE) { throw 'Stock RMS' }
 
 - [CheckSaves.ps1](CheckSaves.ps1) compiles the desktop converter, runs Enhanced checks and creates a temporary profile for four slots, interrupted writes, options, keyed references and recovery. If it refuses a shared profile, preserve the guard and verify the actual temporary and profile directories before retrying.
 - [CheckSaves.java](CheckSaves.java) blocks each tested slot’s `.tmp` path with a nonempty directory. It confirms a manual overwrite and triggers station autosave, checks the popup text and offscreen station banner, then retries both writes. It compares the original files after failure and reloads credits and cargo after each attempt in the same JVM. It skips the 3D cutscene.
-- Use `-LegacySave` with a copy of a main RMS record or G2SV v1 file. The helper converts it offline, checks the input hash and reloads the v2 output in a new JVM. The Enhanced game check after `-- enhanced` accepts v2 only. The suite also checks invalid inputs, occupied outputs, conversion notices in both menus and protection of incompatible slots and recovery files.
+- Use `-LegacySave` with a copy of a main RMS record or a G2SV v1 or v2 file. The helper converts it offline, checks the input hash and reloads the v3 output in a new JVM. The Enhanced game check after `-- enhanced` accepts v3 only. The suite also checks invalid inputs, occupied outputs, conversion notices in both menus and protection of incompatible slots and recovery files.
 - For manual failure testing, use a throwaway profile. Save A, change credits and cargo, simulate an unsuccessful replacement there, check the failure notification and reload A after restarting. Repeat for autosave. Observe the [desktop permission rule](../AGENTS.md#protect-the-players-environment).
 
 ### Catalog migration
 
-Run [CheckCatalogMigration.ps1](CheckCatalogMigration.ps1) from the repository root with the build environment above. The script creates two temporary Enhanced builds, writes a synthetic G2SV v2 file with the first and opens it in a fresh JVM with the second. It adds earlier keys and reverses the order of recipe ingredients. [The test](CheckCatalogMigration.java) checks equipment, cargo, recipe progress, collection flags, prices, locations, both missions and a second save after loading. It needs no player files.
+Run [CheckCatalogMigration.ps1](CheckCatalogMigration.ps1) from the repository root with the build environment above. The script creates two temporary Enhanced builds, writes a synthetic G2SV v3 file with the first and opens it in a fresh JVM with the second. It adds earlier keys and reverses the order of recipe ingredients. [The test](CheckCatalogMigration.java) checks equipment, cargo, recipe progress, collection flags, prices, locations, both missions and a second save after loading. It checks that newly added stations, cores and plans require fresh progress for the three collection medals. It needs no player files.
 
 ```powershell
 ./tests/CheckCatalogMigration.ps1 -EmulatorDirectory $kem

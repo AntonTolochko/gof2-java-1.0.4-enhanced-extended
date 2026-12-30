@@ -2,7 +2,12 @@
   "strings": {
     "11": "",
     "14": "Invert Y-axis",
+    "323": "[MEDALS]\nSelect a medal and press Info to see its requirements and your progress. Use Up and Down to scroll.",
+    "325": "Word of your victory over the Voids has spread. Wingmen in Space Lounges will now pay to fly with you.",
+    "326": "You earned every gold medal! Deep Science has restored a prototype Void fighter. You can buy the VoidX at Thynome.",
     "382": "I'm a yes-man, that's for sure. This Grey named Khador talked me into gathering 5 units of Void Essence. I can mine it from the cores of class A asteroids in the Void world. I've got to find a wormhole again.",
+    "423": "We'd like to learn from the best. The three of us will pay you #C to fly with you.",
+    "501": "Accept #C for taking them along?",
     "1098": "Mr. Maxwell, after examining the remains of Void ships, I believe that their wormholes depend on a substance I call Void Essence.",
     "1099": "Void Essence? Where do I find it?",
     "1100": "The records of your last mission point to the Void world. Mine the cores of class A asteroids there and bring me at least 5 units of Void Essence.",

@@ -5,7 +5,7 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
-// G2SV v2 field encoding and validation.
+// G2SV v3 field encoding and validation.
 // Each operation owns its own mission/agent recursion guard.
 abstract class SaveFields {
    static final int RECENT_STATIONS = 3;
@@ -221,23 +221,12 @@ abstract class SaveFields {
       out.writeInt(Status.acceptedNotAskingLocation);
    }
 
-   final void readMedals(DataInputStream in, GameRecord record) throws IOException {
-      int length = count(in, 4);
-      require(length == Achievements.VALUES.length);
-      record.achievements = new int[length];
-
-      for (int i = 0; i < record.achievements.length; i++) {
-         record.achievements[i] = in.readInt();
-      }
+   void readMedals(DataInputStream in, GameRecord record) throws IOException {
+      readSet(in, record.achievements, MedalIds.keys);
    }
 
    final void writeMedals(DataOutputStream out) throws IOException {
-      int[] medals = Achievements.getMedals();
-      out.writeInt(medals.length);
-
-      for (int i = 0; i < medals.length; i++) {
-         out.writeInt(medals[i]);
-      }
+      writeSet(out, Achievements.getMedals(), MedalIds.keys);
    }
 
    final void readShip(DataInputStream in, GameRecord record) throws IOException {

@@ -39,7 +39,7 @@ for (;;) {
     if (id > 45 && [15,18,22,24].indexOf(mission.getType()) >= 0)
         check(!mission.blocksDocking(), 'objective prevents docking');
     var bytes = write.invoke(handler);
-    check(java.nio.ByteBuffer.wrap(bytes).getInt(4) === 2, 'expected G2SV v2');
+    check(java.nio.ByteBuffer.wrap(bytes).getInt(4) === 3, 'expected G2SV v3');
     digest.update(bytes);
     var record = read.invoke(handler, bytes);
     check(record.currentCampaignMissionIndex === id && record.currentStation, 'restore');
@@ -59,7 +59,7 @@ for (;;) {
 }
 check(legacy === 46, 'missing released stages');
 var hash = String(new java.math.BigInteger(1, digest.digest()).toString(16));
-// Golden digest of all 46 in-memory G2SV v2 saves on catalog-fixes 2cfa9e6.
-if (!added) check(hash === 'f41907a9fe552135ae0b929907669cd5573cb224fd1ff481282c5a6449811160',
-                  'G2SV v2 serialized bytes changed');
-print('PASS: G2SV v2 stage keys and both mission slots for ' + legacy + ' V3 stages and ' + added + ' additions');
+// Golden digest of all 46 in-memory G2SV v3 saves with keyed medals.
+if (!added) check(hash === '3ae8248f32aad9051de1e8e6e22633eb91eff9fa7fd6eda84ca3edd1ec11f18f',
+                  'G2SV v3 serialized bytes changed');
+print('PASS: G2SV v3 stage keys and both mission slots for ' + legacy + ' V3 stages and ' + added + ' additions');

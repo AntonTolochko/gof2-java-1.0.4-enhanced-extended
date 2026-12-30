@@ -53,6 +53,7 @@ public final class Station {
       if (!this.isDiscovered()) {
          Status.incStationsVisited();
          Galaxy.visitStation(this.id);
+         Achievements.check(MedalIds.EXPLORER);
       }
    }
 

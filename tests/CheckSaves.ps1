@@ -18,7 +18,9 @@ $scratch = Join-Path $temp ('gof2-test-' + [Guid]::NewGuid().ToString('N'))
 $paths = "$scratch;$game;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_64.jar"
 [void](New-Item -ItemType Directory -Path $scratch)
 try {
-    & $javac -encoding UTF-8 -cp $paths -d $scratch "$PSScriptRoot/CheckSaves.java" "$PSScriptRoot/LegacyWriter.java" "$PSScriptRoot/../tools/LegacySaveFields.java" "$PSScriptRoot/../tools/LegacySaveReader.java" "$PSScriptRoot/../tools/ImportSaves.java"
+    & $javac -encoding UTF-8 -cp $paths -d $scratch "$PSScriptRoot/CheckSaves.java" "$PSScriptRoot/LegacyWriter.java" `
+        "$PSScriptRoot/../tools/LegacySaveV2.java" "$PSScriptRoot/../tools/LegacySaveFields.java" `
+        "$PSScriptRoot/../tools/LegacySaveReader.java" "$PSScriptRoot/../tools/ImportSaves.java"
     if ($LASTEXITCODE) { throw 'Save test compilation failed.' }
 
     $fixture = @()

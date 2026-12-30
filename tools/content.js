@@ -32,8 +32,6 @@ function validateContent(config, basePath) {
     if (seller.station !== undefined) seller.stationId = World.id('stations', seller.station);
     assertInteger(seller.stationId, 0, World.keys.stations.length - 1, 'blueprint.seller.station');
 
-    assertInteger(config.medals.handymanGold, 7, 14, 'medals.handymanGold');
-    assertInteger(config.medals.engineerGold, 7, 14, 'medals.engineerGold');
     var stock = config.shipStock;
     if (stock.ship !== undefined) stock.shipId = World.id('ships', stock.ship);
     if (stock.station !== undefined) stock.stationId = World.id('stations', stock.station);

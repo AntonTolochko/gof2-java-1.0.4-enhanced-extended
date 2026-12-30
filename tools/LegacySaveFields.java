@@ -4,7 +4,7 @@ import java.io.DataInputStream;
 import java.io.IOException;
 
 // Desktop only. RMS and G2SV v1 share numeric references and fixed-length flag sets.
-abstract class LegacySaveFields extends SaveSerializer {
+abstract class LegacySaveFields extends LegacySaveV2 {
    static final int LEGACY_MINERALS = 11;
    static final int LEGACY_DRINKS = 22;
 

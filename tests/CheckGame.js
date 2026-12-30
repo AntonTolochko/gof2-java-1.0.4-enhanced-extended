@@ -179,7 +179,8 @@ function checkSave() {
     var blueprintCount = enhanced ? 14 : 13;
     expect(record.currentStation && record.egoShip && record.specialAgents, 'Incomplete save');
     expect(record.blueprints.length === blueprintCount, 'Restored blueprint count');
-    expect(record.achievements.length === 37, 'Legacy medal array');
+    var medalCount = enhanced ? Java.type('GoF2.MedalIds').keys.length : 37;
+    expect(record.achievements.length === medalCount, 'Restored medal count');
     restore(record);
     var bytes = write.invoke(instance(type));
     var restored = read.invoke(instance(type), bytes);
@@ -687,7 +688,20 @@ function checkMining() {
     }
     mine(ids.WOLPERITE, ids.PURE_WOLPERITE, 86, 4, true, 1, 3);
     mine(ids.WOLPERITE, ids.PURE_WOLPERITE, 90, 4, false, 0, 4);
+    var geologist = Java.type('GoF2.MedalIds').GEOLOGIST;
+    var coreIds = Java.from(Java.type('GoF2.ModConfig').CORE_IDS);
+    Arrays.fill(Status.minedOreTypes, false);
+    Arrays.fill(Status.minedCoreTypes, true);
+    Status.minedCoreTypes[coreIds.indexOf(ids.VOID_ESSENCE)] = false;
+    mine(ids.VOID_CRYSTALS, ids.VOID_ESSENCE, 90, 0, true, 0, 0);
+    expect(!Achievements.getMedals()[geologist] && missingItems(geologist).join() === 'Void Essence',
+           'Full cargo hold counted as a core');
+    mine(ids.VOID_CRYSTALS, ids.VOID_ESSENCE, 90, 1, true, 1, 0);
+    expect(Achievements.getMedals()[geologist] && Achievements.takeNewMedal() === geologist &&
+           missingItems(geologist).length === 0 && !Java.from(Status.minedOreTypes).some(Boolean),
+           'Geologist needs cores alone');
     mine(ids.VOID_CRYSTALS, ids.VOID_ESSENCE, 90, 4, true, 3, 1);
+    expect(Achievements.takeNewMedal() === -1, 'Duplicate core notification');
     print('PASS: core priority at 0-4 tons free, ordinary drill, failed core, Void Essence, HUD counts');
 }
 
@@ -733,6 +747,8 @@ function checkCampaign() {
         var saved = decode.invoke(instance('SaveSerializer'), encode.invoke(instance('SaveSerializer')));
         expect(saved.currentCampaignMissionIndex === stage && saved.storyMission.getType() === types[stage] &&
                saved.storyMission.getTargetStation() === stations[stage], 'Save campaign stage ' + stage);
+        expect(saved.achievements[Java.type('GoF2.MedalIds').VOID_TERROR] === (stage === 45),
+               'Void Terror at stage ' + stage);
         var threshold = {2:10, 4:25, 13:7, 20:6}[stage] || 0;
         var reward = {23:20000, 31:30000}[stage] || 0;
         var visible = stage !== 13 && stage !== 37 && stage !== 45;
@@ -802,6 +818,72 @@ function loungeWith(agents) {
     field(bar, 'agents').set(bar, agents);
     field(bar, 'popup').set(bar, new (Java.type('GoF2.Popup'))());
     return bar;
+}
+
+function checkWingmanPay() {
+    var Agent = Java.type('GoF2.Agent'), price = 1200;
+    function crew(size) {
+        var agent = new Agent(-1, 'Ace', Status.getStation().getId(), Status.getSystem().getId(), 0, true, -1, -1, -1);
+        agent.setOffer(6);
+        agent.wingmanFriendsCount = size - 1;
+        if (size >= 2) agent.wingman1Name = 'Bea';
+        if (size >= 3) agent.wingman2Name = 'Cal';
+        agent.setCosts(size * price);
+        return agent;
+    }
+    function offer(agent) {
+        var bar = loungeWith(Java.to([agent], 'GoF2.Agent[]'));
+        bar.handleKeystate(256);
+        for (var i = 0; i < 10 && field(bar, 'chatType_').getInt(bar) === 1; i++) bar.handleKeystate(256);
+        expect(field(bar, 'chatType_').getInt(bar) === 2, 'Missing wingman offer');
+        bar.handleKeystate(256);
+        return bar;
+    }
+    function confirmation(bar) {
+        expect(field(bar, 'missionConfirmPopup').getBoolean(bar), 'Missing wingman confirmation');
+        var popup = field(bar, 'popup').get(bar);
+        return Java.from(field(popup, 'rows').get(popup)).join(' ');
+    }
+
+    Status.startNewGame();
+    Status.setCredits(price - 1);
+    var agent = crew(1), bar = offer(agent);
+    expect(field(bar, 'transactionConfirmPopup_').getBoolean(bar) && Status.getWingmenNames() === null,
+           'Ordinary wingmen require the fee');
+    Status.setCredits(price);
+    bar = offer(agent);
+    expect(confirmation(bar).indexOf('Hire') >= 0, 'Ordinary hire text');
+    bar.handleKeystate(256);
+    expect(agent.hasAcceptedOffer() && Status.getCredits() === 0, 'Ordinary hire must deduct the fee');
+
+    Status.startNewGame();
+    agent = crew(2);
+    Status.setCredits(agent.getCosts());
+    bar = offer(agent);
+    bar.handleKeystate(32);
+    bar.handleKeystate(256);
+    expect(agent.isKnown() && !agent.hasAcceptedOffer() && Status.getCredits() === 2 * price, 'Declined offer');
+    Status.getStation().setBarAgents(Java.to([agent], 'GoF2.Agent[]'));
+    Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').EPILOGUE);
+    Status.nextCampaignMission();
+    Status.setCredits(0);
+    var codec = instance('SaveSerializer');
+    var bytes = method('SaveSerializer', 'encode', []).invoke(codec);
+    method('SaveSerializer', 'decode', [Java.type('byte[]').class]).invoke(codec, bytes).restore();
+    expect(Achievements.getMedals()[Java.type('GoF2.MedalIds').VOID_TERROR] &&
+           Java.from(Achievements.getMedals()).filter(Boolean).length === 2, 'Only Veteran and Void Terror');
+    agent = Status.getStation().getBarAgents()[0];
+    bar = offer(agent);
+    expect(agent.getMessage().contains('pay you') && agent.getMessage().contains('Bea') && confirmation(bar).indexOf('Accept') >= 0,
+           'Saved offer should now pay the player');
+    bar.handleKeystate(256);
+    expect(agent.hasAcceptedOffer() && Status.getCredits() === 2 * price && Status.getWingmenNames().length === 2,
+           'Fans must pay even at zero credits');
+    var other = crew(3);
+    bar = offer(other);
+    expect(other.getMessage().contains('pay you') && field(bar, 'transactionConfirmPopup_').getBoolean(bar) &&
+           !other.hasAcceptedOffer() && Status.getCredits() === 2 * price, 'Second active crew must stay blocked');
+    print('PASS: ordinary wingman fee, cached offer after Void Terror, zero credits and active crew guard');
 }
 
 function checkBlueprintSales() {
@@ -883,6 +965,40 @@ function buyParticlePlan(agents, shield) {
     expect(stage.getInt(bar) === 3, 'Mashon offered a second purchase');
 }
 
+function missingItems(id) {
+    return String(Achievements.details(id)).split('\n- ').slice(1);
+}
+
+function checkCollections() {
+    Status.startNewGame();
+    var medals = Java.type('GoF2.MedalIds');
+    expect(Java.from(medals.keys).sort().join() === 'engineer,explorer,geologist,veteran,void-terror',
+           'Medal catalog');
+    expect(Achievements.getMedals()[medals.VETERAN] && Java.from(Achievements.getMedals()).filter(Boolean).length === 1 &&
+           !Achievements.gotAllMedals() && Achievements.takeNewMedal() === -1, 'Initial medals');
+    function name(id) { return String(GlobalStatus.gameText.itemName(id)); }
+    var plans = Java.from(Status.getBluePrints()).map(function(plan) { return name(plan.getIndex()); });
+    var cores = Java.from(Java.type('GoF2.ModConfig').CORE_IDS).map(name);
+    expect(missingItems(medals.ENGINEER).join() === plans.join() &&
+           missingItems(medals.GEOLOGIST).join() === cores.join(), 'Missing products and cores at zero progress');
+
+    // The map owns the station list. A system flag or a stale visit counter cannot earn Explorer.
+    Arrays.fill(Status.systemsVisited, true);
+    Status.setStationsVisited(100);
+    var last = Java.type('GoF2.StationIds').THYNOME;
+    var flags = Galaxy.getVisitedStations();
+    for (var i = 0; i < flags.length; i++) if (i !== last) Galaxy.getStation(i).visit();
+    var info = String(Achievements.details(medals.EXPLORER));
+    expect(info === medals.descriptions[medals.EXPLORER] + '\n\nProgress: 99/100' &&
+           !Achievements.getMedals()[medals.EXPLORER], 'Explorer requires all stations, with count only');
+    Arrays.fill(Status.systemsVisited, false);
+    Galaxy.getStation(last).visit();
+    Galaxy.getStation(last).visit();
+    expect(Achievements.getMedals()[medals.EXPLORER] && Achievements.takeNewMedal() === medals.EXPLORER &&
+           Achievements.takeNewMedal() === -1, 'Explorer on first docking at the final station');
+    print('PASS: five gold medals, complete missing lists at zero progress and Explorer on the last visit');
+}
+
 function checkBlueprintsAndMedals() {
     Status.startNewGame();
     freshShip();
@@ -890,24 +1006,31 @@ function checkBlueprintsAndMedals() {
     expect(blueprints.length === 14 && blueprints[13].getIndex() === 176, 'New game blueprint list');
     var shield = blueprints[13];
     expect(!shield.unlocked && shield.timesProduced === 0, 'Initial Particle Shield progress');
-    expect(Java.from(Achievements.retainedMedalIds).join(',') === '0,2,3,11,12,13,14,30', 'Retained medals');
-    // Populate only the six unrelated gold medals and the 13 original plans.
-    var medals = new (Java.type('int[]'))(37);
-    [0, 2, 3, 11, 12, 30].forEach(function (id) { medals[id] = 1; });
-    Achievements.setMedals(medals);
+    var medals = Java.type('GoF2.MedalIds');
+    // Restore the other collections and complete the campaign before the last plan.
+    Arrays.fill(Status.minedCoreTypes, true);
+    Arrays.fill(Galaxy.getVisitedStations(), true);
+    Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').COMPLETE);
+    var save = instance('SaveSerializer');
+    var bytes = method('SaveSerializer', 'encode', []).invoke(save);
+    method('SaveSerializer', 'decode', [Java.type('byte[]').class]).invoke(save, bytes).restore();
+    var pending = [Achievements.takeNewMedal(), Achievements.takeNewMedal(), Achievements.takeNewMedal()];
+    expect(pending.sort().join() === [medals.GEOLOGIST, medals.EXPLORER, medals.VOID_TERROR].sort().join() &&
+           Achievements.takeNewMedal() === -1, 'One notice per newly completed medal after restore');
+    blueprints = Status.getBluePrints();
+    shield = blueprints[13];
     for (var i = 0; i < 13; i++) {
         blueprints[i].unlock();
-        blueprints[i].timesProduced = 1;
+        blueprints[i].finishProduction();
     }
-    function checkLevels(bought, produced) {
-        Achievements.resetNewMedals();
-        Achievements.checkForNewMedal(null);
-        Achievements.applyNewMedals();
-        var earned = Achievements.getMedals();
-        expect(earned[13] === bought && earned[14] === produced,
-               'Blueprint medal levels ' + earned[13] + '/' + earned[14] + ', expected ' + bought + '/' + produced);
-        expect(Achievements.gotAllMedals() && Achievements.gotAllGoldMedals() === (produced === 1),
-               'All-medal status for levels ' + bought + '/' + produced);
+    blueprints[0].finishProduction();
+    function checkEngineer(complete) {
+        expect(Achievements.getMedals()[medals.ENGINEER] === complete && Achievements.gotAllMedals() === complete,
+               'Engineer and all-medal status');
+        expect(missingItems(medals.ENGINEER).join() === (complete ? '' : 'Particle Shield'),
+               'One product list regardless of blueprint ownership');
+        expect(Achievements.takeNewMedal() === (complete ? medals.ENGINEER : -1) &&
+               Achievements.takeNewMedal() === -1, 'One notification after production');
     }
     function findShip(station, id) {
         Status.setCurrentStation_andInitSystem_(Galaxy.getStation(station));
@@ -917,7 +1040,15 @@ function checkBlueprintsAndMedals() {
         }
         return null;
     }
-    checkLevels(2, 2);
+    checkEngineer(false);
+    var generator = Java.type('GoF2.Generator');
+    var cached = Galaxy.getStation(Java.type('GoF2.StationIds').THYNOME);
+    var ships = Java.type('GoF2.ShipIds');
+    var original = Globals.getShips()[ships.BETTY].cloneBase();
+    cached.setShopShips(Java.to([Globals.getShips()[ships.VOIDX].cloneBase(), original], 'GoF2.Ship[]'));
+    generator.refreshVoidXOffer(cached);
+    expect(cached.getShopShips().length === 1 && cached.getShopShips()[0] === original,
+           'Stale VoidX offer after medal migration');
     expect(!findShip(10, 8), 'VoidX available before gold');
     var phantom = findShip(41, 10);
     expect(phantom && phantom.getPrice() > 0, 'Missing Phantom');
@@ -940,7 +1071,7 @@ function checkBlueprintsAndMedals() {
     agents = visit(Status.getStation().getBarAgents());
     expect(agents.length === 1 && agents[0] === mashon && mashon.hasAcceptedOffer(),
            'Mashon missing, duplicated, or still offering the blueprint after unlock');
-    checkLevels(1, 2);
+    checkEngineer(false);
 
     var items = Globals.getItems();
     var ids = shield.getIngredientList();
@@ -954,8 +1085,13 @@ function checkBlueprintsAndMedals() {
     expect(shield.isComplete(), 'Particle Shield still missing components');
     shield.finishProduction();
     expect(shield.timesProduced === 1 && !shield.isComplete(), 'Particle Shield production reset');
-    checkLevels(1, 1);
-    expect(findShip(10, 8), 'Missing VoidX after eight gold medals');
+    checkEngineer(true);
+    Status.setCurrentStation_andInitSystem_(cached);
+    generator.refreshVoidXOffer(cached);
+    generator.refreshVoidXOffer(cached);
+    expect(cached.getShopShips().length === 2 && cached.getShopShips()[0] === original &&
+           cached.getShopShips()[1].getIndex() === ships.VOIDX, 'Refresh cached stock without duplicates or rerolls');
+    expect(findShip(10, 8), 'Missing VoidX after five gold medals');
     var after = findShip(41, 10);
     expect(after && after.getPrice() === phantom.getPrice(), 'Phantom price changed after gold');
     print('PASS: Mashon at 159999/160000 credits, repeat dialog, Particle Shield recipe, 14-plan medals, VoidX, Phantom price ' +
@@ -1012,6 +1148,8 @@ if (enhanced) {
     checkMining();
     checkKhador();
     checkBlueprintSales();
+    checkWingmanPay();
+    checkCollections();
     checkBlueprintsAndMedals();
     checkCampaign();
 }

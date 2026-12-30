@@ -7,19 +7,17 @@ import AE.PaintCanvas.Font;
 import AE.PaintCanvas.ImageFactory;
 import GoF2.Achievements;
 import GoF2.Globals;
-import GoF2.Item;
-import GoF2.ModConfig;
 import GoF2.Layout;
-import GoF2.ListItem;
-import GoF2.Popup;
+import GoF2.MedalIds;
 import GoF2.Standing;
 import GoF2.Status;
+import GoF2.TextBox;
 import javax.microedition.lcdui.Image;
 import javax.microedition.lcdui.game.Sprite;
 
 public final class StatusPanel {
-   private boolean infoOpen;
-   private Popup infoMedal;
+   private TextBox infoMedal;
+   private int infoScrollMs;
    private StatusWindow statusWindows = new StatusWindow(
       new String[]{GlobalStatus.gameText.getText(64), GlobalStatus.gameText.getText(63)}, GlobalStatus.gameText.getText(64)
    );
@@ -29,8 +27,8 @@ public final class StatusPanel {
    private Sprite standingBarInner;
    private Sprite standingCursor;
    private Sprite standingLogos;
-   private Image allMedalsAdornment;
-   private Image allGoldAdornment;
+   private Image blackSunglasses;
+   private Image goldSunglasses;
    private int posY;
    private int scrollRows;
    private int posX;
@@ -41,8 +39,6 @@ public final class StatusPanel {
    private Image[] face;
 
    public StatusPanel() {
-      this.infoOpen = false;
-      this.infoMedal = new Popup(20, GlobalStatus.screenHeight / 3, GlobalStatus.screenWidth - 40);
       this.init();
       this.posY = 35;
       this.posX = 9;
@@ -108,9 +104,13 @@ public final class StatusPanel {
       this.standingBarInner = null;
       this.standingCursor = null;
       this.standingLogos = null;
+      this.blackSunglasses = null;
+      this.goldSunglasses = null;
    }
 
    public final void init() {
+      this.infoMedal = null;
+      this.statusWindows.refreshMedalCount();
       this.statsLeftColumn = new String[11];
       this.statsRightColumn = new String[11];
       this.statsLeftColumn[0] = GlobalStatus.gameText.getText(77);
@@ -137,86 +137,37 @@ public final class StatusPanel {
       this.statsRightColumn[10] = "" + Status.minedCores;
    }
 
-   public final boolean handleKeyPress(int var1) {
-      if ((var1 == 256 || var1 == 16384) && this.statusWindows.getCurrentTab() == 1 && !this.infoOpen) {
-         ListItem var3 = (ListItem)this.statusWindows.getSelectedItem();
-         if (Achievements.getMedals()[var3.itemId] != 0) {
-            String var2 = Status.replaceToken(GlobalStatus.gameText.getText(782 + var3.itemId), Achievements.VALUES[var3.itemId][var3.medalTier - 1] + "");
-            if (var3.itemId == 2 && var3.medalTier == 2) {
-               var2 = var2 + "\n\n" + GlobalStatus.gameText.getText(134);
-
-               for (int var8 = 0; var8 < Status.minedOreTypes.length; var8++) {
-                  if (!Status.minedOreTypes[var8]) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.itemName(ModConfig.ORE_IDS[var8]);
-                  }
-               }
-            } else if (var3.itemId == 3 && var3.medalTier == 2) {
-               var2 = var2 + "\n\n" + GlobalStatus.gameText.getText(134);
-
-               for (int var7 = 0; var7 < Status.minedCoreTypes.length; var7++) {
-                  if (!Status.minedCoreTypes[var7]) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.itemName(ModConfig.CORE_IDS[var7]);
-                  }
-               }
-            } else if (var3.itemId == 9 && var3.medalTier == 2) {
-               var2 = var2 + "\n\n" + GlobalStatus.gameText.getText(134);
-
-               for (int var6 = 0; var6 < Status.drinkTypesPossesed.length; var6++) {
-                  if (!Status.drinkTypesPossesed[var6]) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.itemName(ModConfig.DRINK_IDS[var6]);
-                  }
-               }
-            } else if (var3.itemId == 13 && var3.medalTier == 2) {
-               var2 = var2 + "\n\n" + GlobalStatus.gameText.getText(134);
-
-               for (int var5 = 0; var5 < Status.blueprints.length; var5++) {
-                  if (!Status.blueprints[var5].unlocked) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.itemName(Status.blueprints[var5].getIndex());
-                  }
-               }
-            } else if (var3.itemId == 14 && var3.medalTier == 2) {
-               var2 = var2 + "\n\n" + GlobalStatus.gameText.getText(134);
-
-               for (int var4 = 0; var4 < Status.blueprints.length; var4++) {
-                  if (Status.blueprints[var4].timesProduced == 0) {
-                     var2 = var2 + "\n- " + GlobalStatus.gameText.itemName(Status.blueprints[var4].getIndex());
-                  }
-               }
-            }
-
-            Popup var9 = this.infoMedal;
-            this.infoMedal.set(var2, false);
-            this.infoOpen = true;
+   public final boolean handleKeyPress(int key) {
+      if (this.infoMedal != null) {
+         if (key == 256 || key == 16384 || key == 8192) {
+            this.infoMedal = null;
+         } else if (key == 2 || key == 64) {
+            this.scrollInfo(key, 10 * Font.getFontSpacingY());
          }
-
-         return true;
-      } else if (!this.infoOpen) {
-         if (var1 == 4) {
-            this.statusWindows.leftAction();
-         }
-
-         if (var1 == 32) {
-            this.statusWindows.rightAction();
-         }
-
-         if (this.statusWindows.selectedTab == 1) {
-            if (var1 == 2) {
-               this.statusWindows.scrollUp();
-            }
-
-            if (var1 == 64) {
-               this.statusWindows.scrollDown();
-            }
-         }
-
-         return var1 != 8192;
-      } else {
-         if ((this.statusWindows.selectedTab == 1 || this.statusWindows.selectedTab == 2) && var1 == 256) {
-            this.infoOpen = false;
-         }
-
          return true;
       }
+
+      if (key == 4) this.statusWindows.leftAction();
+      if (key == 32) this.statusWindows.rightAction();
+      if (this.statusWindows.getCurrentTab() == 1) {
+         if (key == 2) this.statusWindows.scrollUp();
+         if (key == 64) this.statusWindows.scrollDown();
+         if (key == 256 || key == 16384) {
+            int id = this.statusWindows.selectedEntry;
+            this.infoScrollMs = 0;
+            this.infoMedal = new TextBox(10, 22, GlobalStatus.screenWidth - 20, GlobalStatus.screenHeight - 48, Achievements.details(id));
+         }
+      }
+
+      return key != 8192;
+   }
+
+   private void scrollInfo(int keys, int elapsedMs) {
+      // TextBox moves the text by one pixel per 10 ms. Keep partial ticks on fast frames.
+      this.infoScrollMs += elapsedMs;
+      if ((keys & 64) != 0) this.infoMedal.scrollUp(this.infoScrollMs);
+      if ((keys & 2) != 0) this.infoMedal.scrollDown(this.infoScrollMs);
+      this.infoScrollMs %= 10;
    }
 
    private void drawSubHeader(int var1, String var2) {
@@ -231,8 +182,31 @@ public final class StatusPanel {
       Font.drawString(var2, this.posX + 6, var1 + 4, 0);
    }
 
+   private Image sunglasses() {
+      if (!Achievements.getMedals()[MedalIds.VOID_TERROR]) return null;
+      if (Achievements.gotAllMedals()) {
+         if (this.goldSunglasses == null) {
+            this.goldSunglasses = AEFile.loadImage("/data/interface/faces/Brille_golden.png", true);
+         }
+         return this.goldSunglasses;
+      }
+
+      if (this.blackSunglasses == null) {
+         this.blackSunglasses = AEFile.loadImage("/data/interface/faces/Brille_schwarz.png", true);
+      }
+      return this.blackSunglasses;
+   }
+
    public final void draw(int var1, int var2) {
       Layout.drawBG();
+      if (this.infoMedal != null) {
+         Layout.drawWindowFrame(MedalIds.names[this.statusWindows.selectedEntry]);
+         this.scrollInfo(var1, var2);
+         this.infoMedal.draw();
+         Layout.drawFooter("OK", GlobalStatus.gameText.getText(65));
+         return;
+      }
+
       this.statusWindows.draw();
       if (this.statusWindows.selectedTab == 0) {
          if (this.scrollThumbSize > 0) {
@@ -263,20 +237,9 @@ public final class StatusPanel {
          }
 
          ImageFactory.drawChar(this.face, this.posX, var10, 20);
-         if (Achievements.gotAllGoldMedals()) {
-            if (this.allGoldAdornment == null) {
-               String var4 = "/data/interface/faces/Brille_golden.png";
-               this.allGoldAdornment = AEFile.loadImage("/data/interface/faces/Brille_golden.png", true);
-            }
-
-            GlobalStatus.graphics.drawImage(this.allGoldAdornment, this.posX + 1, var10 + 1, 20);
-         } else if (Achievements.gotAllMedals()) {
-            if (this.allMedalsAdornment == null) {
-               String var18 = "/data/interface/faces/Brille_schwarz.png";
-               this.allMedalsAdornment = AEFile.loadImage("/data/interface/faces/Brille_schwarz.png", true);
-            }
-
-            GlobalStatus.graphics.drawImage(this.allMedalsAdornment, this.posX + 1, var10 + 1, 20);
+         Image glasses = this.sunglasses();
+         if (glasses != null) {
+            GlobalStatus.graphics.drawImage(glasses, this.posX + 1, var10 + 1, 20);
          }
 
          Font.drawString(GlobalStatus.gameText.getText(80), this.posX + ImageFactory.faceWidth + 4, var10, 1, 17);
@@ -357,16 +320,6 @@ public final class StatusPanel {
          }
       }
 
-      if (this.statusWindows.getCurrentTab() == 1) {
-         Layout.drawFooter(
-            ((ListItem)this.statusWindows.getSelectedItem()).medalTier > 0 ? GlobalStatus.gameText.getText(212) : "", GlobalStatus.gameText.getText(65)
-         );
-      } else {
-         Layout.drawFooter("", GlobalStatus.gameText.getText(65));
-      }
-
-      if (this.infoOpen) {
-         this.infoMedal.draw();
-      }
+      Layout.drawFooter(this.statusWindows.getCurrentTab() == 1 ? GlobalStatus.gameText.getText(212) : "", GlobalStatus.gameText.getText(65));
    }
 }

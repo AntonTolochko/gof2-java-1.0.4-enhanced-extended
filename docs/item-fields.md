@@ -48,7 +48,7 @@ Names use text IDs 569–744 for stock items. Keep these positions fixed. Recipe
 | [order.json](../data/items/order.json) | Enhanced Shop and equipment selection from cargo | Move a section within a group or a key within its type. Unlisted items follow their peers in compiled order. |
 | [item-fields.json](../tools/item-fields.json) | V3 groups, subtypes and accepted attributes | Preserve serialized indices. Use the display file for sorting. |
 
-Adding a key that sorts earlier can shift other extension indices. Keep published keys stable for recipes and G2SV v2 saves. Edit `name` to change the label or move `particle-shield` within the `shield` section to change its display rank. Neither edit changes the item key.
+Adding a key that sorts earlier can shift other extension indices. Keep published keys stable for recipes and G2SV v3 saves. Edit `name` to change the label or move `particle-shield` within the `shield` section to change its display rank. Neither edit changes the item key.
 
 The compiler generates `ItemIds.GOLD`, `ItemGroup.EQUIPMENT`, `ItemType.SHIELD` and other constants from the catalog. In V3 Java, `getType()` returns the group and `getSort()` returns the subtype. Attribute constants live in [Item.java](../src/GoF2/Item.java). The original RMS block lengths are fixed in [LegacySaveReader.java](../tools/LegacySaveReader.java).
 
@@ -70,7 +70,9 @@ These fields belong at the top level of the definition, outside `stats`.
 
 ## Save compatibility
 
-[G2SV v2](saves.md) associates price history with item and system keys. It matches each saved blueprint by product key and each delivered quantity by ingredient key. Keep the ingredient set of a published recipe intact. Adding a product or changing the order of its ingredients no longer moves existing progress.
+[G2SV v3](saves.md) associates price history with item and system keys. It matches each saved blueprint by product key and each delivered quantity by ingredient key. Keep the ingredient set of a published recipe intact. Adding a product or changing the order of its ingredients no longer moves existing progress.
+
+[Engineer and Geologist](../README.md#medals-and-rewards) cover all blueprints and core types in the current build. When adding a recipe, give the player a way to unlock it. When adding a core, make sure its ore can appear in class A asteroids. Refining ore in the hangar leaves the mining flag unchanged.
 
 ### Legacy RMS import
 

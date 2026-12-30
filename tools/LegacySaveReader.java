@@ -265,7 +265,6 @@ class LegacySaveReader extends LegacySaveFields {
          migrateStockRecipes(plans);
       }
       reconcileRecipeAmounts(shield, plans[ModConfig.PLAN_KHADOR_DRIVE]);
-      checkBlueprintMedals(record.achievements, shield);
    }
 
    private static void migrateStockRecipes(BluePrint[] plans) {
@@ -291,16 +290,6 @@ class LegacySaveReader extends LegacySaveFields {
       int[] required = Globals.getItems()[drive.getIndex()].getBlueprintComponentsQuantities();
       for (int slot = 0; slot < 4; slot++) {
          khador[slot] = Math.min(khador[slot], required[slot]);
-      }
-   }
-
-   private static void checkBlueprintMedals(int[] medals, BluePrint shield) {
-      // Recheck old gold medals when the configured threshold includes the new plan.
-      if (Achievements.VALUES[13][0] > LEGACY_BLUEPRINTS && !shield.unlocked && medals[13] == 1) {
-         medals[13] = 2;
-      }
-      if (Achievements.VALUES[14][0] > LEGACY_BLUEPRINTS && shield.timesProduced <= 0 && medals[14] == 1) {
-         medals[14] = 2;
       }
    }
 }
