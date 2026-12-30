@@ -21,6 +21,8 @@ import GoF2.Status;
 import javax.microedition.lcdui.Image;
 
 public class HangarList extends TabbedWindow_ {
+   // Ship, Shop, Refinery, Blueprints. Slots 3 and 4 are detail views.
+   private static final int[] HANGAR_TABS = {0, 1, 5, 2};
    public Image itemTypes;
    public Image shipsColor;
    protected String unused_2_;
@@ -881,7 +883,9 @@ public class HangarList extends TabbedWindow_ {
       this.drawBG();
       Layout.drawFilledTitleBarWindow(this.titleBarText, this.posX, this.posY, this.width, this.height);
       GlobalStatus.graphics.drawImage(this.raceLogo, GlobalStatus.screenWidth - 20, GlobalStatus.screenHeight - 30 - 16, 40);
-      if (this.selectedTab > 2) {
+      if (this.selectedTab == 5) {
+         this.tabHeight = 17;
+      } else if (this.selectedTab > 2) {
          this.tabHeight = 1;
       } else {
          this.tabHeight = Font.getFontSpacingY() + 4;
@@ -913,68 +917,44 @@ public class HangarList extends TabbedWindow_ {
    }
 
    protected final void drawTabs() {
-      if (!this.drawRefineryTabs()) {
-         if (this.perTabEntries.length < 3) {
-            super.drawTabs();
-         } else {
-            if (this.showTabs) {
-               if (this.selectedTab > 2) {
-                  return;
-               }
+      if (this.tabNames.length < 3) {
+         super.drawTabs();
+         return;
+      }
+      // Equipment selection and ingredient delivery use the full list height.
+      if (!this.showTabs || this.selectedTab == 3 || this.selectedTab == 4) {
+         return;
+      }
 
-               GlobalStatus.graphics.setColor(0);
-               GlobalStatus.graphics.drawLine(this.posX + this.width / 3, this.posY + 14, this.posX + this.width / 3, this.posY + 14 + 14);
-               GlobalStatus.graphics
-                  .drawLine(this.posX + this.width - this.width / 3 - 1, this.posY + 14, this.posX + this.width - this.width / 3 - 1, this.posY + 14 + 14);
-               GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
-               GlobalStatus.graphics.drawLine(this.posX + this.width / 3 - 1, this.posY + 14, this.posX + this.width / 3 - 1, this.posY + 14 + 14);
-               GlobalStatus.graphics.drawLine(this.posX + this.width / 3 + 1, this.posY + 14, this.posX + this.width / 3 + 1, this.posY + 14 + 14);
-               GlobalStatus.graphics
-                  .drawLine(this.posX + this.width - this.width / 3 - 2, this.posY + 14, this.posX + this.width - this.width / 3 - 2, this.posY + 14 + 14);
-               GlobalStatus.graphics
-                  .drawLine(this.posX + this.width - this.width / 3, this.posY + 14, this.posX + this.width - this.width / 3, this.posY + 14 + 14);
-               switch (this.selectedTab) {
-                  case 0:
-                     GlobalStatus.graphics.drawLine(this.posX + this.width / 3 - 1, this.posY + 14 + 14, this.posX + this.width - 3, this.posY + 14 + 14);
-                     break;
-                  case 1:
-                     GlobalStatus.graphics.drawLine(this.posX + 3, this.posY + 14 + 14, this.posX + this.width / 3 + 1, this.posY + 14 + 14);
-                     GlobalStatus.graphics
-                        .drawLine(this.posX + this.width - this.width / 3 - 2, this.posY + 14 + 14, this.posX + this.width - 3, this.posY + 14 + 14);
-                     break;
-                  case 2:
-                     GlobalStatus.graphics.drawLine(this.posX + 3, this.posY + 14 + 14, this.posX + this.width - this.width / 3, this.posY + 14 + 14);
-               }
-
-               if (this.selectedTab != 0) {
-                  GlobalStatus.graphics.setColor(0);
-                  GlobalStatus.graphics.fillRect(this.posX + 3, this.posY + 14 + 1, this.width / 3 - 4, this.posY + 14 - 2);
-                  GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-                  GlobalStatus.graphics.fillRect(this.posX + 4, this.posY + 14 + 2, this.width / 3 - 6, this.posY + 14 - 3);
-               }
-
-               if (this.selectedTab != 1) {
-                  GlobalStatus.graphics.setColor(0);
-                  GlobalStatus.graphics.fillRect(this.posX + this.width / 3 + 2, this.posY + 14 + 1, this.width / 3 - 2, this.posY + 14 - 2);
-                  GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-                  GlobalStatus.graphics.fillRect(this.posX + this.width / 3 + 3, this.posY + 14 + 2, this.width / 3 - 4, this.posY + 14 - 3);
-               }
-
-               if (this.selectedTab != 2) {
-                  GlobalStatus.graphics.setColor(0);
-                  GlobalStatus.graphics.fillRect(this.posX + this.width - this.width / 3 + 1, this.posY + 14 + 1, this.width / 3 - 3, this.posY + 14 - 2);
-                  GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-                  GlobalStatus.graphics.fillRect(this.posX + this.width - this.width / 3 + 2, this.posY + 14 + 2, this.width / 3 - 5, this.posY + 14 - 3);
-               }
-
-               Layout.drawMenuPanelCorner(this.posX + 2, this.posY + 14, this.selectedTab == 0);
-               Layout.drawMenuPanelCorner(this.posX + this.width / 3 + 1, this.posY + 14, this.selectedTab == 1);
-               Layout.drawMenuPanelCorner(this.posX + this.width - this.width / 3, this.posY + 14, this.selectedTab == 2);
-               Font.drawString(this.tabNames[0], this.posX + this.width / 6, this.posY + 14 + 1, this.selectedTab == 0 ? 2 : 1, 24);
-               Font.drawString(this.tabNames[1], this.posX + this.width / 2, this.posY + 14 + 1, this.selectedTab == 1 ? 2 : 1, 24);
-               Font.drawString(this.tabNames[2], this.posX + this.width - this.width / 6, this.posY + 14 + 1, this.selectedTab == 2 ? 2 : 1, 24);
-            }
+      int top = this.posY + 14;
+      int bottom = top + 14;
+      int left = this.posX + 2;
+      for (int i = 0; i < HANGAR_TABS.length; i++) {
+         int tab = HANGAR_TABS[i];
+         boolean active = this.selectedTab == tab;
+         int right = this.posX + this.width - 2;
+         if (i + 1 < HANGAR_TABS.length) {
+            // Match Status: a one-pixel black gap between two blue edges.
+            int gap = this.posX + this.width * (i + 1) / HANGAR_TABS.length;
+            right = gap - 1;
+            GlobalStatus.graphics.setColor(0);
+            GlobalStatus.graphics.drawLine(gap, top, gap, bottom - 1);
+            GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
+            GlobalStatus.graphics.drawLine(right, top, right, bottom);
+            GlobalStatus.graphics.drawLine(gap + 1, top, gap + 1, bottom);
+            GlobalStatus.graphics.drawLine(right, bottom, gap + 1, bottom);
          }
+         if (!active) {
+            GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
+            GlobalStatus.graphics.drawLine(left, bottom, right, bottom);
+            GlobalStatus.graphics.setColor(0);
+            GlobalStatus.graphics.fillRect(left + 1, top + 1, right - left - 1, bottom - top - 1);
+            GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
+            GlobalStatus.graphics.fillRect(left + 2, top + 2, right - left - 3, bottom - top - 2);
+         }
+         Layout.drawMenuPanelCorner(left, top, active);
+         Font.drawString(this.tabNames[tab], (left + right) / 2, top + 1, active ? 2 : 1, 24);
+         left = right + 2;
       }
    }
 
@@ -1375,48 +1355,6 @@ public class HangarList extends TabbedWindow_ {
       if (forDisplay) return ModConfig.displayRank(a.getIndex()) - ModConfig.displayRank(b.getIndex());
       order = a.getSort() - b.getSort();
       return order != 0 ? order : a.getIndex() - b.getIndex();
-   }
-
-   private boolean drawRefineryTabs() {
-      if (this.tabNames.length == 6 && (this.selectedTab <= 2 || this.selectedTab == 5)) {
-         if (this.selectedTab == 5) {
-            this.tabHeight = 17;
-         }
-
-         int var1 = this.width / 4;
-         int var2 = this.posY + 14;
-         int var3 = this.posX + 2 + var1 * 0;
-         int var4 = this.selectedTab == 0 ? 2 : 1;
-         GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-         GlobalStatus.graphics.fillRect(var3, var2, var1 - 1, 14);
-         Layout.drawMenuPanelCorner(var3, var2, var4 == 2);
-         int var5 = var3 + var1 / 2;
-         Font.drawString(this.tabNames[0], var5, var2 + 1, var4, 24);
-         var3 = this.posX + 2 + var1 * 1;
-         var4 = this.selectedTab == 1 ? 2 : 1;
-         GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-         GlobalStatus.graphics.fillRect(var3, var2, var1 - 1, 14);
-         Layout.drawMenuPanelCorner(var3, var2, var4 == 2);
-         var5 = var3 + var1 / 2;
-         Font.drawString(this.tabNames[1], var5, var2 + 1, var4, 24);
-         var3 = this.posX + 2 + var1 * 2;
-         var4 = this.selectedTab == 5 ? 2 : 1;
-         GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-         GlobalStatus.graphics.fillRect(var3, var2, var1 - 1, 14);
-         Layout.drawMenuPanelCorner(var3, var2, var4 == 2);
-         var5 = var3 + var1 / 2;
-         Font.drawString(this.tabNames[5], var5, var2 + 1, var4, 24);
-         var3 = this.posX + 2 + var1 * 3;
-         var4 = this.selectedTab == 2 ? 2 : 1;
-         GlobalStatus.graphics.setColor(Layout.uiInactiveInnerLabelColor);
-         GlobalStatus.graphics.fillRect(var3, var2, var1 - 1, 14);
-         Layout.drawMenuPanelCorner(var3, var2, var4 == 2);
-         var5 = var3 + var1 / 2;
-         Font.drawString(this.tabNames[2], var5, var2 + 1, var4, 24);
-         return true;
-      } else {
-         return false;
-      }
    }
 
    private boolean drawRefineryRow(Object var1, int var2) {
