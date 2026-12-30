@@ -1,22 +1,61 @@
-# Development plan
+# Development roadmap
 
-[Working instructions](AGENTS.md) · [Current architecture](docs/architecture.md) · [Issues](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues)
+[Agent instructions](AGENTS.md) · [Architecture](docs/architecture.md) · [Tests](tests/README.md) · [Open PRs](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls) · [Issues](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues)
 
-The current priority is to fix defects and refactor the reconstructed game for **KEmulator on modern PCs**. Preserve V3 gameplay, physics, save compatibility and the [intentional changes in Enhanced](README.md#gameplay-changes). The JAR still targets Java ME. Support for legacy phones is outside the project scope.
+## How to continue
 
-After stabilization, consider new equipment, ships, destinations and missions inspired by Valkyrie and Supernova. The selection and order remain open. Changes to balance or mechanics need their own scope. A standalone Windows port is a long-term goal. Replacing the engine, rebuilding physics and recreating production art or audio sources are outside this plan.
+1. When asked to continue the roadmap, refresh `origin/main` and take the **first unchecked task** in the [ordered queue](#ordered-queue). Check open PRs and issues for that task. If a PR is still open, check its head and handoff before resuming that task.
+2. Follow the [branch workflow](AGENTS.md#branch-lifecycle). Refer to the task by number and title in the PR. Use the [PR template](.github/pull_request_template.md) to report the tested revision, results and skips in the PR description. For partial work, leave the box open and record the next concrete action and any blocker.
+3. Once the acceptance checks pass, change `[ ]` to `[x]` in the PR that finishes the task. Advance to the next task only after the completed task reaches `main`. Keep the task in place and preserve its number. If prior work already meets a task, verify it and cite the evidence instead of repeating it.
 
-## Suggested order
+## Completed milestones
 
-Use the first applicable step for the requested task. The rows describe milestones and evidence of completion. Check Git and the linked issues for current status before starting work.
+These milestones are in `main` as of `122d838`. See [gameplay changes](README.md#gameplay-changes) for current balance and rewards.
 
-| Step | Work | Evidence to move on |
-| --- | --- | --- |
-| 1. Verify the baseline | Build Stock and Enhanced from the target commit. Repeat the relevant [integration checks](#integration-checks) when a change touches these areas. | Both variants build, the checks pass and any gaps in manual coverage are recorded. Verify ancestry before merging shared branches. |
-| 2. Make regression checks repeatable | Consolidate the [existing commands](tests/README.md) behind a single test entry point. Separate frozen reference cases, current-catalog checks and temporary extension fixtures. | A clean checkout reports passes, failures and skipped prerequisites. Adding an item can be tested without erasing reference coverage. |
-| 3. Refactor one workflow at a time | Start with buying, selling, blueprints and equipment. Then consider persistent state, world generation, navigation and campaign interactions. Trace the code before choosing class boundaries. | A before-and-after test shows the same results, including errors and restored state. Each extraction has one clear owner. Style cleanup stays reviewable on its own. |
-| 4. Prove the extension path | Try one existing equipment type with a temporary definition and icon. Use the same approach for a ship, a destination and a mission. Repeat as each subsystem changes. | A second record using the same mechanics requires only data and compatible art. Verify save/load and unaffected existing content. |
-| 5. Expand deliberately | Add approved content in small playable groups. Separate genuinely new capabilities, such as time extension, from individual products and balance decisions. | Each group has a working acquisition path, effect, presentation, persistence and documented differences from the reference game. |
+- [x] Reconstruct [Stock 1.0.4](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/commit/696aac30a6c171221c1dfc1f1acd1716dfc7f191) and [port Enhanced](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/commit/5b3abf5d3160523d0271565cb46fd8f1b4b5583d) to Java sources. Both builds use editable tables and packaged [assets](docs/sources.md) without the original JAR.
+- [x] Complete the [first core refactor](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/compare/5b3abf5d3160523d0271565cb46fd8f1b4b5583d...c31554c8ab0eff4bb5d10463b90527aa5e405f27). Share item definitions, separate station pricing and ship exchange, centralize campaign setup and retire the bytecode patcher.
+- [x] Implement the existing Enhanced changes including Phantom at Ko-on, Particle Shield and its seller, mining yields, the 30:1 refinery, recipe and cloak changes, and Hangar and Info improvements.
+- [x] Split item art into named 37 × 15 PNGs. Cache individual icons in Enhanced and rebuild the Stock atlas. Document the [pixel patterns](docs/icons/README.md) and prepare [four DLC icons](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/commit/8361c262622fca3dc90edfdadcdceb062aea5065). Tasks 7–8 cover the four items themselves.
+- [x] Integrate [catalog discovery and stable keys](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7) for items, ships, systems and stations. Separate display order from identity and support additional models and routes.
+- [x] Move [V3 campaign stages](docs/story.md), objectives, dialogue, encounters and rewards into data. Preserve scripted transitions and unlock milestones on the single campaign route.
+- [x] [Stabilize integration](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/12) and add regression coverage for save recovery, catalog identity, geometry, blueprint sales, job routes and orbit markers.
+- [x] Adopt [five gold medals and G2SV v3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/14). Restore progress by key and update Keith’s portrait, wingman payments and VoidX availability.
+- [x] Move legacy imports into the [desktop converter](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/13) and [limit support](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/15) to [original RMS and published formats](docs/saves.md#converter-support-policy).
+- [x] Document the [agent handoff](AGENTS.md#start-without-chat-history), [main protection](docs/branch-protection.md) and [temporary branch lifecycle](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/16).
+
+## Ordered queue
+
+### Stabilize Enhanced
+
+Tasks 1–6 preserve V3 behavior, physics, save compatibility and intentional Enhanced changes. Separate fixes, balance changes and local naming cleanup into their own commits. Keep test content out of the shipped catalogs.
+
+- [ ] **1. Unify regression checks.** Start by building [Stock and Enhanced](README.md#build-on-windows) and recording the current [test commands](tests/README.md) and outcomes. Add a single `Test.ps1` entry point for frozen reference cases, current catalogs and temporary extensions. Split fixed counts in [CheckGame.js](tests/CheckGame.js) and [CheckStory.js](tests/CheckStory.js) from checks that should scale.
+  **Done when** a clean checkout reports passes, failures and skipped prerequisites, failures return a nonzero exit code and an extra item passes without weakening reference coverage.
+- [ ] **2. Separate Hangar operations from input.** Test confirmation and cancellation through [HangarList](src/Main/HangarList.java) before moving shared operations into [HangarTransactions](src/GoF2/HangarTransactions.java), [Ship](src/GoF2/Ship.java) or [BluePrint](src/GoF2/BluePrint.java).
+  **Done when** buying, selling, full holds, insufficient funds and partial ingredient transfers give identical credits, stock, cargo, load and production progress before and after the refactor, including reload.
+- [ ] **3. Make NPC offers editable.** Trace [stock agents](tables/stock/txt/agents.json), [Mashon’s settings](content.json) and [SpaceLounge](src/Main/SpaceLounge.java). Move Mashon to a reusable seller definition.
+  **Done when** a second test seller needs only data, invalid offers cannot charge the player, and Mashon keeps his appearance, dialogue and station, stays after purchase and never sells the same plan twice, including after reload.
+- [ ] **4. Audit and simplify equipment effects.** Trace [fields](docs/item-fields.md) through Ship, [PlayerEgo](src/GoF2/PlayerEgo.java), [Radar](src/GoF2/Radar.java) and [Info](src/Main/ListItemWindow.java). Extract shared calculations where the same rule is repeated.
+  **Done when** tests capture boost rounding, beam targeting and repair ticks, displayed rates are compared with actual behavior, and discrepancies are recorded separately from behavior-preserving cleanup.
+- [ ] **5. Consolidate content availability rules.** Trace [Generator](src/GoF2/Generator.java), sellers, campaign rewards and [Achievements](src/GoF2/Achievements.java). Group shop, delivery and reward eligibility rules without changing random draw order. Check static references at build time and test acquisition in game.
+  **Done when** tests flag a plan with no unlock path, an unreachable station and an unobtainable core, and valid additions allow all five medals, gold sunglasses and the VoidX offer.
+- [ ] **6. Prove the extension workflow.** Extend the [catalog migration](tests/CheckCatalogMigration.ps1) and [story fixtures](tests/StoryFixture.js). Add temporary equipment with an icon, a ship, a destination and a mission using existing mechanics.
+  **Done when** data and compatible art suffice to acquire and use the gear, fly the ship, dock and complete the mission. Verify progress after reload and catalog reordering, then recheck both default builds.
+
+### Expand content
+
+Plan Valkyrie and Supernova additions in small playable groups. Use the approved scope and balance for each addition. Keep new mechanics separate from individual products. Document gameplay changes and differences from the reference game.
+
+- [ ] **7. Add Polytron Boost, AB-4 Octopus and Ketar Repair Bot II.** Use the [existing PNGs](assets/items) and [item catalog](docs/item-fields.md#adding-an-item).
+  **Done when** each can be acquired, inspected, equipped, used in flight and restored from a save. Verify actual speed, targeting and repair rates.
+- [ ] **8. Implement Rhoda Vortex.** Define the time extender’s affected timers, controls, duration and cooldown before implementing it.
+  **Done when** activation, expiry, equipment removal and reload restore correct timing without changing ordinary flight.
+- [ ] **9. Expand ships and destinations.** Select the first group with ready [world assets](docs/world.md).
+  **Done when** its ships, models, stations, routes, map markers, jobs and collection progress work in game and survive reload.
+- [ ] **10. Support separate DLC campaigns.** Start with [story routing](tools/Story.js) and [saved progress](docs/saves.md). Define campaign entry and completion independently of the original finale.
+  **Done when** a test campaign can start, resume and finish from a completed V3 save without losing Void Terror, replaying rewards or overwriting freelance progress.
+
+Keep the Java ME engine and physics intact. The current target is KEmulator on modern PCs. A standalone Windows port remains a long-term goal.
 
 ## Integration checks
 

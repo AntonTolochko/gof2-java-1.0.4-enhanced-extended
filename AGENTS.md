@@ -2,11 +2,11 @@
 
 **Galaxy on Fire 2 Java ME 1.0.4, Mascot Capsule V3** targets KEmulator on modern PCs. Enhanced is the editable game. Stock is the clean comparison build. Reply in the user's language. The owner normally works in Russian.
 
-**Current priority.** Refactor the reconstructed sources and fix defects in the existing game before expanding content. Preserve original V3 logic, physics, save compatibility and intentional Enhanced changes. Keep bug fixes separate from behavior-preserving refactors. No detailed content plan has been agreed.
+**Current priority.** Refactor the reconstructed sources and fix defects in the existing game before expanding content. Preserve original V3 logic, physics, save compatibility and intentional Enhanced changes. Keep bug fixes separate from behavior-preserving refactors.
 
 **Platform.** Follow the Java ME compiler, API and format requirements of the current JAR. Legacy handset support is out of scope. Base performance decisions on KEmulator tests. A standalone Windows port is a long-term goal.
 
-This is the entry point for contributors and agents. If your client does not load it automatically, open it in the branch you are changing. See the [roadmap](ROADMAP.md) for priorities.
+This is the entry point for contributors and agents. If your client does not load it automatically, open it in the branch you are changing. When asked to continue the project plan, follow the [roadmap handoff](ROADMAP.md#how-to-continue). Start with the first unchecked task in the ordered queue on `origin/main` and update its checkbox in the PR that completes it.
 
 ## Start without chat history
 
