@@ -1,6 +1,6 @@
 # Drawing equipment icons for GOF2 Java ME
 
-**Languages** · English · [Русский](README.ru.md)
+**Languages** · English · [Русский](README.ru.md) · [All guides](../README.md)
 
 [Item directories](../../assets/items/) · [Item table](../../data/items)
 

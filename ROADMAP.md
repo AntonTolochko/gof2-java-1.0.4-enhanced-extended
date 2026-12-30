@@ -1,6 +1,6 @@
 # Development roadmap
 
-[Agent instructions](AGENTS.md) · [Architecture](docs/architecture.md) · [Tests](tests/README.md) · [Open PRs](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls) · [Issues](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues)
+[Agent instructions](AGENTS.md) · [Architecture](docs/architecture/README.md) · [Tests](tests/README.md) · [Open PRs](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls) · [Issues](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/issues)
 
 ## How to continue
 
@@ -12,16 +12,16 @@
 
 These milestones are in `main` as of `122d838`. See [gameplay changes](README.md#gameplay-changes) for current balance and rewards.
 
-- [x] Reconstruct [Stock 1.0.4](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/commit/696aac30a6c171221c1dfc1f1acd1716dfc7f191) and [port Enhanced](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/commit/5b3abf5d3160523d0271565cb46fd8f1b4b5583d) to Java sources. Both builds use editable tables and packaged [assets](docs/sources.md) without the original JAR.
+- [x] Reconstruct [Stock 1.0.4](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/commit/696aac30a6c171221c1dfc1f1acd1716dfc7f191) and [port Enhanced](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/commit/5b3abf5d3160523d0271565cb46fd8f1b4b5583d) to Java sources. Both builds use editable tables and packaged [assets](docs/sources/README.md) without the original JAR.
 - [x] Complete the [first core refactor](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/compare/5b3abf5d3160523d0271565cb46fd8f1b4b5583d...c31554c8ab0eff4bb5d10463b90527aa5e405f27). Share item definitions, separate station pricing and ship exchange, centralize campaign setup and retire the bytecode patcher.
 - [x] Implement the existing Enhanced changes including Phantom at Ko-on, Particle Shield and its seller, mining yields, the 30:1 refinery, recipe and cloak changes, and Hangar and Info improvements.
 - [x] Split item art into named 37 × 15 PNGs. Cache individual icons in Enhanced and rebuild the Stock atlas. Document the [pixel patterns](docs/icons/README.md) and prepare [four DLC icons](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/commit/8361c262622fca3dc90edfdadcdceb062aea5065). Tasks 7–8 cover the four items themselves.
 - [x] Integrate [catalog discovery and stable keys](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7) for items, ships, systems and stations. Separate display order from identity and support additional models and routes.
-- [x] Move [V3 campaign stages](docs/story.md), objectives, dialogue, encounters and rewards into data. Preserve scripted transitions and unlock milestones on the single campaign route.
+- [x] Move [V3 campaign stages](docs/story/README.md), objectives, dialogue, encounters and rewards into data. Preserve scripted transitions and unlock milestones on the single campaign route.
 - [x] [Stabilize integration](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/12) and add regression coverage for save recovery, catalog identity, geometry, blueprint sales, job routes and orbit markers.
 - [x] Adopt [five gold medals and G2SV v3](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/14). Restore progress by key and update Keith’s portrait, wingman payments and VoidX availability.
-- [x] Move legacy imports into the [desktop converter](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/13) and [limit support](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/15) to [original RMS and published formats](docs/saves.md#converter-support-policy).
-- [x] Document the [agent handoff](AGENTS.md#start-without-chat-history), [main protection](docs/branch-protection.md) and [temporary branch lifecycle](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/16).
+- [x] Move legacy imports into the [desktop converter](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/13) and [limit support](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/15) to [original RMS and published formats](docs/saves/README.md#converter-support-policy).
+- [x] Document the [agent handoff](AGENTS.md#start-without-chat-history), [main protection](docs/branch-protection/README.md) and [temporary branch lifecycle](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/16).
 
 ## Ordered queue
 
@@ -35,7 +35,7 @@ Tasks 1–6 preserve V3 behavior, physics, save compatibility and intentional En
   **Done when** buying, selling, full holds, insufficient funds and partial ingredient transfers give identical credits, stock, cargo, load and production progress before and after the refactor, including reload.
 - [ ] **3. Make NPC offers editable.** Trace [stock agents](tables/stock/txt/agents.json), [Mashon’s settings](content.json) and [SpaceLounge](src/Main/SpaceLounge.java). Move Mashon to a reusable seller definition.
   **Done when** a second test seller needs only data, invalid offers cannot charge the player, and Mashon keeps his appearance, dialogue and station, stays after purchase and never sells the same plan twice, including after reload.
-- [ ] **4. Audit and simplify equipment effects.** Trace [fields](docs/item-fields.md) through Ship, [PlayerEgo](src/GoF2/PlayerEgo.java), [Radar](src/GoF2/Radar.java) and [Info](src/Main/ListItemWindow.java). Extract shared calculations where the same rule is repeated.
+- [ ] **4. Audit and simplify equipment effects.** Trace [fields](docs/item-fields/README.md) through Ship, [PlayerEgo](src/GoF2/PlayerEgo.java), [Radar](src/GoF2/Radar.java) and [Info](src/Main/ListItemWindow.java). Extract shared calculations where the same rule is repeated.
   **Done when** tests capture boost rounding, beam targeting and repair ticks, displayed rates are compared with actual behavior, and discrepancies are recorded separately from behavior-preserving cleanup.
 - [ ] **5. Consolidate content availability rules.** Trace [Generator](src/GoF2/Generator.java), sellers, campaign rewards and [Achievements](src/GoF2/Achievements.java). Group shop, delivery and reward eligibility rules without changing random draw order. Check static references at build time and test acquisition in game.
   **Done when** tests flag a plan with no unlock path, an unreachable station and an unobtainable core, and valid additions allow all five medals, gold sunglasses and the VoidX offer.
@@ -46,13 +46,13 @@ Tasks 1–6 preserve V3 behavior, physics, save compatibility and intentional En
 
 Plan Valkyrie and Supernova additions in small playable groups. Use the approved scope and balance for each addition. Keep new mechanics separate from individual products. Document gameplay changes and differences from the reference game.
 
-- [ ] **7. Add Polytron Boost, AB-4 Octopus and Ketar Repair Bot II.** Use the [existing PNGs](assets/items) and [item catalog](docs/item-fields.md#adding-an-item).
+- [ ] **7. Add Polytron Boost, AB-4 Octopus and Ketar Repair Bot II.** Use the [existing PNGs](assets/items) and [item catalog](docs/item-fields/README.md#adding-an-item).
   **Done when** each can be acquired, inspected, equipped, used in flight and restored from a save. Verify actual speed, targeting and repair rates.
 - [ ] **8. Implement Rhoda Vortex.** Define the time extender’s affected timers, controls, duration and cooldown before implementing it.
   **Done when** activation, expiry, equipment removal and reload restore correct timing without changing ordinary flight.
-- [ ] **9. Expand ships and destinations.** Select the first group with ready [world assets](docs/world.md).
+- [ ] **9. Expand ships and destinations.** Select the first group with ready [world assets](docs/world/README.md).
   **Done when** its ships, models, stations, routes, map markers, jobs and collection progress work in game and survive reload.
-- [ ] **10. Support separate DLC campaigns.** Start with [story routing](tools/Story.js) and [saved progress](docs/saves.md). Define campaign entry and completion independently of the original finale.
+- [ ] **10. Support separate DLC campaigns.** Start with [story routing](tools/Story.js) and [saved progress](docs/saves/README.md). Define campaign entry and completion independently of the original finale.
   **Done when** a test campaign can start, resume and finish from a completed V3 save without losing Void Terror, replaying rewards or overwriting freelance progress.
 
 Keep the Java ME engine and physics intact. The current target is KEmulator on modern PCs. A standalone Windows port remains a long-term goal.

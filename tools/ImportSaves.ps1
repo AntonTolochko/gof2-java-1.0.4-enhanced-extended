@@ -1,5 +1,5 @@
 # Offline migration for KEmulator nnx64 on Windows. Close the game first.
-# Before adding a reader, check the release policy in docs/saves.md.
+# Before adding a reader, check the release policy in docs/saves/README.md#converter-support-policy.
 [CmdletBinding(DefaultParameterSetName='Profile')]
 param(
     [Parameter(Mandatory)][string]$EmulatorDirectory,

@@ -1,6 +1,6 @@
 # Enhanced saves
 
-[Русский](saves.ru.md) · [Build](../README.md)
+[Русский](README.ru.md) · [Build](../../README.md) · [All guides](../README.md)
 
 ## Locate and transfer a slot
 
@@ -30,11 +30,11 @@ Before a release, verify what the JAR writes. A bundled save can be older. When 
 
 ### Use the Windows package
 
-Close the game. With Java 8 installed, place the whole `GOF2-Save-Converter` folder next to `KEmulator.jar` or set `GOF2_KEMULATOR` to the emulator directory. Drop the main `1.rms` file on [Convert.cmd](../tools/Convert.cmd). The new file appears beside the launcher with `.v3.sav` appended to the original name. Copy it to a free manual slot under that slot’s filename. Running the converter again leaves an existing output intact. Keep both bundled JARs together. The game JAR supplies the matching catalogs. The package needs no compiler.
+Close the game. With Java 8 installed, place the whole `GOF2-Save-Converter` folder next to `KEmulator.jar` or set `GOF2_KEMULATOR` to the emulator directory. Drop the main `1.rms` file on [Convert.cmd](../../tools/Convert.cmd). The new file appears beside the launcher with `.v3.sav` appended to the original name. Copy it to a free manual slot under that slot’s filename. Running the converter again leaves an existing output intact. Keep both bundled JARs together. The game JAR supplies the matching catalogs. The package needs no compiler.
 
 ### Run from source
 
-Close the game. Run the [converter](../tools/ImportSaves.ps1) from the repository root in PowerShell 7 with JDK 8 and the KEmulator nnx64 2.22.1 libraries. Build Enhanced from the same checkout first or pass its JAR with `-Jar`. The converter uses that build’s catalogs.
+Close the game. Run the [converter](../../tools/ImportSaves.ps1) from the repository root in PowerShell 7 with JDK 8 and the KEmulator nnx64 2.22.1 libraries. Build Enhanced from the same checkout first or pass its JAR with `-Jar`. The converter uses that build’s catalogs.
 
 To build the Windows package, choose a new directory.
 
@@ -63,11 +63,11 @@ Choose the command for your profile to import all available RMS slots and settin
 ./tools/ImportSaves.ps1 -EmulatorDirectory 'C:\Games\KEmulator' -ProfileDirectory "$env:APPDATA\KEmulator"
 ```
 
-The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory. For a custom location, set `-RmsDirectory` to the RMS root or game subdirectory. It checks `GOF2_0` through `GOF2_3` and `GOF2_Options`. It ignores previews, preserves originals and skips occupied slots, including pending `.tmp` or `.bak` files. Running the importer again can refill empty slots from RMS.
+The [importer](../../tools/ImportSaves.java) reads the profile’s `rms` directory. For a custom location, set `-RmsDirectory` to the RMS root or game subdirectory. It checks `GOF2_0` through `GOF2_3` and `GOF2_Options`. It ignores previews, preserves originals and skips occupied slots, including pending `.tmp` or `.bak` files. Running the importer again can refill empty slots from RMS.
 
 ## Format and recovery
 
-[SaveSerializer](../src/GoF2/SaveSerializer.java) writes the magic `G2SV`, version 3 and total length, followed by sections with a four-byte tag and byte length. A final CRC32 covers all preceding bytes. Integers are big endian. Each of the ten required sections appears once. Readers skip unknown extra sections.
+[SaveSerializer](../../src/GoF2/SaveSerializer.java) writes the magic `G2SV`, version 3 and total length, followed by sections with a four-byte tag and byte length. A final CRC32 covers all preceding bytes. Integers are big endian. Each of the ten required sections appears once. Readers skip unknown extra sections.
 
 | Section | Contents |
 | --- | --- |
@@ -78,29 +78,25 @@ The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory.
 | `MISS`, `PLAN` | Missions, agents, blueprint progress and pending goods |
 | `ACHV`, `HINT` | Statistics, medals and help flags |
 
-[SaveFields](../src/GoF2/SaveFields.java) uses `writeUTF` for item, ship, system, station, campaign stage and medal keys. An empty key marks an absent optional reference. Display names and catalog positions can change. A missing referenced key, duplicate entry in a keyed set or incompatible recipe stops loading before live state changes.
+[SaveFields](../../src/GoF2/SaveFields.java) uses `writeUTF` for item, ship, system, station, campaign stage and medal keys. An empty key marks an absent optional reference. Display names and catalog positions can change. A missing referenced key, duplicate entry in a keyed set or incompatible recipe stops loading before live state changes.
 
-The game tracks collected ores, cores and drinks by item key. [The converter](../tools/LegacySaveReader.java) reads exactly 11 ore, 11 core and 22 drink flags from numeric saves. Additional types start uncollected. The compiler rejects changes to original item types that would shift those flags.
+The game tracks collected ores, cores and drinks by item key. [The converter](../../tools/LegacySaveReader.java) reads exactly 11 ore, 11 core and 22 drink flags from numeric saves. Additional types start uncollected. The compiler rejects changes to original item types that would shift those flags.
 
-The [campaign](story.md) stores the current stage key and both mission payloads. Only the original Khador objective in numeric saves changes from 50 Void Crystals to 5 Void Essence. Other deliveries of 50 crystals keep their objective. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
+The [campaign](../story/README.md) stores the current stage key and both mission payloads. Only the original Khador objective in numeric saves changes from 50 Void Crystals to 5 Void Essence. Other deliveries of 50 crystals keep their objective. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
 
 Price history omits empty entries. Untouched blueprints use catalog defaults. For saved plans, each ingredient key carries the tons already supplied. Reordering the ingredients preserves progress. If a quantity changes, the remaining requirement is the new total minus supplied tons, floored at zero.
 
 ### Medals and progress
 
-The end of `ACHV` holds a 32-bit count of earned gold medals followed by their distinct [keys](../data/medals.json) written with `writeUTF`.
+The end of `ACHV` holds a 32-bit count of earned gold medals followed by their distinct [keys](../../data/medals.json) written with `writeUTF`.
 
-[Achievements](../src/GoF2/Achievements.java) recalculates medals from the player’s progress when the converter migrates RMS and whenever the game loads v3. Old grades have no effect. A v3 file with an unknown or duplicate medal key fails validation before this calculation.
-
-The restored medals determine [Keith’s sunglasses, wingman payments and access to the VoidX](../README.md#medals-and-rewards). The corresponding flags in `HINT` only record whether the player has seen the wingman and VoidX notices.
-
-Each collection uses the current catalog. If the game adds a station, a player who already earned Explorer needs to dock there to regain the medal. All previous visits still count.
+G2SV v3 rejects unknown or duplicate medal keys before recalculation. RMS imports ignore old medal grades. The flags in `HINT` record whether the player has seen the wingman and VoidX notices. The game [recalculates rewards](../medals/README.md#rewards-and-reloads) from restored progress.
 
 ### Slot validation and recovery
 
 The menu verifies the checksum of the entire v3 file and decodes only `META`. It looks up the station name in the catalog. Only `PLYR` stores the balance. The game applies a selected save after decoding and validating it.
 
-[FileStorage](../src/GoF2/FileStorage.java) verifies a staged `.tmp`, moves the old file to `.bak`, installs the new file and checks it again. If interrupted with no primary, the reader uses `.bak`. Successful saves remove the backup. If only a `.tmp` remains or the main file fails its checksum, the game marks the slot **Unreadable** and blocks writes. If the primary is corrupt, copy all files for the slot before attempting manual recovery.
+[FileStorage](../../src/GoF2/FileStorage.java) verifies a staged `.tmp`, moves the old file to `.bak`, installs the new file and checks it again. If interrupted with no primary, the reader uses `.bak`. Successful saves remove the backup. If only a `.tmp` remains or the main file fails its checksum, the game marks the slot **Unreadable** and blocks writes. If the primary is corrupt, copy all files for the slot before attempting manual recovery.
 
 ## Checks
 

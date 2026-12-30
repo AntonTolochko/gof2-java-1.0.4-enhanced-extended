@@ -1,5 +1,7 @@
 # Protecting main
 
+[Русский](README.ru.md) · [Project](../../README.md) · [All guides](../README.md)
+
 The repository has one maintainer. A coding agent acting for that account should be able to open, verify and merge an authorized PR without a second account. GitHub enforces rules by account and branch. It cannot identify the model that prepared a change.
 
 ## Check the live rules
@@ -11,7 +13,7 @@ gh api 'repos/{owner}/{repo}/branches/main' --jq '.protected'
 gh api 'repos/{owner}/{repo}/rules/branches/main' --paginate
 ```
 
-For the [intended ruleset](../.github/rulesets/main.json), expect `true` and the following three rules. An empty list means no active ruleset rules match this ref. Classic protection can also mark the branch protected. If access is denied, report the unknown state and use a PR anyway.
+For the [intended ruleset](../../.github/rulesets/main.json), expect `true` and the following three rules. An empty list means no active ruleset rules match this ref. Classic protection can also mark the branch protected. If access is denied, report the unknown state and use a PR anyway.
 
 | Rule | Effect |
 | --- | --- |
@@ -35,7 +37,7 @@ A GitHub App can have permission to publish branches and merge PRs while lacking
 
 ## Prevent local mistakes
 
-On a trusted checkout, review [the hook](../tools/git-hooks/pre-push) and [installer](../tools/git-hooks/install.sh). Run this once per clone from a POSIX shell such as Git Bash.
+On a trusted checkout, review [the hook](../../tools/git-hooks/pre-push) and [installer](../../tools/git-hooks/install.sh). Run this once per clone from a POSIX shell such as Git Bash.
 
 ```sh
 sh tools/git-hooks/install.sh
@@ -49,4 +51,4 @@ If a push is rejected, keep the local commits. From a clean checkout containing 
 
 ## Resume work safely
 
-Read [AGENTS.md](../AGENTS.md) and the [PR template](../.github/pull_request_template.md). For an existing PR, use `gh pr view NUMBER --json isDraft,baseRefName,headRefName,headRefOid,body` or the GitHub client. Compare the latest SHA with the tested revision. Use `git diff --check BASE...HEAD` and `git diff --stat BASE...HEAD` with the actual base ref, such as `origin/main`. For a multi-branch integration, also inspect what will reach the final target.
+Read [AGENTS.md](../../AGENTS.md) and the [PR template](../../.github/pull_request_template.md). For an existing PR, use `gh pr view NUMBER --json isDraft,baseRefName,headRefName,headRefOid,body` or the GitHub client. Compare the latest SHA with the tested revision. Use `git diff --check BASE...HEAD` and `git diff --stat BASE...HEAD` with the actual base ref, such as `origin/main`. For a multi-branch integration, also inspect what will reach the final target.

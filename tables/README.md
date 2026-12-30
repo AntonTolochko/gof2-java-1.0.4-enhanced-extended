@@ -13,9 +13,9 @@
 
 In a string table the array index is the text ID. In the stock language table, ship names start at 532 and item names at 569. In the item table, attribute IDs 3, 7 and 8 are tech level, minimum price and maximum price. For shields, 16 and 17 are capacity and recharge time in milliseconds. Other attribute values depend on item type. Fields such as `field4` retain their position and signed value where the codec does not assign a gameplay meaning.
 
-The null entries at 532–568 and 569–744 reserve space for names from [ship files](../data/world/ships) and the [item catalog](../data/items). Preserve the placeholders. Additional names use generated lookups. See the [field guide](../docs/item-fields.md) for the item format.
+The null entries at 532–568 and 569–744 reserve space for names from [ship files](../data/world/ships) and the [item catalog](../data/items). Preserve the placeholders. Additional names use generated lookups. See the [field guide](../docs/item-fields/README.md) for the item format.
 
-Stock uses IDs 745–781 for its 37 medal names and 782–818 for their descriptions. Keep the shared language table in its original order. Enhanced gets its medal names and descriptions from [data/medals.json](../data/medals.json). See [catalog keys and text IDs](../docs/architecture.md#catalog-keys-and-text-ids) for how these values reach Java and saves.
+Stock uses IDs 745–781 for its 37 medal names and 782–818 for their descriptions. Keep the shared language table in its original order. Enhanced gets its medal names and descriptions from [data/medals.json](../data/medals.json). See [catalog keys and text IDs](../docs/architecture/README.md#catalog-keys-and-text-ids) for how these values reach Java and saves.
 
 ## World keys
 
@@ -26,11 +26,11 @@ Stock uses IDs 745–781 for its 37 medal names and 782–818 for their descript
 - Ship and station parts use the corresponding key. The encoder converts it to a one-based model group. Special groups 101 and 102 retain the original numbers and positions.
 - Keep both `station` and `system` for original agents. Agent 1, Tulant Kheont, has Taygete and Behén in V3 even though Taygete belongs to Pan. Use `null` for absent coordinate or blueprint offers. Mashon's system is derived from his station in the compiled tables.
 - Set an agent's `blueprint` to a product key with a recipe in the selected build. For example, `m6-a3-wolverine` works in both variants and `particle-shield` only in Enhanced. The Enhanced lounge skips offers for missing or already unlocked plans, including offers restored from saves.
-- Slots 0–45 identify the original campaign milestones. List additional stage keys in [data/missions/ids.json](../data/missions/ids.json). [Enhanced campaign files](../data/missions/campaign) define play order through `next`. See the [campaign guide](../docs/story.md) for additional stages, dialogue, encounters and G2SV keys.
+- Slots 0–45 identify the original campaign milestones. List additional stage keys in [data/missions/ids.json](../data/missions/ids.json). [Enhanced campaign files](../data/missions/campaign) define play order through `next`. See the [campaign guide](../docs/story/README.md) for additional stages, dialogue, encounters and G2SV keys.
 
 Run `jjs.exe tools/World.js tests/CheckWorld.js` at the repository root. This checks fixed slots, automatic discovery, shuffled rows, names, station membership and invalid links. Raw exports keep the numeric V3 format for round-trip checks.
 
-Keep the base part and agent records in their original order. Keep the ingredient slot count of stock recipes for legacy saves. G2SV v3 tracks supplied materials by key. Name dictionaries can grow. See [extending the world](../docs/world.md) for ships, systems, stations, resources and freelance jobs. [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. Special scenes remain in Java.
+Keep the base part and agent records in their original order. Keep the ingredient slot count of stock recipes for legacy saves. G2SV v3 tracks supplied materials by key. Name dictionaries can grow. See [extending the world](../docs/world/README.md) for ships, systems, stations, resources and freelance jobs. [Campaign.java](../src/GoF2/Campaign.java) sets up story stages and rewards. [Mission.java](../src/GoF2/Mission.java) holds individual mission data and behavior. Special scenes remain in Java.
 
 ## Enhanced overrides
 

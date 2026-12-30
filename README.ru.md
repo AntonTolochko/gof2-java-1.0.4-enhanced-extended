@@ -6,7 +6,7 @@
 
 Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и таблиц JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
-**Руководства** · [Исходники и ресурсы](docs/sources.ru.md) · [План](ROADMAP.md) · [Архитектура](docs/architecture.md) · [Проверки](tests/README.md)
+[**Руководства**](docs/README.ru.md) · [Исходники и ресурсы](docs/sources/README.ru.md) · [План](ROADMAP.md) · [Архитектура](docs/architecture/README.ru.md) · [Проверки](tests/README.md)
 
 ## Сборка в Windows
 
@@ -34,7 +34,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Обе сборки используют текущие базовые определения из `data/items` и `data/world`, таблицы и ресурсы. Для сравнения с исходной версией Stock оставьте эти данные без изменений. Другой путь к результату можно задать через `-OutputJar`.
 
-**[Сохранения в KEmulator](docs/saves.ru.md).** Enhanced использует G2SV v3. Для переноса RMS закройте игру и запустите [конвертер](tools/ImportSaves.ps1).
+**[Сохранения в KEmulator](docs/saves/README.ru.md).** Enhanced использует G2SV v3. Для переноса RMS закройте игру и запустите [конвертер](tools/ImportSaves.ps1).
 
 ## Изменения в игре
 
@@ -65,7 +65,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 ### Медали и награды
 
-В Enhanced пять золотых медалей. В меню **Status → Medals** выберите медаль и нажмите **Info**. Условия видны сразу. Длинные списки прокручиваются клавишами вверх и вниз. [Прогресс](docs/saves.ru.md#медали-и-прогресс) зависит от состава текущих каталогов.
+В Enhanced пять золотых медалей. В меню **Status → Medals** выберите медаль и нажмите **Info**. Условия видны сразу. Длинные списки прокручиваются клавишами вверх и вниз. [Прогресс](docs/medals/README.ru.md#награды-и-загрузка) зависит от состава текущих каталогов.
 
 | Медаль | Условие | Что видно в Info |
 | --- | --- | --- |
@@ -91,14 +91,14 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 | Что изменить | Где править | Как передать свою копию |
 | --- | --- | --- |
-| Предметы, характеристики, рецепты и цены чертежей | [data/items](data/items) · [Формат](docs/item-fields.md) | `-ItemDirectory` |
+| Предметы, характеристики, рецепты и цены чертежей | [data/items](data/items) · [Формат](docs/item-fields/README.ru.md) | `-ItemDirectory` |
 | Продавца Particle Shield, множитель цены ядер, продажу Phantom и ширину ячейки | [content.json](content.json) | `-ContentFile` |
-| Порядок медалей и английские тексты | [data/medals.json](data/medals.json) · [Ключи и ID](docs/architecture.md#catalog-keys-and-text-ids) | |
+| Порядок медалей и английские тексты | [data/medals.json](data/medals.json) · [Правила и ключи](docs/medals/README.ru.md#редактирование-каталога) | |
 | Реплики Хадора и пилотов сопровождения, подсказки и подписи настроек | [tools/EnhancedData.json](tools/EnhancedData.json) | |
-| Корабли, системы и станции | [data/world](data/world) · [Руководство](docs/world.ru.md) | `-WorldDirectory` для Enhanced |
-| Сюжетные задания, диалоги и награды | [data/missions](data/missions) · [Кампания](docs/story.ru.md) | `-MissionDirectory` для Enhanced |
+| Корабли, системы и станции | [data/world](data/world) · [Руководство](docs/world/README.ru.md) | `-WorldDirectory` для Enhanced |
+| Сюжетные задания, диалоги и награды | [data/missions](data/missions) · [Кампания](docs/story/README.ru.md) | `-MissionDirectory` для Enhanced |
 | Иконки кораблей в Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
-| Дополнительные модели Mascot в Enhanced | `assets/models/` · [Форматы](docs/world.ru.md#собственные-модели) | `-ModelDirectory` |
+| Дополнительные модели Mascot в Enhanced | `assets/models/` · [Форматы](docs/world/README.ru.md#собственные-модели) | `-ModelDirectory` |
 | Агенты, штатные группы деталей и тексты | [tables/stock](tables/stock) · [Руководство](tables/README.md) | `-TableDirectory` |
 | Штатные изображения, звуки, текстуры, модели и анимации | [assets/stock](assets/stock) · [Руководство по ресурсам](assets/README.md) | `-AssetDirectory` |
 | Иконки по классам предметов, включая Particle Shield | [assets/items](assets/items) · [Упаковка иконок](assets/README.md#item-icons) | `-IconDirectory` |
@@ -130,11 +130,11 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Сборщик определяет систему станции по списку `stations`. Для Mashon достаточно указать станцию. У штатных агентов сохранены отдельные ссылки на систему и станцию. Например, у Tulant Kheont указаны Behén и Taygete, хотя Taygete находится в Pan. Это исходные данные V3.
 
-Сборщик Enhanced автоматически находит корабли, системы и станции в [data/world](data/world) и сортирует дополнительные ключи внутри каждого каталога. В [руководстве по миру](docs/world.ru.md) разобраны модели, продажа кораблей, маршруты, экономика и обычные задания.
+Сборщик Enhanced автоматически находит корабли, системы и станции в [data/world](data/world) и сортирует дополнительные ключи внутри каждого каталога. В [руководстве по миру](docs/world/README.ru.md) разобраны модели, продажа кораблей, маршруты, экономика и обычные задания.
 
 ### Сюжетные миссии
 
-У каждого из 46 штатных этапов есть [свой JSON](data/missions/campaign). Ключи [дополнительных этапов](docs/story.ru.md) компилятор читает из [data/missions/ids.json](data/missions/ids.json). Позиция в списке определяет номер этапа. Порядок прохождения задают ссылки `next`. Сохранения используют постоянный ключ этапа. В Stock осталась исходная кампания.
+У каждого из 46 штатных этапов есть [свой JSON](data/missions/campaign). Ключи [дополнительных этапов](docs/story/README.ru.md) компилятор читает из [data/missions/ids.json](data/missions/ids.json). Позиция в списке определяет номер этапа. Порядок прохождения задают ссылки `next`. Сохранения используют постоянный ключ этапа. В Stock осталась исходная кампания.
 
 ## Исходники и совместимость
 
@@ -150,7 +150,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 - [Campaign](src/GoF2/Campaign.java) применяет цели и награды из `StoryData`. [Status](src/GoF2/Status.java) отслеживает текущий этап и последнюю достигнутую сюжетную веху V3.
 - [RecordHandler](src/GoF2/RecordHandler.java) управляет слотами. [SaveSerializer](src/GoF2/SaveSerializer.java) описывает формат G2SV, [FileStorage](src/GoF2/FileStorage.java) отвечает за доступ к файлам через JSR-75.
 
-Позиции Particle Shield и продавца закреплены для совместимости со старыми данными. [G2SV v3](docs/saves.ru.md) хранит прогресс производства по ключам продукта и ингредиентов. Проверяйте изменения рецептов на копии слота с незавершённым производством.
+Позиции Particle Shield и продавца закреплены для совместимости со старыми данными. [G2SV v3](docs/saves/README.ru.md) хранит прогресс производства по ключам продукта и ингредиентов. Проверяйте изменения рецептов на копии слота с незавершённым производством.
 
 Java-код восстановлен из V3 1.0.4 с помощью [имён из DeepOpen](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) и Vineflower 1.11.2. У части переменных остались имена, присвоенные декомпилятором. Компилятор читает исходники Java 1.3 и создаёт классы формата 1.1 с пустым путём к готовым классам приложения. После проверки CLDC скрипт упаковывает JAR для MIDP 2.0 с фиксированными метками времени. Для сравнения контрольных сумм используйте одинаковые версии инструментов.
 
@@ -158,4 +158,4 @@ Java-код восстановлен из V3 1.0.4 с помощью [имён �
 
 [Руководство по тестам](tests/README.md) содержит команды для PowerShell 7 и JDK 8. Соберите обе версии и задайте в `$kem` путь к KEmulator nnx64 2.22.1. Начните с [проверки игры](tests/README.md#environment-and-game-smoke-checks). Для Stock понадобится копия `1.rms`, если хотите проверить загрузку сейва.
 
-Отдельно проверяются [перенос и восстановление сейвов](docs/saves.ru.md#проверки), [мир и иконки](docs/world.ru.md#проверки) и [кампания с временными заданиями](docs/story.ru.md#проверки). Проверки без окна охватывают отдельные сценарии. Полное прохождение кампании пока не проверено.
+Отдельно проверяются [перенос и восстановление сейвов](docs/saves/README.ru.md#проверки), [мир и иконки](docs/world/README.ru.md#проверки) и [кампания с временными заданиями](docs/story/README.ru.md#проверки). Проверки без окна охватывают отдельные сценарии. Полное прохождение кампании пока не проверено.

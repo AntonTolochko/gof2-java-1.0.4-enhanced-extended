@@ -14,13 +14,13 @@ Replace a file at its existing path, keeping its format, dimensions and layout. 
 
 Enhanced reads **31 × 15** transparent icons from [ships/](ships/) on demand. Each filename matches a [ship definition](../data/world/ships). The stock `ships_color.png` supplies the background. Stock uses the original [ship atlas](stock/data/interface/ships.png). [CheckItemIcons.js](../tests/CheckItemIcons.js) compares all 37 ships on four frames against the original atlas.
 
-The optional `models/ships/` and `models/stations/` folders accept additional compiled Mascot files for Enhanced. Keep them separate from the 612 stock files. See [custom assemblies and models](../docs/world.md#custom-assemblies-and-models) for naming, textures, animation and station bounds.
+The optional `models/ships/` and `models/stations/` folders accept additional compiled Mascot files for Enhanced. Keep them separate from the 612 stock files. See [custom assemblies and models](../docs/world/README.md#custom-assemblies-and-models) for naming, textures, animation and station bounds.
 
 ## Item icons
 
 Edit a **37 × 15** PNG in [items/](items/). Use a transparent background. Match the definition’s folder and filename stem exactly, even if the display name changes.
 
-- The [item compiler](../docs/item-fields.md#editing-the-catalog) discovers JSON files and derives their PNG paths automatically. For example, [M6 A1](../data/items/beam-lasers/m6-a1-wulf.json) uses [beam-lasers/m6-a1-wulf.png](items/beam-lasers/m6-a1-wulf.png).
+- The [item compiler](../docs/item-fields/README.md#editing-the-catalog) discovers JSON files and derives their PNG paths automatically. For example, [M6 A1](../data/items/beam-lasers/m6-a1-wulf.json) uses [beam-lasers/m6-a1-wulf.png](items/beam-lasers/m6-a1-wulf.png).
 - **Enhanced** packages each referenced image unchanged at `data/items/<class>/<key>.png` (177 in the default catalog). [EnhancedData.js](../tools/EnhancedData.js) generates the path lookup in ModConfig. [ItemIcons](../src/AE/PaintCanvas/ItemIcons.java) decodes each PNG once on demand and retains it for the life of the game. Hangar, Info, Refinery, lounge, HUD, radar and mining share the cache.
 - **Stock** only — [ItemAtlas.ps1](../tools/ItemAtlas.ps1) generates `data/interface/items.png` in ID order. Stock takes columns 3–33 of 176 images (5456 × 15). No resampling occurs. Keep the outer three columns transparent for art shared with Stock to avoid clipping.
 - To use a different tree, pass `-IconDirectory` pointing to the folder containing the class directories. A PNG without a definition stays out of the game. Keep the generated atlas out of `stock/data/interface/`.

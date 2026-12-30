@@ -6,7 +6,7 @@ We target **KEmulator on modern PCs**. Support for legacy phones is out of scope
 
 Both **Mascot Capsule V3** variants use Java sources, 612 stock files, individual item icons and JSON tables. Enhanced is the default build. Neither variant requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
-**Guides** · [Sources and assets](docs/sources.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture.md) · [Tests](tests/README.md)
+[**Guides**](docs/README.md) · [Sources and assets](docs/sources/README.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture/README.md) · [Tests](tests/README.md)
 
 ## Build on Windows
 
@@ -34,7 +34,7 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 
 Both variants use the current base definitions in `data/items` and `data/world`, tables and assets. Keep these shared inputs unchanged for a clean Stock comparison. Use `-OutputJar` to choose another output path.
 
-**[Saves in KEmulator](docs/saves.md).** Enhanced uses G2SV v3. Close the game and use the [converter](tools/ImportSaves.ps1) to import RMS saves.
+**[Saves in KEmulator](docs/saves/README.md).** Enhanced uses G2SV v3. Close the game and use the [converter](tools/ImportSaves.ps1) to import RMS saves.
 
 ## Gameplay changes
 
@@ -65,7 +65,7 @@ Both variants use the current base definitions in `data/items` and `data/world`,
 
 ### Medals and rewards
 
-Enhanced has five gold medals. Open **Status → Medals**, select any medal and press **Info** to see its requirements from the start. Use Up and Down to scroll long lists. [Collection progress](docs/saves.md#medals-and-progress) follows the catalogs in the current build.
+Enhanced has five gold medals. Open **Status → Medals**, select any medal and press **Info** to see its requirements from the start. Use Up and Down to scroll long lists. [Collection progress](docs/medals/README.md#rewards-and-reloads) follows the catalogs in the current build.
 
 | Medal | Requirement | Info |
 | --- | --- | --- |
@@ -91,14 +91,14 @@ Use this section to find the file to edit when making your own build. After edit
 
 | To change | Edit | Alternate input |
 | --- | --- | --- |
-| Items, stats, recipes and blueprint prices | [data/items](data/items) · [Format](docs/item-fields.md) | `-ItemDirectory` |
+| Items, stats, recipes and blueprint prices | [data/items](data/items) · [Format](docs/item-fields/README.md) | `-ItemDirectory` |
 | Particle Shield seller, core price multiplier, ship stock and cell width | [content.json](content.json) | `-ContentFile` |
-| Medal order and English text | [data/medals.json](data/medals.json) · [Keys and IDs](docs/architecture.md#catalog-keys-and-text-ids) | |
+| Medal order and English text | [data/medals.json](data/medals.json) · [Rules and keys](docs/medals/README.md#editing-the-catalog) | |
 | Khador and wingman dialogue, hints and settings labels | [tools/EnhancedData.json](tools/EnhancedData.json) | |
-| Ships, systems and stations | [data/world](data/world) · [Editing guide](docs/world.md) | `-WorldDirectory` for Enhanced |
-| Story missions, dialogue and rewards | [data/missions](data/missions) · [Campaign guide](docs/story.md) | `-MissionDirectory` for Enhanced |
+| Ships, systems and stations | [data/world](data/world) · [Editing guide](docs/world/README.md) | `-WorldDirectory` for Enhanced |
+| Story missions, dialogue and rewards | [data/missions](data/missions) · [Campaign guide](docs/story/README.md) | `-MissionDirectory` for Enhanced |
 | Ship icons in Enhanced | [assets/ships](assets/ships) | `-ShipIconDirectory` |
-| Extra Mascot models in Enhanced | `assets/models/` · [File formats](docs/world.md#custom-assemblies-and-models) | `-ModelDirectory` |
+| Extra Mascot models in Enhanced | `assets/models/` · [File formats](docs/world/README.md#custom-assemblies-and-models) | `-ModelDirectory` |
 | Agents, stock assemblies and text | [tables/stock](tables/stock) · [Table guide](tables/README.md) | `-TableDirectory` |
 | Stock images, sounds, textures, models and animations | [assets/stock](assets/stock) · [Asset guide](assets/README.md) | `-AssetDirectory` |
 | Item icons by class, including Particle Shield | [assets/items](assets/items) · [Icon packaging](assets/README.md#item-icons) | `-IconDirectory` |
@@ -128,11 +128,11 @@ The [legacy layout](tools/legacy-slots.json) fixes the slots of 37 ships, 22 sys
 | Orbits, neighbors, jumpgate and regional drink | [union.json](data/world/systems/union.json) |
 | Void Essence delivery | [collect-void-essence.json](data/missions/campaign/collect-void-essence.json) |
 
-Enhanced discovers ships, systems and stations in [data/world](data/world) automatically. Extra keys are sorted within each catalog. The [world guide](docs/world.md) covers models, availability, routes, pricing and freelance jobs. Mashon’s system comes from his station. Stock agents retain independent system and station references.
+Enhanced discovers ships, systems and stations in [data/world](data/world) automatically. Extra keys are sorted within each catalog. The [world guide](docs/world/README.md) covers models, availability, routes, pricing and freelance jobs. Mashon’s system comes from his station. Stock agents retain independent system and station references.
 
 ### Story missions
 
-All 46 original stages have [individual JSON files](data/missions/campaign). For [additional missions](docs/story.md), the compiler reads stage keys from [data/missions/ids.json](data/missions/ids.json). Their order in that list sets their numeric slots. The `next` links control play order. Saves use stable stage keys. Stock keeps its original campaign.
+All 46 original stages have [individual JSON files](data/missions/campaign). For [additional missions](docs/story/README.md), the compiler reads stage keys from [data/missions/ids.json](data/missions/ids.json). Their order in that list sets their numeric slots. The `next` links control play order. Saves use stable stage keys. Stock keeps its original campaign.
 
 ## Java source and compatibility
 
@@ -148,7 +148,7 @@ All 46 original stages have [individual JSON files](data/missions/campaign). For
 - [Campaign](src/GoF2/Campaign.java) applies objectives and rewards from `StoryData`. [Status](src/GoF2/Status.java) tracks the current stage and the last V3 milestone.
 - [RecordHandler](src/GoF2/RecordHandler.java) manages slots. [SaveSerializer](src/GoF2/SaveSerializer.java) defines G2SV and [FileStorage](src/GoF2/FileStorage.java) handles JSR-75 file access.
 
-The original Particle Shield and seller slots remain fixed for legacy data. [G2SV v3](docs/saves.md) tracks production by product and ingredient keys. Test recipe edits with a copy of a slot containing work in progress.
+The original Particle Shield and seller slots remain fixed for legacy data. [G2SV v3](docs/saves/README.md) tracks production by product and ingredient keys. Test recipe edits with a copy of a slot containing work in progress.
 
 The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming information](https://github.com/BaalNetbek/DeepOpen/tree/main/Recaf/GoF2/V3_1.0.4) and Vineflower 1.11.2. Some variable names still come from the decompiler. The compiler targets Java 1.3 source and 1.1 class files with an empty application classpath. CLDC preverification and packaging produce a MIDP 2.0 JAR with fixed timestamps. For repeatable hashes use the same tool versions.
 
@@ -156,4 +156,4 @@ The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming informat
 
 The [test guide](tests/README.md) contains the PowerShell 7 and JDK 8 commands. Build both variants and set `$kem` to the KEmulator nnx64 2.22.1 directory. Start with the [game smoke checks](tests/README.md#environment-and-game-smoke-checks). Supply a copy of `1.rms` to exercise Stock save loading.
 
-Additional checks cover [save migration and recovery](docs/saves.md#checks), [world and icons](docs/world.md#checks) and the [campaign with temporary missions](docs/story.md#checks). The headless tests exercise specific scenarios. A complete playthrough remains unverified.
+Additional checks cover [save migration and recovery](docs/saves/README.md#checks), [world and icons](docs/world/README.md#checks) and the [campaign with temporary missions](docs/story/README.md#checks). The headless tests exercise specific scenarios. A complete playthrough remains unverified.
