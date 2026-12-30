@@ -49,10 +49,10 @@ The [Khador mission](../data/missions/campaign/collect-void-essence.json) illust
 | --- | --- |
 | Build-time JSON and compact runtime data | The build resolves references and generates binary tables and Java constants. The MIDlet uses those outputs directly. A new mechanic needs Java code and tests. |
 | Automatic catalog discovery | [ItemCatalog](../tools/ItemCatalog.js) and [World](../tools/World.js) discover items, ships, systems and stations by filename. Enhanced sorts extra keys within each category after the fixed slots. The [Hangar order](../data/items/order.json) controls presentation only. |
-| Stable keys plus legacy slots | [Legacy slots](../tools/legacy-slots.json) preserve the numeric layout for Stock, RMS and G2SV v1. Keep this file unchanged. Extra indices can shift between builds. [G2SV v3](saves.md) stores stable keys for catalog references, collected ores, cores, drinks and earned medals. |
+| Stable keys plus legacy slots | [Legacy slots](../tools/legacy-slots.json) preserve the numeric layout for Stock and released RMS saves. Keep this file unchanged. Extra indices can shift between builds. [G2SV v3](saves.md) stores stable keys for catalog references, collected ores, cores, drinks and earned medals. |
 | Separate story identity and progress | The [mission list](../data/missions/ids.json) sets the slot order for extra stages. The current key selects the scene. Named `next` links set play order. The last V3 milestone controls difficulty and unlocks. Keep hand-offs protected by [route validation](story.md#compatibility-and-limits) intact. |
 | Per-item images in Enhanced | Cached PNGs let an item bring its own art. Stock still derives the atlas from the same sources. See the [pixel rules](icons/README.md) before changing the canvas, crop or alpha. |
-| G2SV v3 only in Enhanced | The [desktop converter](../tools/ImportSaves.ps1) migrates RMS and G2SV v1 or v2 with a matching game JAR. It validates and copies existing v3 files. Legacy readers stay outside the game. Preserve file recovery and protect incompatible slots from manual and automatic writes. |
+| G2SV v3 only in Enhanced | The [desktop converter](../tools/ImportSaves.ps1) migrates [released formats](saves.md#converter-support-policy) using the matching game JAR. Keep older readers outside the game. Preserve file recovery and protect incompatible slots from manual and automatic writes. |
 
 ## Code conventions
 

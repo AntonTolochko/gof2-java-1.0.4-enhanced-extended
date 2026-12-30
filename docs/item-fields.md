@@ -44,7 +44,7 @@ Names use text IDs 569–744 for stock items. Keep these positions fixed. Recipe
 
 | File | Purpose | Editing rule |
 | --- | --- | --- |
-| [legacy-slots.json](../tools/legacy-slots.json) | Fixed positions for Stock, RMS and G2SV v1 | Leave unchanged. Stock uses items 0–175. Enhanced keeps Particle Shield at 176 and appends additional definitions sorted by key. |
+| [legacy-slots.json](../tools/legacy-slots.json) | Fixed positions for Stock RMS | Leave unchanged. Stock uses items 0–175. Enhanced keeps Particle Shield at 176 and appends additional definitions sorted by key. |
 | [order.json](../data/items/order.json) | Enhanced Shop and equipment selection from cargo | Move a section within a group or a key within its type. Unlisted items follow their peers in compiled order. |
 | [item-fields.json](../tools/item-fields.json) | V3 groups, subtypes and accepted attributes | Preserve serialized indices. Use the display file for sorting. |
 
@@ -74,17 +74,4 @@ These fields belong at the top level of the definition, outside `stats`.
 
 [Engineer and Geologist](../README.md#medals-and-rewards) cover all blueprints and core types in the current build. When adding a recipe, give the player a way to unlock it. When adding a core, make sure its ore can appear in class A asteroids. Refining ore in the hangar leaves the mining flag unchanged.
 
-### Legacy RMS import
-
-The reader accepts Stock and older Enhanced records with or without RCP1. The original price histories (0–175), the first 13 plans, the Particle Shield plan and the RCP1 recipe counters have fixed positions.
-
-Previous Enhanced builds could append records after RCP1. Each begins with a four-byte tag and a big-endian byte length. Empty extensions write nothing.
-
-| Tag | Payload |
-| --- | --- |
-| PRC1 | Item ID from 176 onward, high and low prices and their system IDs |
-| BPL1 | Additional product ID, ordered ingredient IDs and blueprint progress |
-| SYS1 | System ID from 22 onward, visited and visible flags (6 bytes) |
-| STN1 | Visited station ID from 100 onward and visited flag (5 bytes) |
-
-Unknown tags and unknown optional IDs are skipped. A truncated tail leaves the last complete record intact. A plan with a mismatched ingredient list is ignored. Extra records are not retained by older writers. Stock uses RMS. For Enhanced, follow the [offline migration steps](saves.md) with a copy and the original catalog order. Old builds cannot safely read inventory containing an ID outside their own catalog.
+For [Stock RMS imports](saves.md), keep the original item and recipe slots stable.

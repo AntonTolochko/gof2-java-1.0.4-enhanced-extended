@@ -10,7 +10,7 @@ The default catalogs still contain 37 ships, 22 systems and 100 stations. The ch
 2. Edit the definition and its references. Omit `id` and `key`. To rename an object in the game, change `name` and keep the filename.
 3. Build with `./Build.ps1`. For an isolated experiment, copy the complete world folder and pass `-WorldDirectory`. The equivalents for ship icons and extra models are `-ShipIconDirectory` and `-ModelDirectory`.
 
-[World.js](../tools/World.js) discovers the JSON files automatically. Within each catalog, Enhanced sorts extra keys and assigns them slots after the fixed entries in [legacy-slots.json](../tools/legacy-slots.json). Leave that file unchanged for V3 and G2SV v1 compatibility. Adding a file can shift other extra slots.
+[World.js](../tools/World.js) discovers the JSON files automatically. Within each catalog, Enhanced sorts extra keys and assigns them slots after the fixed entries in [legacy-slots.json](../tools/legacy-slots.json). Leave that file unchanged for V3 compatibility. Adding a file can shift other extra slots.
 
 [G2SV v3](saves.md) stores visited stations and system discovery and visibility by key. New systems use their configured initial visibility. Keep equipment slot counts stable on released hulls. Before importing a custom numeric save, [check the original slot order](saves.md#migrate-older-saves).
 

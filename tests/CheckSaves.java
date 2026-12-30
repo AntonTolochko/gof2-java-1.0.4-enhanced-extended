@@ -133,7 +133,6 @@ public final class CheckSaves {
       ext.position(save.length - 4);
       ext.putInt(0x584D4F44).putInt(1).put((byte)42);
       check(new SaveSerializer().decode(seal(longer)).credits == Status.getCredits(), "unknown optional block");
-      check(Arrays.equals(longer, ImportSaves.convert(longer.clone())), "v3 converter lost optional block");
       System.out.println("PASS: header, independent CRC32, section bounds, versions, duplicate and unknown blocks");
    }
 
@@ -374,15 +373,15 @@ public final class CheckSaves {
       Arrays.fill(Status.systemsVisited, true);
       for (BluePrint plan : Status.getBluePrints()) plan.unlock();
       Status.getBluePrints()[0].timesProduced = 4;
-      byte[] v2 = LegacyWriter.versionTwo(37);
-      byte[] converted = ImportSaves.convert(v2.clone());
+      LegacyWriter writer = new LegacyWriter();
+      byte[] converted = ImportSaves.convert(writer.recordStoreToByteArray());
       SaveSerializer codec = new SaveSerializer();
       GameRecord r = codec.decode(converted);
       check(SaveSerializer.fileVersion(converted) == 3 && r.credits == 15713 && r.blueprints[0].timesProduced == 4,
-            "v2 progress lost");
+            "RMS progress lost");
       check(r.achievements[MedalIds.VETERAN] && r.achievements[MedalIds.GEOLOGIST] &&
             !r.achievements[MedalIds.EXPLORER] && !r.achievements[MedalIds.ENGINEER] &&
-            !r.achievements[MedalIds.VOID_TERROR], "v2 grades overrode progress");
+            !r.achievements[MedalIds.VOID_TERROR], "RMS grades overrode progress");
       check(Arrays.equals(converted, codec.encode()), "converted medal set unstable");
 
       List<String> keys = Arrays.asList(MedalIds.keys);
@@ -405,11 +404,13 @@ public final class CheckSaves {
       Arrays.fill(Galaxy.getVisitedStations(), true);
       for (BluePrint plan : Status.getBluePrints()) plan.timesProduced = 1;
       Status.setCurrentCampaignMission(StoryStage.COMPLETE);
-      GameRecord complete = codec.decode(ImportSaves.convert(LegacyWriter.versionTwo(37)));
+      byte[] stock = writer.recordStoreToByteArray();
+      check(!codec.decode(ImportSaves.convert(stock)).achievements[MedalIds.ENGINEER], "Stock has only 13 plans");
+      GameRecord complete = codec.decode(ImportSaves.convert(LegacyWriter.particle(stock, 11)));
       for (int i = 0; i < MedalIds.keys.length; i++) {
-         check(complete.achievements[i], "v2 progress did not unlock " + MedalIds.keys[i]);
+         check(complete.achievements[i], "RMS progress did not unlock " + MedalIds.keys[i]);
       }
-      System.out.println("PASS: medals from v2 progress, keyed v3 medals, reordered, missing and duplicate keys");
+      System.out.println("PASS: medals from RMS progress, keyed v3 medals, reordered, missing and duplicate keys");
    }
 
    private static void checkConverter(Path dir, byte[] rms, byte[] current, RecordHandler handler, SaveStorage storage)
@@ -424,7 +425,14 @@ public final class CheckSaves {
       check(SaveSerializer.fileVersion(converted) == 3 && imported.credits == 137421 &&
             imported.achievements[MedalIds.VETERAN] && !imported.achievements[MedalIds.ENGINEER] &&
             !imported.achievements[MedalIds.EXPLORER], "single RMS import with stale gold grades");
-      check(Arrays.equals(current, ImportSaves.convert(current.clone())), "v3 repacked");
+      byte[] particle = LegacyWriter.particle(rms, 11);
+      for (int left : new int[]{15, 11, 4, 0}) {
+         byte[] data = ImportSaves.convert(LegacyWriter.particle(rms, left));
+         BluePrint plan = new SaveSerializer().decode(data).blueprints[ModConfig.PLAN_PARTICLE_SHIELD];
+         check(plan.unlocked && plan.timesProduced == 3 && plan.investedCredits == 10000 &&
+               plan.productionStationId == 55 && plan.getRemainingAmount(ItemIds.PURE_WUETERION) == Math.max(0, left - 5),
+               "Particle release progress lost");
+      }
 
       for (String suffix : new String[]{"", ".tmp", ".bak"}) {
          Path occupied = target.resolveSibling("converted.sav" + suffix);
@@ -437,20 +445,15 @@ public final class CheckSaves {
          if (!suffix.isEmpty()) Files.move(occupied, target);
       }
 
-      // Neither previous G2SV version can be loaded or overwritten in the game.
-      byte[] v1 = current.clone();
-      ByteBuffer.wrap(v1).putInt(4, 1);
-      seal(v1);
-      byte[] v2 = LegacyWriter.versionTwo(37);
-      reject(v1, "v1 header");
-      reject(v2, "v2 save");
+      byte[] previous = current.clone();
+      ByteBuffer.wrap(previous).putInt(4, SaveSerializer.VERSION - 1);
+      seal(previous);
+      reject(previous, "incompatible version");
       reject(rms, "raw RMS");
       for (int slot : new int[]{0, 3}) {
-         for (byte[] previous : new byte[][]{v1, v2}) {
-            storage.write(slot, previous);
-            check(handler.readSummaries()[slot] == SaveSummary.INCOMPATIBLE, "version not flagged");
-            check(!handler.saveGame(slot) && Arrays.equals(previous, storage.read(slot)), "replaced older format");
-         }
+         storage.write(slot, previous);
+         check(handler.readSummaries()[slot] == SaveSummary.INCOMPATIBLE, "version not flagged");
+         check(!handler.saveGame(slot) && Arrays.equals(previous, storage.read(slot)), "replaced older format");
          if (slot == 0) {
             for (int action : new int[]{1, 2}) { // Load and save menus.
                OptionsWindow menu = new OptionsWindow();
@@ -460,9 +463,9 @@ public final class CheckSaves {
                Object popup = field(menu, "confirmPopup").get(menu);
                String[] rows = (String[])field(popup, "rows").get(popup);
                check(field(menu, "notice").getBoolean(menu) &&
-                     String.join("", rows).trim().equals("Use the save converter."), "missing conversion notice");
+                     String.join("", rows).trim().equals("Unsupported save format."), "missing incompatibility notice");
                menu.update();
-               check(!field(menu, "confirmPopupOpen").getBoolean(menu), "cannot dismiss conversion notice");
+               check(!field(menu, "confirmPopupOpen").getBoolean(menu), "cannot dismiss incompatibility notice");
             }
          }
          storage.write(slot, rms);
@@ -471,8 +474,9 @@ public final class CheckSaves {
       }
       byte[] bad = current.clone();
       bad[bad.length - 1] ^= 1;
-      for (byte[] bytes : new byte[][]{bad, Arrays.copyOf(rms, 16), new byte[]{1, 2},
-                                       LegacyWriter.versionTwo(36), LegacyWriter.versionTwo(38)}) {
+      for (byte[] bytes : new byte[][]{current, previous, bad, Arrays.copyOf(rms, 16), new byte[]{1, 2},
+            Arrays.copyOf(rms, rms.length - 1), Arrays.copyOf(particle, particle.length - 1),
+            Arrays.copyOf(particle, particle.length + 12), LegacyWriter.particle(rms, 16)}) {
          try {
             ImportSaves.convert(bytes);
             throw new AssertionError("Converted invalid data");
@@ -494,8 +498,6 @@ public final class CheckSaves {
       Status.setCurrentCampaignMission(22);
       Status.getShip().addCargo(Globals.getItems()[154].makeItem(7));
       Status.getStanding().getStanding()[0] = 18;
-      Status.getBluePrints()[13].unlocked = true;
-      Status.highestItemPrices[176] = 301200;
       Status.minedOreTypes[2] = true;
       Status.getStation().setShopItems(new Item[]{Globals.getItems()[70].makeItem(2)});
       Status.getStation().setShopShips(new Ship[]{Globals.getShips()[10].cloneBase()});
@@ -506,10 +508,8 @@ public final class CheckSaves {
       Status.specialAgents[0].setMission(Status.getFreelanceMission());
       Status.wingmenNames = new String[]{"Wingman"};
       Status.wingmanFace = new byte[5];
-      Status.waitingGoods = new ProducedGood[]{new ProducedGood(176, "Kappa", 55, 1)};
+      Status.waitingGoods = new ProducedGood[]{new ProducedGood(ItemIds.RHODA_BLACKHOLE, "Kappa", 55, 1)};
 
-      Method writer = LegacyWriter.class.getDeclaredMethod("recordStoreToByteArray");
-      writer.setAccessible(true);
       // Only a legacy Khador objective changes. A different 50-crystal delivery is valid.
       int beforeStage = Status.getCurrentCampaignMission();
       Mission beforeMission = Status.getCampaignMission();
@@ -517,22 +517,21 @@ public final class CheckSaves {
       delivery.setCommodity(ItemIds.VOID_CRYSTALS, 50);
       Status.startStoryMission(delivery);
       LegacyWriter fixture = new LegacyWriter();
-      Mission otherDelivery = fixture.readRecordFromByteArray((byte[])writer.invoke(fixture)).storyMission;
+      Mission otherDelivery = fixture.readRecordFromByteArray(fixture.recordStoreToByteArray()).storyMission;
       check(otherDelivery.getCommodityIndex() == ItemIds.VOID_CRYSTALS && otherDelivery.getCommodityAmount_() == 50,
             "unrelated delivery converted");
       Status.setCurrentCampaignMission(StoryStage.COLLECT_VOID_ESSENCE);
-      Mission migrated = fixture.readRecordFromByteArray((byte[])writer.invoke(fixture)).storyMission;
+      Mission migrated = fixture.readRecordFromByteArray(fixture.recordStoreToByteArray()).storyMission;
       check(migrated.getCommodityIndex() == ItemIds.VOID_ESSENCE && migrated.getCommodityAmount_() == 5,
             "legacy Khador objective");
       Status.setCurrentCampaignMission(beforeStage);
       Status.startStoryMission(beforeMission);
       System.out.println("PASS: scoped legacy Khador migration");
 
-      byte[] legacy = (byte[])writer.invoke(new LegacyWriter());
+      byte[] legacy = fixture.recordStoreToByteArray();
       putRms("GOF2_Options", ByteBuffer.allocate(12).put(2, (byte)1).putInt(3, 35).array());
       putRms("GOF2_0", legacy);
       putRms("GOF2_Preview_1", new byte[]{1,2});
-      putRms("GOF2_2", Arrays.copyOf(legacy, 120));
       putRms("G2_Save_2", new SaveSerializer().encode());
       check(handler.readSummaries()[0] == null && handler.loadGame(0) == null, "automatic RMS fallback");
       GlobalStatus.musicVolume = 20;
@@ -545,13 +544,15 @@ public final class CheckSaves {
       check(GlobalStatus.musicVolume == 35 && GlobalStatus.invertedControlsOn &&
             backend.read(SaveStorage.SETTINGS).length == 11, "import settings");
       checkOptions(handler, backend);
-      check(handler.loadGame(2).credits == 137421, "G2 import");
+      check(handler.loadGame(2) == null, "imported a non-release store");
+      Status.highestItemPrices[ItemIds.PARTICLE_SHIELD] = 301200;
+      Status.getBluePrints()[ModConfig.PLAN_PARTICLE_SHIELD].unlocked = true;
       Status.setCredits(5);
       Status.maxFreeCargo = 0;
       Status.standing.getStanding()[0] = 1;
       SaveSummary[] menu = handler.readSummaries();
       check(menu[0] != null && menu[0].playTime == 900000 && menu[0].stationName.equals(Status.getStation().getName()), "missing preview");
-      check(menu[1] == null && menu[2] != null && menu[3] == null, "orphan preview or unexpected slot");
+      check(menu[1] == null && menu[2] == null && menu[3] == null, "orphan preview or unexpected slot");
       GameRecord old = handler.loadGame(0);
       check(old.credits == 137421 && old.standing.getStanding()[0] == 18, "legacy progress");
       check(Status.getCredits() == 5 && Status.maxFreeCargo == 0 && Status.standing.getStanding()[0] == 1, "read mutated state");
@@ -569,7 +570,8 @@ public final class CheckSaves {
                   r.freelanceMission.getTargetStation() == 41 && r.currentCampaignMissionIndex == 22, "cargo and missions");
             check(r.freelanceMission.getAgent() != null && r.specialAgents[0].getMission() != null &&
                   r.currentStation.getBarAgents()[0].getMission() != null, "shared agent and mission");
-            check(r.minedOreTypes[2] && r.highestItemPrices[176] == 301200 && r.blueprints[13].unlocked &&
+            check(r.minedOreTypes[2] && r.highestItemPrices[ItemIds.PARTICLE_SHIELD] == 301200 &&
+                  r.blueprints[ModConfig.PLAN_PARTICLE_SHIELD].unlocked &&
                   r.waitingGoods[0].stationId == 55 && r.wingmenNames[0].equals("Wingman"), "progress");
          }
       }

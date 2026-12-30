@@ -18,23 +18,19 @@ Close the game and copy the desired `.sav` to the same directory on the other co
 
 ## Migrate older saves
 
-Enhanced reads and writes only **G2SV v3** via JSR-75. Stock still uses RMS. The game marks v1 and v2 slots **Convert save** and leaves them untouched during manual saves and autosave. Close the game and keep the originals.
+Enhanced reads and writes **G2SV v3**. Current saves open directly. Incompatible slots show **Unsupported** and are protected against manual saves and autosave.
 
-| Input | How the desktop converter handles it |
-| --- | --- |
-| RMS or G2SV v1 | Resolves numeric references against the matching catalogs and writes v3. |
-| G2SV v2 | Reads catalog keys, recalculates medals from progress and saves the result in v3. |
-| G2SV v3 | Validates the file and copies it byte for byte, including optional sections. |
+The converter accepts RMS from original 1.0.4 and [v1.0.4-particle.1](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases/tag/v1.0.4-particle.1). The latter appends Particle Shield progress. Delivered Pure Wueterion counts toward the new recipe. Supplying 4 of the old 15 tons leaves 6 of the new 10 outstanding.
 
-Use [single-file conversion](#convert-one-file) for a `.sav` or the main `1.rms` record. [RMS profile import](#import-an-rms-profile) scans the emulator’s RMS stores only. When upgrading to v3, the converter reads known sections and skips unknown extensions.
+### Converter support policy
 
-**Custom catalogs.** G2SV v1 and RMS store numeric references. Automatic discovery can change the order of extensions. Check the original item and world slots and recipes before converting.
+Keep support for original RMS. For Enhanced, retain only formats written by a game build published on [GitHub Releases](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases). Development builds, branches and tags alone do not qualify.
 
-If the order differs, use an isolated profile and a copy of the save. [Revision 18b2c1f](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/18b2c1f2b9f7940aa2c562b4db2bf543c2c4b877) still accepts the original ordered catalogs and limits the crystal conversion to Khador’s mission. The earlier `2cfa9e6` can also change an unrelated 50-crystal delivery. Build the intermediate version with the original catalogs and recipes, then import the RMS copy or load and save the v1 copy. Run the current converter on the resulting v2 file. Check inventory, missions and blueprint progress in the v3 copy before resuming play.
+Before a release, verify what the JAR writes. A bundled save can be older. When the format changes, test direct migration from each previously shipped format on copies and update the list above. Reuse one reader for releases that share a layout.
 
 ### Use the Windows package
 
-Close the game. With Java 8 installed, place the whole `GOF2-Save-Converter` folder next to `KEmulator.jar` or set `GOF2_KEMULATOR` to the emulator directory. Drop one `.sav` or main `1.rms` file on [Convert.cmd](../tools/Convert.cmd). The new file appears beside the launcher with `.v3.sav` appended to the original name. Copy it to a free manual slot under that slot’s filename. Running the converter again leaves an existing output intact. Keep both bundled JARs together. The game JAR supplies the matching catalogs. The package needs no compiler.
+Close the game. With Java 8 installed, place the whole `GOF2-Save-Converter` folder next to `KEmulator.jar` or set `GOF2_KEMULATOR` to the emulator directory. Drop the main `1.rms` file on [Convert.cmd](../tools/Convert.cmd). The new file appears beside the launcher with `.v3.sav` appended to the original name. Copy it to a free manual slot under that slot’s filename. Running the converter again leaves an existing output intact. Keep both bundled JARs together. The game JAR supplies the matching catalogs. The package needs no compiler.
 
 ### Run from source
 
@@ -48,10 +44,10 @@ To build the Windows package, choose a new directory.
 
 ### Convert one file
 
-Use a copy of the input. The converter detects the format from the file contents.
+Use a copy of the main `1.rms` record from the slot store. Preview records are unsupported.
 
 ```powershell
-./tools/ImportSaves.ps1 -EmulatorDirectory 'C:\Games\KEmulator' -InputFile 'C:\Saves\old.sav' -OutputFile 'C:\Saves\converted.sav'
+./tools/ImportSaves.ps1 -EmulatorDirectory 'C:\Games\KEmulator' -InputFile 'C:\Saves\1.rms' -OutputFile 'C:\Saves\converted.sav'
 ```
 
 Choose a new `.sav` path. The converter refuses an existing output or a matching `.bak` or `.tmp`. Copy the result to a free manual slot such as `saves/slot_2.sav` and check it in the game. To reuse an old slot, including `autosave.sav`, move its original and any recovery files outside the profile first.
@@ -67,7 +63,7 @@ Choose the command for your profile to import all available RMS slots and settin
 ./tools/ImportSaves.ps1 -EmulatorDirectory 'C:\Games\KEmulator' -ProfileDirectory "$env:APPDATA\KEmulator"
 ```
 
-The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory. For a custom location, set `-RmsDirectory` to the RMS root or game subdirectory. It checks `G2_Save_0` through `G2_Save_3` and `G2_Settings` first, then looks for missing entries in `GOF2_0` through `GOF2_3` and `GOF2_Options`. It ignores previews, preserves originals and skips occupied slots, including pending `.tmp` or `.bak` files. Running the importer again can refill empty slots from RMS.
+The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory. For a custom location, set `-RmsDirectory` to the RMS root or game subdirectory. It checks `GOF2_0` through `GOF2_3` and `GOF2_Options`. It ignores previews, preserves originals and skips occupied slots, including pending `.tmp` or `.bak` files. Running the importer again can refill empty slots from RMS.
 
 ## Format and recovery
 
@@ -84,7 +80,7 @@ The [importer](../tools/ImportSaves.java) reads the profile’s `rms` directory.
 
 [SaveFields](../src/GoF2/SaveFields.java) uses `writeUTF` for item, ship, system, station, campaign stage and medal keys. An empty key marks an absent optional reference. Display names and catalog positions can change. A missing referenced key, duplicate entry in a keyed set or incompatible recipe stops loading before live state changes.
 
-The game tracks collected ores, cores and drinks by item key. [The converter](../tools/LegacySaveFields.java) reads exactly 11 ore, 11 core and 22 drink flags from numeric saves. Additional types start uncollected. The compiler rejects changes to original item types that would shift those flags.
+The game tracks collected ores, cores and drinks by item key. [The converter](../tools/LegacySaveReader.java) reads exactly 11 ore, 11 core and 22 drink flags from numeric saves. Additional types start uncollected. The compiler rejects changes to original item types that would shift those flags.
 
 The [campaign](story.md) stores the current stage key and both mission payloads. Only the original Khador objective in numeric saves changes from 50 Void Crystals to 5 Void Essence. Other deliveries of 50 crystals keep their objective. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
 
@@ -92,9 +88,9 @@ Price history omits empty entries. Untouched blueprints use catalog defaults. Fo
 
 ### Medals and progress
 
-The only section layout that changed from v2 is `ACHV`. Its final field used to hold a count and 37 numeric grades. In v3 it holds a 32-bit count followed by that many distinct [medal keys](../data/medals.json) written with `writeUTF`. Only earned medals appear. Each has a single gold grade.
+The end of `ACHV` holds a 32-bit count of earned gold medals followed by their distinct [keys](../data/medals.json) written with `writeUTF`.
 
-[Achievements](../src/GoF2/Achievements.java) recalculates medals from the player’s progress when the converter migrates RMS, v1 or v2 and whenever the game loads v3. Old grades have no effect. A v3 file with an unknown or duplicate medal key fails validation before this calculation.
+[Achievements](../src/GoF2/Achievements.java) recalculates medals from the player’s progress when the converter migrates RMS and whenever the game loads v3. Old grades have no effect. A v3 file with an unknown or duplicate medal key fails validation before this calculation.
 
 The restored medals determine [Keith’s sunglasses, wingman payments and access to the VoidX](../README.md#medals-and-rewards). The corresponding flags in `HINT` only record whether the player has seen the wingman and VoidX notices.
 
@@ -102,7 +98,7 @@ Each collection uses the current catalog. If the game adds a station, a player w
 
 ### Slot validation and recovery
 
-The menu verifies the checksum of the entire v3 file and decodes only `META`. It looks up the station name in the catalog. Only `PLYR` stores the balance. The game applies a selected save after decoding and validating it. The desktop converter uses [LegacySaveReader](../tools/LegacySaveReader.java) for RMS and v1 and [LegacySaveV2](../tools/LegacySaveV2.java) for v2.
+The menu verifies the checksum of the entire v3 file and decodes only `META`. It looks up the station name in the catalog. Only `PLYR` stores the balance. The game applies a selected save after decoding and validating it.
 
 [FileStorage](../src/GoF2/FileStorage.java) verifies a staged `.tmp`, moves the old file to `.bak`, installs the new file and checks it again. If interrupted with no primary, the reader uses `.bak`. Successful saves remove the backup. If only a `.tmp` remains or the main file fails its checksum, the game marks the slot **Unreadable** and blocks writes. If the primary is corrupt, copy all files for the slot before attempting manual recovery.
 
@@ -114,4 +110,4 @@ After building, run this command in PowerShell 7 with JDK 8 and KEmulator nnx64 
 ./tests/CheckSaves.ps1 -EmulatorDirectory 'C:\path\to\KEmulator'
 ```
 
-The tests use a temporary profile to check migration, independence from RMS, four slots, settings, campaign stages, catalog permutations, missing keys, corrupt data and interrupted replacement. Use `-Jar` for a different build and `-LegacySave` for a copy of the main `1.rms` record or an older G2SV file (v1 or v2). The test converts the copy, checks that its hash did not change and loads the output in a fresh JVM.
+The tests use a temporary profile to check migration, independence from RMS, four slots, settings, campaign stages, catalog permutations, missing keys, corrupt data and interrupted replacement. Use `-Jar` for a different build and `-LegacySave` for a copy of the main `1.rms` record. The test converts the copy, checks that its hash did not change and loads the output in a fresh JVM.

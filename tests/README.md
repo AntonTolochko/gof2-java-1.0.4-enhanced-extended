@@ -4,6 +4,8 @@
 
 Use PowerShell 7 from the repository root. Start in a clean checkout or choose fresh output paths. The commands below target the two default JARs. Build them in this checkout first. A JAR left over from another branch can pass unrelated tests.
 
+For changes to the converter, follow the [release policy](../docs/saves.md#converter-support-policy). Test a Stock record and a save written by the Particle Shield release. Check the delivered ingredients and completed production count for the 14th blueprint.
+
 ## Choose a check
 
 | Change | Evidence to collect |
@@ -77,7 +79,7 @@ if ($LASTEXITCODE) { throw 'Stock RMS' }
 
 - [CheckSaves.ps1](CheckSaves.ps1) compiles the desktop converter, runs Enhanced checks and creates a temporary profile for four slots, interrupted writes, options, keyed references and recovery. If it refuses a shared profile, preserve the guard and verify the actual temporary and profile directories before retrying.
 - [CheckSaves.java](CheckSaves.java) blocks each tested slot’s `.tmp` path with a nonempty directory. It confirms a manual overwrite and triggers station autosave, checks the popup text and offscreen station banner, then retries both writes. It compares the original files after failure and reloads credits and cargo after each attempt in the same JVM. It skips the 3D cutscene.
-- Use `-LegacySave` with a copy of a main RMS record or a G2SV v1 or v2 file. The helper converts it offline, checks the input hash and reloads the v3 output in a new JVM. The Enhanced game check after `-- enhanced` accepts v3 only. The suite also checks invalid inputs, occupied outputs, conversion notices in both menus and protection of incompatible slots and recovery files.
+- Use `-LegacySave` with a copy of a supported main RMS record. The helper converts it offline, checks the input hash and reloads the v3 output in a new JVM. The Enhanced game check after `-- enhanced` accepts v3 only. The suite also checks invalid inputs, occupied outputs, incompatibility notices in both menus and protection of incompatible slots and recovery files.
 - For manual failure testing, use a throwaway profile. Save A, change credits and cargo, simulate an unsuccessful replacement there, check the failure notification and reload A after restarting. Repeat for autosave. Observe the [desktop permission rule](../AGENTS.md#protect-the-players-environment).
 
 ### Catalog migration
