@@ -11,6 +11,7 @@ For changes to the converter, follow the [release policy](../docs/saves/README.m
 | Change | Evidence to collect |
 | --- | --- |
 | Documentation | Check paths, anchors, options and examples against the checkout. Execute changed commands where possible. |
+| Hangar or Status interface | Follow the [layout and navigation checks](../docs/interface/README.md#checks). Run [CheckMedalUI.js](#medals) for Status or shared tab changes. |
 | Items, tables, graphics or build tools | Both builds, catalog and packaging checks, game smoke checks. For icons also run the image cache check and inspect the actual screens. |
 | Economy, inventory or NPCs | Game checks and a focused transaction test. Compare credits, cargo, stock and unlocks after confirming, cancelling and repeating a purchase. |
 | World, models, generators or navigation | World checks plus a fixture for the affected route or model. Check seeded outcomes and the map in the emulator when relevant. |

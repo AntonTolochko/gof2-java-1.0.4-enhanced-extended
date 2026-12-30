@@ -83,7 +83,7 @@ Enhanced has five gold medals. Open **Status → Medals**, select any medal and 
 - The menu omits the obsolete Online tab.
 - **Status** shows Keith’s ship, credits, fire power, defense and reputation. Press Right for **Medals** and Right again for **Statistics**, where level and playing time appear first. Check **Medals → Explorer → Info** for station visits.
 - Info uses **Recharge time** for weapons, boosters and cloaks. Positive percentage bonuses for boosters, steering nozzles and cargo compressors display a leading `+`.
-- The Hangar and Info screens use 37 × 15 item cells. The Hangar groups items by type when buying and selling.
+- The [Hangar](docs/interface/README.md) and Info screens use 37 × 15 item cells. The Hangar groups items by type when buying and selling.
 - Info shows shield recharge time and recovery rate, plus hull and armor repair rates for repair bots. The map uses a 512 × 512 background by default.
 
 ## Customize the build

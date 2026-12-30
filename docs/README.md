@@ -4,6 +4,7 @@
 
 - [Source and asset inventory](sources/README.md)
 - [Build process, runtime and code conventions](architecture/README.md)
+- [Hangar and Status tabs, layout and scrolling](interface/README.md)
 - [Item fields, recipes and equipment effects](item-fields/README.md)
 - [Equipment icons and pixel comparisons](icons/README.md)
 - [Ships, systems, stations and models](world/README.md)
