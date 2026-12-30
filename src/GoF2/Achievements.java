@@ -12,6 +12,10 @@ public final class Achievements {
       return earned;
    }
 
+   public static boolean wingmenPayPlayer() {
+      return earned[MedalIds.VOID_TERROR];
+   }
+
    public static boolean gotAllMedals() {
       for (int id = 0; id < earned.length; id++) {
          if (!earned[id]) return false;

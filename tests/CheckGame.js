@@ -820,6 +820,72 @@ function loungeWith(agents) {
     return bar;
 }
 
+function checkWingmanPay() {
+    var Agent = Java.type('GoF2.Agent'), price = 1200;
+    function crew(size) {
+        var agent = new Agent(-1, 'Ace', Status.getStation().getId(), Status.getSystem().getId(), 0, true, -1, -1, -1);
+        agent.setOffer(6);
+        agent.wingmanFriendsCount = size - 1;
+        if (size >= 2) agent.wingman1Name = 'Bea';
+        if (size >= 3) agent.wingman2Name = 'Cal';
+        agent.setCosts(size * price);
+        return agent;
+    }
+    function offer(agent) {
+        var bar = loungeWith(Java.to([agent], 'GoF2.Agent[]'));
+        bar.handleKeystate(256);
+        for (var i = 0; i < 10 && field(bar, 'chatType_').getInt(bar) === 1; i++) bar.handleKeystate(256);
+        expect(field(bar, 'chatType_').getInt(bar) === 2, 'Missing wingman offer');
+        bar.handleKeystate(256);
+        return bar;
+    }
+    function confirmation(bar) {
+        expect(field(bar, 'missionConfirmPopup').getBoolean(bar), 'Missing wingman confirmation');
+        var popup = field(bar, 'popup').get(bar);
+        return Java.from(field(popup, 'rows').get(popup)).join(' ');
+    }
+
+    Status.startNewGame();
+    Status.setCredits(price - 1);
+    var agent = crew(1), bar = offer(agent);
+    expect(field(bar, 'transactionConfirmPopup_').getBoolean(bar) && Status.getWingmenNames() === null,
+           'Ordinary wingmen require the fee');
+    Status.setCredits(price);
+    bar = offer(agent);
+    expect(confirmation(bar).indexOf('Hire') >= 0, 'Ordinary hire text');
+    bar.handleKeystate(256);
+    expect(agent.hasAcceptedOffer() && Status.getCredits() === 0, 'Ordinary hire must deduct the fee');
+
+    Status.startNewGame();
+    agent = crew(2);
+    Status.setCredits(agent.getCosts());
+    bar = offer(agent);
+    bar.handleKeystate(32);
+    bar.handleKeystate(256);
+    expect(agent.isKnown() && !agent.hasAcceptedOffer() && Status.getCredits() === 2 * price, 'Declined offer');
+    Status.getStation().setBarAgents(Java.to([agent], 'GoF2.Agent[]'));
+    Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').EPILOGUE);
+    Status.nextCampaignMission();
+    Status.setCredits(0);
+    var codec = instance('SaveSerializer');
+    var bytes = method('SaveSerializer', 'encode', []).invoke(codec);
+    method('SaveSerializer', 'decode', [Java.type('byte[]').class]).invoke(codec, bytes).restore();
+    expect(Achievements.getMedals()[Java.type('GoF2.MedalIds').VOID_TERROR] &&
+           Java.from(Achievements.getMedals()).filter(Boolean).length === 2, 'Only Veteran and Void Terror');
+    agent = Status.getStation().getBarAgents()[0];
+    bar = offer(agent);
+    expect(agent.getMessage().contains('pay you') && agent.getMessage().contains('Bea') && confirmation(bar).indexOf('Accept') >= 0,
+           'Saved offer should now pay the player');
+    bar.handleKeystate(256);
+    expect(agent.hasAcceptedOffer() && Status.getCredits() === 2 * price && Status.getWingmenNames().length === 2,
+           'Fans must pay even at zero credits');
+    var other = crew(3);
+    bar = offer(other);
+    expect(other.getMessage().contains('pay you') && field(bar, 'transactionConfirmPopup_').getBoolean(bar) &&
+           !other.hasAcceptedOffer() && Status.getCredits() === 2 * price, 'Second active crew must stay blocked');
+    print('PASS: ordinary wingman fee, cached offer after Void Terror, zero credits and active crew guard');
+}
+
 function checkBlueprintSales() {
     Status.startNewGame();
     var seller = Status.getSpecialAgents()[0], price = seller.getSellItemPrice();
@@ -1082,6 +1148,7 @@ if (enhanced) {
     checkMining();
     checkKhador();
     checkBlueprintSales();
+    checkWingmanPay();
     checkCollections();
     checkBlueprintsAndMedals();
     checkCampaign();

@@ -38,7 +38,9 @@ foreach ($variant in 'stock', 'enhanced') {
 
 ### Medals
 
-The Enhanced game check covers the five medal keys, the full list at zero progress, the final docking, successful core extraction, blueprint purchase and production, VoidX stock and the campaign ending. [CheckMedalUI.js](CheckMedalUI.js) drives Status in an offscreen 640 × 320 window. It opens Info before and after earning a medal, scrolls an oversized list to both limits and checks the gold notification.
+The Enhanced game check covers the five medal keys, the full list at zero progress, the final docking, successful core extraction, blueprint purchase and production, VoidX stock and the campaign ending. It checks the wingman fee before Void Terror and the payment to the player after earning it, including a previously declined offer restored from a save and accepted with zero credits.
+
+[CheckMedalUI.js](CheckMedalUI.js) drives Status in an offscreen 640 × 320 window. It opens Info before and after earning a medal, scrolls an oversized list to both limits and checks the gold notification. It also checks that the station announces paying wingmen after Void Terror and the VoidX after all five medals.
 
 ```powershell
 & $java -Xverify:all '-Djava.awt.headless=true' -cp "$enhanced;$libs" jdk.nashorn.tools.Shell tests/CheckMedalUI.js

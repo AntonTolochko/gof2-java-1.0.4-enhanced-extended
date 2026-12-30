@@ -83,6 +83,26 @@ try {
     });
     check(String(list.getSelectedItem().label) === names[0] && !panel.handleKeyPress(8192), 'wrap and exit');
     print('PASS: medal help, locked and earned Info, bounded scrolling and gold notifications at 640 x 320');
+
+    station.handleKeystate(8192);
+    var notify = station.getClass().getDeclaredMethod('showMedalNotice');
+    notify.setAccessible(true);
+    Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').EPILOGUE);
+    Status.nextCampaignMission();
+    notify.invoke(station);
+    check(read(station, 'medalMsgOpen') && !GlobalStatus.fanWingmenNoticeShown, 'Void Terror medal first');
+    station.handleKeystate(256);
+    notify.invoke(station);
+    check(read(station, 'helpMsgOpen') && GlobalStatus.fanWingmenNoticeShown && !GlobalStatus.voidxNoticeShown,
+          'Wingman hint after Void Terror alone');
+    station.handleKeystate(256);
+    notify.invoke(station);
+    check(!read(station, 'helpMsgOpen') && !GlobalStatus.voidxNoticeShown, 'No repeat or early VoidX hint');
+    // Simulate the remaining medals already awarded and their popups dismissed.
+    java.util.Arrays.fill(Achievements.getMedals(), true);
+    notify.invoke(station);
+    check(read(station, 'helpMsgOpen') && GlobalStatus.voidxNoticeShown, 'VoidX hint after all gold medals');
+    print('PASS: separate wingman and VoidX hints');
 } finally {
     Emulator.midletJar.close();
 }

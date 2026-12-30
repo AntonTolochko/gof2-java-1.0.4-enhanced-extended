@@ -255,16 +255,14 @@ public final class ModStation extends IApplicationModule {
          if (this.medalPopup == null) this.medalPopup = new NewMedalPopup();
          this.medalPopup.set(id);
          this.medalMsgOpen = true;
-      } else if (Achievements.gotAllMedals()) {
-         if (!GlobalStatus.fanWingmenNoticeShown) {
-            this.help = new Dialogue(GlobalStatus.gameText.getText(325));
-            GlobalStatus.fanWingmenNoticeShown = true;
-            this.helpMsgOpen = true;
-         } else if (!GlobalStatus.voidxNoticeShown) {
-            this.help = new Dialogue(GlobalStatus.gameText.getText(326));
-            GlobalStatus.voidxNoticeShown = true;
-            this.helpMsgOpen = true;
-         }
+      } else if (!GlobalStatus.fanWingmenNoticeShown && Achievements.wingmenPayPlayer()) {
+         this.help = new Dialogue(GlobalStatus.gameText.getText(325));
+         GlobalStatus.fanWingmenNoticeShown = true;
+         this.helpMsgOpen = true;
+      } else if (!GlobalStatus.voidxNoticeShown && Achievements.gotAllMedals()) {
+         this.help = new Dialogue(GlobalStatus.gameText.getText(326));
+         GlobalStatus.voidxNoticeShown = true;
+         this.helpMsgOpen = true;
       }
    }
 

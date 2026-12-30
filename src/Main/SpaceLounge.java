@@ -370,11 +370,7 @@ public final class SpaceLounge {
                            Status.wingmanRace = var6.getRace();
                            Status.wingmenTimeRemaining = 600000;
                            Status.wingmanFace = var6.getImageParts();
-                           if (Achievements.gotAllMedals()) {
-                              Status.changeCredits(var6.getCosts());
-                           } else {
-                              Status.changeCredits(-var6.getCosts());
-                           }
+                           Status.changeCredits(Achievements.wingmenPayPlayer() ? var6.getCosts() : -var6.getCosts());
                            break;
                         case 7:
                            Status.getStanding().rehabilitate(var6.getRace());
@@ -488,7 +484,8 @@ public final class SpaceLounge {
                               }
                               break;
                            case 6:
-                              if (Status.getCredits() < var5.getCosts()) {
+                              boolean fans = Achievements.wingmenPayPlayer();
+                              if (!fans && Status.getCredits() < var5.getCosts()) {
                                  this.popup
                                     .set(
                                        Status.replaceTokens(
@@ -508,7 +505,7 @@ public final class SpaceLounge {
 
                               var4 = Status.replaceTokens(
                                  Status.replaceTokens(
-                                    GlobalStatus.gameText.getText(Achievements.gotAllMedals() ? 501 : 500), "" + (1 + var5.getWingmanFriendsCount_()), "#Q"
+                                    GlobalStatus.gameText.getText(fans ? 501 : 500), "" + (1 + var5.getWingmanFriendsCount_()), "#Q"
                                  ),
                                  Layout.formatCredits(var5.getCosts()),
                                  "#C"
@@ -766,6 +763,13 @@ public final class SpaceLounge {
       return null;
    }
 
+   private static String wingmanOffer(Agent pilot) {
+      int friends = pilot.getWingmanFriendsCount_();
+      int firstLine = Achievements.wingmenPayPlayer() ? 421 : 418;
+      String offer = Status.replaceTokens(GlobalStatus.gameText.getText(firstLine + friends), Layout.formatCredits(pilot.getCosts()), "#C");
+      return friends > 0 ? Status.replaceTokens(offer, pilot.getWingmanName(1), "#W") : offer;
+   }
+
    private void startChat() {
       Agent var1;
       if (!(var1 = this.agents[this.selectedAgent]).isGenericAgent_()) {
@@ -822,6 +826,8 @@ public final class SpaceLounge {
                return;
             }
 
+            // A saved offer may predate the Void Terror medal.
+            if (var1.getType() == 6) var1.setMessage(wingmanOffer(var1));
             this.chatRows = Font.splitToLines(var1.getMessage(), GlobalStatus.screenWidth - this.chatTextPosX - this.answearsPosX);
          } else {
             Status.barInteractions++;
@@ -921,14 +927,7 @@ public final class SpaceLounge {
                   );
                   break;
                case 6:
-                  var5 = Status.replaceTokens(
-                     var5 + GlobalStatus.gameText.getText((Achievements.gotAllMedals() ? 421 : 418) + var1.getWingmanFriendsCount_()),
-                     Layout.formatCredits(var1.getCosts()),
-                     "#C"
-                  );
-                  if (var1.getWingmanFriendsCount_() > 0) {
-                     var5 = Status.replaceTokens(var5, "" + var1.getWingmanName(1), "#W");
-                  }
+                  var5 = wingmanOffer(var1);
                   break;
                case 7:
                   int var32 = var1.getRace();

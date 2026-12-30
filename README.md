@@ -75,7 +75,7 @@ Enhanced has five gold medals. Open **Status → Medals**, select any medal and 
 | Engineer | Build each of the 14 blueprint products at least once. The campaign grants the Khador Drive blueprint. | Count and one list of unbuilt products, including those whose blueprints you still need |
 | Void Terror | Complete the campaign | Description |
 
-All five medals unlock the VoidX at Thynome, Keith’s golden portrait and fans who pay to fly with you. [Progress](docs/saves.md#medals-and-progress) follows the catalogs in the current build.
+Once you earn **Void Terror**, wingmen in Space Lounges pay you to join your squad. You can accept even at zero credits. Collect all five gold medals to buy the VoidX at Thynome and see Keith wearing gold sunglasses in Status. [Progress](docs/saves.md#medals-and-progress) follows the catalogs in the current build.
 
 ### Interface
 
