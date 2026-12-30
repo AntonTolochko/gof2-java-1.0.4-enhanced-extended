@@ -1,10 +1,10 @@
 # Testing Mascot V3 changes
 
-[Agent entry point](../AGENTS.md) · [Build requirements](../README.md#build-on-windows) · [Save formats](../docs/saves.md)
+[Agent entry point](../AGENTS.md) · [Build requirements](../README.md#build-on-windows) · [Save formats](../docs/saves/README.md)
 
 Use PowerShell 7 from the repository root. Start in a clean checkout or choose fresh output paths. The commands below target the two default JARs. Build them in this checkout first. A JAR left over from another branch can pass unrelated tests.
 
-For changes to the converter, follow the [release policy](../docs/saves.md#converter-support-policy). Test a Stock record and a save written by the Particle Shield release. Check the delivered ingredients and completed production count for the 14th blueprint.
+For changes to the converter, follow the [release policy](../docs/saves/README.md#converter-support-policy). Test a Stock record and a save written by the Particle Shield release. Check the delivered ingredients and completed production count for the 14th blueprint.
 
 ## Choose a check
 
@@ -14,7 +14,7 @@ For changes to the converter, follow the [release policy](../docs/saves.md#conve
 | Items, tables, graphics or build tools | Both builds, catalog and packaging checks, game smoke checks. For icons also run the image cache check and inspect the actual screens. |
 | Economy, inventory or NPCs | Game checks and a focused transaction test. Compare credits, cargo, stock and unlocks after confirming, cancelling and repeating a purchase. |
 | World, models, generators or navigation | World checks plus a fixture for the affected route or model. Check seeded outcomes and the map in the emulator when relevant. |
-| Campaign, dialogue, combat or rewards | Game checks and both [story runs](../docs/story.md#checks). Compare entry, completion, transitions, failure paths and rewards. |
+| Campaign, dialogue, combat or rewards | Game checks and both [story runs](../docs/story/README.md#checks). Compare entry, completion, transitions, failure paths and rewards. |
 | Storage or persistent identifiers | [Save checks](#saves-and-migration), previous-version fixtures and the relevant gameplay checks. |
 | Cross-cutting refactor or integration | All applicable rows. Compare a clean baseline and candidate using the same inputs and tool versions. |
 
@@ -40,6 +40,8 @@ foreach ($variant in 'stock', 'enhanced') {
 
 ### Medals
 
+See the [medal guide](../docs/medals/README.md) for rule ownership and progress sources.
+
 The Enhanced game check covers the five medal keys, the full list at zero progress, the final docking, successful core extraction, blueprint purchase and production, VoidX stock and the campaign ending. It checks the wingman fee before Void Terror and the payment to the player after earning it, including a previously declined offer restored from a save and accepted with zero credits.
 
 [CheckMedalUI.js](CheckMedalUI.js) renders Status offscreen at 640 × 320. It opens Info for locked and earned medals, scrolls an oversized list to both limits and checks the separate wingman and VoidX notices. It compares Keith’s portrait pixel by pixel before and after Void Terror, with all medals, after a collection becomes incomplete and on starting a new game.
@@ -60,12 +62,12 @@ if ($LASTEXITCODE) { throw 'Item catalog' }
 if ($LASTEXITCODE) { throw 'Icon packaging' }
 ```
 
-[CheckItemAtlas.js](CheckItemAtlas.js) checks Stock sprite pixels and the individual Enhanced PNGs for catalog entries. [CheckItemIcons.js](CheckItemIcons.js) checks runtime loading and reuse via the [world commands](../docs/world.md#checks). Standalone PNGs without matching JSON definitions stay outside the game. For the Particle Shield pattern also run the [pixel overlay](../docs/icons/README.md). For UI changes compare hangar and Info at native resolution. Keep approved artwork and generated test output separate.
+[CheckItemAtlas.js](CheckItemAtlas.js) checks Stock sprite pixels and the individual Enhanced PNGs for catalog entries. [CheckItemIcons.js](CheckItemIcons.js) checks runtime loading and reuse via the [world commands](../docs/world/README.md#checks). Standalone PNGs without matching JSON definitions stay outside the game. For the Particle Shield pattern also run the [pixel overlay](../docs/icons/README.md). For UI changes compare hangar and Info at native resolution. Keep approved artwork and generated test output separate.
 
 ## World and campaign
 
-- The [world commands](../docs/world.md#checks) exercise automatic discovery, fixed slots, assemblies, map and station initialization, generator, wormholes and icon caches. A scene that loads can still have a misplaced marker. Compare station identities and positions when changing orbit order.
-- The [campaign commands](../docs/story.md#checks) first use the default JAR, then generate a temporary mission tree and a second JAR. Use a new directory and pass `-- fixture` to enable the extra station and combat paths. Check the stage totals in the output. The reference campaign has 46 V3 stages and zero additions. The fixture adds four. Save round trips alone do not exercise objective completion.
+- The [world commands](../docs/world/README.md#checks) exercise automatic discovery, fixed slots, assemblies, map and station initialization, generator, wormholes and icon caches. A scene that loads can still have a misplaced marker. Compare station identities and positions when changing orbit order.
+- The [campaign commands](../docs/story/README.md#checks) first use the default JAR, then generate a temporary mission tree and a second JAR. Use a new directory and pass `-- fixture` to enable the extra station and combat paths. Check the stage totals in the output. The reference campaign has 46 V3 stages and zero additions. The fixture adds four. Save round trips alone do not exercise objective completion.
 
 ## Saves and migration
 

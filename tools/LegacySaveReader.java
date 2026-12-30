@@ -4,7 +4,7 @@ import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 
-// Original 1.0.4 and published RMS layouts only. See docs/saves.md.
+// Original 1.0.4 and published RMS layouts only. See docs/saves/README.md#converter-support-policy.
 class LegacySaveReader extends SaveFields {
    // V3 serializes these blocks positionally, without a count. Keep their sizes
    // independent of the runtime catalog, or every subsequent field moves.

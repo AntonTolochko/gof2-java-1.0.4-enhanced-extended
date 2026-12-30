@@ -40,7 +40,7 @@ The counts show commits unique to `main` and to the checkout, in that order. Com
 
 Create one temporary branch per task from the agreed base. Run the relevant checks, open a PR, verify it and merge into `main`. After the merge, remove the temporary branch locally and on GitHub within the authorized scope. Use tags for significant milestones.
 
-- Publish changes to `main` through a pull request, including documentation. Never push directly, force-push, delete `main` or relax its rules to resolve a failure. See [server settings and the optional local guard](docs/branch-protection.md). The same account can open and merge a PR without a second reviewer under the intended policy.
+- Publish changes to `main` through a pull request, including documentation. Never push directly, force-push, delete `main` or relax its rules to resolve a failure. See [server settings and the optional local guard](docs/branch-protection/README.md). The same account can open and merge a PR without a second reviewer under the intended policy.
 - Before publishing, refresh the remote and check for other commits on that branch. Reconcile concurrent edits without rewriting shared history. Push the named branch explicitly. Keep incomplete changes in a draft when publication is authorized.
 - For a merge within the requested scope, verify the head SHA, target, full diff, checks and unresolved feedback again. Preserve ancestry for stacked branches with a merge commit. Confirm the merged revision on the intended base. A merge into an intermediate branch still needs integration into `main`.
 - Before cleanup, fetch the remote and confirm that each existing local and remote branch tip is an ancestor of `origin/main`. Check for new commits, dependent PRs and active worktrees. If any work is still outstanding or the merge cannot be verified, keep the branch. Preserve stashes independently.
@@ -52,12 +52,13 @@ Use PowerShell 7, JDK 8 with Nashorn and the Java ME SDK listed for this revisio
 
 | Task | Start here |
 | --- | --- |
-| First look, prerequisites, build switches | [README](README.md) · [Русский](README.ru.md) · [source inventory](docs/sources.md) |
-| Java behavior or refactoring | [Architecture and decisions](docs/architecture.md) |
-| Equipment, recipes or icons | [Build inputs](README.md#customize-the-build) · [adding an item](docs/item-fields.md#adding-an-item) · [pixel guide](docs/icons/README.md) |
-| Ships, systems, stations, agents | [World](docs/world.md) · [tables](tables/README.md) |
-| Story missions and dialogue | [Campaign](docs/story.md) |
-| Save formats, recovery or a migration | [Saves](docs/saves.md) |
+| First look, prerequisites, build switches | [README](README.md) · [Русский](README.ru.md) · [source inventory](docs/sources/README.md) |
+| Java behavior or refactoring | [Architecture and decisions](docs/architecture/README.md) |
+| Equipment, recipes or icons | [Build inputs](README.md#customize-the-build) · [adding an item](docs/item-fields/README.md#adding-an-item) · [pixel guide](docs/icons/README.md) |
+| Ships, systems, stations, agents | [World](docs/world/README.md) · [tables](tables/README.md) |
+| Story missions and dialogue | [Campaign](docs/story/README.md) |
+| Medals, collection progress and rewards | [Medals](docs/medals/README.md) · [UI checks](tests/README.md#medals) |
+| Save formats, recovery or a migration | [Saves](docs/saves/README.md) |
 | Checks and what they actually prove | [Test guide](tests/README.md) |
 
 ## Protect the player's environment
@@ -71,12 +72,12 @@ Use PowerShell 7, JDK 8 with Nashorn and the Java ME SDK listed for this revisio
 
 - Use one logical change per commit. Separate mechanical cleanup, behavior-preserving refactoring, bug fixes and content changes. Keep each requested stage independently buildable and tested.
 - For a refactor, capture behavior on the current Enhanced base first. Preserve observable behavior, including integer rounding, random draws, identifiers, save semantics and the order of side effects. Record unexpected existing bugs separately. For a fix, reproduce the failure and add a focused regression check.
-- Prefer an existing data definition or a small named operation. Keep working V3 engine code intact unless the task calls for changing it. Follow the [Java constraints](docs/architecture.md#code-conventions).
+- Prefer an existing data definition or a small named operation. Keep working V3 engine code intact unless the task calls for changing it. Follow the [Java constraints](docs/architecture/README.md#code-conventions).
 - Run the appropriate [checks](tests/README.md) after each step. If testing is deferred, keep an explicit list of pending cases. Never report a skipped test as passed.
 - Review the full diff for behavior and compatibility, then review scope, duplication, documentation and staged artifacts. Use a fresh reviewer for risky changes when available. Run `git diff --cached --check` before committing.
 
 ## Keep the next session independent
 
-Update the guide that owns the changed behavior. Link to it from other pages instead of copying instructions. When paths or data formats change, check links and examples in both languages against the target branch. Keep English as the default README and the Russian language link at the top. Update both languages of paired guides together. Record lasting trade-offs in [architecture](docs/architecture.md), priorities in [ROADMAP](ROADMAP.md), and live status in the relevant issue or PR when authorized. Git retains the detailed change history.
+Update the guide that owns the changed behavior. Link to it from other pages instead of copying instructions. When paths or data formats change, check links and examples in both languages against the target branch. Keep topic guides in `docs/<topic>/README.md` and `README.ru.md`. Keep English as the default README and the Russian language link at the top. Update both languages of paired guides together. Record lasting trade-offs in [architecture](docs/architecture/README.md), priorities in [ROADMAP](ROADMAP.md), and live status in the relevant issue or PR when authorized. Git retains the detailed change history.
 
 Use the [PR template](.github/pull_request_template.md) for a handoff, including when a client skips templates. Keep the current resume point in the PR description when authorized. Before a pause, report the branch, base, pushed and tested revisions, results, skips and the next concrete action. Identify any local-only changes separately. Do not assume the next agent can read this chat.
