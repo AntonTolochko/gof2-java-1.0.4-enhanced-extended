@@ -1,4 +1,5 @@
 # Offline migration for KEmulator nnx64 on Windows. Close the game first.
+# Before adding a reader, check the release policy in docs/saves.md.
 [CmdletBinding(DefaultParameterSetName='Profile')]
 param(
     [Parameter(Mandatory)][string]$EmulatorDirectory,
@@ -28,7 +29,6 @@ $cp = "$classes;$game;$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_
 [void](New-Item -ItemType Directory -Path $classes)
 try {
     & "$JavaHome/bin/javac.exe" -encoding UTF-8 -cp $cp -d $classes `
-        "$PSScriptRoot/LegacySaveV2.java" "$PSScriptRoot/LegacySaveFields.java" `
         "$PSScriptRoot/LegacySaveReader.java" "$PSScriptRoot/ImportSaves.java"
     if ($LASTEXITCODE) { throw 'Importer compilation failed.' }
     if ($PSCmdlet.ParameterSetName -eq 'Package') {

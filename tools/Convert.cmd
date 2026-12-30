@@ -18,7 +18,7 @@ pause
 exit /b 0
 
 :usage
-echo Drop one .sav file or a main 1.rms record on Convert.cmd.
+echo Drop a Stock or Particle Shield 1.rms record on Convert.cmd.
 :failed
 echo No save was replaced. Check the input, Java installation and output name.
 pause

@@ -39,27 +39,14 @@ public final class ImportSaves {
       return Files.readAllBytes(record);
    }
 
-   // Detect the format from the record, including G2SV files in old RMS stores.
    static byte[] convert(byte[] data) throws IOException {
       SaveStorage.checkSize(data.length);
-      DataInputStream header = new DataInputStream(new ByteArrayInputStream(data));
-      GameRecord record;
-      if (header.readInt() == SaveSerializer.MAGIC) { // G2SV
-         int version = header.readInt();
-         if (version == SaveSerializer.VERSION) {
-            new SaveSerializer().decode(data);
-            return data; // Preserve optional sections byte for byte.
-         }
-         if (version == 2) record = new LegacySaveV2().decode(data);
-         else if (version == 1) record = new LegacySaveReader().decode(data);
-         else throw new IOException("Unknown G2SV version " + version);
-      } else {
-         // V3 starts with boolean station flags. Reject damaged headers before parsing RMS.
-         for (int i = 0; i < 4; i++) {
-            if (data[i] != 0 && data[i] != 1) throw new IOException("Unrecognized save header");
-         }
-         record = new LegacySaveReader().readRecordFromByteArray(data);
+      // The original record begins with station flags, with no container header.
+      if (data.length < LegacySaveReader.LEGACY_STATIONS) throw new IOException("Incomplete RMS record");
+      for (int i = 0; i < LegacySaveReader.LEGACY_STATIONS; i++) {
+         if (data[i] != 0 && data[i] != 1) throw new IOException("Expected a supported RMS record");
       }
+      GameRecord record = new LegacySaveReader().readRecordFromByteArray(data);
       record.restore();
       SaveSerializer serializer = new SaveSerializer();
       byte[] converted = serializer.encode();
@@ -83,8 +70,7 @@ public final class ImportSaves {
          System.out.println("Keeping existing " + target);
          return false;
       }
-      byte[] data = read(suite, settings ? "G2_Settings" : "G2_Save_" + slot);
-      if (data == null) data = read(suite, settings ? "GOF2_Options" : "GOF2_" + slot);
+      byte[] data = read(suite, settings ? "GOF2_Options" : "GOF2_" + slot);
       if (data == null) return false;
       write(target, settings ? RecordHandler.normalizeOptions(data) : convert(data));
       return true;

@@ -194,144 +194,12 @@ function checkSave() {
     expect(Arrays.equals(bytes, write.invoke(instance(type))), 'Save serialization is unstable');
     print('PASS: Save loaded and reserialized in memory, ' + data.length + ' -> ' + bytes.length +
           ' bytes, ' + blueprintCount + ' blueprints, identical to input: ' + Arrays.equals(data, bytes));
-    if (enhanced && java.lang.Boolean.getBoolean('gof2.checkLegacy')) {
-        checkCatalogProgress(instance('LegacyWriter'),
-            method('LegacySaveReader', 'readRecordFromByteArray', [array]),
-            method('LegacyWriter', 'recordStoreToByteArray', []));
-    }
+    if (enhanced) checkRecipeProgress(instance(type), read, write);
 }
 
-// Append a synthetic plan only in memory. Reuse an existing recipe to exercise
-// lookup by ID without adding an item to either shipping catalog.
-function checkCatalogProgress(handler, read, write) {
-    var Plan = Java.type('GoF2.BluePrint');
-    var itemField = Globals.class.getDeclaredField('items');
-    itemField.setAccessible(true);
-    var items = Globals.getItems(), id = items.length, expanded = Arrays.copyOf(items, id + 1);
-    var shield = 176;
-    // Keep the entire optional tail empty to get an unambiguous end-of-RCP1 fixture.
-    for (var i = shield; i < id; i++) {
-        Status.highestItemPrices[i] = Status.lowestItemPrices[i] = 0;
-        Status.highestItemPriceSystems[i] = Status.lowestItemPriceSystems[i] = 0;
-    }
-    checkRecipeProgress(handler, read, write);
-    var prefix = write.invoke(handler);
-    checkWorldProgress(handler, read, write, prefix);
-    try {
-        expanded[id] = items[shield];
-        itemField.set(null, expanded);
-        var existing = Status.blueprints.length;
-        Status.blueprints = Arrays.copyOf(Status.blueprints, existing + 1);
-        Status.blueprints[existing] = new Plan(id);
-        var original = read.invoke(handler, prefix);
-        expect(!original.blueprints[existing].unlocked && original.blueprints[existing].getIndex() === id,
-               'Older records need empty future plans');
-        expect(Arrays.equals(prefix, write.invoke(handler)), 'Unused catalog extensions must not change the save');
-
-        Status.highestItemPrices[shield] = 300001;
-        Status.lowestItemPrices[shield] = 294000;
-        Status.highestItemPriceSystems[shield] = 8;
-        Status.lowestItemPriceSystems[shield] = 11;
-        var priced = write.invoke(handler);
-        expect(priced.length === prefix.length + 22 && Arrays.equals(prefix, Arrays.copyOf(priced, prefix.length)),
-               'Price history must follow RCP1');
-        var extra = Status.blueprints[existing];
-        extra.unlocked = true;
-        extra.timesProduced = 2;
-        extra.startProduction(items[174].makeItem(4), 4, Status.getStation().getId());
-        var full = write.invoke(handler);
-        var rebuilt = read.invoke(handler, full);
-        var plan = rebuilt.blueprints[existing];
-        expect(rebuilt.highestItemPrices[shield] === 300001 && rebuilt.lowestItemPrices[shield] === 294000 &&
-               rebuilt.highestItemPriceSystems[shield] === 8 && rebuilt.lowestItemPriceSystems[shield] === 11,
-               'Extended price history lost');
-        expect(plan.unlocked && plan.timesProduced === 2 && plan.getIndex() === id &&
-               plan.getRemainingAmount(174) === 6 && plan.investedCredits === extra.investedCredits &&
-               plan.productionStationId === extra.productionStationId, 'Additional plan state lost');
-        restore(rebuilt);
-        expect(Arrays.equals(full, write.invoke(handler)), 'Additional state changed on repeat save');
-
-        var cut = read.invoke(handler, Arrays.copyOf(full, full.length - 1));
-        expect(!cut.blueprints[existing].unlocked && cut.highestItemPrices[shield] === 300001, 'Truncated plan');
-        var bad = Arrays.copyOf(full, full.length);
-        bad[prefix.length] = 0;
-        var unknown = read.invoke(handler, bad);
-        expect(unknown.highestItemPrices[shield] === 0 && unknown.blueprints[existing].unlocked, 'Unknown tag');
-        bad = Arrays.copyOf(full, full.length);
-        bad[prefix.length + 4] = 127;
-        var oversized = read.invoke(handler, bad);
-        expect(oversized.highestItemPrices[shield] === 0 && oversized.credits === original.credits, 'Oversized tail');
-        bad = Arrays.copyOf(full, full.length);
-        bad[priced.length + 8] = 127;
-        expect(!read.invoke(handler, bad).blueprints[existing].unlocked, 'Unknown product ID');
-        bad = Arrays.copyOf(full, full.length);
-        bad[prefix.length + 20] = 127;
-        var badSystem = read.invoke(handler, bad);
-        expect(badSystem.highestItemPrices[shield] === 0 && badSystem.blueprints[existing].unlocked,
-               'Invalid system ID must not corrupt the following plan');
-        bad = Arrays.copyOf(full, full.length);
-        bad[priced.length + 16] = 127;
-        expect(!read.invoke(handler, bad).blueprints[existing].unlocked, 'Mismatched recipe');
-    } finally {
-        itemField.set(null, items);
-        Status.startNewGame();
-        restore(read.invoke(handler, prefix));
-    }
-    print('PASS: optional price and blueprint records, unchanged prefixes, unknown IDs, bad lengths and truncation');
-}
-
-// Simulate added slots without shipping any test locations. Exercise the full
-// writer, then decode its optional tail with both smaller and larger catalogs.
-function checkWorldProgress(handler, read, write, prefix) {
-    var GameRecord = Java.type('GoF2.GameRecord');
-    var DataInput = Java.type('java.io.DataInputStream');
-    var parse = method('LegacySaveReader', 'readCatalogProgress', [DataInput.class, GameRecord.class]);
-    parse.setAccessible(true);
-    var systems = Status.systemsVisited, visible = Status.visibleSystems, stations = Galaxy.getVisitedStations();
-    function decode(data) {
-        var result = new GameRecord();
-        result.systemsVisited = Arrays.copyOf(systems, 24);
-        result.visibleSystems = Arrays.copyOf(visible, 24);
-        result.visitedStations = Arrays.copyOf(stations, 102);
-        result.visibleSystems[22] = true;
-        parse.invoke(null, new DataInput(new java.io.ByteArrayInputStream(data)), result);
-        return result;
-    }
-    try {
-        Status.systemsVisited = Arrays.copyOf(systems, 24);
-        Status.visibleSystems = Arrays.copyOf(visible, 24);
-        Galaxy.setVisitedStations(Arrays.copyOf(stations, 102));
-        Status.systemsVisited[22] = true;
-        Status.visibleSystems[23] = true;
-        Galaxy.visitStation(101);
-        var full = write.invoke(handler);
-        expect(full.length === prefix.length + 41 && Arrays.equals(prefix, Arrays.copyOf(full, prefix.length)),
-               'SYS1/STN1 must follow the unchanged RMS prefix');
-        var small = read.invoke(handler, full);
-        expect(Arrays.equals(small.systemsVisited, systems) && Arrays.equals(small.visibleSystems, visible) &&
-               Arrays.equals(small.visitedStations, stations), 'Unknown world slots changed existing flags');
-        var tail = Arrays.copyOfRange(full, prefix.length, full.length);
-        var loaded = decode(tail);
-        expect(Arrays.equals(loaded.systemsVisited, Status.systemsVisited) && Arrays.equals(loaded.visibleSystems, Status.visibleSystems) &&
-               Arrays.equals(loaded.visitedStations, Galaxy.getVisitedStations()), 'World flag round trip');
-        var cut = decode(Arrays.copyOf(tail, tail.length - 1));
-        expect(cut.systemsVisited[22] && cut.visibleSystems[23] && !cut.visitedStations[101], 'Truncated STN1');
-        tail[11] = 0;
-        var bad = decode(tail);
-        expect(bad.systemsVisited[0] === systems[0] && bad.visibleSystems[0] === visible[0] &&
-               bad.visibleSystems[22] && bad.visitedStations[101], 'SYS1 must not overwrite legacy systems');
-    } finally {
-        Status.systemsVisited = systems;
-        Status.visibleSystems = visible;
-        Galaxy.setVisitedStations(stations);
-    }
-    expect(Arrays.equals(prefix, write.invoke(handler)), 'Base world save changed');
-    print('PASS: SYS1/STN1 round trip, untouched legacy slots, unknown locations and truncated station');
-}
-
-// Exercise the two extra RCP1 slots and the separate Particle Shield record.
-// Change only in-memory objects. Use distinct remaining amounts to catch slot swaps.
 function checkRecipeProgress(handler, read, write) {
+    // Replacing completed plans in an imported save would invalidate its Engineer medal.
+    Status.startNewGame();
     var Plan = Java.type('GoF2.BluePrint');
     var plans = Status.getBluePrints();
     var station = Status.getStation().getId();
@@ -355,18 +223,6 @@ function checkRecipeProgress(handler, read, write) {
     });
     restore(loaded);
     expect(Arrays.equals(bytes, write.invoke(handler)), 'Partial production changed on repeat save');
-    // The early Enhanced format ends after the shield, before the 12-byte RCP1 block.
-    var end = bytes.length - 12;
-    expect(bytes[end] === 82 && bytes[end + 1] === 67 && bytes[end + 2] === 80 && bytes[end + 3] === 49,
-           'Missing RCP1 extension at the expected offset');
-    var early = read.invoke(handler, Arrays.copyOf(bytes, end));
-    var earlyShield = early.blueprints[13];
-    expect(earlyShield.unlocked && earlyShield.getRemainingAmount(174) === 6 &&
-           earlyShield.productionStationId === station && early.credits === loaded.credits,
-           'Pre-RCP1 shield progress or balance changed');
-    expect(early.blueprints[9].getRemainingAmount(171) === 3 && early.blueprints[12].getRemainingAmount(168) === 5,
-           'Missing RCP1 counters should start at their full recipe quantities');
-    print('PASS: early Enhanced record with shield and without RCP1');
     print('PASS: partial Rhoda Blackhole, Shadow Ninja and Particle Shield production survived reload');
 }
 
@@ -897,11 +753,9 @@ function checkBlueprintSales() {
 
     // Older builds could save a non-recipe offer. The station and the special
     // agent list also restore independent copies of the same valid seller.
-    var legacy = java.lang.Boolean.getBoolean('gof2.checkLegacy');
-    var codec = instance(legacy ? 'LegacyWriter' : 'SaveSerializer');
-    var write = method(legacy ? 'LegacyWriter' : 'SaveSerializer', legacy ? 'recordStoreToByteArray' : 'encode', []);
-    var read = method(legacy ? 'LegacySaveReader' : 'SaveSerializer',
-                      legacy ? 'readRecordFromByteArray' : 'decode', [Java.type('byte[]').class]);
+    var codec = instance('SaveSerializer');
+    var write = method('SaveSerializer', 'encode', []);
+    var read = method('SaveSerializer', 'decode', [Java.type('byte[]').class]);
     restore(read.invoke(codec, write.invoke(codec)));
     var agents = Status.getStation().getBarAgents(), plan = Status.getBluePrints()[0];
     function unavailable(agent, reason) {
@@ -933,7 +787,7 @@ function checkBlueprintSales() {
     expect(plan.getIndex() === agents[1].getSellBlueprintIndex() && plan.unlocked && agents[1].hasAcceptedOffer() &&
            bar.hangarNeedsUpdate() && Status.getCredits() === price, 'Wolverine sale');
     unavailable(Status.getSpecialAgents()[0], 'Already owned Wolverine');
-    print('PASS: restored ' + (legacy ? 'RMS' : 'G2SV') + ' lounge offers, missing recipe, cancel, purchase and duplicate');
+    print('PASS: restored G2SV lounge offers, missing recipe, cancel, purchase and duplicate');
 }
 
 function buyParticlePlan(agents, shield) {

@@ -8,7 +8,7 @@ import java.io.IOException;
 
 // G2SV. All integers are big endian. Directory entries are tag + byte length.
 // Use array views for decoding so a malformed block cannot consume its neighbor.
-class SaveSerializer extends SaveFields {
+final class SaveSerializer extends SaveFields {
    static final int MAGIC = 0x47325356; // G2SV
    static final int VERSION = 3;
    private static final int META = 0, PLAYER = 1, SHIP = 2, CARGO = 3, WORLD = 4;
@@ -193,10 +193,6 @@ class SaveSerializer extends SaveFields {
       return plans;
    }
 
-   int version() {
-      return VERSION;
-   }
-
    static int fileVersion(byte[] bytes) {
       return bytes.length >= 8 && word(bytes, 0) == MAGIC ? word(bytes, 4) : 0;
    }
@@ -210,7 +206,7 @@ class SaveSerializer extends SaveFields {
    // constructed until the player chooses a slot.
    private int[] directory(byte[] bytes) throws IOException {
       int end = bytes.length - 4;
-      require(end >= 12 && fileVersion(bytes) == version());
+      require(end >= 12 && fileVersion(bytes) == VERSION);
       require(word(bytes, 8) == bytes.length && word(bytes, end) == SaveBuffer.checksum(bytes, end));
       int[] offsets = new int[TAGS.length];
       int pos = 12;

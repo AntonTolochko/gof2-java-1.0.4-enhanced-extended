@@ -17,7 +17,7 @@
 | Campaign | ✅ Yes | [data/missions](../data/missions) · [Guide](story.md) | JSON defines transitions, goals, rewards, dialogue and standard encounters. Java implements scene scripts and special effects. |
 | Enhanced medals | ✅ Yes | [data/medals.json](../data/medals.json) · [Achievements](../src/GoF2/Achievements.java) | JSON sets display order, stable keys, names and descriptions. Java checks [award conditions](../README.md#medals-and-rewards). |
 | Build and checks | ✅ Yes | [Build.ps1](../Build.ps1) · [tools](../tools) · [tests](../tests) | Source for the build, packers and tests. [content.json](../content.json) holds general mod settings and [EnhancedData.json](../tools/EnhancedData.json) holds dialogue and settings label overrides. |
-| Desktop save converter | ✅ Yes | [ImportSaves.ps1](../tools/ImportSaves.ps1) · [Migration guide](saves.md#migrate-older-saves) | Converts RMS and G2SV v1 or v2 using the catalogs in the matching Enhanced JAR. |
+| Desktop save converter | ✅ Yes | [ImportSaves.ps1](../tools/ImportSaves.ps1) · [Migration guide](saves.md#migrate-older-saves) | Converts supported RMS saves using the catalogs in the matching Enhanced JAR. |
 
 ## Runtime assets and available artwork
 
