@@ -44,7 +44,7 @@ See the [medal guide](../docs/medals/README.md) for rule ownership and progress 
 
 The Enhanced game check covers the five medal keys, the full list at zero progress, the final docking, successful core extraction, blueprint purchase and production, VoidX stock and the campaign ending. It checks the wingman fee before Void Terror and the payment to the player after earning it, including a previously declined offer restored from a save and accepted with zero credits.
 
-[CheckMedalUI.js](CheckMedalUI.js) renders Status offscreen at 640 × 320. It opens Info for locked and earned medals, scrolls an oversized list to both limits and checks the separate wingman and VoidX notices. It compares Keith’s portrait pixel by pixel before and after Void Terror, with all medals, after a collection becomes incomplete and on starting a new game.
+[CheckMedalUI.js](CheckMedalUI.js) renders Status offscreen at 640 × 320. It checks navigation through all three tabs and the live clock in Statistics. It opens Info for locked and earned medals, scrolls an oversized list to both limits and checks the separate wingman and VoidX notices. It compares Keith’s portrait pixel by pixel before and after Void Terror, with all medals, after a collection becomes incomplete and on starting a new game.
 
 ```powershell
 & $java -Xverify:all '-Djava.awt.headless=true' -cp "$enhanced;$libs" jdk.nashorn.tools.Shell tests/CheckMedalUI.js

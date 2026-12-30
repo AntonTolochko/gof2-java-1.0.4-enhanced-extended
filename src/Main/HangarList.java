@@ -861,13 +861,14 @@ public class HangarList extends TabbedWindow_ {
       }
    }
 
+   protected boolean showsTradeColumns() {
+      return this.selectedTab == 1 || this.selectedTab == 4;
+   }
+
    public final void updateScroll() {
-      if (this.perTabEntries.length >= 3) {
-         if (this.selectedTab == 1) {
-            this.itemListPosY = this.posY + 14 + this.tabHeight + this.rowHeight + 2;
-         } else {
-            this.itemListPosY = this.posY + 14 + this.tabHeight;
-         }
+      this.itemListPosY = this.posY + 14 + this.tabHeight;
+      if (this.selectedTab == 1 && showsTradeColumns()) {
+         this.itemListPosY += this.rowHeight + 2;
       }
 
       super.updateScroll();
@@ -916,26 +917,25 @@ public class HangarList extends TabbedWindow_ {
       Font.drawString(Layout.formatCredits(Status.getCredits()), this.posX + this.width - 3, this.posY + this.height - 13, 1, 18);
    }
 
-   protected final void drawTabs() {
-      if (this.tabNames.length < 3) {
-         super.drawTabs();
-         return;
-      }
+   protected void drawTabs() {
       // Equipment selection and ingredient delivery use the full list height.
-      if (!this.showTabs || this.selectedTab == 3 || this.selectedTab == 4) {
-         return;
+      if (this.selectedTab != 3 && this.selectedTab != 4) {
+         drawTabRow(HANGAR_TABS);
       }
+   }
 
+   protected final void drawTabRow(int[] order) {
+      if (!this.showTabs) return;
       int top = this.posY + 14;
       int bottom = top + 14;
       int left = this.posX + 2;
-      for (int i = 0; i < HANGAR_TABS.length; i++) {
-         int tab = HANGAR_TABS[i];
+      for (int i = 0; i < order.length; i++) {
+         int tab = order[i];
          boolean active = this.selectedTab == tab;
          int right = this.posX + this.width - 2;
-         if (i + 1 < HANGAR_TABS.length) {
+         if (i + 1 < order.length) {
             // Match Status: a one-pixel black gap between two blue edges.
-            int gap = this.posX + this.width * (i + 1) / HANGAR_TABS.length;
+            int gap = this.posX + this.width * (i + 1) / order.length;
             right = gap - 1;
             GlobalStatus.graphics.setColor(0);
             GlobalStatus.graphics.drawLine(gap, top, gap, bottom - 1);
@@ -960,7 +960,7 @@ public class HangarList extends TabbedWindow_ {
 
    public final void drawItems() {
       if (this.perTabEntries[this.selectedTab] != null) {
-         if (this.perTabEntries.length >= 3 && (this.selectedTab == 1 || this.selectedTab == 4)) {
+         if (showsTradeColumns()) {
             String var1 = GlobalStatus.gameText.getText(this.selectedTab == 1 ? 40 : 78);
             String var2 = this.selectedTab == 1 ? GlobalStatus.gameText.getText(78) : GlobalStatus.gameText.getText(129);
             this.itemListPosY = this.posY + 14 + this.tabHeight + this.rowHeight - 1;

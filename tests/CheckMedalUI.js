@@ -68,6 +68,25 @@ try {
     station.handleKeystate(256);
     check(!read(station, 'helpMsgOpen') && !read(panel, 'infoMedal'), 'dismiss help only');
 
+    station.handleKeystate(32);
+    check(list.getCurrentTab() === 2 && !read(station, 'helpMsgOpen'), 'Medals to Statistics');
+    panel.handleKeyPress(32);
+    panel.handleKeyPress(256);
+    panel.draw(0, 16);
+    check(list.getCurrentTab() === 2 && !read(panel, 'infoMedal'), 'Statistics is last and has no medal Info');
+    check(read(panel, 'scrollThumbSize') === 0, 'Statistics fits at 640 x 320');
+    var labels = Java.from(read(panel, 'statsLeftColumn'));
+    check(labels[0] == 'Level' && labels[1] == 'Playing time' && labels.join('|').indexOf('Stations visited') < 0,
+          'Statistics starts with level and time, visits belong to Explorer');
+    var elapsed = Status.getPlayingTime();
+    Status.incPlayingTime(1000);
+    panel.draw(0, 16);
+    check(String(read(panel, 'statsRightColumn')[1]) === String(Java.type('AE.Time').timeToHMS(elapsed + 1000)), 'live clock');
+    Status.setPlayingTime(elapsed);
+    panel.handleKeyPress(4);
+    check(list.getCurrentTab() === 1, 'Statistics to Medals');
+    print('PASS: Status, Medals and Statistics navigation and live clock');
+
     var popup = new (Java.type('Main.NewMedalPopup'))(), names = Java.from(MedalIds.names);
     check(names.length === 5 && !Achievements.getMedals()[names.indexOf('Engineer')], 'new game medals');
     names.forEach(function (name, id) {

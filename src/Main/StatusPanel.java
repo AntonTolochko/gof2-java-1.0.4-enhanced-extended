@@ -20,7 +20,7 @@ public final class StatusPanel {
    private TextBox infoMedal;
    private int infoScrollMs;
    private StatusWindow statusWindows = new StatusWindow(
-      new String[]{GlobalStatus.gameText.getText(64), GlobalStatus.gameText.getText(63)}, GlobalStatus.gameText.getText(64)
+      new String[]{GlobalStatus.gameText.getText(64), GlobalStatus.gameText.getText(63), GlobalStatus.gameText.getText(299)}, GlobalStatus.gameText.getText(64)
    );
    private static final int PLAYING_TIME_ROW = 1;
    private String[] statsLeftColumn;
@@ -44,15 +44,8 @@ public final class StatusPanel {
       this.init();
       this.posY = 35;
       this.posX = 9;
-      this.scrollPos = this.posY;
       this.scrollRows = GlobalStatus.screenHeight - this.posY - 16 - 5;
-      this.width = GlobalStatus.screenWidth - 2 * this.posX;
-      this.height = 66 + ImageFactory.faceHeight + 4 + 6 * (Font.getFontSpacingY() + 2) + this.statsLeftColumn.length * (Font.getFontSpacingY() + 2);
-      this.scrollThumbSize = 0;
-      if (this.height > this.scrollRows) {
-         this.scrollThumbSize = (int)((float)this.scrollRows / this.height * this.scrollRows);
-         this.width -= 5;
-      }
+      resetPageScroll();
 
       String var1 = "/data/interface/logos_small.png";
       Image var2 = AEFile.loadImage("/data/interface/logos_small.png", true);
@@ -134,6 +127,23 @@ public final class StatusPanel {
       this.statsRightColumn[8] = "" + Status.minedCores;
    }
 
+   private void resetPageScroll() {
+      this.scrollPos = this.posY;
+      this.width = GlobalStatus.screenWidth - 2 * this.posX;
+      int spacing = Font.getFontSpacingY();
+      if (this.statusWindows.getCurrentTab() == StatusWindow.STATISTICS) {
+         this.height = 2 + this.statsLeftColumn.length * (spacing + 2);
+      } else {
+         // Portrait block followed by the reputation header and two rows.
+         this.height = 22 + ImageFactory.faceHeight + 4 + 26 + 2 * (3 * spacing + 4);
+      }
+      this.scrollThumbSize = 0;
+      if (this.height > this.scrollRows) {
+         this.scrollThumbSize = (int)((float)this.scrollRows / this.height * this.scrollRows);
+         this.width -= 5;
+      }
+   }
+
    public final boolean handleKeyPress(int key) {
       if (this.infoMedal != null) {
          if (key == 256 || key == 16384 || key == 8192) {
@@ -144,9 +154,11 @@ public final class StatusPanel {
          return true;
       }
 
+      int previous = this.statusWindows.getCurrentTab();
       if (key == 4) this.statusWindows.leftAction();
       if (key == 32) this.statusWindows.rightAction();
-      if (this.statusWindows.getCurrentTab() == 1) {
+      if (this.statusWindows.getCurrentTab() != previous) resetPageScroll();
+      if (this.statusWindows.getCurrentTab() == StatusWindow.MEDALS) {
          if (key == 2) this.statusWindows.scrollUp();
          if (key == 64) this.statusWindows.scrollDown();
          if (key == 256 || key == 16384) {
@@ -210,7 +222,8 @@ public final class StatusPanel {
       }
 
       this.statusWindows.draw();
-      if (this.statusWindows.selectedTab == 0) {
+      int tab = this.statusWindows.getCurrentTab();
+      if (tab != StatusWindow.MEDALS) {
          if (this.scrollThumbSize > 0) {
             if ((var1 & 2) != 0) {
                this.scrollPos += var2 / 8;
@@ -227,100 +240,104 @@ public final class StatusPanel {
             }
          }
 
-         StatusPanel var7 = this;
-         var2 = Font.getFontSpacingY();
-         GlobalStatus.graphics.setColor(0);
          GlobalStatus.graphics.setClip(0, this.posY, GlobalStatus.screenWidth, this.scrollRows);
-         int var3 = this.scrollPos;
-         this.drawSubHeader(var3, GlobalStatus.gameText.getText(819));
-         int var10 = var3 + 22;
-         if (this.face == null) {
-            this.face = ImageFactory.faceFromByteArray(Globals.CHAR_KEITH);
+         if (tab == StatusWindow.PROFILE) {
+            drawProfile();
+         } else {
+            drawStatistics();
          }
-
-         ImageFactory.drawChar(this.face, this.posX, var10, 20);
-         Image glasses = this.sunglasses();
-         if (glasses != null) {
-            GlobalStatus.graphics.drawImage(glasses, this.posX + 1, var10 + 1, 20);
-         }
-
-         Ship ship = Status.getShip();
-         int rowHeight = var2 + 2;
-         drawProfileRow(var10, 80, Layout.formatCredits(Status.getCredits()));
-         drawProfileRow(var10 + rowHeight, 77, GlobalStatus.gameText.shipName(ship.getIndex()));
-         drawProfileRow(var10 + 2 * rowHeight, 290, String.valueOf(ship.getFirePower()));
-         drawProfileRow(var10 + 3 * rowHeight, 291, String.valueOf(ship.getCombinedHP()));
-         var3 = var10 + ImageFactory.faceHeight + 4;
-         this.drawSubHeader(var3, GlobalStatus.gameText.getText(298));
-         int var14 = var3 + 26;
-         Standing var19 = Status.getStanding();
-
-         for (int var5 = 0; var5 < 2; var5++) {
-            int var6 = var7.posX + 6;
-            var7.standingLogos.setFrame(var5 == 0 ? 0 : 2);
-            var7.standingLogos.setPosition(var6, var14);
-            var7.standingLogos.paint(GlobalStatus.graphics);
-            var6 += var7.standingLogos.getHeight() + 4;
-            Font.drawString(GlobalStatus.gameText.getText(var5 == 0 ? 229 : 231), var6, var14 + Font.getFontSpacingY() + var7.standingCursor.getHeight(), 1);
-            var7.standingBarOutter.setTransform(0);
-            var7.standingBarOutter.setFrame(var19.isEnemy(var5 == 0 ? 0 : 2) ? 0 : (var19.isFriend(var5 == 0 ? 0 : 2) ? 1 : 2));
-            var7.standingBarOutter.setRefPixelPosition(var6, var14 + var7.standingBarOutter.getHeight());
-            var7.standingBarOutter.paint(GlobalStatus.graphics);
-            var6 += var7.standingBarOutter.getWidth() + 1;
-            var7.standingBarInner.setTransform(0);
-            var7.standingBarInner.setRefPixelPosition(var6, var14 + var7.standingBarOutter.getHeight());
-            var7.standingBarInner.paint(GlobalStatus.graphics);
-            var6 = var7.posX + var7.width - 2;
-            var7.standingLogos.setFrame(var5 == 0 ? 1 : 3);
-            var7.standingLogos.setPosition(var6 - var7.standingLogos.getHeight(), var14);
-            var7.standingLogos.paint(GlobalStatus.graphics);
-            var6 -= 4 + var7.standingLogos.getHeight();
-            Font.drawString(GlobalStatus.gameText.getText(var5 == 0 ? 230 : 232), var6, var14 + Font.getFontSpacingY() + var7.standingCursor.getHeight(), 1, 18);
-            var7.standingBarOutter.setTransform(2);
-            var7.standingBarOutter.setFrame(var19.isEnemy(var5 == 0 ? 1 : 3) ? 0 : (var19.isFriend(var5 == 0 ? 1 : 3) ? 1 : 2));
-            var7.standingBarOutter.setRefPixelPosition(var6, var14 + var7.standingBarOutter.getHeight());
-            var7.standingBarOutter.paint(GlobalStatus.graphics);
-            var6 -= var7.standingBarOutter.getWidth() + 1;
-            var7.standingBarInner.setTransform(2);
-            var7.standingBarInner.setRefPixelPosition(var6, var14 + var7.standingBarOutter.getHeight());
-            var7.standingBarInner.paint(GlobalStatus.graphics);
-            var6 = (GlobalStatus.screenWidth >> 1)
-               - (int)(var19.getStanding(var5 == 0 ? 0 : 1) / 100.0F * (var7.standingBarOutter.getWidth() + 1 + var7.standingBarInner.getWidth()));
-            var7.standingCursor.setRefPixelPosition(var6, var14 + var7.standingBarOutter.getHeight());
-            var7.standingCursor.paint(GlobalStatus.graphics);
-            var14 += 3 * Font.getFontSpacingY() + 4;
-         }
-
-         var7.drawSubHeader(var14, GlobalStatus.gameText.getText(299));
-         int var15 = var14 + 22;
-         this.statsRightColumn[PLAYING_TIME_ROW] = Time.timeToHMS(Status.getPlayingTime());
-
-         for (int var21 = 0; var21 < var7.statsLeftColumn.length; var21++) {
-            Font.drawString(var7.statsLeftColumn[var21], var7.posX + 2, var15, 1, 17);
-            Font.drawString(var7.statsRightColumn[var21], var7.posX + var7.width, var15, 0, 18);
-            var15 += rowHeight;
-         }
-
          GlobalStatus.graphics.setClip(0, 0, GlobalStatus.screenWidth, GlobalStatus.screenHeight);
-         var2 = var7.width;
-         var3 = var7.height;
-         int var20 = var7.scrollPos;
-         int var22 = var7.scrollThumbSize;
-         if (var7.scrollThumbSize > 0) {
-            var3 = (int)((float)(var7.posY - var20) / (var3 - var7.scrollRows) * (var7.scrollRows - var22));
-            GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
-            GlobalStatus.graphics.drawLine(var7.posX + var2 + 3, var7.posY, var7.posX + var2 + 3, var7.posY + var7.scrollRows - 1);
-            GlobalStatus.graphics.setColor(-35072);
-            GlobalStatus.graphics.fillRect(var7.posX + var2 + 2, var7.posY + var3, 3, var22);
-            GlobalStatus.graphics.setColor(-4827904);
-            GlobalStatus.graphics.drawLine(var7.posX + var2 + 2, var7.posY + 1 + var3, var7.posX + var2 + 2, var7.posY + var22 - 2 + var3);
-            GlobalStatus.graphics.drawLine(var7.posX + var2 + 2, var7.posY + var22 - 1 + var3, var7.posX + var2 + 3, var7.posY + var22 - 1 + var3);
-            GlobalStatus.graphics.setColor(-11520);
-            GlobalStatus.graphics.drawLine(var7.posX + var2 + 3, var7.posY + 1 + var3, var7.posX + var2 + 3, var7.posY + var22 - 2 + var3);
-            GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
-         }
+         if (this.scrollThumbSize > 0) drawPageScroll();
+      }
+      Layout.drawFooter(tab == StatusWindow.MEDALS ? GlobalStatus.gameText.getText(212) : "", GlobalStatus.gameText.getText(65));
+   }
+
+   private void drawProfile() {
+      int headerY = this.scrollPos;
+      this.drawSubHeader(headerY, GlobalStatus.gameText.getText(819));
+      int portraitY = headerY + 22;
+      if (this.face == null) {
+         this.face = ImageFactory.faceFromByteArray(Globals.CHAR_KEITH);
       }
 
-      Layout.drawFooter(this.statusWindows.getCurrentTab() == 1 ? GlobalStatus.gameText.getText(212) : "", GlobalStatus.gameText.getText(65));
+      ImageFactory.drawChar(this.face, this.posX, portraitY, 20);
+      Image glasses = this.sunglasses();
+      if (glasses != null) {
+         GlobalStatus.graphics.drawImage(glasses, this.posX + 1, portraitY + 1, 20);
+      }
+
+      Ship ship = Status.getShip();
+      int rowHeight = Font.getFontSpacingY() + 2;
+      drawProfileRow(portraitY, 80, Layout.formatCredits(Status.getCredits()));
+      drawProfileRow(portraitY + rowHeight, 77, GlobalStatus.gameText.shipName(ship.getIndex()));
+      drawProfileRow(portraitY + 2 * rowHeight, 290, String.valueOf(ship.getFirePower()));
+      drawProfileRow(portraitY + 3 * rowHeight, 291, String.valueOf(ship.getCombinedHP()));
+      headerY = portraitY + ImageFactory.faceHeight + 4;
+      this.drawSubHeader(headerY, GlobalStatus.gameText.getText(298));
+      int standingY = headerY + 26;
+      Standing standing = Status.getStanding();
+
+      for (int row = 0; row < 2; row++) {
+         int x = this.posX + 6;
+         this.standingLogos.setFrame(row == 0 ? 0 : 2);
+         this.standingLogos.setPosition(x, standingY);
+         this.standingLogos.paint(GlobalStatus.graphics);
+         x += this.standingLogos.getHeight() + 4;
+         Font.drawString(GlobalStatus.gameText.getText(row == 0 ? 229 : 231), x, standingY + Font.getFontSpacingY() + this.standingCursor.getHeight(), 1);
+         this.standingBarOutter.setTransform(0);
+         this.standingBarOutter.setFrame(standing.isEnemy(row == 0 ? 0 : 2) ? 0 : (standing.isFriend(row == 0 ? 0 : 2) ? 1 : 2));
+         this.standingBarOutter.setRefPixelPosition(x, standingY + this.standingBarOutter.getHeight());
+         this.standingBarOutter.paint(GlobalStatus.graphics);
+         x += this.standingBarOutter.getWidth() + 1;
+         this.standingBarInner.setTransform(0);
+         this.standingBarInner.setRefPixelPosition(x, standingY + this.standingBarOutter.getHeight());
+         this.standingBarInner.paint(GlobalStatus.graphics);
+         x = this.posX + this.width - 2;
+         this.standingLogos.setFrame(row == 0 ? 1 : 3);
+         this.standingLogos.setPosition(x - this.standingLogos.getHeight(), standingY);
+         this.standingLogos.paint(GlobalStatus.graphics);
+         x -= 4 + this.standingLogos.getHeight();
+         Font.drawString(GlobalStatus.gameText.getText(row == 0 ? 230 : 232), x, standingY + Font.getFontSpacingY() + this.standingCursor.getHeight(), 1, 18);
+         this.standingBarOutter.setTransform(2);
+         this.standingBarOutter.setFrame(standing.isEnemy(row == 0 ? 1 : 3) ? 0 : (standing.isFriend(row == 0 ? 1 : 3) ? 1 : 2));
+         this.standingBarOutter.setRefPixelPosition(x, standingY + this.standingBarOutter.getHeight());
+         this.standingBarOutter.paint(GlobalStatus.graphics);
+         x -= this.standingBarOutter.getWidth() + 1;
+         this.standingBarInner.setTransform(2);
+         this.standingBarInner.setRefPixelPosition(x, standingY + this.standingBarOutter.getHeight());
+         this.standingBarInner.paint(GlobalStatus.graphics);
+         x = (GlobalStatus.screenWidth >> 1)
+            - (int)(standing.getStanding(row == 0 ? 0 : 1) / 100.0F * (this.standingBarOutter.getWidth() + 1 + this.standingBarInner.getWidth()));
+         this.standingCursor.setRefPixelPosition(x, standingY + this.standingBarOutter.getHeight());
+         this.standingCursor.paint(GlobalStatus.graphics);
+         standingY += 3 * Font.getFontSpacingY() + 4;
+      }
+   }
+
+   private void drawStatistics() {
+      this.statsRightColumn[PLAYING_TIME_ROW] = Time.timeToHMS(Status.getPlayingTime());
+      int y = this.scrollPos + 2;
+      for (int row = 0; row < this.statsLeftColumn.length; row++) {
+         Font.drawString(this.statsLeftColumn[row], this.posX + 2, y, 1, 17);
+         Font.drawString(this.statsRightColumn[row], this.posX + this.width, y, 0, 18);
+         y += Font.getFontSpacingY() + 2;
+      }
+   }
+
+   private void drawPageScroll() {
+      int x = this.posX + this.width + 2;
+      int offset = (int)((float)(this.posY - this.scrollPos) / (this.height - this.scrollRows) * (this.scrollRows - this.scrollThumbSize));
+      int y = this.posY + offset;
+      int bottom = y + this.scrollThumbSize - 1;
+      GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
+      GlobalStatus.graphics.drawLine(x + 1, this.posY, x + 1, this.posY + this.scrollRows - 1);
+      GlobalStatus.graphics.setColor(-35072);
+      GlobalStatus.graphics.fillRect(x, y, 3, this.scrollThumbSize);
+      GlobalStatus.graphics.setColor(-4827904);
+      GlobalStatus.graphics.drawLine(x, y + 1, x, bottom - 1);
+      GlobalStatus.graphics.drawLine(x, bottom, x + 1, bottom);
+      GlobalStatus.graphics.setColor(-11520);
+      GlobalStatus.graphics.drawLine(x + 1, y + 1, x + 1, bottom - 1);
+      GlobalStatus.graphics.setColor(Layout.uiInnerOutlineColor);
    }
 }
