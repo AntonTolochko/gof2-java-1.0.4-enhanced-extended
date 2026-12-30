@@ -55,6 +55,11 @@ Plan Valkyrie and Supernova additions in small playable groups. Use the approved
 - [ ] **10. Support separate DLC campaigns.** Start with [story routing](tools/Story.js) and [saved progress](docs/saves/README.md). Define campaign entry and completion independently of the original finale.
   **Done when** a test campaign can start, resume and finish from a completed V3 save without losing Void Terror, replaying rewards or overwriting freelance progress.
 
+### Rebalance progression
+
+- [ ] **11. Remove player levels and rebalance the game.** Trace [level progression](src/GoF2/Status.java), [job payouts](src/GoF2/Generator.java), [encounter difficulty](src/GoF2/Level.java) and [saved level and XP fields](src/GoF2/SaveFields.java). Compare early, midgame and post-campaign scenarios before choosing new reward and difficulty rules.
+  **Done when** Enhanced no longer awards, displays or uses player levels, combat and payouts have been playtested across those scenarios, and existing saves retain their ship, credits, medals and mission progress.
+
 Keep the Java ME engine and physics intact. The current target is KEmulator on modern PCs. A standalone Windows port remains a long-term goal.
 
 ## Integration checks
