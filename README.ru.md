@@ -12,7 +12,7 @@
 
 Понадобятся PowerShell 7, полный JDK 8 с Nashorn (`javac.exe` и `jjs.exe`) и инструменты Java ME из [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Для обеих версий нужны `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe` и `tools/preverify2.exe`. Оба EXE должны лежать рядом. Для Enhanced также нужен `libs/jsr75_file.jar` из того же SDK.
 
-Результаты сборки Enhanced и проверок сюжета для конкретных версий указаны в [PR № 7](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7). В полном клоне этой ветки укажите свои пути и запустите команды для нужных вариантов.
+В полном клоне укажите свои пути и запустите команды для нужных вариантов. [Регрессионные проверки](#проверки) собирают отдельные временные JAR.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
@@ -157,6 +157,12 @@ Java-код восстановлен из V3 1.0.4 с помощью [имён �
 
 ## Проверки
 
-[Руководство по тестам](tests/README.md) содержит команды для PowerShell 7 и JDK 8. Соберите обе версии и задайте в `$kem` путь к KEmulator nnx64 2.22.1. Начните с [проверки игры](tests/README.md#environment-and-game-smoke-checks). Для Stock понадобится копия `1.rms`, если хотите проверить загрузку сейва.
+Задайте `JAVA_HOME` и `GOF2_J2ME_SDK`, затем запустите [регрессионные проверки](tests/README.md#run-the-suite) с KEmulator nnx64 2.22.1. Скрипт проверит текущий код на эталонных данных, рабочие каталоги и временные дополнения. Окно эмулятора не откроется.
+
+```powershell
+./Test.ps1 -EmulatorDirectory 'C:\path\to\KEmulator'
+```
+
+Чтобы проверить загрузку и конвертацию старого сейва, передайте через `-LegacySave` отдельную копию записи `1.rms` из Stock. В конце проверьте число пропусков в сводке.
 
 Отдельно проверяются [перенос и восстановление сейвов](docs/saves/README.ru.md#проверки), [мир и иконки](docs/world/README.ru.md#проверки) и [кампания с временными заданиями](docs/story/README.ru.md#проверки). Проверки без окна охватывают отдельные сценарии. Полное прохождение кампании пока не проверено.

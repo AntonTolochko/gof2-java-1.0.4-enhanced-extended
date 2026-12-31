@@ -55,7 +55,9 @@ The single route must visit every stage once in V3 milestone order and end at `c
 
 ## Checks
 
-From the repository root, build the default Enhanced JAR with the [README setup](../../README.md) and set `$kem` to the KEmulator nnx64 directory. The baseline checks cover the 46 stage saves, station hand-ins, 307 dialogue pages, two battles and their random draws. The second JAR adds four temporary stages with a delivery, job counter, rewards and combat. The tests use in-memory input and leave the temporary directory available for inspection.
+The [regression suite](../../tests/README.md#run-the-suite) checks the current route and saved stage keys separately from the fixed V3 cases. For a focused check of an expanded campaign, pass `-- current` to `CheckStory.js` and `CheckStorySave.js`. The latter needs an Enhanced JAR built with the same mission directory.
+
+To reproduce the reference checks manually, start with the unextended campaign. Build the default Enhanced JAR with the [README setup](../../README.md) and set `$kem` to the KEmulator nnx64 directory. The baseline checks cover the 46 stage saves, station hand-ins, 307 dialogue pages, two battles and their random draws. The second JAR adds four temporary stages with a delivery, job counter, rewards and combat. These manual commands leave the temporary directory available for inspection.
 
 ```powershell
 $jjs = "$env:JAVA_HOME/bin/jjs.exe"
