@@ -10,7 +10,7 @@
 
 ## Product direction
 
-Ship [Enhanced Classic and Enhanced Extended](docs/editions/README.md) from [one Java tree](docs/architecture/README.md#edition-build-design). Both keep the revised interface, fixes, Phantom at Ko-on and five gold medals with the Void Terror rewards. Classic uses original V3 mining, prices, recipes and cloaking. Extended keeps the current balance, refinery and Particle Shield with its blueprint and seller. Stock remains the comparison build.
+Ship [Enhanced Classic and Enhanced Extended](docs/editions/README.md) from [one Java tree](docs/architecture/README.md#edition-build-design). Both keep the revised interface, fixes and five gold medals with the Void Terror rewards. Phantom stays available at Ko-on for 315,590 credits regardless of medals. Classic uses original V3 mining, item and blueprint prices, recipes and cloaking. Extended keeps the current balance, refinery and Particle Shield with its blueprint and seller. Stock remains the comparison build.
 
 Current Enhanced is the starting point for Extended. Classic is planned. Capture the differences before changing the Hangar and sellers, then separate catalogs, rules and saves before expanding the game. Keep new content and balance work in Extended unless the scope changes explicitly.
 
