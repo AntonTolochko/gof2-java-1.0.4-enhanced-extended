@@ -72,6 +72,10 @@ See the [three cloaking devices side by side](docs/editions/README.md#cloaking) 
 - Phantom is always stocked at Ko-on. It uses standard ship pricing regardless of medals.
 - Ship prices and trade-in values in the Hangar use the base price with a discount equal to the station’s tech level as a percentage. Phantom’s base price is 332,200 credits, giving a price of 315,590 at tech level 5 on Ko-on.
 
+### Space Lounge buyers
+
+Buyers request cargo only. They never ask for weapons or equipment, including Particle Shield. Their terms stay the same across conversations and reloads until the station refreshes its stock.
+
 ### Medals and rewards
 
 Enhanced has five gold medals. Open **Status → Medals**, select any medal and press **Info** to see its requirements from the start. Use Up and Down to scroll long lists. [Collection progress](docs/medals/README.md#rewards-and-reloads) follows the catalogs in the current build.

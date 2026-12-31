@@ -15,7 +15,8 @@
 Both editions keep the following fixes and safeguards.
 
 - The local map places the player and wormhole markers on the correct orbits. Remote freelance jobs use reachable destinations.
-- A Space Lounge buyer keeps the requested item, quantity and payment across conversations and reloads until station stock changes. Invalid or already purchased blueprint offers cannot charge the player.
+- Space Lounge buyers request **cargo only**. All equipment and weapons are excluded, including Particle Shield. The item, quantity and payment stay fixed across conversations and reloads until station stock changes.
+- Blueprint sellers cannot charge the player for an invalid offer or a plan already owned.
 - [File saves](../saves/README.md#edition-compatibility-plan) keep recovery files after an interrupted write, report autosave failures and block overwriting incompatible or unreadable slots. Both editions support importing original RMS saves.
 
 ## Where the editions differ
@@ -24,7 +25,7 @@ Classic uses the original Java ME 1.0.4 V3 rules for mining, item and blueprint 
 
 | Feature | Enhanced Classic | Enhanced Extended |
 | --- | --- | --- |
-| Equipment and blueprints | 176 original items and 13 plans. No Particle Shield, extra seller or requests for the shield. | 177 items and 14 plans. Mashon Redal sells the Particle Shield plan for 160,000 credits at K’ane and stays after the sale. A Space Lounge buyer can request the shield. |
+| Equipment and blueprints | 176 original items and 13 plans. No Particle Shield or extra seller. | 177 items and 14 plans. Mashon Redal sells the Particle Shield plan for 160,000 credits at K’ane and stays after the sale. |
 | Hangar | Ship → Shop → Blueprints | Ship → Shop → Refinery → Blueprints. Refine 30 t of ordinary ore into 1 t of the corresponding Pure material. Void materials are excluded. |
 | Mining | One core per successful extraction with any drill, subject to cargo space. Original core names. | Up to three with Gunant’s Drill, one with other drills. Info shows Core Yield. Ordinary cores use Pure names. |
 | Prices | V3 item ranges and original sellers’ blueprint prices. The Wolverine plan costs 5,200. | Both price bounds for cores including Void Essence rise fivefold. Plan price overrides apply. The Wolverine plan costs 30,000. |
