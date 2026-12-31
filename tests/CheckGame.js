@@ -424,7 +424,7 @@ function checkItemOrder() {
 
 function checkModelSelection() {
     var generator = Java.type('GoF2.Generator').class;
-    var method = generator.getDeclaredMethod('chooseDeliveryItem', Java.type('GoF2.Item[]').class);
+    var method = generator.getDeclaredMethod('chooseDeliveryItem', Java.type('GoF2.Item[]').class, java.util.Random.class);
     method.setAccessible(true);
     var items = Globals.getItems(), oldRandom = GlobalStatus.random;
     var copy = Arrays.copyOf(items, items.length + 1);
@@ -436,7 +436,7 @@ function checkModelSelection() {
             var id;
             do { id = 97 + expected.nextInt(80); }
             while (!items[id].getSinglePrice() || id === 175 || id === 164 || id === 131);
-            var actual = method.invoke(null, Java.to([copy], 'java.lang.Object[]'));
+            var actual = method.invoke(null, Java.to([copy, GlobalStatus.random], 'java.lang.Object[]'));
             expect(actual.getIndex() === id, 'Delivery pool or RNG changed at pick ' + n);
         }
     } finally { GlobalStatus.random = oldRandom; }
@@ -674,6 +674,42 @@ function loungeWith(agents) {
     field(bar, 'agents').set(bar, agents);
     field(bar, 'popup').set(bar, new (Java.type('GoF2.Popup'))());
     return bar;
+}
+
+function checkBuyerRequests() {
+    Status.startNewGame();
+    Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').EPILOGUE);
+    var generator = new (Java.type('GoF2.Generator'))(), buyer = null;
+    GlobalStatus.random.setSeed(21);
+    for (var i = 0; i < 100 && !buyer; i++) {
+        var agents = generator.createAgents(Status.getStation());
+        for (var j = 0; j < agents.length; j++) if (agents[j].getType() === 5) buyer = agents[j];
+    }
+    expect(buyer && buyer.getMission() !== null, 'Buyer needs a request before first chat');
+    function terms(m) {
+        return [m.getType(), m.getCommodityIndex(), m.getCommodityAmount_(), m.getReward(), m.getBonus()].join('/');
+    }
+    var expected = terms(buyer.getMission()), codec = instance('SaveSerializer');
+    Status.getStation().setBarAgents(Java.to([buyer], 'GoF2.Agent[]'));
+    function save() { return method('SaveSerializer', 'encode', []).invoke(codec); }
+    function visit(bytes, legacySave) {
+        method('SaveSerializer', 'decode', [Java.type('byte[]').class]).invoke(codec, bytes).restore();
+        var people = Status.getStation().getBarAgents(), person = people[0], request = person.getMission();
+        expect(legacySave ? request === null : request !== null && terms(request) === expected,
+               'Unexpected saved request before first chat');
+        for (var k = 0; k < 2; k++) {
+            loungeWith(people).handleKeystate(256);
+            if (request === null) request = person.getMission();
+            expect(request !== null && request === person.getMission(), 'Buyer rerolled on lounge entry');
+        }
+        return terms(request);
+    }
+    var bytes = save();
+    expect(visit(bytes) === expected && visit(bytes) === expected, 'Reload changed buyer terms');
+    Status.getStation().getBarAgents()[0].setMission(null);
+    var legacy = save();
+    expect(visit(legacy, true) === visit(legacy, true), 'Old save rerolled missing request');
+    print('PASS: Space Lounge buyer requests survive conversations and reloads');
 }
 
 function checkWingmanPay() {
@@ -1002,6 +1038,7 @@ if (enhanced) {
     checkMining();
     checkKhador();
     checkBlueprintSales();
+    checkBuyerRequests();
     checkWingmanPay();
     checkCollections();
     checkBlueprintsAndMedals();
