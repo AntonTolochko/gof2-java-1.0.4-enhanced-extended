@@ -1,11 +1,18 @@
 // JDK 8, run in a fresh VM for each build:
 // java -Xverify:all -Djava.awt.headless=true -cp "game.jar;KEmulator.jar;micro3d_sw.jar" jdk.nashorn.tools.Shell tests/CheckGame.js -- stock path/to/1.rms
-// Use "enhanced" for the 177-item build. Enhanced also checks a fresh save without a fixture.
-if (arguments.length < 1 || arguments.length > 2 || !/^(stock|enhanced)$/.test(arguments[0])) {
-    throw new Error('Expected stock or enhanced and an optional save path (.rms or Enhanced .sav)');
+// "stock" and "enhanced" pin the reference catalogs. "current" exercises the
+// Enhanced catalog in the JAR, optionally requiring a specific added item.
+var current = arguments[0] === 'current';
+var enhanced = current || arguments[0] === 'enhanced';
+var addedKey = null, savePath = null;
+if (arguments[1] === '--item') {
+    if (!current || arguments.length !== 3 || !arguments[2]) throw new Error('Expected current --item <key>');
+    addedKey = arguments[2];
+} else {
+    if ((!enhanced && arguments[0] !== 'stock') || arguments.length > 2)
+        throw new Error('Expected stock|enhanced|current [save path]');
+    if (arguments.length === 2) savePath = new java.io.File(arguments[1]).toPath();
 }
-var enhanced = arguments[0] === 'enhanced';
-var savePath = arguments.length === 2 ? new java.io.File(arguments[1]).toPath() : null;
 var FileRead = Java.type('GoF2.FileRead');
 var Globals = Java.type('GoF2.Globals');
 var Status = Java.type('GoF2.Status');
@@ -17,6 +24,12 @@ var Arrays = Java.type('java.util.Arrays');
 
 function expect(condition, message) {
     if (!condition) throw new Error(message);
+}
+
+function staticField(type, name) {
+    var f = java.lang.Class.forName('GoF2.' + type).getDeclaredField(name);
+    f.setAccessible(true);
+    return f.get(null);
 }
 
 function checkClasses() {
@@ -77,18 +90,28 @@ function checkParts(stations) {
 function checkTables() {
     var items = Globals.getItems();
     var ships = Globals.getShips();
-    expect(items.length === (enhanced ? 177 : 176), 'Item count: ' + items.length);
-    expect(ships.length === 37, 'Ship count: ' + ships.length);
+    function checkCount(kind, count, reference) {
+        var expected = current ? staticField(kind + 'Ids', 'keys').length : reference;
+        expect(expected >= reference, 'Missing released ' + kind + ' keys');
+        expect(count === expected, kind + ' count: expected ' + expected + ', got ' + count);
+    }
+    checkCount('Item', items.length, enhanced ? 177 : 176);
+    checkCount('Ship', ships.length, 37);
     for (var i = 0; i < items.length; i++) {
         expect(items[i].getIndex() === i, 'Item ID ' + i);
     }
     for (var ship = 0; ship < ships.length; ship++) {
         expect(ships[ship].getIndex() === ship, 'Ship ID ' + ship);
+        if (current) expect(FileRead.loadShipParts(ship) !== null, 'Missing ship model ' + ship);
     }
-    checkParts(false);
-    checkParts(true);
+    // Added ships and stations can share assemblies, so raw group numbers
+    // only double as lookup IDs on the frozen tables.
+    if (!current) {
+        checkParts(false);
+        checkParts(true);
+    }
     var systems = FileRead.loadSystemsBinary();
-    expect(systems.length === 22, 'System count: ' + systems.length);
+    checkCount('System', systems.length, 22);
     var visited = {};
     for (var systemId = 0; systemId < systems.length; systemId++) {
         var system = systems[systemId];
@@ -106,8 +129,10 @@ function checkTables() {
             expect(model !== null && model.length >= 7, 'Missing station model ' + id);
         }
     }
-    expect(Object.keys(visited).length === 100, 'Incomplete station coverage');
-    print('PASS: ' + items.length + ' items, 37 ships, 22 systems, 100 stations');
+    var stationCount = Object.keys(visited).length;
+    checkCount('Station', stationCount, 100);
+    print('PASS: ' + items.length + ' items, ' + ships.length + ' ships, ' + systems.length +
+          ' systems, ' + stationCount + ' stations');
 }
 
 // Use the runtime path for Enhanced. The pinned Stock source keeps this logic in its UI.
@@ -168,6 +193,13 @@ function instance(name) {
     return ctor.newInstance();
 }
 
+function expectedPlans() {
+    if (!current) return enhanced ? 14 : 13;
+    return Java.from(Globals.getItems()).filter(function(item) {
+        return item.getBluePrintComponentsIds() !== null;
+    }).length;
+}
+
 function checkSave() {
     var array = Java.type('byte[]').class;
     var type = enhanced ? 'SaveSerializer' : 'RecordHandler';
@@ -176,7 +208,7 @@ function checkSave() {
     Status.startNewGame();
     var data = savePath ? java.nio.file.Files.readAllBytes(savePath) : write.invoke(instance(type));
     var record = read.invoke(instance(type), data);
-    var blueprintCount = enhanced ? 14 : 13;
+    var blueprintCount = expectedPlans();
     expect(record.currentStation && record.egoShip && record.specialAgents, 'Incomplete save');
     expect(record.blueprints.length === blueprintCount, 'Restored blueprint count');
     var medalCount = enhanced ? Java.type('GoF2.MedalIds').keys.length : 37;
@@ -195,6 +227,30 @@ function checkSave() {
     print('PASS: Save loaded and reserialized in memory, ' + data.length + ' -> ' + bytes.length +
           ' bytes, ' + blueprintCount + ' blueprints, identical to input: ' + Arrays.equals(data, bytes));
     if (enhanced) checkRecipeProgress(instance(type), read, write);
+}
+
+function checkAddedItem(key) {
+    var ids = Java.type('GoF2.ItemIds');
+    var id = Java.from(staticField('ItemIds', 'keys')).indexOf(key);
+    expect(id > ids.PARTICLE_SHIELD, 'Expected an added item: ' + key);
+    var path = String(config.itemIconPath(id));
+    expect(path.slice(path.lastIndexOf('/') + 1) === key + '.png', 'Icon path for ' + key);
+    var icon = javax.imageio.ImageIO.read(FileRead.class.getResource(path));
+    expect(icon && icon.getWidth() === 37 && icon.getHeight() === 15, 'Icon for ' + key);
+    function validText(value) {
+        return value != null && String(value).trim().length > 0 && String(value) !== '<ERROR|LANG>';
+    }
+    var name = Globals.getItemName(id);
+    expect(validText(name) && String(name) === String(config.extraItemName(id)), 'Name for ' + key);
+    expect(validText(config.description(id, text)), 'Description for ' + key);
+    Status.startNewGame();
+    freshShip();
+    add(id, 1);
+    var codec = instance('SaveSerializer');
+    var bytes = method('SaveSerializer', 'encode', []).invoke(codec);
+    restore(method('SaveSerializer', 'decode', [Java.type('byte[]').class]).invoke(codec, bytes));
+    expect(cargo(id) === 1, 'Lost ' + key + ' on reload');
+    print('PASS: added item ' + key + ' at ' + id + ', name, description, packaged icon and cargo after reload');
 }
 
 function checkRecipeProgress(handler, read, write) {
@@ -283,18 +339,27 @@ function checkEconomy() {
         for (var i = 0; i < items.length; ++i) shop[i] = items[i].makeItem();
         station.setShopItems(shop);
         Status.calcCargoPrices();
-        for each (var product in shop) prices.push(product.getSinglePrice());
+        for each (var product in shop) {
+            var price = product.getSinglePrice();
+            var low = Math.min(product.getMinPrice(), product.getMaxPrice());
+            var high = Math.max(product.getMinPrice(), product.getMaxPrice());
+            expect(price >= low * 0.95 - 1 && price <= high * 1.05 + 1,
+                   'Station price outside the V3 spread for item ' + product.getIndex());
+            prices.push(price);
+        }
         for each (var template in Globals.getShips()) {
             var offer = template.cloneBase();
             offer.adjustPrice();
             prices.push(offer.getPrice());
         }
     });
-    var loadout = Arrays.hashCode(Java.to(moduleStats, 'int[]'));
-    var market = Arrays.hashCode(Java.to(prices, 'int[]'));
-    // Recorded on 5b3abf5 with the default tables, in item/ship ID order.
-    expect(loadout === (enhanced ? -1877921182 : 1307480910), 'Equipment results changed: ' + loadout);
-    expect(market === (enhanced ? 534536279 : 1056600816), 'Market prices changed: ' + market);
+    if (!current) {
+        // Recorded on 5b3abf5 with the default tables, in item/ship ID order.
+        var loadout = Arrays.hashCode(Java.to(moduleStats, 'int[]'));
+        var market = Arrays.hashCode(Java.to(prices, 'int[]'));
+        expect(loadout === (enhanced ? -1877921182 : 1307480910), 'Equipment results changed: ' + loadout);
+        expect(market === (enhanced ? 534536279 : 1056600816), 'Market prices changed: ' + market);
+    }
     var trade = items[155].getCopyInAmmount(0, 100);
     trade.setStationAmount(1);
     Status.setCredits(99);
@@ -334,8 +399,10 @@ function checkShops() {
         expect(Status.getStation() === station && Status.getStation().getShopItems() === inventory,
             'Station lost its inventory on immediate revisit');
     });
-    var signature = Arrays.hashCode(Java.to(snapshot, 'int[]'));
-    expect(signature === -1140377443, 'Station stock changed: ' + signature);
+    if (!current) {
+        var signature = Arrays.hashCode(Java.to(snapshot, 'int[]'));
+        expect(signature === -1140377443, 'Station stock changed: ' + signature);
+    }
     print('PASS: tutorial inventory, station stock and repeat visits');
     GlobalStatus.random = new java.util.Random(1);
     Status.setLastVisitedStations(new (Java.type('GoF2.Station[]'))(3));
@@ -389,8 +456,7 @@ function checkHangar() {
     }
     expect(values(Globals.getItems()[176]) === '55000 ms\n6.91 /s', 'Shield Info');
     expect(values(Globals.getItems()[90]) === '3', 'Drill Info');
-    var bot;
-    for each (var item in Globals.getItems()) if (item.getSort() === 15) bot = item;
+    var bot = Globals.getItems()[Java.type('GoF2.ItemIds').KETAR_REPAIR_BOT];
     expect(bot && values(bot) === '1.67 /s\n1.00 /s', 'Repair bot Info');
     print('PASS: trade-in, equipment transfer and shield, drill and bot Info values');
 }
@@ -408,11 +474,17 @@ function checkItemOrder() {
     var expected = original.slice().sort(function(a, b) {
         return a.getType() - b.getType() || a.getSort() - b.getSort() || a.getIndex() - b.getIndex();
     });
-    function beam(item) { return [9, 10, 11].indexOf(item.getIndex()) >= 0; }
+    var expectedDisplay = current ? original.slice().sort(function(a, b) {
+        return a.getType() - b.getType() || config.displayRank(a.getIndex()) - config.displayRank(b.getIndex());
+    }) : expected;
+    function beam(item) {
+        var id = item.getIndex();
+        return [9, 10, 11].indexOf(current ? config.weaponVisual(id) : id) >= 0;
+    }
     // Default display must match the pre-refactor group/subtype/ID order exactly.
     expect(ids.GOLD === 154 && ids.TITAN === 155 && ids.PARTICLE_SHIELD === 176, 'Released IDs');
     for (var i = 0; i < items.length; i++) {
-        expect(input[i] === original[i] && storage[i] === expected[i] && display[i] === expected[i], 'Item order at ' + i);
+        expect(input[i] === original[i] && storage[i] === expected[i] && display[i] === expectedDisplay[i], 'Item order at ' + i);
         expect(items[i].isBeamLaser() === beam(items[i]), 'Beam family at ' + i);
         var label = beam(items[i]) ? 'Beam Laser' : String(GlobalStatus.gameText.getText(98 + items[i].getSort()));
         expect(String(GlobalStatus.gameText.itemTypeName(items[i])) === label, 'Info label at ' + i);
@@ -429,12 +501,16 @@ function checkModelSelection() {
     var items = Globals.getItems(), oldRandom = GlobalStatus.random;
     var copy = Arrays.copyOf(items, items.length + 1);
     copy[items.length] = items[70]; // An equipment slot outside the original ID range.
+    // The released delivery pool was cargo IDs 97-175 plus Particle Shield.
+    var pool = Java.from(items).filter(function(item) {
+        return item.getType() === 4 || item.getIndex() === 176;
+    });
     var expected = new java.util.Random(47);
     GlobalStatus.random = new java.util.Random(47);
     try {
         for (var n = 0; n < 512; n++) {
             var id;
-            do { id = 97 + expected.nextInt(80); }
+            do { id = current ? pool[expected.nextInt(pool.length)].getIndex() : 97 + expected.nextInt(80); }
             while (!items[id].getSinglePrice() || id === 175 || id === 164 || id === 131);
             var actual = method.invoke(null, Java.to([copy, GlobalStatus.random], 'java.lang.Object[]'));
             expect(actual.getIndex() === id, 'Delivery pool or RNG changed at pick ' + n);
@@ -449,7 +525,7 @@ function checkModelSelection() {
     expect(ship.getHullRepairMs() === 333 && ship.getArmorRepairMs() === 555, 'Bot attributes');
     ship.setEquipment(items[70].makeItem(), 0);
     expect(!ship.hasRepairBot() && ship.getFirstEquipmentOfSort(13).getIndex() === 70, 'Equipment reset');
-    print('PASS: 512 original delivery draws, equipment filtering and repair intervals');
+    print('PASS: 512 delivery draws, equipment filtering and repair intervals');
 }
 
 function checkRefinery() {
@@ -638,12 +714,21 @@ function checkCampaign() {
     print('PASS: campaign setup and saves for stages 0-45, tutorial, map, cargo, wormholes, rewards and free mission slot');
 }
 
+// A custom stage can precede Khador or the finale. Enter through the actual
+// incoming link without assuming every next ID is the previous ID plus one.
+function enterStage(stage) {
+    var previous = current ? Java.from(staticField('StoryData', 'NEXT')).indexOf(stage) : stage - 1;
+    expect(previous >= 0, 'No incoming link to stage ' + stage);
+    Status.setCurrentCampaignMission(previous);
+    Status.nextCampaignMission();
+    expect(Status.getCurrentCampaignMission() === stage, 'Failed to enter stage ' + stage);
+}
+
 function checkKhador() {
     Status.startNewGame();
     freshShip();
     Status.setCurrentStation_andInitSystem_(Galaxy.getStation(10));
-    Status.setCurrentCampaignMission(32);
-    Status.nextCampaignMission();
+    enterStage(Java.type('GoF2.StoryStage').COLLECT_VOID_ESSENCE);
     var mission = Status.getCampaignMission();
     expect(mission.getCommodityIndex() === 175 && mission.getCommodityAmount_() === 5,
            'Khador mission objective');
@@ -756,8 +841,7 @@ function checkWingmanPay() {
     bar.handleKeystate(256);
     expect(agent.isKnown() && !agent.hasAcceptedOffer() && Status.getCredits() === 2 * price, 'Declined offer');
     Status.getStation().setBarAgents(Java.to([agent], 'GoF2.Agent[]'));
-    Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').EPILOGUE);
-    Status.nextCampaignMission();
+    enterStage(Java.type('GoF2.StoryStage').COMPLETE);
     Status.setCredits(0);
     var codec = instance('SaveSerializer');
     var bytes = method('SaveSerializer', 'encode', []).invoke(codec);
@@ -874,12 +958,14 @@ function checkCollections() {
 
     // The map owns the station list. A system flag or a stale visit counter cannot earn Explorer.
     Arrays.fill(Status.systemsVisited, true);
-    Status.setStationsVisited(100);
     var last = Java.type('GoF2.StationIds').THYNOME;
     var flags = Galaxy.getVisitedStations();
+    var total = current ? config.STATION_COUNT : 100;
+    expect(flags.length === total, 'Station visit flag count');
+    Status.setStationsVisited(total);
     for (var i = 0; i < flags.length; i++) if (i !== last) Galaxy.getStation(i).visit();
     var info = String(Achievements.details(medals.EXPLORER));
-    expect(info === medals.descriptions[medals.EXPLORER] + '\n\nProgress: 99/100' &&
+    expect(info === medals.descriptions[medals.EXPLORER] + '\n\nProgress: ' + (total - 1) + '/' + total &&
            !Achievements.getMedals()[medals.EXPLORER], 'Explorer requires all stations, with count only');
     Arrays.fill(Status.systemsVisited, false);
     Galaxy.getStation(last).visit();
@@ -893,7 +979,7 @@ function checkBlueprintsAndMedals() {
     Status.startNewGame();
     freshShip();
     var blueprints = Status.getBluePrints();
-    expect(blueprints.length === 14 && blueprints[13].getIndex() === 176, 'New game blueprint list');
+    expect(blueprints.length === expectedPlans() && blueprints[13].getIndex() === 176, 'New game blueprint list');
     var shield = blueprints[13];
     expect(!shield.unlocked && shield.timesProduced === 0, 'Initial Particle Shield progress');
     var medals = Java.type('GoF2.MedalIds');
@@ -909,7 +995,8 @@ function checkBlueprintsAndMedals() {
            Achievements.takeNewMedal() === -1, 'One notice per newly completed medal after restore');
     blueprints = Status.getBluePrints();
     shield = blueprints[13];
-    for (var i = 0; i < 13; i++) {
+    for (var i = 0; i < blueprints.length; i++) {
+        if (blueprints[i] === shield) continue;
         blueprints[i].unlock();
         blueprints[i].finishProduction();
     }
@@ -984,8 +1071,8 @@ function checkBlueprintsAndMedals() {
     expect(findShip(10, 8), 'Missing VoidX after five gold medals');
     var after = findShip(41, 10);
     expect(after && after.getPrice() === phantom.getPrice(), 'Phantom price changed after gold');
-    print('PASS: Mashon at 159999/160000 credits, repeat dialog, Particle Shield recipe, 14-plan medals, VoidX, Phantom price ' +
-          after.getPrice());
+    print('PASS: Mashon at 159999/160000 credits, repeat dialog, Particle Shield recipe, ' +
+          blueprints.length + '-plan medals, VoidX, Phantom price ' + after.getPrice());
 }
 
 checkClasses();
@@ -1018,22 +1105,25 @@ if (enhanced) {
     expect(String(config.description(176, text)).indexOf('antimatter') >= 0 &&
            String(config.description(165, text)).indexOf('30 tons') >= 0, 'Enhanced descriptions');
     print('PASS: stock and extended names, descriptions and weapon templates');
+    if (addedKey) checkAddedItem(addedKey);
     checkSystemReuse();
     checkShops();
     checkHangar();
     checkItemOrder();
     checkModelSelection();
     var savedRandom = GlobalStatus.random, reference = new java.util.Random(47);
+    var allowed = current ? staticField('ModConfig', 'RANDOM_NPC') : null;
     GlobalStatus.random = new java.util.Random(47);
     for (var draw = 0; draw < 500; draw++) {
         var candidate;
-        do { candidate = reference.nextInt(37); } while ([0,8,9,10,13,14,15].indexOf(candidate) >= 0);
+        do { candidate = reference.nextInt(current ? allowed.length : 37); }
+        while (current ? !allowed[candidate] : [0,8,9,10,13,14,15].indexOf(candidate) >= 0);
         expect(Globals.getRandomEnemyFighter(0) === candidate, 'Random ship ' + draw);
     }
     expect(Globals.getRandomEnemyFighter(1) === 9 && Globals.getRandomEnemyFighter(9) === 8 &&
            GlobalStatus.random.nextInt() === reference.nextInt(), 'Special race selection');
     GlobalStatus.random = savedRandom;
-    print('PASS: 500 stock fighter draws and unchanged RNG state');
+    print('PASS: 500 fighter draws and unchanged RNG state');
     checkRefinery();
     checkMining();
     checkKhador();
@@ -1042,5 +1132,6 @@ if (enhanced) {
     checkWingmanPay();
     checkCollections();
     checkBlueprintsAndMedals();
-    checkCampaign();
+    // The 46 scripted transitions are a reference case. CheckStorySave walks extended routes.
+    if (!current) checkCampaign();
 }

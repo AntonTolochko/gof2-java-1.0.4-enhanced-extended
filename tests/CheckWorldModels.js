@@ -80,6 +80,8 @@ try {
     }
     Status.wormholeSystem = oldSystem;
     Status.wormholeStation = oldStation;
+    if (arguments[0] === 'fixture' && (checked !== 103 || systems.length !== 23))
+        throw 'Expected the orbit fixture with 103 stations in 23 systems';
     print('PASS: player and wormhole markers on ' + checked + ' orbits in ' + systems.length + ' local star maps');
     var Space = Java.type('GoF2.StarSystem'), Base = Java.type('GoF2.PlayerStation');
     for (var i = 0; i < cfg.STATION_COUNT; i++) {

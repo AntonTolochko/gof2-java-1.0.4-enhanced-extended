@@ -12,7 +12,7 @@ Both **Mascot Capsule V3** variants use Java sources, 612 stock files, individua
 
 Use PowerShell 7, a full JDK 8 with Nashorn (`javac.exe` and `jjs.exe`) and the Java ME tools from [DeepOpen code/build](https://github.com/BaalNetbek/DeepOpen/tree/main/code/build). Both variants need `libs/cldc11.jar`, `libs/midp21.jar`, `libs/jsr135.jar`, `libs/mascotv3.jar`, `libs/nokiaui.jar`, `tools/preverify.exe` and `tools/preverify2.exe`. Keep the two executables together. Enhanced also requires `libs/jsr75_file.jar` from the same SDK.
 
-Check the [catalog integration report](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pull/7) for the status of the combined Enhanced build and story tests. From a full checkout of this branch, replace the example paths and run the commands for the variants you need.
+From a full checkout, replace the example paths and run the commands for the variants you need. The [regression suite](#checks) builds its own temporary JARs.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk8'
@@ -155,6 +155,12 @@ The Java sources were reconstructed from V3 1.0.4 with [DeepOpen naming informat
 
 ## Checks
 
-The [test guide](tests/README.md) contains the PowerShell 7 and JDK 8 commands. Build both variants and set `$kem` to the KEmulator nnx64 2.22.1 directory. Start with the [game smoke checks](tests/README.md#environment-and-game-smoke-checks). Supply a copy of `1.rms` to exercise Stock save loading.
+After setting `JAVA_HOME` and `GOF2_J2ME_SDK`, run the [regression suite](tests/README.md#run-the-suite) with KEmulator nnx64 2.22.1. It compares current code against fixed inputs, checks the working catalogs and tests temporary additions without opening the emulator window.
+
+```powershell
+./Test.ps1 -EmulatorDirectory 'C:\path\to\KEmulator'
+```
+
+Add `-LegacySave` with a disposable copy of a Stock `1.rms` record to check loading and conversion. Read the skipped checks in the summary.
 
 Additional checks cover [save migration and recovery](docs/saves/README.md#checks), [world and icons](docs/world/README.md#checks) and the [campaign with temporary missions](docs/story/README.md#checks). The headless tests exercise specific scenarios. A complete playthrough remains unverified.

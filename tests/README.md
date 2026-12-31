@@ -2,7 +2,30 @@
 
 [Agent entry point](../AGENTS.md) · [Build requirements](../README.md#build-on-windows) · [Save formats](../docs/saves/README.md)
 
-Use PowerShell 7 from the repository root. Start in a clean checkout or choose fresh output paths. The commands below target the two default JARs. Build them in this checkout first. A JAR left over from another branch can pass unrelated tests.
+Use PowerShell 7 from the repository root. Set `JAVA_HOME` and `GOF2_J2ME_SDK` to absolute paths as in the [build guide](../README.md#build-on-windows).
+
+## Run the suite
+
+Start with a full Git checkout and the KEmulator nnx64 2.22.1 directory. [Test.ps1](../Test.ps1) builds fresh JARs in a temporary directory, runs each game check in a separate headless JVM and removes the temporary files. It leaves `dist`, the catalogs and the player's profile alone.
+
+```powershell
+$kem = 'C:\path\to\KEmulator'
+./Test.ps1 -EmulatorDirectory $kem
+# To include historical Stock loading and conversion, pass a disposable copy.
+./Test.ps1 -EmulatorDirectory $kem -LegacySave 'C:\fixtures\stock\1.rms'
+```
+
+| Inputs | What runs |
+| --- | --- |
+| Working checkout | Stock and Enhanced builds, item tables and sprites, world, models, Status and medals. `CheckGame.js -- current` follows the Enhanced catalog sizes, recipes and display order. `CheckStory.js -- current` follows the route and compiles every objective. `CheckStorySave.js -- current` compares the extra stage keys and their order with `data/missions/ids.json`. |
+| Fixed [f447ef5 inputs](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/f447ef55f6d0a9693140aa0fa11f7fa0c8c9b69b) | Git supplies only `data`, `assets`, `tables` and `content.json`. The current sources, build tools and tests run against these inputs. The strict Enhanced checks retain 177 items, 14 plans, 46 stages, price and inventory signatures, seeded draws, dialogue and the G2SV digest. Storage and conversion run in an isolated profile. |
+| Temporary additions | A copy of the working catalog gets a tractor beam. `current --item test-beam` checks its new key, text, 37 × 15 PNG and cargo after reload. [Catalog migration](#catalog-migration) exercises two more builds. The fixed inputs also get separate runs with four extra stages and three out-of-order orbits. |
+
+Read the final counts and the reason on each `[SKIP]` line. The counts refer to steps, including builds. A step can run many assertions. Exit code `0` means every executed step passed, possibly with skips. Code `1` means a failure. Code `2` means the JDK tools were unavailable and nothing ran.
+
+- Set `GOF2_KEMULATOR` instead of passing `-EmulatorDirectory` if convenient. Omitting both skips runtime checks. An explicitly supplied directory with missing libraries fails validation. Omitting `-LegacySave` skips the historical record only. Synthetic save tests still run with KEmulator.
+- Without the SDK directory, source checks still run. A ZIP or shallow clone can use [`-StockSource`](../README.md#build-on-windows) for Stock. The fixed suite needs the local `f447ef5` commit. The runner reports missing history and never fetches it.
+- To debug one check, use the commands below. Build the default JARs in this checkout first. The individual commands read `dist` and can pick up files from another branch.
 
 For changes to the converter, follow the [release policy](../docs/saves/README.md#converter-support-policy). Test a Stock record and a save written by the Particle Shield release. Check the delivered ingredients and completed production count for the 14th blueprint.
 
@@ -38,6 +61,8 @@ foreach ($variant in 'stock', 'enhanced') {
 ```
 
 [CheckGame.js](CheckGame.js) exercises data loading, equipment and prices. Enhanced also exercises trading, refining, mining, the campaign, Mashon's sale, Space Lounge buyer requests before first chat and after reload (including missing requests in older saves), crafting, medals and a fresh in-memory save. The direct `Item.transaction` checks leave confirmation and cancellation in `HangarList` untested. Stock prints a save skip unless given a fixture. Read all PASS and SKIP lines. Headless checks cover specific screen states. Actual controller behavior and a full playthrough still require manual testing.
+
+The loop uses strict `stock` and `enhanced` modes. For a JAR with extra items, use `-- current` in the Enhanced invocation. Append `--item <key>` to require one specific extension. The [suite](#run-the-suite) keeps strict checks active separately.
 
 ### Medals
 
@@ -96,5 +121,5 @@ Run [CheckCatalogMigration.ps1](CheckCatalogMigration.ps1) from the repository r
 ## Baselines and reports
 
 - Use the pre-change Enhanced commit as the reference for a refactor. Compare serialized fields, prices, state changes and the next random draw when relevant. Use Stock to investigate original V3 behavior. Verify both hashes with `Get-FileHash -Algorithm SHA256` when claiming byte identity. The build prints hashes without comparing them.
-- [CheckGame.js](CheckGame.js), [CheckStory.js](CheckStory.js) and some golden checks assume specific content counts or bytes. Run them on the known baseline. For an intentional expansion, keep checks for published identities and original cases, add assertions for the new entries and explain any expected fixture change. Some world checks are conditional on catalog size.
+- Keep reference counts and signatures fixed when adding content. Run the [suite](#run-the-suite) and add assertions for the new entries. Only update a reference when a reviewed change explicitly changes the expected behavior. Record the reason and the old and new results.
 - Report the base and candidate commits, variants, tool versions, fixture origin without personal paths, outcomes and skips. Separate tested observations from conclusions based on reading code. Keep detailed logs and temporary profiles outside Git.

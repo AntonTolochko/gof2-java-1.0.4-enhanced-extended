@@ -27,9 +27,9 @@ These milestones are in `main` as of `122d838`. See [gameplay changes](README.md
 
 ### Stabilize Enhanced
 
-Tasks 1–6 preserve V3 behavior, physics, save compatibility and intentional Enhanced changes. Separate fixes, balance changes and local naming cleanup into their own commits. Keep test content out of the shipped catalogs.
+All stabilization tasks preserve V3 behavior, physics, save compatibility and intentional Enhanced changes. In tasks 2–6, give the code you touch meaningful names while its purpose is clear. Keep renames, structural changes, fixes and balance adjustments in separate commits. Keep test content out of the shipped catalogs.
 
-- [ ] **1. Unify regression checks.** Start by building [Stock and Enhanced](README.md#build-on-windows) and recording the current [test commands](tests/README.md) and outcomes. Add a single `Test.ps1` entry point for frozen reference cases, current catalogs and temporary extensions. Split fixed counts in [CheckGame.js](tests/CheckGame.js) and [CheckStory.js](tests/CheckStory.js) from checks that should scale.
+- [x] **1. Unify regression checks.** [Test.ps1](Test.ps1) builds [Stock and Enhanced](README.md#build-on-windows) and runs the [regression suite](tests/README.md#run-the-suite) on frozen inputs, current catalogs and temporary extensions. [CheckGame.js](tests/CheckGame.js) and [CheckStory.js](tests/CheckStory.js) keep reference counts separate from checks that scale.
   **Done when** a clean checkout reports passes, failures and skipped prerequisites, failures return a nonzero exit code and an extra item passes without weakening reference coverage.
 - [ ] **2. Separate Hangar operations from input.** Test confirmation and cancellation through [HangarList](src/Main/HangarList.java) before moving shared operations into [HangarTransactions](src/GoF2/HangarTransactions.java), [Ship](src/GoF2/Ship.java) or [BluePrint](src/GoF2/BluePrint.java).
   Make [StatusWindow](src/Main/StatusWindow.java) and HangarList direct subclasses of [TabbedWindow_](src/Main/TabbedWindow_.java). Share tab drawing in the base class and keep trading logic in the Hangar. The number of tabs must not determine which screen is open.
@@ -42,6 +42,9 @@ Tasks 1–6 preserve V3 behavior, physics, save compatibility and intentional En
   **Done when** tests flag a plan with no unlock path, an unreachable station and an unobtainable core, and valid additions allow all five medals, gold sunglasses and the VoidX offer.
 - [ ] **6. Prove the extension workflow.** Extend the [catalog migration](tests/CheckCatalogMigration.ps1) and [story fixtures](tests/StoryFixture.js). Add temporary equipment with an icon, a ship, a destination and a mission using existing mechanics.
   **Done when** data and compatible art suffice to acquire and use the gear, fly the ship, dock and complete the mission. Verify progress after reload and catalog reordering, then recheck both default builds.
+- [ ] **6a. Remove decompiler artifacts and clarify names before expanding content.** Use the coverage from tasks 1–6 to review [Main](src/Main) and [GoF2](src/GoF2) one subsystem at a time. Trace callers, generated code and reflective lookups before renaming fields, methods, parameters and locals. Replace placeholders such as `var1` and misleading names with terms that describe the operation, value and units.
+  Remove proven dead code, redundant assignments and decompiler noise. Extract clearly named operations from long methods where responsibilities differ. Follow the [code conventions](docs/architecture/README.md#code-conventions) and preserve external names, resource paths, catalog keys and save formats.
+  **Done when** each subsystem has been reviewed, remaining ambiguous names or compatibility exceptions are explained, and tests and both language guides use the new names. Run the [regression suite](tests/README.md#run-the-suite) and repeat the task 6 scenarios to verify unchanged gameplay and saved progress.
 
 ### Expand content
 

@@ -1,8 +1,41 @@
-// jjs tools/World.js tools/Story.js tests/CheckStory.js
+// jjs tools/World.js tools/Story.js tests/CheckStory.js [-- reference|current [missions [items]]]
 load('tools/ItemCatalog.js');
-(function() {
-    var rows = Story.load(java.nio.file.Paths.get('data/missions'));
+(function(args) {
+    var mode = args.length ? args[0] : 'reference';
+    if (args.length > 3 || (mode !== 'reference' && mode !== 'current'))
+        throw 'Expected reference or current and optional mission and item directories';
+    World.configure('data/world');
+    var rows = Story.load(java.nio.file.Paths.get(args[1] || 'data/missions'));
+    var config = ItemCatalog.read(java.nio.file.Paths.get('content.json'));
+    var items = ItemCatalog.compile(ItemCatalog.load(args[2] || 'data/items'), true,
+                                    config.mining ? config.mining.corePriceMultiplier : 1);
     function check(ok, label) { if (!ok) throw 'Story: ' + label; }
+
+    // Follow the compiled links in play order, independently of the order in ids.json.
+    var route = Story.route(rows), legacy = World.keys.stages;
+    var id = 0, milestone = -1;
+    for (var step = 0; step < rows.length; step++) {
+        var stage = rows[id], next = route.next[id];
+        check(stage, 'missing stage ' + id);
+        Story.compile(stage, items);
+        if (id < legacy.length) {
+            milestone++;
+            check(id === milestone && stage.key === legacy[id], 'V3 identity ' + id);
+        }
+        check(route.progress[id] === milestone, 'milestone for ' + stage.key);
+        check(next === -1 ? stage.key === 'complete' && stage.next === null :
+              rows[next] && rows[next].key === stage.next, 'next link for ' + stage.key);
+        id = next;
+    }
+    check(id === -1 && milestone === legacy.length - 1, 'incomplete route');
+    if (mode === 'current') {
+        print('PASS: story links, objectives and milestones for ' + legacy.length + ' V3 stages and ' +
+              (rows.length - legacy.length) + ' additions');
+        return;
+    }
+
+    // Mutation tests and fixed slot numbers below use only the unextended V3 route.
+    check(rows.length === 46 && route.next[45] === -1, 'terminal stage');
     function reject(edit, reason) {
         var copy = JSON.parse(JSON.stringify(rows));
         edit(copy);
@@ -12,11 +45,6 @@ load('tools/ItemCatalog.js');
         }
         throw 'Accepted invalid campaign: ' + reason;
     }
-    var route = Story.route(rows);
-    check(rows.length === 46 && route.next[45] === -1, 'terminal stage');
-    rows.forEach(function(row, id) {
-        check(row.key === World.keys.stages[id] && route.progress[id] === id, 'V3 identity ' + id);
-    });
     reject(function(r) { r.pop(); }, 'Invalid V3 stage at slot 45');
     reject(function(r) { r[5].key = 'replacement'; }, 'Invalid V3 stage at slot 5');
     reject(function(r) { r[5].next = 'missing'; }, 'Invalid next');
@@ -28,10 +56,6 @@ load('tools/ItemCatalog.js');
         r.push({key:'interrupt', next:r[41].key});
         r[40].next = 'interrupt';
     }, 'scripted transition');
-    var config = ItemCatalog.read(java.nio.file.Paths.get('content.json'));
-    var items = ItemCatalog.compile(ItemCatalog.load('data/items'), true,
-                                    config.mining ? config.mining.corePriceMultiplier : 1);
-    rows.forEach(function(r) { Story.compile(r, items); });
     var khador = Story.compile(rows[33], items);
     check(items[khador.item].key === 'void-essence' && khador.goal === 5 &&
           items[khador.blueprint].key === 'khador-drive', 'Khador objective and reward');
@@ -70,4 +94,4 @@ load('tools/ItemCatalog.js');
     check(route.next[15] === 47 && route.next[47] === 46 && route.next[46] === 16, 'next links');
     check(route.progress[47] === 15 && route.progress[46] === 15 && route.progress[16] === 16, 'milestones');
     print('PASS: story IDs, route validation, reverse insertions, milestone gates and ending');
-})();
+})(arguments);
