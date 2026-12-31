@@ -2,6 +2,8 @@
 
 [Русский](README.ru.md) · [Build](../../README.md) · [All guides](../README.md)
 
+The paths, commands and v3 format below apply to the current Enhanced build. See the [edition compatibility plan](#edition-compatibility-plan) for the future split.
+
 ## Locate and transfer a slot
 
 In KEmulator nnx64 2.22.1, open the emulator profile. Portable installs normally use the emulator directory. Installed Windows builds use `%APPDATA%\KEmulator`. Look for `file/root/private_Main_GOF2MIDlet/` under that profile. The emulator supplies the private directory through `fileconn.dir.private`.
@@ -97,6 +99,23 @@ G2SV v3 rejects unknown or duplicate medal keys before recalculation. RMS import
 The menu verifies the checksum of the entire v3 file and decodes only `META`. It looks up the station name in the catalog. Only `PLYR` stores the balance. The game applies a selected save after decoding and validating it.
 
 [FileStorage](../../src/GoF2/FileStorage.java) verifies a staged `.tmp`, moves the old file to `.bak`, installs the new file and checks it again. If interrupted with no primary, the reader uses `.bak`. Successful saves remove the backup. If only a `.tmp` remains or the main file fails its checksum, the game marks the slot **Unreadable** and blocks writes. If the primary is corrupt, copy all files for the slot before attempting manual recovery.
+
+## Edition compatibility plan
+
+The [edition split](../editions/README.md) changes recipe ingredients and the objective of a saved mission. Matching product or stage keys alone cannot make progress interchangeable. These rules apply when the two builds become available.
+
+Keep the current private paths for Extended. Give Classic its own `classic/saves/` and `classic/settings.dat` under the private directory. Use the same layout in [FileStorage](../../src/GoF2/FileStorage.java) and [ImportSaves](../../tools/ImportSaves.java), including autosave, `.tmp` and `.bak`. Verify the resolved paths with both JARs in one isolated KEmulator profile. Different JAR names alone provide no isolation.
+
+Write **G2SV v4** with a required edition key (`classic` or `extended`) in `META`. A v3 reader skips unknown sections, so an optional extra section would allow old builds to miss the restriction. Check the version and edition on preview, recovery, load and before any overwrite. Protect incompatible slots as **Unsupported**, including during autosave. Never discard unknown gear, plans or active missions to make a save fit.
+
+| Input | Classic | Extended |
+| --- | --- | --- |
+| Original 1.0.4 RMS | Import all 13 plans with V3 ingredients. Keep Khador’s 50 Void Crystals. | Apply the existing recipe migration and convert only Khador’s objective to 5 Void Essence. |
+| Published `v1.0.4-particle.1` RMS | Reject the whole record. | Preserve the shield plan, delivered materials and production count. |
+| Current unmarked G2SV v3 | Reject. | Read compatible slots directly. Write v4 on the next save. |
+| G2SV v4 | Accept only `classic`. | Accept only `extended`. |
+
+Use the [desktop converter](../../tools/LegacySaveReader.java) for RMS only. Require a matching target JAR, label outputs by edition and preserve originals. Keep the [published-format policy](#converter-support-policy). No automatic transfer between editions is planned. Retain a copy before upgrading because the current v3 game cannot open v4.
 
 ## Checks
 

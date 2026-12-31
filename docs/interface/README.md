@@ -4,6 +4,8 @@
 
 ## Tabs and input
 
+The table shows today’s Enhanced layout. For the [planned editions](../editions/README.md), Extended keeps this order. Classic goes directly from Shop to Blueprints and omits the Refinery action, prompts and Core Yield row. Both keep the same Status tabs.
+
 | Screen | Left to right, with internal indices | Where to change it |
 | --- | --- | --- |
 | Hangar | Ship (0) → Shop (1) → Refinery (5) → Blueprints (2) | [HangarWindow](../../src/Main/HangarWindow.java) routes input through Refinery. [HangarList](../../src/Main/HangarList.java) draws the order in `HANGAR_TABS`. |

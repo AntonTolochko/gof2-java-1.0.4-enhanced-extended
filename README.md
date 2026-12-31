@@ -1,10 +1,15 @@
-# Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
+# Galaxy on Fire 2 Java ME 1.0.4 Enhanced
 
 **Languages** · English · [Русский](README.ru.md) · [Continue development](AGENTS.md#start-without-chat-history) · [Open pull requests](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls)
 
 We target **KEmulator on modern PCs**. Support for legacy phones is out of scope. We are refactoring the reconstructed source and fixing bugs while preserving original V3 gameplay and the [intentional changes in Enhanced](#gameplay-changes). Content expansion comes after this work. A standalone Windows port is a long-term goal.
 
-Both **Mascot Capsule V3** variants use Java sources, 612 stock files, individual item icons and JSON tables. Enhanced is the default build. Neither variant requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
+We plan [two editions of Enhanced](docs/editions/README.md). Both keep the revised interface, bug fixes, Phantom at Ko-on and five gold medals, including the black sunglasses and wingman payments for Void Terror.
+
+- **Enhanced Classic** keeps the original V3 equipment, mining, prices, recipes and cloaking.
+- **Enhanced Extended** keeps the current balance changes, refinery and Particle Shield with its blueprint and seller.
+
+**Available today.** The default Enhanced build is the starting point for Extended. Classic is still planned. Stock is the clean **Mascot Capsule V3** comparison build. Enhanced and Stock use Java sources, 612 stock files, individual item icons and JSON tables. Neither requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
 [**Guides**](docs/README.md) · [Sources and assets](docs/sources/README.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture/README.md) · [Tests](tests/README.md)
 
@@ -37,6 +42,8 @@ Both variants use the current base definitions in `data/items` and `data/world`,
 **[Saves in KEmulator](docs/saves/README.md).** Enhanced uses G2SV v3. Close the game and use the [converter](tools/ImportSaves.ps1) to import RMS saves.
 
 ## Gameplay changes
+
+The following details describe the current Enhanced build. See the [edition comparison](docs/editions/README.md#where-the-editions-differ) for the planned Classic rules.
 
 ### Particle Shield and blueprint
 

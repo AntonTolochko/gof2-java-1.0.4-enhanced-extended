@@ -1,10 +1,15 @@
-# Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
+# Galaxy on Fire 2 Java ME 1.0.4 Enhanced
 
 **Языки** · [English](README.md) · Русский · [Как продолжить разработку](AGENTS.md#start-without-chat-history) · [Открытые запросы на слияние](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls)
 
 Целевая среда — **KEmulator на современном ПК**. Поддержку старых телефонов не планируем. Сначала приведём в порядок восстановленный код и исправим ошибки, сохранив логику V3 и [намеренные изменения Enhanced](#изменения-в-игре). Затем займёмся новым контентом. Долгосрочная цель — версия для Windows без эмулятора.
 
-Обе версии **Mascot Capsule V3** собираются из Java-кода, 612 штатных файлов, отдельных иконок предметов и таблиц JSON. Исходный JAR игры не требуется. По умолчанию собирается мод. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
+Планируем [два издания Enhanced](docs/editions/README.ru.md). В обоих останутся обновлённый интерфейс, исправления ошибок, продажа Phantom на Ko-on и пять золотых медалей. За Void Terror Кит получит чёрные очки, а пилоты сопровождения будут платить игроку при найме.
+
+- **Enhanced Classic** сохранит исходный набор оборудования, добычу, цены, рецепты и маскировку из V3.
+- **Enhanced Extended** сохранит нынешние изменения баланса, переработку руды и Particle Shield с чертежом и продавцом.
+
+**Что доступно сейчас.** По умолчанию собирается Enhanced — основа Extended. Сборки Classic пока нет. Stock служит эталоном чистой **Mascot Capsule V3**. Для Enhanced и Stock используются Java-код, 612 штатных файлов, отдельные иконки предметов и таблицы JSON. Исходный JAR игры не требуется. Сейв и раскладка KEmulator остаются только в [архивах релизов](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases).
 
 [**Руководства**](docs/README.ru.md) · [Исходники и ресурсы](docs/sources/README.ru.md) · [План](ROADMAP.md) · [Архитектура](docs/architecture/README.ru.md) · [Проверки](tests/README.md)
 
@@ -37,6 +42,8 @@ $env:GOF2_J2ME_SDK = 'C:\path\to\DeepOpen-main\code\build'
 **[Сохранения в KEmulator](docs/saves/README.ru.md).** Enhanced использует G2SV v3. Для переноса RMS закройте игру и запустите [конвертер](tools/ImportSaves.ps1).
 
 ## Изменения в игре
+
+Ниже описана текущая сборка Enhanced. Будущие правила Classic приведены в [сравнении изданий](docs/editions/README.ru.md#чем-отличаются-издания).
 
 ### Particle Shield и чертёж
 

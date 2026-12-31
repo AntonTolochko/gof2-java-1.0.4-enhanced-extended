@@ -46,7 +46,7 @@ Names use text IDs 569–744 for stock items. Keep these positions fixed. Recipe
 
 | File | Purpose | Editing rule |
 | --- | --- | --- |
-| [legacy-slots.json](../../tools/legacy-slots.json) | Fixed positions for Stock RMS | Leave unchanged. Stock uses items 0–175. Enhanced keeps Particle Shield at 176 and appends additional definitions sorted by key. |
+| [legacy-slots.json](../../tools/legacy-slots.json) | Fixed positions for Stock RMS | Leave unchanged. Stock uses items 0–175. Current Enhanced keeps Particle Shield at 176 and appends additional definitions sorted by key. In the [edition plan](../architecture/README.md#edition-build-design), these additions belong to Extended. |
 | [order.json](../../data/items/order.json) | Enhanced Shop and equipment selection from cargo | Move a section within a group or a key within its type. Unlisted items follow their peers in compiled order. |
 | [item-fields.json](../../tools/item-fields.json) | V3 groups, subtypes and accepted attributes | Preserve serialized indices. Use the display file for sorting. |
 

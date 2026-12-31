@@ -118,6 +118,20 @@ Run [CheckCatalogMigration.ps1](CheckCatalogMigration.ps1) from the repository r
 ./tests/CheckCatalogMigration.ps1 -EmulatorDirectory $kem
 ```
 
+## Edition acceptance checks
+
+These are planned checks for [roadmap tasks 1d and 3d–3g](../ROADMAP.md#stabilize-enhanced). The [current suite](#run-the-suite) runs Stock and Enhanced. Keep its fixed gameplay expectations for Extended, retain a v3 read fixture with the old digest and record v4 write expectations separately. Compare Classic’s original mechanics against V3. Run shared checks against both editions.
+
+| Area | Evidence required for the first two editions |
+| --- | --- |
+| Build and catalogs | Build Classic and Extended in both orders from the same checkout. Check labels, outputs, packaged icons, display order and stable keys. Expect [176 items and 13 plans versus 177 and 14](../docs/editions/README.md#where-the-editions-differ). Reject Stock with an edition, an unknown edition and an active recipe referencing an excluded item. Recheck Stock unchanged. |
+| Shared interface and rewards | Navigate Hangar and Status in both directions. Check Info, scrolling and no obsolete tabs. Buy Phantom at Ko-on for 315,590 with no medal prerequisite. Run the [medal checks](#medals) with the active plans. Verify black sunglasses and payment to the player at zero credits after Void Terror, then gold sunglasses and VoidX after all five. Repeat after reload. |
+| Shield and seller | In Classic, check the catalog, shops, K’ane lounge, dialogue, jobs and Engineer list for any trace of the shield or its seller. In Extended buy once for 160,000, revisit Mashon, craft, equip and reload. Completing only the 13 original plans earns Engineer in Classic and leaves one outstanding in Extended. |
+| Ore and prices | Drill with Gunant’s Drill at zero, one and three free tons. Expect 0/1/1 cores in Classic and 0/1/3 in Extended, before ore. Compare both price bounds of all cores including Void Essence and the Wolverine offer (5,200 or 30,000). Classic must have no refinery action, tab or prompts. In Extended check 29 t, 30 t, cancellation, Void exclusion and no Geologist credit from refining. |
+| Recipes and campaign | Compare every ingredient and quantity. Save before and after the Khador hand-in. Check the text and try delivering one unit too few. Verify that 50 Void Crystals in Classic or 5 Void Essence in Extended are consumed and applied to the recipe exactly once, with `investedCredits == 0`. Preserve the unrelated delivery in [StoryFixture](StoryFixture.js). Use an original plan as its reward in Classic and keep the Particle Shield case in Extended. |
+| Cloaking | Check Info and flight timers for all three devices at expiry and on manual shutdown. For [Shadow Ninja](../data/items/cloaking-devices/yin-co-shadow-ninja.json), duration and recharge are 46/40 seconds in Classic and 40/10.5 seconds in Extended. Only Classic counts time already spent cloaked toward recharge after manual shutdown. Check maximum prices of 71,699 and 91,699 respectively. |
+| Saves | Exercise every [compatibility case](../docs/saves/README.md#edition-compatibility-plan) with copies. Alternate games in the same disposable profile. Check manual slots, autosave, settings and interrupted writes. Copy a foreign slot into the other game, including a backup-only case. Check rejection without state changes or file replacement, even before acquiring the shield. |
+
 ## Baselines and reports
 
 - Use the pre-change Enhanced commit as the reference for a refactor. Compare serialized fields, prices, state changes and the next random draw when relevant. Use Stock to investigate original V3 behavior. Verify both hashes with `Get-FileHash -Algorithm SHA256` when claiming byte identity. The build prints hashes without comparing them.

@@ -6,6 +6,8 @@ Stock keeps the [37 original medals](https://github.com/AntonTolochko/gof2-java-
 
 ## Where progress comes from
 
+All five medals and their rewards are shared in the [edition plan](../editions/README.md). Engineer and its Info list must use only the active plans. The first Classic catalog requires 13 completed products. Extended requires 14, including Particle Shield.
+
 [Achievements](../../src/GoF2/Achievements.java) uses the same collection counts and completion checks for awards and Info. Each successful event checks the affected medal. [ModStation](../../src/Main/ModStation.java) drains the pending notifications one at a time at the station.
 
 | Medal and key | Trigger | Evidence used by the game |

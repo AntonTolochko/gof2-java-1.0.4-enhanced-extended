@@ -2,6 +2,7 @@
 
 [English](README.md) · [Руководство игрока и сборка](../README.ru.md) · [План](../ROADMAP.md) · [Проверки](../tests/README.md)
 
+- [Enhanced Classic и Enhanced Extended](editions/README.ru.md)
 - [Исходники и готовые ресурсы](sources/README.ru.md)
 - [Сборка, устройство игры и стиль кода](architecture/README.ru.md)
 - [Вкладки, разметка и прокрутка в ангаре и Status](interface/README.ru.md)

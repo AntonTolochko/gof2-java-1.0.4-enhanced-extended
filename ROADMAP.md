@@ -8,6 +8,12 @@
 2. Follow the [branch workflow](AGENTS.md#branch-lifecycle). Refer to the task by number and title in the PR. Use the [PR template](.github/pull_request_template.md) to report the tested revision, results and skips in the PR description. For partial work, leave the box open and record the next concrete action and any blocker.
 3. Once the acceptance checks pass, change `[ ]` to `[x]` in the PR that finishes the task. Advance to the next task only after the completed task reaches `main`. Keep the task in place and preserve its number. If prior work already meets a task, verify it and cite the evidence instead of repeating it.
 
+## Product direction
+
+Ship [Enhanced Classic and Enhanced Extended](docs/editions/README.md) from [one Java tree](docs/architecture/README.md#edition-build-design). Both keep the revised interface, fixes, Phantom at Ko-on and five gold medals with the Void Terror rewards. Classic uses original V3 mining, prices, recipes and cloaking. Extended keeps the current balance, refinery and Particle Shield with its blueprint and seller. Stock remains the comparison build.
+
+Current Enhanced is the starting point for Extended. Classic is planned. Capture the differences before changing the Hangar and sellers, then separate catalogs, rules and saves before expanding the game. Keep new content and balance work in Extended unless the scope changes explicitly.
+
 ## Completed milestones
 
 These milestones are in `main` as of `122d838`. See [gameplay changes](README.md#gameplay-changes) for current balance and rewards.
@@ -27,7 +33,7 @@ These milestones are in `main` as of `122d838`. See [gameplay changes](README.md
 
 ### Stabilize Enhanced
 
-All stabilization tasks preserve V3 behavior, physics, save compatibility and intentional Enhanced changes. In tasks 2–6, give the code you touch meaningful names while its purpose is clear. Keep renames, structural changes, fixes and balance adjustments in separate commits. Keep test content out of the shipped catalogs.
+Preserve V3 physics and each edition’s defined behavior and save compatibility. In tasks 2–6, give the code you touch meaningful names while its purpose is clear. Keep renames, structural changes, fixes and balance adjustments in separate commits. Keep test content out of the shipped catalogs.
 
 Lettered tasks run in the order shown. Start with the rules needed for the Hangar refactor, then update the [English](docs/README.md) and [Russian](docs/README.ru.md) guides as each subsystem changes.
 
@@ -39,36 +45,46 @@ Lettered tasks run in the order shown. Start with the rules needed for the Hanga
   **Done when** examples distinguish station stock, cargo quantity, hold capacity and current load, and explain how to name prices, rates and durations without changing published keys.
 - [ ] **1c. List critical gameplay invariants.** Extend [decisions to preserve](docs/architecture/README.md#decisions-to-preserve) with observable rules for cancelling trades, granting rewards once, preserving random draw order and restoring progress by key.
   **Done when** each rule links to the code that enforces it and a [regression check](tests/README.md) or an explicit test gap. Include the state to compare before and after cancelling a Hangar trade.
+- [ ] **1d. Capture the edition differences before refactoring.** Turn the [edition matrix](docs/editions/README.md#where-the-editions-differ) into reproducible V3 and current Enhanced cases. Use Stock for the original mechanics and Enhanced for shared improvements and Extended behavior.
+  **Done when** fixtures cover prices, mining, recipes, Khador’s hand-in, both cloak shutdown paths, tab order, offers and medals. Record pre-split v3 save samples using synthetic data. Report which [edition checks](tests/README.md#edition-acceptance-checks) still need Classic.
 - [ ] **2. Separate Hangar operations from input.** Test confirmation and cancellation through [HangarList](src/Main/HangarList.java) before moving shared operations into [HangarTransactions](src/GoF2/HangarTransactions.java), [Ship](src/GoF2/Ship.java) or [BluePrint](src/GoF2/BluePrint.java).
-  Make [StatusWindow](src/Main/StatusWindow.java) and HangarList direct subclasses of [TabbedWindow_](src/Main/TabbedWindow_.java). Share tab drawing in the base class and keep trading logic in the Hangar. The number of tabs must not determine which screen is open.
+  Make [StatusWindow](src/Main/StatusWindow.java) and HangarList direct subclasses of [TabbedWindow_](src/Main/TabbedWindow_.java). Share tab drawing in the base class and keep trading logic in the Hangar. Test one navigation and drawing order with and without Refinery. The number of tabs must not determine which screen is open.
   **Done when** buying, selling, full holds, insufficient funds and partial ingredient transfers give identical credits, stock, cargo, load and production progress before and after the refactor, including reload. Verify tab switching and scrolling in both screens, including medal details and the absence of trade columns in Status.
 - [ ] **2a. Map subsystem dependencies.** Extend the [architecture walkthrough](docs/architecture/README.md#follow-one-behavior-end-to-end) with the direction of calls and ownership of mutable state across screens, game rules, generated catalogs and persistence.
   **Done when** the map traces a confirmed trade and a mission reward from input to saved state and back to the UI after reload, with links to the responsible classes and tests.
 - [ ] **2b. Track unresolved decompiler names.** Start a register in the architecture guide with ambiguous symbols found during task 2. Add entries as later refactors uncover them and use the register in task 6a.
   **Done when** each entry identifies the symbol, known callers, evidence for its meaning and the check needed to confirm a rename. Distinguish unresolved names from names retained for compatibility.
 - [ ] **3. Make NPC offers editable.** Trace [stock agents](tables/stock/txt/agents.json), [Mashon’s settings](content.json) and [SpaceLounge](src/Main/SpaceLounge.java). Move Mashon to a reusable seller definition.
-  **Done when** a second test seller needs only data, invalid offers cannot charge the player, and Mashon keeps his appearance, dialogue and station, stays after purchase and never sells the same plan twice, including after reload.
+  **Done when** an empty list leaves the original offers intact, a second test seller needs only data and invalid offers cannot charge the player. Mashon keeps his appearance, dialogue and station, stays after purchase and never sells the same plan twice, including after reload.
 - [ ] **3a. Check documentation links automatically.** Add a local check for relative paths, filename case and heading anchors in Markdown, including links between languages.
   **Done when** the repository passes and temporary examples with a missing file, wrong case or broken anchor fail with the source file, line and target.
 - [ ] **3b. Automate code style checks.** Apply the mechanical rules from task 1a to changed code. Keep generated files and unrelated legacy formatting out of the review.
   **Done when** a documented local command accepts valid Java ME code, reports a deliberate violation with its file, line and rule, and leaves the working tree unchanged.
 - [ ] **3c. Run regression tests in GitHub Actions.** Run the link and style checks and [Test.ps1](Test.ps1) on pull requests. Use full history and JDK 8 with Nashorn. Document which checks need the Java ME SDK or KEmulator and use synthetic fixtures in CI.
   **Done when** a clean PR passes, a deliberate regression fails, and the summary distinguishes executed checks from skips. Fail the job if a required check did not run. Keep personal profiles and saves out of CI.
+- [ ] **3d. Resolve the two catalogs at build time.** Implement the [edition selection](docs/architecture/README.md#edition-build-design) inside the generators first. Separate shared changes from Extended overrides and remove mandatory Particle Shield references in the game and build tools.
+  **Done when** isolated build tests compile 176 items and 13 plans for Classic and 177 and 14 for Extended. Check stable IDs, icons, display order, names, prices, recipes, sellers and delivery pools. Broken references fail the build. Stock and the public Enhanced build still pass.
+- [ ] **3e. Restore original rules in Classic.** Connect the selected data to mining, refinery access, Info, cloak timers, the Khador objective, dialogue and recipe credit. Exercise the shared fixes, Phantom, medals and rewards with both catalogs.
+  **Done when** the task 1d cases pass in isolated tests. Classic excludes refining and the entire Particle Shield addition. Players can finish the campaign, earn Engineer and unlock VoidX using each edition’s own catalog.
+- [ ] **3f. Isolate saves and imports.** Implement [edition storage and G2SV v4](docs/saves/README.md#edition-compatibility-plan) for both builds and the converter. Preserve Extended access to compatible v3 slots.
+  **Done when** both editions coexist in one test profile, every supported import retains progress, and a copied incompatible slot survives preview, recovery, load and attempted writes unchanged. Test interrupted saves and settings independently.
+- [ ] **3g. Expose both builds and verify them together.** Enable the planned edition switch, identify each MIDlet and converter package, and update the English and Russian player instructions. Extend [Test.ps1](Test.ps1) and CI to report Stock, Classic and Extended separately.
+  **Done when** a clean checkout produces distinct playable JARs, the default command keeps its existing path and Extended rules, and the [edition checks](tests/README.md#edition-acceptance-checks) pass. Verify both in an isolated KEmulator profile before offering Classic to players.
 - [ ] **4. Audit and simplify equipment effects.** Trace [fields](docs/item-fields/README.md) through Ship, [PlayerEgo](src/GoF2/PlayerEgo.java), [Radar](src/GoF2/Radar.java) and [Info](src/Main/ListItemWindow.java). Extract shared calculations where the same rule is repeated.
   **Done when** tests capture boost rounding, beam targeting and repair ticks, displayed rates are compared with actual behavior, and discrepancies are recorded separately from behavior-preserving cleanup.
 - [ ] **4a. Document units and formulas.** Use the task 4 audit to connect [item fields](docs/item-fields/README.md) to runtime calculations and Info values. Cover boost, beam lock and repair intervals alongside station pricing and refinery yields.
   **Done when** each worked example identifies the source fields, units, conversions, rounding or timing boundaries and a matching test. Record any difference between displayed and measured values.
 - [ ] **5. Consolidate content availability rules.** Trace [Generator](src/GoF2/Generator.java), sellers, campaign rewards and [Achievements](src/GoF2/Achievements.java). Group shop, delivery and reward eligibility rules without changing random draw order. Check static references at build time and test acquisition in game.
-  **Done when** tests flag a plan with no unlock path, an unreachable station and an unobtainable core, and valid additions allow all five medals, gold sunglasses and the VoidX offer.
+  **Done when** tests flag a plan with no unlock path, an unreachable station and an unobtainable core. Both editions allow all five medals, gold sunglasses and the VoidX offer using only their active catalogs.
 - [ ] **6. Prove the extension workflow.** Extend the [catalog migration](tests/CheckCatalogMigration.ps1) and [story fixtures](tests/StoryFixture.js). Add temporary equipment with an icon, a ship, a destination and a mission using existing mechanics.
-  **Done when** data and compatible art suffice to acquire and use the gear, fly the ship, dock and complete the mission. Verify progress after reload and catalog reordering, then recheck both default builds.
+  **Done when** data and compatible art suffice to acquire and use the gear, fly the ship, dock and complete the mission in Extended. Verify progress after reload and catalog reordering. Confirm that Classic and Stock exclude the additions and recheck all three builds without test content.
 - [ ] **6a. Remove decompiler artifacts and clarify names before expanding content.** Use the coverage from tasks 1–6 to review [Main](src/Main) and [GoF2](src/GoF2) one subsystem at a time. Trace callers, generated code and reflective lookups before renaming fields, methods, parameters and locals. Replace placeholders such as `var1` and misleading names with terms that describe the operation, value and units.
   Remove proven dead code, redundant assignments and decompiler noise. Extract clearly named operations from long methods where responsibilities differ. Follow the [code conventions](docs/architecture/README.md#code-conventions) and preserve external names, resource paths, catalog keys and save formats.
   **Done when** each subsystem has been reviewed, remaining ambiguous names or compatibility exceptions are explained, and tests and both language guides use the new names. Run the [regression suite](tests/README.md#run-the-suite) and repeat the task 6 scenarios to verify unchanged gameplay and saved progress.
 
 ### Expand content
 
-Plan Valkyrie and Supernova additions in small playable groups. Use the approved scope and balance for each addition. Keep new mechanics separate from individual products. Document gameplay changes and differences from the reference game.
+Tasks 7–10 target **Enhanced Extended**. Plan Valkyrie and Supernova additions in small playable groups. Use the approved scope and balance for each addition. Keep new mechanics separate from individual products. Document gameplay changes and verify that Classic stays unchanged.
 
 - [ ] **7. Add Polytron Boost, AB-4 Octopus and Ketar Repair Bot II.** Use the [existing PNGs](assets/items) and [item catalog](docs/item-fields/README.md#adding-an-item).
   **Done when** each can be acquired, inspected, equipped, used in flight and restored from a save. Verify actual speed, targeting and repair rates.
@@ -81,8 +97,8 @@ Plan Valkyrie and Supernova additions in small playable groups. Use the approved
 
 ### Rebalance progression
 
-- [ ] **11. Remove player levels and rebalance the game.** Trace [level progression](src/GoF2/Status.java), [job payouts](src/GoF2/Generator.java), [encounter difficulty](src/GoF2/Level.java) and [saved level and XP fields](src/GoF2/SaveFields.java). Compare early, midgame and post-campaign scenarios before choosing new reward and difficulty rules.
-  **Done when** Enhanced no longer awards, displays or uses player levels, combat and payouts have been playtested across those scenarios, and existing saves retain their ship, credits, medals and mission progress.
+- [ ] **11. Remove player levels and rebalance Enhanced Extended.** Trace [level progression](src/GoF2/Status.java), [job payouts](src/GoF2/Generator.java), [encounter difficulty](src/GoF2/Level.java) and [saved level and XP fields](src/GoF2/SaveFields.java). Compare early, midgame and post-campaign scenarios before choosing new reward and difficulty rules.
+  **Done when** Extended no longer awards, displays or uses player levels, combat and payouts have been playtested across those scenarios, and existing saves retain their ship, credits, medals and mission progress. Classic retains V3 progression.
 
 Keep the Java ME engine and physics intact. The current target is KEmulator on modern PCs. A standalone Windows port remains a long-term goal.
 

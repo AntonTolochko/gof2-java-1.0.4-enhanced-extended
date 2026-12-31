@@ -13,6 +13,26 @@ This page maps the Enhanced source tree. See the [roadmap](../../ROADMAP.md) for
 
 Use the current Enhanced commit to establish behavior before a refactor. The clean V3 snapshot is useful for distinguishing a reconstructed behavior from an intentional Enhanced change. DeepOpen names and the PC remake can help interpretation. Verify any proposed backport against the J2ME implementation.
 
+## Edition build design
+
+**Decision for the [two editions](../editions/README.md).** Compile the same Enhanced Java tree twice. Select one edition at build time and bind each save to its edition. Across releases of that edition, restore progress by stable key and check recipe and objective compatibility. Keep one main branch and one set of definitions for shared content. Stock continues to use the clean V3 Java snapshot for comparison.
+
+The following build contract is planned. [Build.ps1](../../Build.ps1) does not accept `-Edition` yet.
+
+| Selection | Intended result |
+| --- | --- |
+| Enhanced with `-Edition Classic` | `dist/GOF2-1.0.4-enhanced-classic.jar` |
+| Enhanced with `-Edition Extended` or no edition specified | Keep `dist/GOF2-1.0.4-enhanced.jar` for existing scripts. The default build stays on the current gameplay rules. |
+| Stock | Keep `-Variant Stock` independent. Reject an explicit edition with Stock. |
+
+Show the full edition name in the MIDlet label and release package. Keep generated sources, tables and packaged assets separate per invocation. Resolve the edition once and give the game, tests and [save converter](../saves/README.md#edition-compatibility-plan) the same compiled catalog.
+
+1. **Select the inputs.** Start with V3 definitions, apply shared fixes, Phantom and interface settings, then add Extended content and balance only for Extended. Split these responsibilities in [content.json](../../content.json) and [the generators](../../tools/EnhancedData.js). Today a configuration file enables item overrides, [content.js](../../tools/content.js) requires a seller and `blueprintPrice` sits outside the `enhanced` block. Classic must use the [original sellers’ prices](../../tables/stock/txt/agents.json). Keep ship pricing shared.
+2. **Validate the active catalog before generating Java.** In [CompileItems](../../tools/CompileItems.js) and [ItemCatalog](../../tools/ItemCatalog.js), select items and [display order](../../data/items/order.json) together. For Classic, use the [V3 count](../../tools/catalog.json) to take slots 0–175 and all 13 original plans. The immutable [legacy list](../../tools/legacy-slots.json) also includes Particle Shield at 176 for published saves. Keep that item and plan index 13 in Extended only. Newly discovered keys go to Extended by default. Omit inactive records and icons. Reject dangling references in recipes, shops, offers, rewards and deliveries. Never fill gaps with dummy items or silently drop a misspelled key.
+3. **Keep optional content out of shared Java references.** Generate offers, their dialogue and delivery eligibility from active records. Replace direct Particle Shield assumptions in [SpaceLounge](../../src/Main/SpaceLounge.java), [GameText](../../src/GoF2/GameText.java) and [Generator](../../src/GoF2/Generator.java). An empty list of extra sellers is valid. [Achievements](../../src/GoF2/Achievements.java) and Info must see the same active plans.
+4. **Select rules where they run.** Generate the drill yield, refinery availability and manual cloak recharge rule alongside equipment stats. Use one tab order for drawing and navigation. Disable the refinery operation itself in Classic. Keep the ore-to-core mapping available to [mining](../../src/GoF2/PlayerEgo.java) in both builds. Avoid edition checks scattered across screens.
+5. **Keep each quest consistent.** Preserve the published stage key [`collect-void-essence`](../../data/missions/campaign/collect-void-essence.json) even in Classic. Select the objective, description 382, dialogue overrides within 1098–1104 and Khador Drive recipe together. [Campaign](../../src/GoF2/Campaign.java) credits the item and quantity delivered. Use that same rule when [importing progress](../saves/README.md#edition-compatibility-plan).
+
 ## Catalog keys and text IDs
 
 | Identifier | Example | Where it belongs |
@@ -46,7 +66,7 @@ The [medal guide](../medals/README.md) traces the path from catalog keys to prog
 | Stable keys plus legacy slots | [Legacy slots](../../tools/legacy-slots.json) preserve the numeric layout for Stock and released RMS saves. Keep this file unchanged. Extra indices can shift between builds. [G2SV v3](../saves/README.md) stores stable keys for catalog references, collected ores, cores, drinks and earned medals. |
 | Separate story identity and progress | The [mission list](../../data/missions/ids.json) sets the slot order for extra stages. The current key selects the scene. Named `next` links set play order. The last V3 milestone controls difficulty and unlocks. Keep hand-offs protected by [route validation](../story/README.md#compatibility-and-limits) intact. |
 | Per-item images in Enhanced | Cached PNGs let an item bring its own art. Stock still derives the atlas from the same sources. See the [pixel rules](../icons/README.md) before changing the canvas, crop or alpha. |
-| G2SV v3 only in Enhanced | The [desktop converter](../../tools/ImportSaves.ps1) migrates [released formats](../saves/README.md#converter-support-policy) using the matching game JAR. Keep older readers outside the game. Preserve file recovery and protect incompatible slots from manual and automatic writes. |
+| Save recovery and compatibility | Enhanced currently uses G2SV v3. Keep RMS readers in the [desktop converter](../../tools/ImportSaves.ps1) with the matching game JAR. Preserve file recovery and protect incompatible slots from manual and automatic writes during the [edition split](../saves/README.md#edition-compatibility-plan). |
 
 ## Code conventions
 
