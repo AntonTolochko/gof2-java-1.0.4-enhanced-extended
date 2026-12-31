@@ -4,6 +4,8 @@
 
 ## Insert a mission
 
+These steps apply to today's Enhanced build. In the [edition design](../architecture/README.md#edition-build-design), the extra stage and the change to the preceding stage’s `next` link belong together in Extended. Classic keeps the original route.
+
 1. Add `kappa-delivery` to [data/missions/ids.json](../../data/missions/ids.json). This array lists extra stages only. Use lowercase letters, digits and hyphens, starting with a letter.
 2. In [report-to-alioth.json](../../data/missions/campaign/report-to-alioth.json), change `next` to `kappa-delivery`. Put the former destination in the new file.
 3. Create `data/missions/campaign/kappa-delivery.json` with the following content and run `./Build.ps1`. Test from a save before the transition. A save already past the insertion keeps its current stage.
@@ -43,7 +45,7 @@ All added stages need a description and a station key in `target`, except that `
 - `briefing` and `success` are ordered arrays of pages. Choose a speaker from [StoryDialogue.js](../../tools/StoryDialogue.js) and use a text ID or a printable ASCII line of 1–1024 characters. A briefing plays when V3 activates a visible orbital mission. Use `description` for station deliveries and job counters. Ordinary missions receive an Info success page if omitted.
 - Copy [defend-alioth](../../data/missions/campaign/defend-alioth.json) for a battle with escorts or [return-to-sahi](../../data/missions/campaign/return-to-sahi.json) for an ambush. Each group needs `ship`, `race`, `relation` (`enemy` or `ally`) and positive `count`. Optional `hp` overrides hull strength. Enemies use `approach` by default or `ambush`. The engine places allies near the player.
 - `radio` uses speaker keys and numeric text IDs. A `delay` is measured in milliseconds from level start. Without a delay the first message starts immediately and each later one follows its predecessor. [StoryEncounters.js](../../tools/StoryEncounters.js) lists races and validates groups and radio.
-- `reward.credits` pays on completion. The terminal bonus pays once on entering `complete`. `reward.blueprint` takes the product key of a real recipe. Unlocking an owned plan leaves its progress intact. [Khador](../../data/missions/campaign/collect-void-essence.json) also applies the delivered material to production. Keep the [edition’s objective, dialogue and recipe](../architecture/README.md#edition-build-design) together when restoring the original crystal delivery for Classic.
+- `reward.credits` pays on completion. The terminal bonus pays once on entering `complete`. `reward.blueprint` takes the product key of a real recipe. Unlocking an owned plan leaves its progress intact. In both editions [Khador](../../data/missions/campaign/collect-void-essence.json) takes 5 Void Essence and applies them to Khador Drive production exactly once.
 
 ## Compatibility and limits
 

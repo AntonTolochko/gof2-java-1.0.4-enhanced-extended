@@ -6,8 +6,8 @@ We target **KEmulator on modern PCs**. Support for legacy phones is out of scope
 
 We plan [two editions of Enhanced](docs/editions/README.md). Both keep the revised interface, bug fixes, Phantom at Ko-on and five gold medals, including the black sunglasses and wingman payments for Void Terror.
 
-- **Enhanced Classic** keeps the original V3 equipment, mining, item and blueprint prices, recipes and cloaking.
-- **Enhanced Extended** keeps the current balance changes, refinery and Particle Shield with its blueprint and seller.
+- **Enhanced Classic** keeps the original V3 content with the full Enhanced balance, including mining, refining, prices, recipes and cloaking.
+- **Enhanced Extended** adds content to Classic. The first addition is Particle Shield, its blueprint and its seller.
 
 **Available today.** The default Enhanced build is the starting point for Extended. Classic is still planned. Stock is the clean **Mascot Capsule V3** comparison build. Enhanced and Stock use Java sources, 612 stock files, individual item icons and JSON tables. Neither requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
@@ -43,7 +43,7 @@ Both variants use the current base definitions in `data/items` and `data/world`,
 
 ## Gameplay changes
 
-The following details describe the current Enhanced build. See the [edition comparison](docs/editions/README.md#where-the-editions-differ) for the planned Classic rules.
+The following details describe the current Enhanced build. The [edition comparison](docs/editions/README.md#where-the-editions-differ) lists which content is exclusive to Extended.
 
 ### Particle Shield and blueprint
 
@@ -65,7 +65,7 @@ The following details describe the current Enhanced build. See the [edition comp
 - Cloaks use the full-game durations. The J2ME cooldown combines the full-game activation charge time and the 7-second Normal cooldown, with U’tool set to 5 seconds. The cooldown starts when the cloak ends, including manual deactivation.
 - Shadow Ninja’s configured item price range is 59,800 to 91,699 credits.
 
-See the [three cloaking devices side by side](docs/editions/README.md#cloaking) for Classic and Extended timings and the effect of switching off early.
+See [cloaking in both editions](docs/editions/README.md#cloaking) for the shared timings and an example of manual shutdown.
 
 ### Ships and pricing
 

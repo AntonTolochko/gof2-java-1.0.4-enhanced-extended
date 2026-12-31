@@ -2,7 +2,7 @@
 
 [Русский](README.ru.md) · [Build guide](../../README.md) · [Binary tables](../../tables/README.md) · [All guides](../README.md)
 
-The default catalogs still contain 37 ships, 22 systems and 100 stations. The changes below are supported in Enhanced. Stock uses the same base definitions, its original ship atlas and the original table sizes.
+The current Enhanced catalogs contain 37 ships, 22 systems and 100 stations. In the [edition plan](../editions/README.md), Classic keeps this set. New ships, systems, planets, stations and their routes belong to Extended. Stock uses the same base definitions, its original ship atlas and the original table sizes.
 
 ## Keys and saves
 
