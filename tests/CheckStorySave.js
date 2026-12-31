@@ -1,4 +1,7 @@
 // Enhanced, in a fresh VM with the CheckGame.js classpath. No RMS store is opened.
+var mode = arguments.length ? arguments[0] : 'base';
+if (['base', 'fixture', 'current'].indexOf(mode) < 0 || arguments.length > (mode === 'current' ? 2 : 1))
+    throw 'Expected base, fixture or current [mission-directory]';
 var FileRead = Java.type('GoF2.FileRead'), Status = Java.type('GoF2.Status');
 var Globals = Java.type('GoF2.Globals'), Mission = Java.type('GoF2.Mission');
 var serializer = java.lang.Class.forName('GoF2.SaveSerializer');
@@ -58,8 +61,20 @@ for (;;) {
     Status.nextCampaignMission();
 }
 check(legacy === 46, 'missing released stages');
-var hash = String(new java.math.BigInteger(1, digest.digest()).toString(16));
-// Golden digest of all 46 in-memory G2SV v3 saves with keyed medals.
-if (!added) check(hash === '3ae8248f32aad9051de1e8e6e22633eb91eff9fa7fd6eda84ca3edd1ec11f18f',
-                  'G2SV v3 serialized bytes changed');
+if (mode === 'current') {
+    var file = java.nio.file.Paths.get(arguments[1] || 'data/missions', 'ids.json');
+    var extras = JSON.parse(String(new java.lang.String(java.nio.file.Files.readAllBytes(file), 'UTF-8')));
+    check(Array.isArray(extras) && added === extras.length, 'stage count differs from ids.json');
+    var keys = Java.type('GoF2.StoryStage').class.getDeclaredField('keys');
+    keys.setAccessible(true);
+    check(Java.from(keys.get(null)).slice(legacy).join(',') === extras.join(','), 'extra stage keys differ from ids.json');
+} else if (mode === 'fixture') {
+    check(added === 4, 'expected four temporary stages');
+} else {
+    // Golden digest of all 46 in-memory G2SV v3 saves with keyed medals.
+    check(added === 0, 'expected the unextended V3 route');
+    var hash = String(new java.math.BigInteger(1, digest.digest()).toString(16));
+    check(hash === '3ae8248f32aad9051de1e8e6e22633eb91eff9fa7fd6eda84ca3edd1ec11f18f',
+          'G2SV v3 serialized bytes changed');
+}
 print('PASS: G2SV v3 stage keys and both mission slots for ' + legacy + ' V3 stages and ' + added + ' additions');
