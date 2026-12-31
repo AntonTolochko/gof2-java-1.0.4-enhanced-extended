@@ -1,10 +1,15 @@
-# Galaxy on Fire 2 Java ME 1.0.4 Enhanced Extended
+# Galaxy on Fire 2 Java ME 1.0.4 Enhanced
 
 **Languages** · English · [Русский](README.ru.md) · [Continue development](AGENTS.md#start-without-chat-history) · [Open pull requests](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/pulls)
 
 We target **KEmulator on modern PCs**. Support for legacy phones is out of scope. We are refactoring the reconstructed source and fixing bugs while preserving original V3 gameplay and the [intentional changes in Enhanced](#gameplay-changes). Content expansion comes after this work. A standalone Windows port is a long-term goal.
 
-Both **Mascot Capsule V3** variants use Java sources, 612 stock files, individual item icons and JSON tables. Enhanced is the default build. Neither variant requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
+We plan [two editions of Enhanced](docs/editions/README.md). Both keep the revised interface, bug fixes, Phantom at Ko-on and five gold medals, including the black sunglasses and wingman payments for Void Terror.
+
+- **Enhanced Classic** keeps the original V3 equipment, mining, item and blueprint prices, recipes and cloaking.
+- **Enhanced Extended** keeps the current balance changes, refinery and Particle Shield with its blueprint and seller.
+
+**Available today.** The default Enhanced build is the starting point for Extended. Classic is still planned. Stock is the clean **Mascot Capsule V3** comparison build. Enhanced and Stock use Java sources, 612 stock files, individual item icons and JSON tables. Neither requires the original game JAR. Optional saves and KEmulator key bindings belong in [release packages](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/releases) only.
 
 [**Guides**](docs/README.md) · [Sources and assets](docs/sources/README.md) · [Roadmap](ROADMAP.md) · [Architecture](docs/architecture/README.md) · [Tests](tests/README.md)
 
@@ -38,6 +43,8 @@ Both variants use the current base definitions in `data/items` and `data/world`,
 
 ## Gameplay changes
 
+The following details describe the current Enhanced build. See the [edition comparison](docs/editions/README.md#where-the-editions-differ) for the planned Classic rules.
+
 ### Particle Shield and blueprint
 
 - Mashon Redal sells the Particle Shield blueprint for 160,000 credits on K’ane in the Ni’mrrod system. He stays in the Space Lounge after the sale.
@@ -58,10 +65,16 @@ Both variants use the current base definitions in `data/items` and `data/world`,
 - Cloaks use the full-game durations. The J2ME cooldown combines the full-game activation charge time and the 7-second Normal cooldown, with U’tool set to 5 seconds. The cooldown starts when the cloak ends, including manual deactivation.
 - Shadow Ninja’s configured item price range is 59,800 to 91,699 credits.
 
+See the [three cloaking devices side by side](docs/editions/README.md#cloaking) for Classic and Extended timings and the effect of switching off early.
+
 ### Ships and pricing
 
 - Phantom is always stocked at Ko-on. It uses standard ship pricing regardless of medals.
 - Ship prices and trade-in values in the Hangar use the base price with a discount equal to the station’s tech level as a percentage. Phantom’s base price is 332,200 credits, giving a price of 315,590 at tech level 5 on Ko-on.
+
+### Space Lounge buyers
+
+Buyers request cargo only. They never ask for weapons or equipment, including Particle Shield. Their terms stay the same across conversations and reloads until the station refreshes its stock.
 
 ### Medals and rewards
 

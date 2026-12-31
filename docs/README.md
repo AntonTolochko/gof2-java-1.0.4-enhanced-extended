@@ -2,6 +2,7 @@
 
 [Русский](README.ru.md) · [Player and build guide](../README.md) · [Roadmap](../ROADMAP.md) · [Tests](../tests/README.md)
 
+- [Enhanced Classic and Enhanced Extended](editions/README.md)
 - [Source and asset inventory](sources/README.md)
 - [Build process, runtime and code conventions](architecture/README.md)
 - [Hangar and Status tabs, layout and scrolling](interface/README.md)

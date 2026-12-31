@@ -4,6 +4,8 @@
 
 ## Вкладки и управление
 
+В таблице показан интерфейс текущей сборки Enhanced. После [разделения изданий](../editions/README.ru.md) в Extended останется этот порядок. В Classic за Shop сразу пойдёт Blueprints. Команды и подсказок по переработке, как и строки Core Yield, в Classic не будет. Вкладки Status общие для обоих изданий.
+
 | Экран | Порядок слева направо и внутренние индексы | Где менять |
 | --- | --- | --- |
 | Ангар | Ship (0) → Shop (1) → Refinery (5) → Blueprints (2) | [HangarWindow](../../src/Main/HangarWindow.java) обрабатывает переходы через Refinery. [HangarList](../../src/Main/HangarList.java) рисует вкладки в порядке из `HANGAR_TABS`. |

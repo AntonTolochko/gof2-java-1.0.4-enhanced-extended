@@ -305,8 +305,7 @@ public final class Generator {
    }
 
    private static boolean deliveryCandidate(Item item) {
-      // Particle Shield was already selectable in Enhanced. Preserve that exception.
-      return item.getType() == ItemGroup.CARGO || item.getIndex() == ItemIds.PARTICLE_SHIELD;
+      return item.getType() == ItemGroup.CARGO;
    }
 
    private static Item chooseDeliveryItem(Item[] items, Random random) {

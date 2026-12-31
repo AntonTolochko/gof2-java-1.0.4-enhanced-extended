@@ -501,18 +501,21 @@ function checkModelSelection() {
     var items = Globals.getItems(), oldRandom = GlobalStatus.random;
     var copy = Arrays.copyOf(items, items.length + 1);
     copy[items.length] = items[70]; // An equipment slot outside the original ID range.
-    // The released delivery pool was cargo IDs 97-175 plus Particle Shield.
+    // The fixed catalog has 79 cargo slots (97-175). New gear never joins this pool.
+    var cargoGroup = Java.type('GoF2.ItemGroup').CARGO;
     var pool = Java.from(items).filter(function(item) {
-        return item.getType() === 4 || item.getIndex() === 176;
+        return item.getType() === cargoGroup;
     });
+    if (!current) expect(pool.length === 79, 'Reference cargo count');
     var expected = new java.util.Random(47);
     GlobalStatus.random = new java.util.Random(47);
     try {
         for (var n = 0; n < 512; n++) {
             var id;
-            do { id = current ? pool[expected.nextInt(pool.length)].getIndex() : 97 + expected.nextInt(80); }
+            do { id = current ? pool[expected.nextInt(pool.length)].getIndex() : 97 + expected.nextInt(79); }
             while (!items[id].getSinglePrice() || id === 175 || id === 164 || id === 131);
             var actual = method.invoke(null, Java.to([copy, GlobalStatus.random], 'java.lang.Object[]'));
+            expect(actual.getType() === cargoGroup, 'Buyer requested non-cargo item ' + actual.getIndex());
             expect(actual.getIndex() === id, 'Delivery pool or RNG changed at pick ' + n);
         }
     } finally { GlobalStatus.random = oldRandom; }
@@ -764,7 +767,15 @@ function loungeWith(agents) {
 function checkBuyerRequests() {
     Status.startNewGame();
     Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').EPILOGUE);
-    var generator = new (Java.type('GoF2.Generator'))(), buyer = null;
+    var Generator = Java.type('GoF2.Generator'), generator = new Generator(), buyer = null;
+    var cargoGroup = Java.type('GoF2.ItemGroup').CARGO;
+    // This identity used to request seven Particle Shields at Var Hastra.
+    var station = Java.type('GoF2.StationIds').VAR_HASTRA;
+    var client = new (Java.type('GoF2.Agent'))(-1, 'Buyer212', station, Galaxy.getStation(station).getSystemIndex(),
+                                               0, true, -1, -1, -1);
+    client.setOffer(5);
+    var request = generator.createFreelanceMission(client);
+    expect(Globals.getItems()[request.getCommodityIndex()].getType() === cargoGroup, 'Buyer212 requested gear');
     GlobalStatus.random.setSeed(21);
     for (var i = 0; i < 100 && !buyer; i++) {
         var agents = generator.createAgents(Status.getStation());
@@ -772,6 +783,7 @@ function checkBuyerRequests() {
     }
     expect(buyer && buyer.getMission() !== null, 'Buyer needs a request before first chat');
     function terms(m) {
+        expect(Globals.getItems()[m.getCommodityIndex()].getType() === cargoGroup, 'Buyer must request cargo');
         return [m.getType(), m.getCommodityIndex(), m.getCommodityAmount_(), m.getReward(), m.getBonus()].join('/');
     }
     var expected = terms(buyer.getMission()), codec = instance('SaveSerializer');
