@@ -839,7 +839,6 @@ public final class SpaceLounge {
             String var21 = var4 ? GlobalStatus.gameText.getText(398 + GlobalStatus.random.nextInt(6)) : "";
             String var5 = "";
             String var20 = Status.replaceTokens(var19, var1.getFullName(), "#N");
-            Generator var6 = new Generator();
             switch (var1.getType()) {
                case 0:
                   String var28 = var5 + GlobalStatus.gameText.getText(425 + var1.getMission().getType());
@@ -913,7 +912,9 @@ public final class SpaceLounge {
                default:
                   break;
                case 5:
-                  var1.setMission(var6.createFreelanceMission(var1));
+                  if (var1.getMission() == null) {
+                     var1.setMission(Generator.createBuyerRequest(var1));
+                  }
                   var5 = Status.replaceTokens(
                      Status.replaceTokens(
                         Status.replaceTokens(

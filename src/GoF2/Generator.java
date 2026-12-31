@@ -3,6 +3,7 @@ package GoF2;
 import AE.GlobalStatus;
 import AE.Math.AEMath;
 import AE.PaintCanvas.ImageFactory;
+import java.util.Random;
 import java.util.Vector;
 
 public final class Generator {
@@ -277,7 +278,7 @@ public final class Generator {
             }
 
             hasWingmanOffer = true;
-         } else if (var11[var9].getType() == 0) {
+         } else if (var11[var9].getType() == 0 || var11[var9].getType() == 5) {
             var11[var9].setMission(this.createFreelanceMission(var11[var9]));
          }
       }
@@ -308,7 +309,7 @@ public final class Generator {
       return item.getType() == ItemGroup.CARGO || item.getIndex() == ItemIds.PARTICLE_SHIELD;
    }
 
-   private static Item chooseDeliveryItem(Item[] items) {
+   private static Item chooseDeliveryItem(Item[] items, Random random) {
       // Keep the original RNG order: sample first, then reject restricted goods.
       int count = 0;
       for (int i = 0; i < items.length; i++) {
@@ -316,7 +317,7 @@ public final class Generator {
       }
 
       while (true) {
-         int pick = GlobalStatus.random.nextInt(count);
+         int pick = random.nextInt(count);
          for (int i = 0; i < items.length; i++) {
             Item item = items[i];
             if (deliveryCandidate(item) && pick-- == 0) {
@@ -329,6 +330,7 @@ public final class Generator {
    }
 
    public final Mission createFreelanceMission(Agent var1) {
+      if (var1.getType() == 5) return createBuyerRequest(var1);
       SolarSystem[] var2 = Galaxy.getSystems();
       int var3 = this.generateStationIndex(var2, var1.getStationId(), -1);
       if (Status.getSystem().getId() == SystemIds.MIDO) {
@@ -367,11 +369,6 @@ public final class Generator {
          var3 = var1.getStationId();
       }
 
-      if (var1.getType() == 5) {
-         var5 = 8;
-         var3 = var1.getStationId();
-      }
-
       if ((var5 == 11 || var5 == 0) && var3 == Status.getStation().getId()) {
          var3 = this.generateStationIndex(var2, var1.getStationId(), Status.getStation().getId());
       }
@@ -382,32 +379,48 @@ public final class Generator {
          var3 = var1.getStationId();
       }
 
+      return createMission(var1, var3, var5, GlobalStatus.random);
+   }
+
+   // Use the generated buyer's saved identity so old saves without a request
+   // reproduce it too, without shifting the stock rolls for other stations.
+   public static Mission createBuyerRequest(Agent buyer) {
+      long seed = 31L * buyer.getFullName().hashCode() + buyer.getStationId();
+      byte[] face = buyer.getImageParts();
+      if (face != null) {
+         for (int i = 0; i < face.length; i++) seed = 31L * seed + face[i];
+      }
+      return createMission(buyer, buyer.getStationId(), 8, new Random(seed));
+   }
+
+   private static Mission createMission(Agent var1, int var3, int var5, Random random) {
+      SolarSystem[] var2 = Galaxy.getSystems();
       int var4 = var1.getRace();
       String var6 = var1.fullName;
       int var7 = 0;
       int var8 = 0;
       int var9 = 0;
       if (Status.getStoryProgress() < StoryStage.DEFEND_ALIOTH) {
-         var7 = 1 + GlobalStatus.random.nextInt(2);
+         var7 = 1 + random.nextInt(2);
       } else {
-         var7 = 1 + GlobalStatus.random.nextInt(9);
+         var7 = 1 + random.nextInt(9);
       }
 
       if (var5 == 8) {
-         Item delivery = chooseDeliveryItem(Globals.getItems());
+         Item delivery = chooseDeliveryItem(Globals.getItems(), random);
          var9 = delivery.getIndex();
-         var8 = 5 + GlobalStatus.random.nextInt(15);
+         var8 = 5 + random.nextInt(15);
          var7 = delivery.getTecLevel();
       } else if (var5 == 3 || var5 == 5) {
          var8 = 2 + (int)(8.0F * (var7 / 10.0F));
          var9 = var5 == 3 ? ItemIds.SECURE_CONTAINER : ItemIds.SECURE_CABIN;
       } else if (var5 == 0) {
          var8 = 5 + (int)(95.0F * (var7 / 10.0F));
-         var9 = GlobalStatus.random.nextInt(7);
+         var9 = random.nextInt(7);
       } else if (var5 == 11) {
          var8 = 2 + (int)(18.0F * (var7 / 10.0F));
       } else if (var5 == 2) {
-         var8 = 2 + (int)GlobalStatus.random.nextInt(4);
+         var8 = 2 + (int)random.nextInt(4);
       }
 
       int var19 = AEMath.min(10, var7);
@@ -429,7 +442,7 @@ public final class Generator {
       int var13 = (int)var23 % 50;
       var22 = (var23 + var13) % 50.0F == 0.0F ? var23 + var13 : var23 - var13;
       Mission var12 = new Mission(var5, var6, var1.getImageParts(), var4, (int)var22, var3, var19);
-      int var15 = (int)(var22 / 10.0F + GlobalStatus.random.nextInt((int)var22 / 10));
+      int var15 = (int)(var22 / 10.0F + random.nextInt((int)var22 / 10));
       if (var5 == 8) {
          var15 = (int)(var15 * 0.5F);
       } else if (var5 == 6) {
