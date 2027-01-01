@@ -115,6 +115,8 @@ Write **G2SV v4** with a required edition key (`classic` or `extended`) in `META
 | Current unmarked G2SV v3 | Reject. | Read compatible slots directly. Write v4 on the next save. |
 | G2SV v4 | Accept only `classic`. | Accept only `extended`. |
 
+Use both [synthetic v3 samples](../../tests/README.md#pre-split-v3-samples) to check the split. Even the record from before acquiring Particle Shield must remain protected in Classic. Extended must preserve Khador’s production credit and the equipped shield in the later record.
+
 Use the [desktop converter](../../tools/LegacySaveReader.java) for RMS only. Require a matching target JAR, label outputs by edition and preserve originals. Keep the [published-format policy](#converter-support-policy). No automatic transfer between editions is planned. Retain a copy before upgrading because the current v3 game cannot open v4.
 
 ## Checks
