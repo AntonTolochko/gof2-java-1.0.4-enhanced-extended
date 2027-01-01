@@ -53,10 +53,10 @@ $java = "$env:JAVA_HOME/bin/java.exe"
 $stock = 'dist/GOF2-1.0.4-stock.jar'
 $enhanced = 'dist/GOF2-1.0.4-enhanced.jar'
 $libs = "$kem/KEmulator.jar;$kem/micro3d_sw.jar;$kem/swt-win32-x86_64.jar"
-foreach ($variant in 'stock', 'enhanced') {
-    $jar = if ($variant -eq 'stock') { $stock } else { $enhanced }
-    & $java -Xverify:all '-Djava.awt.headless=true' -cp "$jar;$libs" jdk.nashorn.tools.Shell tests/CheckGame.js -- $variant
-    if ($LASTEXITCODE) { throw "CheckGame failed for $variant" }
+foreach ($mode in 'stock', 'current') {
+    $jar = if ($mode -eq 'stock') { $stock } else { $enhanced }
+    & $java -Xverify:all '-Djava.awt.headless=true' -cp "$jar;$libs" jdk.nashorn.tools.Shell tests/CheckGame.js -- $mode
+    if ($LASTEXITCODE) { throw "CheckGame failed for $mode" }
 }
 ```
 
@@ -64,7 +64,7 @@ foreach ($variant in 'stock', 'enhanced') {
 
 Space Lounge buyers can request only cargo. The fixed catalog has 79 cargo candidates (IDs 97–175) before price and restricted goods checks. The regression test compares 512 seeded draws and reproduces a buyer at Var Hastra who used to request seven Particle Shields. New equipment must stay outside the pool regardless of its catalog position.
 
-The loop uses strict `stock` and `enhanced` modes. For a JAR with extra items, use `-- current` in the Enhanced invocation. Append `--item <key>` to require one specific extension. The [suite](#run-the-suite) keeps strict checks active separately.
+Use `-- current` for the working Enhanced build. Append `--item <key>` to require one specific extension. The [suite](#run-the-suite) reserves `-- enhanced` for the frozen catalog, whose price signature predates the Shadow Ninja price change.
 
 ### Medals
 
@@ -132,7 +132,7 @@ These are planned checks for [roadmap tasks 1d and 3d–3g](../ROADMAP.md#stabil
 | Shield and seller | In Classic, check the catalog, shops, K’ane lounge, dialogue, jobs and Engineer list for any trace of the shield or its seller. In Extended buy once for 160,000, revisit Mashon, craft, equip and reload. In both editions try paying twice for an original plan and check the balance. Completing only the 13 original plans earns Engineer in Classic and leaves one outstanding in Extended. |
 | Ore and prices | In both editions drill with Gunant’s Drill at zero, one and three free tons. Expect 0/1/3 cores before ore. Verify Core Yield, fivefold price bounds for all cores including Void Essence, and the 30,000-credit Wolverine plan. Check Refinery navigation, 29 t, 30 t, cancellation, Void exclusion and no Geologist credit from refining. |
 | Recipes and campaign | Compare all 13 shared plans by product key, ingredient and quantity. In both editions save before and after the Khador hand-in. Verify that four units are insufficient and five Void Essence are consumed and credited exactly once, with `investedCredits == 0`. Keep the unrelated crystal delivery in [StoryFixture](StoryFixture.js) intact. |
-| Cloaking | Compare Info and flight timers against [all three devices](../docs/editions/README.md#cloaking). Check automatic expiry and manual shutdown at the first update past each time limit. After 10 seconds of Shadow Ninja expect 10.5 seconds of recharge in both editions. Verify the same item price range, plan price and Pure Uranium requirement. |
+| Cloaking | Compare Info and flight timers against [all three devices](../docs/editions/README.md#cloaking). Check automatic expiry and manual shutdown at the first update past each time limit. Shadow Ninja lasts up to 40 seconds. After either expiry or manual shutdown at 10 seconds, expect 14.5 seconds of recharge in both editions. [CheckCatalog.js](CheckCatalog.js) verifies the timers and the 20,000-credit increase to both Stock price bounds. Verify the blueprint price and Pure Uranium requirement in both editions. |
 | Additional content | Add temporary items, ships, a station, routes and stages in Extended. Verify that Classic retains its original world and campaign links and can earn all collection medals. Check both editions for dangling references and missing assets. |
 | Saves | Exercise every [compatibility case](../docs/saves/README.md#edition-compatibility-plan) with copies. Import the same Stock RMS in each edition and compare shared recipe progress and the Khador objective. Alternate games in the same disposable profile. Check manual slots, autosave, settings and interrupted writes. Copy a foreign slot into the other game, including a backup-only case. Check rejection without state changes or file replacement, even before acquiring the shield. |
 

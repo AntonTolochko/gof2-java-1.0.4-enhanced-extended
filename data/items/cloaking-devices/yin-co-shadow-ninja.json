@@ -38,9 +38,10 @@
     ],
     "stats": {
       "durationMs": 40000,
-      "cooldownMs": 10500
+      "cooldownMs": 14500
     },
     "price": {
+      "min": 79800,
       "max": 91699
     }
   }
