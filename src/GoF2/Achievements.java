@@ -96,9 +96,11 @@ public final class Achievements {
       for (int slot = 0; slot < count; slot++) {
          if (completed(id, slot)) {
             done++;
-         } else if (id == MedalIds.GEOLOGIST || id == MedalIds.ENGINEER) {
-            int item = id == MedalIds.GEOLOGIST ? ModConfig.CORE_IDS[slot] : Status.blueprints[slot].getIndex();
-            missing.append("\n- ").append(GlobalStatus.gameText.itemName(item));
+         } else if (id == MedalIds.GEOLOGIST) {
+            missing.append("\n- ").append(GlobalStatus.gameText.itemName(ModConfig.CORE_IDS[slot]));
+         } else if (id == MedalIds.ENGINEER) {
+            BluePrint plan = Status.blueprints[slot];
+            missing.append("\n- ").append(plan.unlocked ? GlobalStatus.gameText.itemName(plan.getIndex()) : "???");
          }
       }
 
