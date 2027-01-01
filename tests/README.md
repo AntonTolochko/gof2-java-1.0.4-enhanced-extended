@@ -70,7 +70,7 @@ Use `-- current` for the working Enhanced build. Append `--item <key>` to requir
 
 See the [medal guide](../docs/medals/README.md) for rule ownership and progress sources.
 
-The Enhanced game check covers the five medal keys, the full list at zero progress, the final docking, successful core extraction, blueprint purchase and production, VoidX stock and the campaign ending. It checks the wingman fee before Void Terror and the payment to the player after earning it, including a previously declined offer restored from a save and accepted with zero credits.
+The Enhanced game check covers the five medal keys, the missing lists at zero progress, the final docking, successful core extraction, VoidX stock and the campaign ending. For Engineer it checks one `???` per locked blueprint, the Khador Drive story unlock and the Particle Shield name between purchase and first production. It checks the wingman fee before Void Terror and the payment to the player after earning it, including a previously declined offer restored from a save and accepted with zero credits.
 
 [CheckMedalUI.js](CheckMedalUI.js) renders Status offscreen at 640 × 320. It checks navigation through all three tabs and the live clock in Statistics. It opens Info for locked and earned medals, scrolls an oversized list to both limits and checks the separate wingman and VoidX notices. It compares Keith’s portrait pixel by pixel before and after Void Terror, with all medals, after a collection becomes incomplete and on starting a new game.
 

@@ -85,7 +85,7 @@ Enhanced has five gold medals. Open **Status → Medals**, select any medal and 
 | Veteran | Start the game | Description |
 | Geologist | Drill all 11 types of cores from class A asteroids, including Void Essence | Count and missing cores. Refining ore does not count. |
 | Explorer | Dock at all 100 stations across 22 systems | Count only. Use the map to find unvisited stations. |
-| Engineer | Build each of the 14 blueprint products at least once. The campaign grants the Khador Drive blueprint. | Count and one list of unbuilt products, including those whose blueprints you still need |
+| Engineer | Build each of the 14 blueprint products at least once. The campaign grants the Khador Drive blueprint. | Count and missing products. Each `???` becomes a product name when you obtain its blueprint. The entry disappears after the first build. |
 | Void Terror | Complete the campaign | Description |
 
 - **Void Terror** gives Keith black sunglasses on the Status screen. Wingmen in Space Lounges now pay you to join your squad, even at zero credits.

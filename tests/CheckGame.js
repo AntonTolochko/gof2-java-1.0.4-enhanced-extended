@@ -749,6 +749,10 @@ function checkKhador() {
     var drive = Status.getBluePrints()[10];
     expect(cargo(175) === 0 && cargo(164) === 50 && drive.getIndex() === 85 && drive.unlocked &&
            drive.getTotalAmount(175) === 5 && drive.getRemainingAmount(175) === 0, 'Khador hand-in');
+    var missing = missingItems(Java.type('GoF2.MedalIds').ENGINEER);
+    expect(missing.join() === Java.from(Status.getBluePrints()).map(function(plan) {
+        return plan === drive ? text.itemName(drive.getIndex()) : '???';
+    }).join(), 'Engineer should reveal only the story blueprint after the Khador hand-in');
     print('PASS: Khador rejects crystals and four essence, consumes five and credits the recipe');
 }
 
@@ -967,7 +971,7 @@ function checkCollections() {
     expect(Achievements.getMedals()[medals.VETERAN] && Java.from(Achievements.getMedals()).filter(Boolean).length === 1 &&
            !Achievements.gotAllMedals() && Achievements.takeNewMedal() === -1, 'Initial medals');
     function name(id) { return String(GlobalStatus.gameText.itemName(id)); }
-    var plans = Java.from(Status.getBluePrints()).map(function(plan) { return name(plan.getIndex()); });
+    var plans = Java.from(Status.getBluePrints()).map(function() { return '???'; });
     var cores = Java.from(Java.type('GoF2.ModConfig').CORE_IDS).map(name);
     expect(missingItems(medals.ENGINEER).join() === plans.join() &&
            missingItems(medals.GEOLOGIST).join() === cores.join(), 'Missing products and cores at zero progress');
@@ -1017,11 +1021,13 @@ function checkBlueprintsAndMedals() {
         blueprints[i].finishProduction();
     }
     blueprints[0].finishProduction();
-    function checkEngineer(complete) {
+    function checkEngineer(missing) {
+        var complete = missing.length === 0;
         expect(Achievements.getMedals()[medals.ENGINEER] === complete && Achievements.gotAllMedals() === complete,
                'Engineer and all-medal status');
-        expect(missingItems(medals.ENGINEER).join() === (complete ? '' : 'Particle Shield'),
-               'One product list regardless of blueprint ownership');
+        expect(missingItems(medals.ENGINEER).join() === missing.join(), 'Engineer missing products: ' + missing);
+        var progress = 'Progress: ' + (blueprints.length - missing.length) + '/' + blueprints.length;
+        expect(String(Achievements.details(medals.ENGINEER)).indexOf(progress) >= 0, 'Engineer ' + progress);
         expect(Achievements.takeNewMedal() === (complete ? medals.ENGINEER : -1) &&
                Achievements.takeNewMedal() === -1, 'One notification after production');
     }
@@ -1033,7 +1039,7 @@ function checkBlueprintsAndMedals() {
         }
         return null;
     }
-    checkEngineer(false);
+    checkEngineer(['???']);
     var generator = Java.type('GoF2.Generator');
     var cached = Galaxy.getStation(Java.type('GoF2.StationIds').THYNOME);
     var ships = Java.type('GoF2.ShipIds');
@@ -1064,7 +1070,7 @@ function checkBlueprintsAndMedals() {
     agents = visit(Status.getStation().getBarAgents());
     expect(agents.length === 1 && agents[0] === mashon && mashon.hasAcceptedOffer(),
            'Mashon missing, duplicated, or still offering the blueprint after unlock');
-    checkEngineer(false);
+    checkEngineer(['Particle Shield']);
 
     var items = Globals.getItems();
     var ids = shield.getIngredientList();
@@ -1078,7 +1084,7 @@ function checkBlueprintsAndMedals() {
     expect(shield.isComplete(), 'Particle Shield still missing components');
     shield.finishProduction();
     expect(shield.timesProduced === 1 && !shield.isComplete(), 'Particle Shield production reset');
-    checkEngineer(true);
+    checkEngineer([]);
     Status.setCurrentStation_andInitSystem_(cached);
     generator.refreshVoidXOffer(cached);
     generator.refreshVoidXOffer(cached);
