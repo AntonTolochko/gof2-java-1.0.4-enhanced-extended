@@ -745,6 +745,7 @@ function checkKhador() {
     add(164, 50);
     expect(Status.missionCompleted_(true, 0) === null, 'Khador accepted Void Crystals');
     add(175, 4);
+    expect(Status.missionCompleted_(true, 0) === null, 'Khador accepted four Void Essence before reload');
     SaveFixture.reload();
     expect(Status.getCurrentCampaignMission() === Java.type('GoF2.StoryStage').COLLECT_VOID_ESSENCE &&
            !Status.getBluePrints()[10].unlocked && cargo(175) === 4, 'Khador before delivery reload');
@@ -1062,36 +1063,45 @@ function checkBlueprintsAndMedals() {
     var phantom = findShip(stations.KO_ON, ships.PHANTOM);
     expect(phantom && phantom.getPrice() === 315590, 'Ko-on Phantom before gold');
 
+    function checkGoldOffers() {
+        Status.setCurrentStation_andInitSystem_(cached);
+        generator.refreshVoidXOffer(cached);
+        generator.refreshVoidXOffer(cached);
+        expect(cached.getShopShips().length === 2 && cached.getShopShips()[0] === original &&
+               cached.getShopShips()[1].getIndex() === ships.VOIDX, 'Refresh cached stock without duplicates or rerolls');
+        expect(findShip(stations.THYNOME, ships.VOIDX), 'Missing VoidX after five gold medals');
+        var after = findShip(stations.KO_ON, ships.PHANTOM);
+        expect(after && after.getPrice() === 315590, 'Phantom price changed after gold');
+    }
     checkParticleShield(shield, checkEngineer);
-    Status.setCurrentStation_andInitSystem_(cached);
-    generator.refreshVoidXOffer(cached);
-    generator.refreshVoidXOffer(cached);
-    expect(cached.getShopShips().length === 2 && cached.getShopShips()[0] === original &&
-           cached.getShopShips()[1].getIndex() === ships.VOIDX, 'Refresh cached stock without duplicates or rerolls');
-    expect(findShip(stations.THYNOME, ships.VOIDX), 'Missing VoidX after five gold medals');
-    var after = findShip(stations.KO_ON, ships.PHANTOM);
-    expect(after && after.getPrice() === 315590, 'Phantom price changed after gold');
-    print('PASS: ' + blueprints.length + '-plan medals, VoidX, Phantom price ' + after.getPrice());
+    var atKane = Status.getStation();
+    checkGoldOffers();
+    Status.setCurrentStation_andInitSystem_(atKane);
+    checkParticleReload(shield.getIndex());
+    checkGoldOffers();
+    print('PASS: ' + blueprints.length + '-plan medals, VoidX, Phantom price ' + phantom.getPrice());
 }
 
 // Extended only. Complete the last plan, equip its product and revisit the seller after reloading.
-function checkParticleShield(shield, checkEngineer) {
+function visitParticleLounge(agents) {
     var AgentArray = Java.type('GoF2.Agent[]');
     var lounge = Java.type('Main.SpaceLounge').class.getDeclaredMethod('particleLounge', AgentArray.class);
     lounge.setAccessible(true);
-    function visit(agents) {
-        return lounge.invoke(null, Java.to([agents], 'java.lang.Object[]'));
-    }
-    expect(visit(new AgentArray(0)).length === 0, 'Mashon offered outside K\'ane');
+    return lounge.invoke(null, Java.to([agents], 'java.lang.Object[]'));
+}
+
+function checkParticleShield(shield, checkEngineer) {
+    var empty = new (Java.type('GoF2.Agent[]'))(0);
+    expect(visitParticleLounge(empty).length === 0, 'Mashon offered outside K\'ane');
     Status.setCurrentStation_andInitSystem_(Galaxy.getStation(14));
-    var agents = visit(new AgentArray(0));
+    var agents = visitParticleLounge(empty);
     var mashon = agents[0];
     expect(agents.length === 1 && mashon.getFullName() === 'Mashon Redal' && mashon.getRace() === 2 &&
            mashon.getStationId() === 14 && mashon.getSystemId() === 21 && mashon.getImageParts() !== null &&
            mashon.getSellBlueprintIndex() === 176 && mashon.getSellItemPrice() === 160000 &&
            !mashon.hasAcceptedOffer(), 'Mashon identity or offer at K\'ane');
     buyParticlePlan(agents, shield);
-    agents = visit(Status.getStation().getBarAgents());
+    agents = visitParticleLounge(Status.getStation().getBarAgents());
     expect(agents.length === 1 && agents[0] === mashon && mashon.hasAcceptedOffer(),
            'Mashon missing, duplicated, or still offering the blueprint after unlock');
     checkEngineer(['Particle Shield']);
@@ -1110,13 +1120,20 @@ function checkParticleShield(shield, checkEngineer) {
     expect(shield.timesProduced === 1 && !shield.isComplete(), 'Particle Shield production reset');
     checkEngineer([]);
     Status.getShip().setEquipment(items[shield.getIndex()].makeItem(), 0);
+}
+
+function checkParticleReload(product) {
     SaveFixture.reload();
     var restored = Status.getBluePrints()[13];
-    agents = visit(Status.getStation().getBarAgents());
-    expect(restored.getIndex() === shield.getIndex() && restored.unlocked && restored.timesProduced === 1 &&
+    var agents = Status.getStation().getBarAgents();
+    expect(agents && agents.length === 1 && agents[0].getFullName() === 'Mashon Redal' &&
+           agents[0].hasAcceptedOffer(), 'Saved Mashon offer');
+    var mashon = agents[0];
+    agents = visitParticleLounge(agents);
+    expect(restored.getIndex() === product && restored.unlocked && restored.timesProduced === 1 &&
            Status.getShip().getShield() === 380 && Status.getShip().getShieldRegenTime() === 55000,
            'Particle Shield production and equipment after reload');
-    expect(agents.length === 1 && agents[0].getFullName() === 'Mashon Redal' && agents[0].hasAcceptedOffer() &&
+    expect(agents.length === 1 && agents[0] === mashon && agents[0].hasAcceptedOffer() &&
            Status.getCredits() === 0, 'Mashon after reload');
     expect(Achievements.gotAllMedals() && Achievements.takeNewMedal() === -1, 'Repeated Engineer after reload');
     print('PASS: Mashon at 159999/160000 credits, repeat dialog, Particle Shield recipe, equipment and reload');
