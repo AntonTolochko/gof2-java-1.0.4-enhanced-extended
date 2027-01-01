@@ -70,8 +70,47 @@ The [medal guide](../medals/README.md) traces the path from catalog keys to prog
 
 ## Code conventions
 
-- Runtime Java targets source 1.3 and class files 1.1 with the CLDC/MIDP boot classpath. Desktop tests and tools have a separate JDK 8 environment. Avoid Java SE-only APIs, generics, annotations, enhanced for-loops and autoboxing in the MIDlet.
-- Follow the local layout. In game Java use three-space indentation, same-line opening braces, `UpperCamelCase` for classes, `lowerCamelCase` for members and `UPPER_SNAKE_CASE` for constants. Keep existing external names, resource paths and serialized contracts stable.
-- Rename decompiler temporaries only after checking use sites, including reflection in tests and symbols emitted by tools. Keep mechanical edits distinct from changes to control flow.
-- Before extracting a helper, identify the single rule it owns and the mutation order its callers rely on. Keep UI input, transactions and persistence distinguishable. A new content row alone rarely calls for a new class.
-- Preserve integer widths, signed byte and short limits, fixed-point math, random draw order and timing. Avoid allocations in per-frame loops. Measure before optimizing. Document the reason for an unusual constraint next to the code that enforces it.
+Apply these rules to new and changed code. Keep renames, structural changes and gameplay fixes in separate commits. Leave unrelated legacy formatting alone.
+
+### Choose the execution environment
+
+| Where the code runs | Rules and examples |
+| --- | --- |
+| Java ME game | For Enhanced, [Build.ps1](../../Build.ps1) uses JDK 8 to compile `src` and generated Java with `-source 1.3 -target 1.1`, the SDK boot classpath and CLDC preverification. Use the supplied APIs for [CLDC 1.1 and MIDP 2.0](../../MANIFEST.MF). Keep generics, annotations, enhanced `for`, autoboxing and Java SE-only libraries out of the MIDlet. |
+| Desktop Java | JDK 8 features such as lambdas and `java.nio.file` are fine in [CheckSaves.java](../../tests/CheckSaves.java), even though it shares the game's `GoF2` package. Use the same Java layout. |
+| JavaScript and PowerShell | Use four spaces per block. Follow JDK 8 Nashorn in [CheckGame.js](../../tests/CheckGame.js) and [ItemCatalog.js](../../tools/ItemCatalog.js) with `var`, `function` and `Java.type`. In PowerShell 7 use verb-noun functions and check native exit codes before continuing, as in [Invoke-GameTest](../../Test.ps1). |
+
+### Review a Hangar change
+
+Use three spaces per Java block, spaces around binary operators and after commas, and braces on the opening line of each method and control block. Give each statement its own line. Use English names in `UpperCamelCase` for types, `lowerCamelCase` for methods, fields, parameters and locals, and `UPPER_SNAKE_CASE` for constants.
+
+**Separate a query from a change.** In [HangarTransactions](../../src/GoF2/HangarTransactions.java), `availableBatches` counts complete batches. Integer division gives zero for 29 t of ordinary ore and one for 30 t.
+
+```java
+   public static int availableBatches(int oreId) {
+      Item ore = oreInCargo(oreId);
+      return ore == null ? 0 : ore.getAmount() / TONS_PER_BATCH;
+   }
+```
+
+Keep one rule per helper. `refineCargo` checks the requested count before removing ore and adding the product. [HangarWindow](../../src/Main/HangarWindow.java) owns the keys, dialog and list refresh. Keep persistence outside both operations. A new catalog entry rarely needs a new class.
+
+**Name the effect and preserve its order.** This example rewrites the Shop purchase step inside [HangarList.rightAction](../../src/Main/HangarList.java). Keep the existing tab and popup checks before it and the scroll update after it.
+
+```java
+   ListItem row = (ListItem)this.perTabEntries[this.selectedTab][this.selectedEntry];
+   // The preview already changes quantities. A second call would try to buy another unit.
+   int creditDelta = row.item.transaction(true);
+   if (creditDelta < 0) {
+      this.shipLoad++;
+   }
+   Status.changeCredits(creditDelta);
+```
+
+[Item.transaction](../../src/GoF2/Item.java) returns a signed change. Buying one unit for 100 credits returns `-100`. If funds fall short, `rightAction` still passes zero to `changeCredits`. Explain the reason for a constraint next to the affected line. Omit comments like `// Increment shipLoad`.
+
+### What to check
+
+- **Mechanical checks.** Run `git diff --cached --check` on staged changes and use the build for language and API compatibility. The [planned style check](../../ROADMAP.md#ordered-queue) can check tabs in indentation, block depth, brace placement and naming patterns for new declarations. Treat wrapped expressions separately from nested blocks. Exclude generated output and untouched lines.
+- **Compatibility.** Keep [ModStation.OnRelease](../../src/Main/ModStation.java) capitalized to implement [IApplicationModule](../../src/AE/IApplicationModule.java). Trace callers, generators and reflective lookups before renaming. Even private `HangarList.sortedItems(Item[], boolean)` is looked up by name and signature in `checkItemOrder` in CheckGame.js. Update that lookup with any rename. Preserve external names, resource paths, catalog keys and save formats.
+- **Behavior.** Review meaning and side effects by hand. Preserve integer widths and signed ranges, fixed-point math, rounding, random draws and timing. Avoid allocations per frame and measure before optimizing. [Game checks](../../tests/README.md#environment-and-game-smoke-checks) cover refinery boundaries and direct trades. Before moving the Shop code, exercise confirmation and cancellation through the screen and compare credits, stock, cargo and load. For example, with 200 credits and two units in stock at 100 each, one right press during trading should leave 100 credits and one unit in stock. Cancel should restore all four values.

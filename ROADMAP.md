@@ -39,7 +39,7 @@ Lettered tasks run in the order shown. Start with the rules needed for the Hanga
 
 - [x] **1. Unify regression checks.** [Test.ps1](Test.ps1) builds [Stock and Enhanced](README.md#build-on-windows) and runs the [regression suite](tests/README.md#run-the-suite) on frozen inputs, current catalogs and temporary extensions. [CheckGame.js](tests/CheckGame.js) and [CheckStory.js](tests/CheckStory.js) keep reference counts separate from checks that scale.
   **Done when** a clean checkout reports passes, failures and skipped prerequisites, failures return a nonzero exit code and an extra item passes without weakening reference coverage.
-- [ ] **1a. Define a shared coding standard.** Extend the [code conventions](docs/architecture/README.md#code-conventions) with examples of formatting, naming, method boundaries and comments. Distinguish Java ME constraints from conventions for desktop tests and build tools.
+- [x] **1a. Define a shared coding standard.** Extend the [code conventions](docs/architecture/README.md#code-conventions) with examples of formatting, naming, method boundaries and comments. Distinguish Java ME constraints from conventions for desktop tests and build tools.
   **Done when** a contributor can use the examples to review a Hangar change, identify rules suitable for automation and explain exceptions for legacy interfaces.
 - [ ] **1b. Build a gameplay glossary and naming guide.** Map English and Russian game terms to preferred identifiers and explain legacy aliases. Start with trading, cargo, equipment, blueprints and missions.
   **Done when** examples distinguish station stock, cargo quantity, hold capacity and current load, and explain how to name prices, rates and durations without changing published keys.
