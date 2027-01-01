@@ -77,7 +77,7 @@ function Invoke-CurrentChecks {
     Invoke-Check 'Models' { Invoke-Jjs tools/ModelAssets.js tests/CheckModelAssets.js }
     Invoke-Check 'Current story' { Invoke-Jjs tools/World.js tools/Story.js tests/CheckStory.js '--' current }
     Invoke-Check 'Current stage saves' { Invoke-GameTest $enhanced CheckStorySave current } 'Enhanced build','KEmulator'
-    foreach ($test in 'CheckPreSplit','CheckHangar','CheckMedalUI','CheckItemIcons','CheckWorldModels') {
+    foreach ($test in 'CheckEnhancedBalance','CheckPreSplit','CheckHangar','CheckMedalUI','CheckItemIcons','CheckWorldModels') {
         Invoke-Check $test { Invoke-GameTest $enhanced $test } 'Enhanced build','KEmulator'
     }
     Invoke-Check 'Extra item build' {
