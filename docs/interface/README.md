@@ -4,7 +4,7 @@
 
 ## Tabs and input
 
-The table shows today’s Enhanced layout. For the [planned editions](../editions/README.md), Extended keeps this order. Classic goes directly from Shop to Blueprints and omits the Refinery action, prompts and Core Yield row. Both keep the same Status tabs.
+The [two editions](../editions/README.md) share the tab layout below, including Refinery between Shop and Blueprints, the refining controls and the Core Yield row in drill Info.
 
 | Screen | Left to right, with internal indices | Where to change it |
 | --- | --- | --- |

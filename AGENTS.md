@@ -2,7 +2,7 @@
 
 **Galaxy on Fire 2 Java ME 1.0.4, Mascot Capsule V3** targets KEmulator on modern PCs. Enhanced is the shared source for [Enhanced Classic and Enhanced Extended](docs/editions/README.md). Today's Enhanced build is the Extended baseline. Classic is planned. Stock is the clean comparison build. Reply in the user's language. The owner normally works in Russian.
 
-**Current priority.** Refactor the reconstructed sources and fix defects before expanding content. Preserve V3 physics, save compatibility and each edition’s intended behavior. Classify gameplay changes as shared or edition-specific before editing. Keep bug fixes separate from behavior-preserving refactors.
+**Current priority.** Refactor the reconstructed sources and fix defects before expanding content. Preserve V3 physics and save compatibility. Both editions use one Enhanced balance for the original content, including refining and revised recipes. New playable content belongs to Extended. Keep bug fixes separate from behavior-preserving refactors.
 
 **Platform.** Follow the Java ME compiler, API and format requirements of the current JAR. Legacy handset support is out of scope. Base performance decisions on KEmulator tests. A standalone Windows port is a long-term goal.
 
@@ -54,7 +54,7 @@ Use PowerShell 7, JDK 8 with Nashorn and the Java ME SDK listed for this revisio
 | Task | Start here |
 | --- | --- |
 | First look, prerequisites, build switches | [README](README.md) · [Русский](README.ru.md) · [source inventory](docs/sources/README.md) |
-| Shared fixes, Classic rules or Extended content | [Edition scope](docs/editions/README.md) · [Build design](docs/architecture/README.md#edition-build-design) · [Acceptance checks](tests/README.md#edition-acceptance-checks) |
+| Shared rules and balance or Extended content | [Edition scope](docs/editions/README.md) · [Build design](docs/architecture/README.md#edition-build-design) · [Acceptance checks](tests/README.md#edition-acceptance-checks) |
 | Java behavior or refactoring | [Architecture and decisions](docs/architecture/README.md) |
 | Screen layout, tab navigation and scrolling | [Interface](docs/interface/README.md) |
 | Equipment, recipes or icons | [Build inputs](README.md#customize-the-build) · [adding an item](docs/item-fields/README.md#adding-an-item) · [pixel guide](docs/icons/README.md) |

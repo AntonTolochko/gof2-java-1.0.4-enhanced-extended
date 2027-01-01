@@ -56,6 +56,8 @@ The compiler generates `ItemIds.GOLD`, `ItemGroup.EQUIPMENT`, `ItemType.SHIELD` 
 
 ### Adding an item
 
+In the [edition plan](../editions/README.md#shared-balance), both editions apply `enhanced` and `blueprintPrice` to existing items. A new item key, its recipe, icon and acquisition route belong to Extended. Every ingredient in a shared recipe must be available in Classic.
+
 - Copy a definition of the same type and its icon under a new lowercase kebab-case key. Supply printable ASCII `name` (1–64 characters) and `description` (1–250). Stock definitions use `descriptionTextId`. Enhanced generates lookups for extra text in `ModConfig`.
 - Use the [field map](../../tools/item-fields.json) for the stats allowed by each subtype. The source types `beam-laser` and `drink` have their own display sections. In the V3 table they compile to `laser` and `commodity`, respectively.
 - `price.minSystem` and `price.maxSystem` take [system keys](../../data/world/systems). `availability.chance` is a percentage. Omit `availability.guaranteedStation` for random stock or supply a [station key](../../data/world/stations).

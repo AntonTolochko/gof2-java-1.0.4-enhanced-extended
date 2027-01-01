@@ -102,7 +102,7 @@ The menu verifies the checksum of the entire v3 file and decodes only `META`. It
 
 ## Edition compatibility plan
 
-The [edition split](../editions/README.md) changes recipe ingredients and the objective of a saved mission. Matching product or stage keys alone cannot make progress interchangeable. These rules apply when the two builds become available.
+The [editions](../editions/README.md) share recipes and objectives for the original content. Extended saves can also refer to items, blueprints, agents, locations and missions absent from Classic. Keep saves separate so those references and their progress cannot be lost. These rules apply when the two builds become available.
 
 Keep the current private paths for Extended. Give Classic its own `classic/saves/` and `classic/settings.dat` under the private directory. Use the same layout in [FileStorage](../../src/GoF2/FileStorage.java) and [ImportSaves](../../tools/ImportSaves.java), including autosave, `.tmp` and `.bak`. Verify the resolved paths with both JARs in one isolated KEmulator profile. Different JAR names alone provide no isolation.
 
@@ -110,7 +110,7 @@ Write **G2SV v4** with a required edition key (`classic` or `extended`) in `META
 
 | Input | Classic | Extended |
 | --- | --- | --- |
-| Original 1.0.4 RMS | Import all 13 plans with V3 ingredients. Keep Khador’s 50 Void Crystals. | Apply the existing recipe migration and convert only Khador’s objective to 5 Void Essence. |
+| Original 1.0.4 RMS | Apply the Enhanced recipe migration to the 13 original plans. Change only Khador’s objective from 50 Void Crystals to 5 Void Essence. | Use the same migration. Additional plans start with no progress. |
 | Published `v1.0.4-particle.1` RMS | Reject the whole record. | Preserve the shield plan, delivered materials and production count. |
 | Current unmarked G2SV v3 | Reject. | Read compatible slots directly. Write v4 on the next save. |
 | G2SV v4 | Accept only `classic`. | Accept only `extended`. |
