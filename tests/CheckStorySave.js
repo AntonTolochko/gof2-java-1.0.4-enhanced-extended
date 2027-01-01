@@ -54,7 +54,13 @@ for (;;) {
     Status.setFreelanceMission(record.freelanceMission);
     Status.startStoryMission(record.storyMission);
     check(java.util.Arrays.equals(bytes, write.invoke(handler)), 'round trip');
-    if (id === 45) break;
+    if (id === 45) {
+        // A second advance after restoring the final stage must not pay the ending bonus again.
+        Status.nextCampaignMission();
+        check(Status.getCurrentCampaignMission() === id && Status.getCredits() === record.credits,
+              'repeated terminal advance changed stage or credits');
+        break;
+    }
     if (id === 9) Status.getShip().setEquipment(Globals.getItems()[90].makeItem(), 0);
     if (id === 24) Status.getShip().addCargo(Globals.getItems()[131].makeItem(1));
     if (id === 32) Status.getShip().addCargo(Globals.getItems()[175].makeItem(5));
