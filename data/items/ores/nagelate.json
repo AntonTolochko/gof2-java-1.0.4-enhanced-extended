@@ -16,5 +16,8 @@
     "raceRestricted": false,
     "guaranteedStation": "rrostam"
   },
-  "stats": {}
+  "stats": {},
+  "enhanced": {
+    "name": "Nagelate Ore"
+  }
 }

@@ -55,7 +55,7 @@ The following details describe the current Enhanced build. The [edition comparis
 
 - Drill Info shows **Core Yield**, the number of cores awarded on a successful core extraction, subject to free cargo space. Gunant’s Drill yields 3 cores. Other drills default to 1. Cores take priority and ordinary ore fills the remaining space.
 - Ore cores and Void Essence use five times their stock price ranges.
-- The ten ordinary cores are named **Pure Gold**, **Pure Titanium**, and so on. Their Info description covers both mining and refining. Void Essence keeps its name.
+- The ten ordinary ore names end in **Ore**, as in **Gold Ore** and **Titan Ore**. Their cores are named **Pure Gold**, **Pure Titanium** and so on. Info shows the type **Pure Material** and explains mining and refining. **Void Crystals** and **Void Essence** keep their names.
 - Khador asks for 5 Void Essence from class A asteroids in Void space and credits it toward the Khador Drive recipe. The recipe also uses one unit each of Pure Hacekaite, Pure Wolperite and Pure Wueterion.
 - The Shadow Ninja, Gunant’s Drill, T’yol, Fluxed Matter Shield and Rhoda Blackhole recipes use the updated mix of pure materials and components.
 - In the Hangar, open **Refinery** between Shop and Blueprints. Ore uses the same icons as in Shop. Select an ore, choose **Refine**, pick the number of batches with left/right and confirm with Fire. Each batch turns 30 t of ore into 1 t of the matching Pure material, with no credit fee. Void Crystals and Void Essence are excluded.

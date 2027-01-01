@@ -546,6 +546,8 @@ function checkRefinery() {
     ];
     pairs.forEach(function(pair) {
         var ore = pair[0], core = pair[1];
+        if (current) expect(/ Ore$/.test(text.itemName(ore)), 'Missing Ore suffix for ' + ore);
+        expect(text.itemTypeName(Globals.getItems()[core]) === 'Pure Material', 'Core type for ' + core);
         freshShip();
         add(ore, 29);
         expect(!Hangar.refineCargo(ore, 1) && cargo(ore) === 29 && !cargo(core),
@@ -562,6 +564,8 @@ function checkRefinery() {
     expect(Hangar.refineCargo(ids.WOLPERITE, 2) && cargo(ids.WOLPERITE) === 5 && cargo(ids.PURE_WOLPERITE) === 4,
            'Multi-batch output or remainder');
     freshShip();
+    expect(text.itemName(ids.VOID_CRYSTALS) === 'Void Crystals' && text.itemName(ids.VOID_ESSENCE) === 'Void Essence' &&
+           text.itemTypeName(Globals.getItems()[ids.VOID_ESSENCE]) === 'Pure Material', 'Void material labels');
     add(ids.VOID_CRYSTALS, 30);
     add(ids.VOID_ESSENCE, 30);
     expect(!Hangar.refineCargo(ids.VOID_CRYSTALS, 1) && !Hangar.refineCargo(ids.VOID_ESSENCE, 1) &&

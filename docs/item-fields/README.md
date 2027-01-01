@@ -8,7 +8,7 @@ The [field map](../../tools/item-fields.json) lists the 25 subtypes and the attr
 | --- | --- |
 | 0 | Item index in this build, used for inventory and the Stock atlas |
 | 1 | Group. Primary 0, secondary 1, turret 2, equipment 3, goods 4 |
-| 2 | Subtype, from laser 0 to ore core 24. In-game type label at text ID 98 + subtype |
+| 2 | Subtype, from laser 0 to `ore-core` 24. Enhanced displays **Pure Material** for subtype 24. The text ID is 98 + subtype. |
 | 3 | Technology level |
 | 4, 5 | Systems for the low and high price anchors |
 | 6 | Shop appearance chance in percent, subject to station and recipe filters |
