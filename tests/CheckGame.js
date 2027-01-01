@@ -518,6 +518,7 @@ function checkModelSelection() {
             expect(actual.getType() === cargoGroup, 'Buyer requested non-cargo item ' + actual.getIndex());
             expect(actual.getIndex() === id, 'Delivery pool or RNG changed at pick ' + n);
         }
+        expect(GlobalStatus.random.nextInt() === expected.nextInt(), 'Random state after 512 delivery picks');
     } finally { GlobalStatus.random = oldRandom; }
     var ship = freshShip();
     ship.setEquipment(items[75].makeItem(), 0);

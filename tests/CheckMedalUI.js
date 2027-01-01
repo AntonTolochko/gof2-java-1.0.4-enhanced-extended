@@ -1,22 +1,8 @@
-// Enhanced, in memory. Use the CheckGame classpath with a fresh headless JVM.
-load('tests/HeadlessImages.js');
-var GlobalStatus = Java.type('AE.GlobalStatus'), Globals = Java.type('GoF2.Globals');
-var Status = Java.type('GoF2.Status'), Font = Java.type('AE.PaintCanvas.Font');
+load('tests/HeadlessScreen.js');
 var MedalIds = Java.type('GoF2.MedalIds'), Achievements = Java.type('GoF2.Achievements');
-var jar = new java.io.File(Globals.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-Emulator.midletJarPath = jar.getAbsolutePath();
-Emulator.midletJar = new (Java.type('org.apache.tools.zip.ZipFile'))(jar);
-
-function check(ok, label) { if (!ok) throw new Error(label); }
-function field(object, name) {
-    var f = object.getClass().getDeclaredField(name);
-    f.setAccessible(true);
-    return f;
-}
-function read(object, name) { return field(object, name).get(object); }
 
 // Compare the Status portrait with Keith and the expected overlay on the same background.
-function checkPortrait(glasses) {
+function checkPortrait(screen, panel, list, glasses) {
     var factory = Java.type('AE.PaintCanvas.ImageFactory');
     var w = factory.faceWidth, h = factory.faceHeight;
     var x = read(panel, 'posX'), y = read(panel, 'scrollPos') + 22;
@@ -35,27 +21,9 @@ function checkPortrait(glasses) {
     check(java.util.Arrays.equals(actual, reference), 'Status portrait with ' + (glasses || 'no glasses'));
 }
 
-try {
-    GlobalStatus.random = new java.util.Random(1);
-    GlobalStatus.screenWidth = 640;
-    GlobalStatus.screenHeight = 320;
-    GlobalStatus.gameText = new (Java.type('GoF2.GameText'))();
-    GlobalStatus.gameText.setLanguage(6);
-    var screen = Java.type('javax.microedition.lcdui.Image').createImage(640, 320);
-    GlobalStatus.graphics = screen.getGraphics();
-    Font.setGraphics(GlobalStatus.graphics);
-    ['w', 'g', 'r'].forEach(function (file, id) {
-        Font.addCharMap('/data/interface/font_' + file + '.png', id, 15, 16);
-        Font.setSymMapSpacing(0, id);
-        Font.setSpacingY(11, id);
-        Font.setSymMapSetOffsetY(-2, id);
-    });
-    Java.type('GoF2.Layout').OnInitialize();
-    Globals.OnInitialize();
-    Status.startNewGame();
-
+withGameScreen(function(screen) {
     var panel = new (Java.type('Main.StatusPanel'))(), list = read(panel, 'statusWindows');
-    checkPortrait(null);
+    checkPortrait(screen, panel, list, null);
     var station = new (Java.type('Main.ModStation'))();
     field(station, 'loaded').setBoolean(station, true);
     field(station, 'loadingTick').setLong(station, 6001);
@@ -131,7 +99,7 @@ try {
     notify.setAccessible(true);
     Status.setCurrentCampaignMission(Java.type('GoF2.StoryStage').EPILOGUE);
     Status.nextCampaignMission();
-    checkPortrait('schwarz');
+    checkPortrait(screen, panel, list, 'schwarz');
     notify.invoke(station);
     check(read(station, 'medalMsgOpen') && !GlobalStatus.fanWingmenNoticeShown, 'Void Terror medal first');
     station.handleKeystate(256);
@@ -143,16 +111,14 @@ try {
     check(!read(station, 'helpMsgOpen') && !GlobalStatus.voidxNoticeShown, 'No repeat or early VoidX hint');
     // Simulate the remaining medals already awarded and their popups dismissed.
     java.util.Arrays.fill(Achievements.getMedals(), true);
-    checkPortrait('golden');
+    checkPortrait(screen, panel, list, 'golden');
     notify.invoke(station);
     check(read(station, 'helpMsgOpen') && GlobalStatus.voidxNoticeShown, 'VoidX hint after all gold medals');
     print('PASS: separate wingman and VoidX hints');
     // A changed catalog can make a collection incomplete again.
     Achievements.getMedals()[MedalIds.EXPLORER] = false;
-    checkPortrait('schwarz');
+    checkPortrait(screen, panel, list, 'schwarz');
     Status.startNewGame();
-    checkPortrait(null);
+    checkPortrait(screen, panel, list, null);
     print('PASS: plain, black and gold Status portraits and new game reset');
-} finally {
-    Emulator.midletJar.close();
-}
+});

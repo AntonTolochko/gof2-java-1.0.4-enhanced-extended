@@ -68,6 +68,23 @@ The [medal guide](../medals/README.md) traces the path from catalog keys to prog
 | Per-item images in Enhanced | Cached PNGs let an item bring its own art. Stock still derives the atlas from the same sources. See the [pixel rules](../icons/README.md) before changing the canvas, crop or alpha. |
 | Save recovery and compatibility | Enhanced currently uses G2SV v3. Keep RMS readers in the [desktop converter](../../tools/ImportSaves.ps1) with the matching game JAR. Preserve file recovery and protect incompatible slots from manual and automatic writes during the [edition split](../saves/README.md#edition-compatibility-plan). |
 
+### Gameplay invariants
+
+Compare the same build inputs and initial state before and after a refactor. The checks below cover Enhanced. Use the [test guide](../../tests/README.md#run-the-suite) to distinguish the working catalog, frozen inputs and temporary extensions.
+
+**Cancelling a Shop trade.** [HangarWindow.handleKeyPressed](../../src/Main/HangarWindow.java) routes Fire, Left, Right and Back to [HangarList](../../src/Main/HangarList.java). [Item.transaction](../../src/GoF2/Item.java) changes a combined row and returns a signed credit change. For an ordinary tradeable item with a positive price, compare three points in the same visit.
+
+1. Before Fire, record the selected item, station and ship quantities, actual and displayed load, balance and production progress. Keep the first-use hint dismissed so it cannot change the saved state.
+2. During quantity selection, each successful step moves one unit between the two columns. Buying raises the displayed load by one ton and deducts one unit price. Selling reverses both changes. A rejected step leaves the values alone. The station inventory, ship cargo, actual load and blueprint progress stay unchanged.
+3. Back calls `cancelTransaction(false)`. Stay on the same Shop row, leave trading mode and restore every recorded value. [CheckHangar.js](../../tests/CheckHangar.js) also compares the in-memory save bytes. See the [remaining coverage gaps](../../tests/README.md#hangar-cancellation) before moving this code.
+
+| Rule | Where it is enforced | How to detect a regression |
+| --- | --- | --- |
+| Pay each completed mission once | [ModStation](../../src/Main/ModStation.java) and [MGame](../../src/Main/MGame.java) pay the completed mission. [Status.nextCampaignMission](../../src/GoF2/Status.java) follows `NEXT`. [Campaign](../../src/GoF2/Campaign.java) consumes the delivery on exit and grants the ending bonus on entry to `COMPLETE`. A terminal stage has no successor. | [CheckStationStory](../../tests/CheckStationStory.js) checks payouts of 20,000 and 30,000 credits and the five-unit Khador hand-in. [CheckStoryEncounters](../../tests/CheckStoryEncounters.js) checks a battle payout. [CheckStorySave](../../tests/CheckStorySave.js) restores mission fields and advances again at the end. Stage and credits must stay fixed. Replaying a station confirmation after a full reload remains untested. |
+| Notify once per newly earned medal | [Achievements](../../src/GoF2/Achievements.java) separates earned and pending flags. Taking a notice clears its pending flag. On restore, queue only newly satisfied medals missing from the save, excluding Veteran. | In [CheckGame](../../tests/CheckGame.js), `checkCollections` visits the last station twice. `checkBlueprintsAndMedals` drains the new notices after restore. A further `takeNewMedal()` must return `-1`. |
+| Keep random draws in order | [Generator.chooseDeliveryItem](../../src/GoF2/Generator.java) samples cargo before rejecting restricted or zero-price goods. [Globals.randomFighter](../../src/GoF2/Globals.java) samples until allowed. Races 1 and 9 use fixed ships without drawing. | [CheckGame](../../tests/CheckGame.js) uses seed 47 for each sequence. Compare 512 delivery choices and 500 fighter choices with independent draws, then compare the next random value in each case. |
+| Restore progress by key | [SaveFields](../../src/GoF2/SaveFields.java) rejects unknown keys. [SaveSerializer](../../src/GoF2/SaveSerializer.java) matches supplied materials by product and ingredient key, then computes remaining tons from the current recipe. | [CheckCatalogMigration](../../tests/CheckCatalogMigration.java) compares two builds with shifted IDs and reordered ingredients. Cargo and production must follow their keys. New entries start without inherited progress. [CheckSaves](../../tests/CheckSaves.java) exercises missing and duplicate keys. |
+
 ## Code conventions
 
 Apply these rules to new and changed code. Keep renames, structural changes and gameplay fixes in separate commits. Leave unrelated legacy formatting alone.
