@@ -130,6 +130,15 @@ if (arguments.length === 2) {
     }
     function find(rows, key) { return rows.filter(function(row) { return row.key === key; })[0]; }
 
+    var ninja = find(entries, 'yin-co-shadow-ninja');
+    var basePrice = ItemCatalog.variant(ninja, false).price;
+    var enhancedNinja = ItemCatalog.variant(ninja, true);
+    if (enhancedNinja.price.min !== basePrice.min + 20000 || enhancedNinja.price.max !== basePrice.max + 20000)
+        throw 'Shadow Ninja must add 20000 credits to both Stock price bounds';
+    if (enhancedNinja.stats.durationMs !== 40000 || enhancedNinja.stats.cooldownMs !== 14500)
+        throw 'Unexpected Enhanced Shadow Ninja duration or recharge time';
+    print('PASS: Shadow Ninja price bounds, duration and recharge time');
+
     var weapon = extra('temporary-weapon', 'nirai-impulse-ex-1');
     delete weapon.projectileModel;
     weapon.visualFrom = 'ab-3-kingfisher';

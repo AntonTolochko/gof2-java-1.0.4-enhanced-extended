@@ -49,11 +49,11 @@ Select an installed cloak in the action menu to hide from enemy fighters. Select
 | --- | ---: | ---: |
 | Sight Suppressor II | 20 | 13.5 |
 | U’tool | 10 | 5 |
-| Yin Co. Shadow Ninja | 40 | 10.5 |
+| Yin Co. Shadow Ninja | 40 | 14.5 |
 
-[Recharge](../../src/GoF2/PlayerEgo.java) starts from zero after either manual shutdown or expiry. Switching off Shadow Ninja after 10 seconds still requires a full 10.5-second recharge in both editions.
+[Recharge](../../src/GoF2/PlayerEgo.java) starts from zero after either manual shutdown or expiry. Switching off Shadow Ninja after 10 seconds still requires a full 14.5-second recharge in both editions.
 
-Shadow Ninja costs 59,800–91,699 credits. Its blueprint costs 50,000 and the revised recipe includes 5 t of Pure Uranium.
+Shadow Ninja’s base price range shifts from 59,800–71,699 credits in Stock to 79,800–91,699 in both Enhanced editions. Each bound rises by 20,000 credits. [Station prices](../../src/GoF2/HangarTransactions.java) can vary by up to 5% above or below the local base price. The blueprint still costs 50,000 credits and the revised recipe includes 5 t of Pure Uranium.
 
 ## How to classify a change
 

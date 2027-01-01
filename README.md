@@ -62,8 +62,8 @@ The following details describe the current Enhanced build. The [edition comparis
 
 ### Cloaking
 
-- Cloaks use the full-game durations. The J2ME cooldown combines the full-game activation charge time and the 7-second Normal cooldown, with U’tool set to 5 seconds. The cooldown starts when the cloak ends, including manual deactivation.
-- Shadow Ninja’s configured item price range is 59,800 to 91,699 credits.
+- Shadow Ninja cloaks the ship for up to 40 seconds and recharges in 14.5 seconds. Sight Suppressor II recharges in 13.5 seconds and U’tool in 5 seconds. Each device starts a full recharge when the cloak ends, including manual deactivation.
+- Shadow Ninja’s base price ranges from 79,800 to 91,699 credits before station adjustments.
 
 See [cloaking in both editions](docs/editions/README.md#cloaking) for the shared timings and an example of manual shutdown.
 
