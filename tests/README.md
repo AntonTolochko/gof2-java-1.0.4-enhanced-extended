@@ -17,7 +17,7 @@ $kem = 'C:\path\to\KEmulator'
 
 | Inputs | What runs |
 | --- | --- |
-| Working checkout | Stock and Enhanced builds, item tables and sprites, world, models, Status and medals. `CheckGame.js -- current` follows the Enhanced catalog sizes, recipes and display order. `CheckStory.js -- current` follows the route and compiles every objective. `CheckStorySave.js -- current` compares the extra stage keys and their order with `data/missions/ids.json`. |
+| Working checkout | Stock and Enhanced builds, item tables and sprites, world, models, Hangar cancellation, Status and medals. `CheckGame.js -- current` follows the Enhanced catalog sizes, recipes and display order. `CheckStory.js -- current` follows the route and compiles every objective. `CheckStorySave.js -- current` compares the extra stage keys and their order with `data/missions/ids.json`. |
 | Fixed [f447ef5 inputs](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/f447ef55f6d0a9693140aa0fa11f7fa0c8c9b69b) | Git supplies only `data`, `assets`, `tables` and `content.json`. The current sources, build tools and tests run against these inputs. The strict Enhanced checks retain 177 items, 14 plans, 46 stages, price and inventory signatures, seeded draws, dialogue and the G2SV digest. Storage and conversion run in an isolated profile. |
 | Temporary additions | A copy of the working catalog gets a tractor beam. `current --item test-beam` checks its new key, text, 37 × 15 PNG and cargo after reload. [Catalog migration](#catalog-migration) exercises two more builds. The fixed inputs also get separate runs with four extra stages and three out-of-order orbits. |
 
@@ -34,7 +34,7 @@ For changes to the converter, follow the [release policy](../docs/saves/README.m
 | Change | Evidence to collect |
 | --- | --- |
 | Documentation | Check paths, anchors, options and examples against the checkout. Execute changed commands where possible. |
-| Hangar or Status interface | Follow the [layout and navigation checks](../docs/interface/README.md#checks). Run [CheckMedalUI.js](#medals) for Status or shared tab changes. |
+| Hangar or Status interface | Follow the [layout and navigation checks](../docs/interface/README.md#checks). Run the [Hangar](#hangar-cancellation) or [Status](#medals) check for the affected screen and both for shared changes. |
 | Items, tables, graphics or build tools | Both builds, catalog and packaging checks, game smoke checks. For icons also run the image cache check and inspect the actual screens. |
 | Economy, inventory or NPCs | Game checks and a focused transaction test. Compare credits, cargo, stock and unlocks after confirming, cancelling and repeating a purchase. |
 | World, models, generators or navigation | World checks plus a fixture for the affected route or model. Check seeded outcomes and the map in the emulator when relevant. |
@@ -60,11 +60,24 @@ foreach ($mode in 'stock', 'current') {
 }
 ```
 
-[CheckGame.js](CheckGame.js) exercises data loading, equipment and prices. Enhanced also exercises trading, refining, mining, the campaign, Mashon's sale, Space Lounge buyer requests before first chat and after reload (including missing requests in older saves), crafting, medals and a fresh in-memory save. The direct `Item.transaction` checks leave confirmation and cancellation in `HangarList` untested. Stock prints a save skip unless given a fixture. Read all PASS and SKIP lines. Headless checks cover specific screen states. Actual controller behavior and a full playthrough still require manual testing.
+[CheckGame.js](CheckGame.js) exercises data loading, equipment and prices. Enhanced also exercises trading, refining, mining, the campaign, Mashon's sale, Space Lounge buyer requests before first chat and after reload (including missing requests in older saves), crafting, medals and a fresh in-memory save. For cancellation through the screen, run the [Hangar check](#hangar-cancellation). Stock prints a save skip unless given a fixture. Read all PASS and SKIP lines. Headless checks cover specific screen states. Actual controller behavior and a full playthrough still require manual testing.
 
-Space Lounge buyers can request only cargo. The fixed catalog has 79 cargo candidates (IDs 97–175) before price and restricted goods checks. The regression test compares 512 seeded draws and reproduces a buyer at Var Hastra who used to request seven Particle Shields. New equipment must stay outside the pool regardless of its catalog position.
+Space Lounge buyers can request only cargo. The fixed catalog has 79 cargo candidates (IDs 97–175) before price and restricted goods checks. The regression test compares 512 seeded choices and the next random value. It also reproduces a buyer at Var Hastra who used to request seven Particle Shields. New equipment must stay outside the pool regardless of its catalog position.
 
 Use `-- current` for the working Enhanced build. Append `--item <key>` to require one specific extension. The [suite](#run-the-suite) reserves `-- enhanced` for the frozen catalog, whose price signature predates the Shadow Ninja price change.
+
+### Hangar cancellation
+
+[CheckHangar.js](CheckHangar.js) opens Shop with first-use help dismissed and sends Fire, Left, Right and Back through `HangarWindow.handleKeyPressed`. It tries to buy past the station's stock limit, sell more than the ship carries and reverse direction during a trade. After each key it compares the [Shop and ship state](../docs/architecture/README.md#gameplay-invariants), including an unrelated partially supplied plan. Each cancellation must also reproduce the same in-memory G2SV bytes.
+
+Run in a fresh JVM with the [environment above](#environment-and-game-smoke-checks).
+
+```powershell
+& $java -Xverify:all '-Djava.awt.headless=true' -cp "$enhanced;$libs" jdk.nashorn.tools.Shell tests/CheckHangar.js
+if ($LASTEXITCODE) { throw 'Hangar cancellation' }
+```
+
+**Still open for [task 2](../ROADMAP.md#stabilize-enhanced).** Exercise confirmation, full holds, insufficient funds and partial ingredient transfers through the screen. Check both confirmed and cancelled outcomes after a real reload. The byte comparison exercises encoding only.
 
 ### Medals
 
