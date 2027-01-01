@@ -1,4 +1,5 @@
 load('tests/HeadlessScreen.js');
+load('tests/SaveFixture.js');
 var MedalIds = Java.type('GoF2.MedalIds'), Achievements = Java.type('GoF2.Achievements');
 
 // Compare the Status portrait with Keith and the expected overlay on the same background.
@@ -22,8 +23,10 @@ function checkPortrait(screen, panel, list, glasses) {
 }
 
 withGameScreen(function(screen) {
+    var checkRow = tabRowCheck(screen, ['Status', 'Medals', 'Statistics'], [107, 319, 531]);
     var panel = new (Java.type('Main.StatusPanel'))(), list = read(panel, 'statusWindows');
     checkPortrait(screen, panel, list, null);
+    checkRow(0);
     var station = new (Java.type('Main.ModStation'))();
     field(station, 'loaded').setBoolean(station, true);
     field(station, 'loadingTick').setLong(station, 6001);
@@ -32,6 +35,7 @@ withGameScreen(function(screen) {
     station.handleKeystate(32);
     check(list.getCurrentTab() === 1 && read(station, 'helpMsgOpen'), 'first visit help');
     panel.draw(0, 16);
+    checkRow(1);
     read(station, 'help').drawInterupring_();
     station.handleKeystate(256);
     check(!read(station, 'helpMsgOpen') && !read(panel, 'infoMedal'), 'dismiss help only');
@@ -42,6 +46,7 @@ withGameScreen(function(screen) {
     panel.handleKeyPress(256);
     panel.draw(0, 16);
     check(list.getCurrentTab() === 2 && !read(panel, 'infoMedal'), 'Statistics is last and has no medal Info');
+    checkRow(2);
     check(read(panel, 'scrollThumbSize') === 0, 'Statistics fits at 640 x 320');
     var labels = Java.from(read(panel, 'statsLeftColumn'));
     check(labels[0] == 'Level' && labels[1] == 'Playing time' && labels.join('|').indexOf('Stations visited') < 0,
@@ -53,7 +58,17 @@ withGameScreen(function(screen) {
     Status.setPlayingTime(elapsed);
     panel.handleKeyPress(4);
     check(list.getCurrentTab() === 1, 'Statistics to Medals');
-    print('PASS: Status, Medals and Statistics navigation and live clock');
+    panel.draw(0, 16);
+    checkRow(1);
+    panel.handleKeyPress(4);
+    check(list.getCurrentTab() === 0, 'Medals to Status');
+    panel.handleKeyPress(4);
+    check(list.getCurrentTab() === 0, 'Status is first');
+    panel.draw(0, 16);
+    checkRow(0);
+    panel.handleKeyPress(32);
+    check(list.getCurrentTab() === 1, 'Status to Medals');
+    print('PASS: Status, Medals and Statistics labels, navigation in both directions and live clock');
 
     var popup = new (Java.type('Main.NewMedalPopup'))(), names = Java.from(MedalIds.names);
     check(names.length === 5 && !Achievements.getMedals()[names.indexOf('Engineer')], 'new game medals');
@@ -109,12 +124,29 @@ withGameScreen(function(screen) {
     station.handleKeystate(256);
     notify.invoke(station);
     check(!read(station, 'helpMsgOpen') && !GlobalStatus.voidxNoticeShown, 'No repeat or early VoidX hint');
-    // Simulate the remaining medals already awarded and their popups dismissed.
+
+    function checkAfterReload(allGold) {
+        SaveFixture.reload();
+        check(Achievements.wingmenPayPlayer() && Achievements.gotAllMedals() === allGold, 'Restored rewards');
+        check(GlobalStatus.fanWingmenNoticeShown && GlobalStatus.voidxNoticeShown === allGold, 'Restored hint flags');
+        notify.invoke(station);
+        check(!read(station, 'helpMsgOpen') && !read(station, 'medalMsgOpen'), 'Repeated reward notice');
+    }
+    checkAfterReload(false);
+    // Persist the progress behind the remaining medals as well as their dismissed popups.
+    java.util.Arrays.fill(Status.minedCoreTypes, true);
+    java.util.Arrays.fill(Java.type('GoF2.Galaxy').getVisitedStations(), true);
+    for each (var plan in Status.getBluePrints()) {
+        plan.unlock();
+        plan.timesProduced = 1;
+    }
     java.util.Arrays.fill(Achievements.getMedals(), true);
     checkPortrait(screen, panel, list, 'golden');
     notify.invoke(station);
     check(read(station, 'helpMsgOpen') && GlobalStatus.voidxNoticeShown, 'VoidX hint after all gold medals');
-    print('PASS: separate wingman and VoidX hints');
+    station.handleKeystate(256);
+    checkAfterReload(true);
+    print('PASS: separate wingman and VoidX hints appear once across reloads');
     // A changed catalog can make a collection incomplete again.
     Achievements.getMedals()[MedalIds.EXPLORER] = false;
     checkPortrait(screen, panel, list, 'schwarz');
