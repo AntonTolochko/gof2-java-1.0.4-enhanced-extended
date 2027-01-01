@@ -114,3 +114,53 @@ Keep one rule per helper. `refineCargo` checks the requested count before removi
 - **Mechanical checks.** Run `git diff --cached --check` on staged changes and use the build for language and API compatibility. The [planned style check](../../ROADMAP.md#ordered-queue) can check tabs in indentation, block depth, brace placement and naming patterns for new declarations. Treat wrapped expressions separately from nested blocks. Exclude generated output and untouched lines.
 - **Compatibility.** Keep [ModStation.OnRelease](../../src/Main/ModStation.java) capitalized to implement [IApplicationModule](../../src/AE/IApplicationModule.java). Trace callers, generators and reflective lookups before renaming. Even private `HangarList.sortedItems(Item[], boolean)` is looked up by name and signature in `checkItemOrder` in CheckGame.js. Update that lookup with any rename. Preserve external names, resource paths, catalog keys and save formats.
 - **Behavior.** Review meaning and side effects by hand. Preserve integer widths and signed ranges, fixed-point math, rounding, random draws and timing. Avoid allocations per frame and measure before optimizing. [Game checks](../../tests/README.md#environment-and-game-smoke-checks) cover refinery boundaries and direct trades. Before moving the Shop code, exercise confirmation and cancellation through the screen and compare credits, stock, cargo and load. For example, with 200 credits and two units in stock at 100 each, one right press during trading should leave 100 credits and one unit in stock. Cancel should restore all four values.
+
+## Gameplay glossary and naming guide
+
+Use the middle column for new Java names. The last column explains existing names you will encounter when tracing a value. Before renaming an alias, follow the [compatibility checks](#what-to-check). Keep published [catalog keys](#catalog-keys-and-text-ids) unchanged.
+
+### Trading and cargo
+
+First identify the owner of the [Item](../../src/GoF2/Item.java). In the station and ship arrays, each entry uses `getAmount()` for its own quantity. `Item.combineItems` copies both sides into Shop rows. Below, `tradeItem` is one combined `Item` from [`HangarList.stationItems`](../../src/Main/HangarList.java). The [purchase example](#review-a-hangar-change) accesses it as `row.item`.
+
+| English / Русский | Preferred identifier | Meaning in Shop |
+| --- | --- | --- |
+| Station stock / Запас станции | `stationStock` | `tradeItem.getStationAmount()` counts units of this item for sale. |
+| Cargo quantity / Количество товара в трюме | `cargoQuantity` | `tradeItem.getAmount()` counts units of this item on board. |
+| Base and total hold capacity / Базовая и полная вместимость трюма | `baseCapacityTons`, `holdCapacityTons` | [`Ship.getBaseLoad()`](../../src/GoF2/Ship.java) gives base capacity. `getCargoPlus()` includes the compressor bonus. |
+| Current and preview load / Текущая и предварительная загрузка | `currentLoadTons`, `previewLoadTons` | `Ship.getCurrentLoad()` returns the sum computed when cargo was set. `HangarList.shipLoad` tracks the displayed value while trading. |
+| Free space / Свободное место | `freeSpaceTons` | `Ship.getFreeCargo()` subtracts current load from capacity. A negative value indicates overload. |
+| Unit price and cargo value / Цена единицы и стоимость партии в трюме | `unitPriceCredits`, `cargoValueCredits` | `tradeItem.getSinglePrice()` prices one unit. `tradeItem.getTotalPrice()` multiplies by `cargoQuantity`. |
+| Sale restriction / Запрет продажи | `isUnsaleable` | `Item.setUnsaleable()` reads the flag. The overload with a `boolean` argument writes it. |
+| Change in credits / Изменение баланса | `creditDelta` | For a positive unit price, `transaction(true)` buys one unit and returns a negative change. `transaction(false)` sells one and returns a positive change. Rejection returns zero. |
+
+**One right press in Shop.** A 10 t hold contains 2 t of gold ore and 5 t of iron ore. The station offers another 2 t of gold ore at 100 credits per ton. Follow the gold row while selecting a quantity. `Ship.getCurrentLoad()` still reports 7 t until confirmation.
+
+| Action | Station stock (t) | Gold on board in Shop (t) | Displayed load (t) | Credits |
+| --- | ---: | ---: | ---: | ---: |
+| Enter quantity selection | 2 | 2 | 7 | 200 |
+| Press Right once | 1 | 3 | 8 | 100 |
+| Cancel | 2 | 2 | 7 | 200 |
+
+### Equipment and units
+
+| English / Русский | Preferred identifier | Read the value from |
+| --- | --- | --- |
+| Item group and subtype / Группа и подтип предмета | `itemGroup`, `itemSubtype` | `Item.getType()` returns the group, e.g. `ItemGroup.EQUIPMENT`. `getSort()` returns the subtype, e.g. `ItemType.REPAIR_BOT`. See [item fields](../item-fields/README.md). |
+| Equipped module and slot / Установленный модуль и ячейка | `equippedModule`, `slotIndex` | `Ship.getEquipment()[slotIndex]` may be empty. A module carried in `getCargo()` still occupies hold space. |
+| Boost duration and recharge / Действие и перезарядка ускорителя | `boostDurationMs`, `boostRechargeMs` | `Ship.getBoostDuration()` and `getBoostDelay()` both return milliseconds. For a percentage use `boostPercent`. |
+| Repair interval and rate / Интервал и скорость ремонта | `hullRepairIntervalMs`, `hullPointsPerSecond` | For the original Ketar bot, `Item.getHullRepairMs()` returns 600. [Info](../../src/Main/ListItemWindow.java) displays `1.67 /s`. [PlayerEgo](../../src/GoF2/PlayerEgo.java) checks elapsed time with `>`, so keep the displayed rate separate from the flight timer. |
+
+### Blueprints and missions
+
+| English / Русский | Preferred identifier | Legacy names and meaning |
+| --- | --- | --- |
+| Blueprint and product / Чертёж и изделие | `planIndex`, `productId` | `planIndex` selects a slot in `Status.getBluePrints()`. [`BluePrint.getIndex()`](../../src/GoF2/BluePrint.java) and [`Agent.getSellBlueprintIndex()`](../../src/GoF2/Agent.java) both return the product's item ID. |
+| Pending transfer / Выбрано для передачи | `pendingTons` | `Item.getBlueprintAmount()` holds the selection before `startProduction` credits the ingredient. |
+| Required, supplied and remaining material / Нужно, сдано и осталось сдать | `requiredTons`, `suppliedTons`, `remainingTons` | Given an ingredient ID, use `getTotalAmount`, `getCurrentAmount` and `getRemainingAmount` respectively. [SaveSerializer](../../src/GoF2/SaveSerializer.java) stores supplied tons by product and ingredient key. |
+| Production progress / Прогресс производства | `completionFraction`, `hasNoInvestedCredits` | `getCompletionRate()` averages the fraction supplied for each ingredient with equal weight. `isStarted()` tests only `investedCredits == 0`. |
+| Campaign stage and milestone / Этап и сюжетная веха | `stageId`, `storyProgress` | [`Status.getCurrentCampaignMission()`](../../src/GoF2/Status.java) returns a stage ID. `getStoryProgress()` gives the V3 milestone used for difficulty and unlocks. |
+| Story mission and freelance job / Сюжетное задание и подработка | `storyMission`, `freelanceMission` | `Status.getCampaignMission()` and `getFreelanceMission()` return missions from two independent slots. |
+| Delivery objective / Цель доставки | `itemId`, `requiredQuantity` | [`Mission.getCommodityIndex()`](../../src/GoF2/Mission.java) identifies the requested item. `getCommodityAmount_()` gives the quantity required. |
+
+**Khador's hand-in.** In [collect-void-essence](../../data/missions/campaign/collect-void-essence.json), the `stageKey` is `collect-void-essence`, the `ingredientKey` is `void-essence` and the `productKey` is `khador-drive`. [Campaign](../../src/GoF2/Campaign.java) credits all 5 t and resets invested credits to zero. If the player supplied nothing earlier, this completes one of the eight ingredients in the [Enhanced recipe](../../data/items/jump-drives/khador-drive.json). Progress rises from 0 to 0.125 (12.5%). `isStarted()` returns `true` both before and after the hand-in. Keep those three keys stable when renaming Java variables.

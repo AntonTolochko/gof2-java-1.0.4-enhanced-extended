@@ -114,3 +114,53 @@
 - **Формальные правила.** Для подготовленных к коммиту изменений выполните `git diff --cached --check`. Совместимость с версией языка и API проверяйте сборкой. [Запланированная проверка стиля](../../ROADMAP.md#ordered-queue) сможет выявлять табуляцию в отступах, ошибки вложенности блоков, расположения скобок и регистра новых имён. Учитывайте переносы выражений отдельно от вложенности блоков. Исключайте сгенерированные файлы и неизменённые строки.
 - **Совместимость.** Сохраните заглавную букву в [ModStation.OnRelease](../../src/Main/ModStation.java), чтобы метод соответствовал объявлению в [IApplicationModule](../../src/AE/IApplicationModule.java). Перед переименованием проверьте вызовы, генераторы и обращения через рефлексию. Функция `checkItemOrder` в CheckGame.js ищет закрытый метод `HangarList.sortedItems(Item[], boolean)` по имени и сигнатуре. При переименовании исправьте и поиск. Сохраняйте внешние имена, пути ресурсов, ключи каталога и форматы сохранений.
 - **Поведение.** Проверяйте смысл и побочные эффекты вручную. Сохраняйте разрядность и знак, арифметику с фиксированной точкой, округление, порядок случайных выборок и таймеры. Избегайте выделения памяти на каждом кадре и измеряйте результат до оптимизации. [Игровые тесты](../../tests/README.md#environment-and-game-smoke-checks) проверяют границы переработки и прямые вызовы торговых методов. Перед переносом кода Shop проверьте подтверждение и отмену через экран, сравните кредиты, остатки на станции, груз и загрузку трюма. Например, у игрока 200 кредитов, на станции две единицы товара по 100. После одного нажатия вправо при выборе количества должно остаться 100 кредитов и одна единица на станции. Отмена должна восстановить все четыре значения.
+
+## Игровые термины и имена в коде
+
+В среднем столбце приведены рекомендуемые имена для нового кода Java, в последнем — их соответствия в существующем коде. Перед переименованием выполните [проверки совместимости](#что-проверять). Сохраняйте опубликованные [ключи каталогов](#ключи-каталогов-и-идентификаторы-текста).
+
+### Торговля и груз
+
+Сначала определите, кому принадлежит [предмет](../../src/GoF2/Item.java). В массивах станции и корабля у каждой записи своё количество в `getAmount()`. Метод `Item.combineItems` копирует данные обеих сторон в строки магазина. В таблице ниже `tradeItem` обозначает один такой объект `Item` из массива [`HangarList.stationItems`](../../src/Main/HangarList.java). В [примере покупки](#как-проверить-изменение-в-ангаре) к нему обращаются через `row.item`.
+
+| Русский / English | Рекомендуемое имя | Значение на вкладке Shop |
+| --- | --- | --- |
+| Запас станции / Station stock | `stationStock` | `tradeItem.getStationAmount()` показывает, сколько единиц этого товара продаёт станция. |
+| Количество товара в трюме / Cargo quantity | `cargoQuantity` | `tradeItem.getAmount()` показывает, сколько единиц этого товара на борту. |
+| Базовая и полная вместимость трюма / Base and total hold capacity | `baseCapacityTons`, `holdCapacityTons` | [`Ship.getBaseLoad()`](../../src/GoF2/Ship.java) возвращает базовую вместимость. В `getCargoPlus()` учтён бонус компрессора. |
+| Текущая и предварительная загрузка / Current and preview load | `currentLoadTons`, `previewLoadTons` | `Ship.getCurrentLoad()` возвращает сумму, рассчитанную при обновлении состава трюма. `HangarList.shipLoad` хранит значение на экране при выборе количества. |
+| Свободное место / Free space | `freeSpaceTons` | `Ship.getFreeCargo()` вычитает текущую загрузку из вместимости. Отрицательный результат означает перегруз. |
+| Цена единицы и стоимость партии в трюме / Unit price and cargo value | `unitPriceCredits`, `cargoValueCredits` | `tradeItem.getSinglePrice()` возвращает цену единицы. `tradeItem.getTotalPrice()` умножает её на `cargoQuantity`. |
+| Запрет продажи / Sale restriction | `isUnsaleable` | `Item.setUnsaleable()` читает флаг. Меняет его только вариант метода с параметром типа `boolean`. |
+| Изменение баланса / Change in credits | `creditDelta` | При положительной цене `transaction(true)` покупает единицу товара и возвращает отрицательную сумму. `transaction(false)` продаёт единицу и возвращает положительную сумму. При отказе результат равен нулю. |
+
+**Одно нажатие вправо в магазине.** В трюме на 10 т лежат 2 т золотой и 5 т железной руды. Станция продаёт ещё 2 т золотой руды по 100 кредитов за тонну. Проследим за строкой золотой руды при выборе количества. До подтверждения `Ship.getCurrentLoad()` по-прежнему возвращает 7 т.
+
+| Действие | Запас станции, т | На борту по данным Shop, т | Загрузка на экране, т | Кредиты |
+| --- | ---: | ---: | ---: | ---: |
+| Начать выбор количества | 2 | 2 | 7 | 200 |
+| Нажать вправо один раз | 1 | 3 | 8 | 100 |
+| Отменить | 2 | 2 | 7 | 200 |
+
+### Оборудование и единицы измерения
+
+| Русский / English | Рекомендуемое имя | Где читать значение |
+| --- | --- | --- |
+| Группа и подтип предмета / Item group and subtype | `itemGroup`, `itemSubtype` | `Item.getType()` возвращает группу, например `ItemGroup.EQUIPMENT`. Метод `getSort()` возвращает подтип, например `ItemType.REPAIR_BOT`. См. [поля предметов](../item-fields/README.ru.md). |
+| Установленный модуль и ячейка / Equipped module and slot | `equippedModule`, `slotIndex` | Ячейка `Ship.getEquipment()[slotIndex]` может быть пустой. Модуль в `getCargo()` занимает место в трюме. |
+| Действие и перезарядка ускорителя / Boost duration and recharge | `boostDurationMs`, `boostRechargeMs` | `Ship.getBoostDuration()` и `getBoostDelay()` возвращают миллисекунды. Для величины в процентах используйте `boostPercent`. |
+| Интервал и скорость ремонта / Repair interval and rate | `hullRepairIntervalMs`, `hullPointsPerSecond` | Для штатного бота Ketar метод `Item.getHullRepairMs()` возвращает 600. В [Info](../../src/Main/ListItemWindow.java) выводится `1.67 /s`. [PlayerEgo](../../src/GoF2/PlayerEgo.java) сравнивает прошедшее время с интервалом через `>`, поэтому различайте скорость в Info и таймер в полёте. |
+
+### Чертежи и задания
+
+| Русский / English | Рекомендуемое имя | Смысл существующих имён |
+| --- | --- | --- |
+| Чертёж и изделие / Blueprint and product | `planIndex`, `productId` | `planIndex` задаёт позицию в массиве `Status.getBluePrints()`. Методы [`BluePrint.getIndex()`](../../src/GoF2/BluePrint.java) и [`Agent.getSellBlueprintIndex()`](../../src/GoF2/Agent.java) возвращают идентификатор предмета, который производится по чертежу. |
+| Выбрано для передачи / Pending transfer | `pendingTons` | `Item.getBlueprintAmount()` хранит выбранное количество до того, как `startProduction` зачтёт компонент. |
+| Нужно, сдано и осталось сдать / Required, supplied and remaining material | `requiredTons`, `suppliedTons`, `remainingTons` | Передайте идентификатор компонента в `getTotalAmount`, `getCurrentAmount` и `getRemainingAmount` соответственно. [SaveSerializer](../../src/GoF2/SaveSerializer.java) записывает сданные тонны по ключам изделия и компонента. |
+| Прогресс производства / Production progress | `completionFraction`, `hasNoInvestedCredits` | `getCompletionRate()` усредняет доли сданных материалов с одинаковым весом для каждого компонента. Метод `isStarted()` проверяет только `investedCredits == 0`. |
+| Этап и сюжетная веха / Campaign stage and milestone | `stageId`, `storyProgress` | [`Status.getCurrentCampaignMission()`](../../src/GoF2/Status.java) возвращает идентификатор этапа. Метод `getStoryProgress()` возвращает веху V3, которая определяет сложность и доступные возможности. |
+| Сюжетное задание и подработка / Story mission and freelance job | `storyMission`, `freelanceMission` | `Status.getCampaignMission()` и `getFreelanceMission()` возвращают задания из двух независимых слотов. |
+| Цель доставки / Delivery objective | `itemId`, `requiredQuantity` | [`Mission.getCommodityIndex()`](../../src/GoF2/Mission.java) определяет нужный предмет. Метод `getCommodityAmount_()` возвращает требуемое количество. |
+
+**Сдача материалов Хадору.** В [задании Хадора](../../data/missions/campaign/collect-void-essence.json) ключ этапа `stageKey` равен `collect-void-essence`, ключ компонента `ingredientKey` равен `void-essence`, а ключ изделия `productKey` равен `khador-drive`. [Campaign](../../src/GoF2/Campaign.java) засчитывает все 5 т и обнуляет вложенные кредиты. Если до этого игрок ничего не сдавал, теперь для [рецепта Enhanced](../../data/items/jump-drives/khador-drive.json) собран один из восьми компонентов. Прогресс вырастает с 0 до 0,125 (12,5%). Метод `isStarted()` возвращает `true` и до сдачи, и после неё. При переименовании переменных Java сохраняйте все три ключа.
