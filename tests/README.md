@@ -18,7 +18,7 @@ $kem = 'C:\path\to\KEmulator'
 | Inputs | What runs |
 | --- | --- |
 | Working checkout | Stock and Enhanced builds, item tables and sprites, world, models and the [Enhanced baseline](#enhanced-baseline). `CheckGame.js -- current` follows the Enhanced catalog sizes, recipes and display order. `CheckStory.js -- current` follows the route and compiles every objective. `CheckStorySave.js -- current` compares the extra stage keys and their order with `data/missions/ids.json`. |
-| Fixed [f447ef5 inputs](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/f447ef55f6d0a9693140aa0fa11f7fa0c8c9b69b) | Git supplies only `data`, `assets`, `tables` and `content.json`. The current sources, build tools and tests run against these inputs. The strict Enhanced checks retain 177 items, 14 plans, 46 stages, price and inventory signatures, seeded draws, dialogue and the G2SV digest. Storage and conversion run in an isolated profile. |
+| Fixed [f447ef5 inputs](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/f447ef55f6d0a9693140aa0fa11f7fa0c8c9b69b) | Git supplies only `data`, `assets`, `tables` and `content.json`. The current sources, build tools and tests run against these inputs. The strict Enhanced checks retain 177 items, 14 plans, 46 stages, price and inventory signatures, seeded draws, dialogue and both [G2SV digests](#pre-split-v3-samples). Storage and conversion run in an isolated profile. |
 | Temporary additions | A copy of the working catalog gets a tractor beam. `current --item test-beam` checks its new key, text, 37 × 15 PNG and cargo after reload. [Catalog migration](#catalog-migration) exercises two more builds. The fixed inputs also get separate runs with four extra stages and three out-of-order orbits. |
 
 Read the final counts and the reason on each `[SKIP]` line. The counts refer to steps, including builds. A step can run many assertions. Exit code `0` means every executed step passed, possibly with skips. Code `1` means a failure. Code `2` means the JDK tools were unavailable and nothing ran.
@@ -160,7 +160,9 @@ foreach ($test in 'CheckEnhancedBalance','CheckCloaking','CheckPreSplit','CheckH
 - [v3-khador](fixtures/v3-khador.b64) starts at Thynome with four Void Essence and no Particle Shield progress. Finish the delivery and retain the drive credit through a reload.
 - [v3-particle](fixtures/v3-particle.b64) starts at K’ane after the delivery. One Particle Shield is equipped. Four tons of Pure Wueterion are invested in the next one.
 
-Keep these inputs and the [46-stage v3 digest](CheckStorySave.js) fixed when introducing v4. Test v4 output separately. Under the [compatibility plan](../docs/saves/README.md#edition-compatibility-plan), Extended must load both samples and Classic must reject both, including the first one without the extra item.
+[CheckStorySave.js](CheckStorySave.js) keeps two digests over all 46 v3 stages. The original inputs record Behén for the H'nookk seller on Taygete. New games record Pan. At every stage, substituting the seller decoded from the old record must reproduce the new bytes exactly. [CheckSaves.java](CheckSaves.java) also checks a completed purchase and the seller’s copies in the current and recent station bars in both G2SV and RMS.
+
+Keep these inputs and both v3 digests fixed when introducing v4. Test v4 output separately. Under the [compatibility plan](../docs/saves/README.md#edition-compatibility-plan), Extended must load both samples and Classic must reject both, including the first one without the extra item.
 
 ## Edition acceptance checks
 

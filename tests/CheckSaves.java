@@ -366,6 +366,37 @@ public final class CheckSaves {
       System.out.println("PASS: preserved backup under damaged v3 and orphan staging file in manual and auto slots");
    }
 
+   private static void checkTaygeteSeller() throws Exception {
+      Status.startNewGame();
+      Agent seller = Status.getSpecialAgents()[1];
+      check(seller.getStationId() == StationIds.TAYGETE && seller.getSystemId() == SystemIds.PAN,
+            "new game seller location");
+      field(seller, "systemId").setInt(seller, SystemIds.BEHEN);
+      seller.setOfferAccepted(true);
+      seller.setEvent(2);
+      Status.getBluePrints()[ModConfig.PLAN_HNOOKK].unlock();
+      Status.setCredits(12345);
+      Station station = Galaxy.getStation(StationIds.TAYGETE);
+      station.setBarAgents(new Agent[]{seller});
+      Status.setCurrentStation_andInitSystem_(station);
+      Status.setLastVisitedStations(new Station[]{station, null, null});
+
+      SaveSerializer codec = new SaveSerializer();
+      byte[] old = codec.encode();
+      byte[] rms = new LegacyWriter().recordStoreToByteArray();
+      for (GameRecord game : new GameRecord[]{codec.decode(old), new LegacySaveReader().readRecordFromByteArray(rms)}) {
+         for (Agent restored : new Agent[]{game.specialAgents[1], game.currentStation.getBarAgents()[0],
+                                          game.lastVisitedStations[0].getBarAgents()[0]}) {
+            check(restored.getStationId() == StationIds.TAYGETE && restored.getSystemId() == SystemIds.PAN &&
+                  restored.getSellBlueprintIndex() == ItemIds.HNOOKK && restored.getSellItemPrice() == 10000 &&
+                  restored.getEvent() == 2 && restored.hasAcceptedOffer(), "Taygete seller or cached offer");
+         }
+         check(game.credits == 12345 && game.blueprints[ModConfig.PLAN_HNOOKK].unlocked, "lost seller purchase");
+      }
+      check(seller.getSystemId() == SystemIds.BEHEN, "decoding changed the live seller");
+      System.out.println("PASS: Taygete seller, purchases and cached offers migrate to Pan in v3 and RMS");
+   }
+
    private static void checkMedalMigration() throws Exception {
       Status.startNewGame();
       Status.setCredits(15713);
@@ -632,5 +663,6 @@ public final class CheckSaves {
       checkConverter(dir, legacy, backend.read(0), handler, backend);
       checkInterruptedConversion(folder, handler);
       checkMedalMigration();
+      checkTaygeteSeller();
    }
 }

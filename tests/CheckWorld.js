@@ -37,11 +37,11 @@ load('tools/ItemCatalog.js');
     });
     var records = ItemCatalog.load('data/items');
     var stock = ItemCatalog.compile(records, false, 1);
-    function resolve(change) {
+    function resolve(change, enhancedWorld) {
         var tables = JSON.parse(JSON.stringify(source));
         tables.items = stock;
         if (change) change(tables);
-        World.resolve(tables);
+        World.resolve(tables, enhancedWorld);
         return tables;
     }
     function reject(change, reason) {
@@ -75,10 +75,19 @@ load('tools/ItemCatalog.js');
     reject(function(t) { t.agents[0].blueprint = 'gold'; }, 'Agent 0: no recipe for gold');
     reject(function(t) { t.agents[0].blueprint = 'missing'; }, 'Agent 0: unknown blueprint product missing');
     reject(function(t) { t.agents[1].blueprint = 'particle-shield'; }, 'Agent 1: unknown blueprint product particle-shield');
+    var locations = resolve(null, true);
+    check(locations.agents[1].stationId === World.id('stations', 'taygete') &&
+          locations.agents[1].systemId === World.id('systems', 'pan'), 'Enhanced Tulant Kheont on Taygete in Pan');
+    locations.agents.forEach(function(agent, i) {
+        check(agent.systemId === locations.stations[agent.stationId].systemId &&
+              agent.coordinatesSystemId === tables.agents[i].coordinatesSystemId, 'Enhanced location and offer ' + i);
+    });
+    var moved = resolve(function(t) { t.agents[1].station = 'ko-on'; }, true);
+    check(moved.agents[1].systemId === World.id('systems', 'buntta'), 'System follows a changed seller station');
     var enhanced = resolve(function(t) {
         t.items = ItemCatalog.compile(records, true, 1);
         t.agents[1].blueprint = 'particle-shield';
-    });
+    }, true);
     check(enhanced.agents[1].blueprintItemId === 176, 'Enhanced-only blueprint');
     reject(function(t) { t.systems[0].stations = []; }, '1 to 10 orbits');
     reject(function(t) { t.ships[0].model = 'absent'; }, 'Unknown ships');
