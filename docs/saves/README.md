@@ -86,6 +86,8 @@ The game tracks collected ores, cores and drinks by item key. [The converter](..
 
 The [campaign](../story/README.md) stores the current stage key and both mission payloads. Only the original Khador objective in numeric saves changes from 50 Void Crystals to 5 Void Essence. Other deliveries of 50 crystals keep their objective. Extra missions inherit the last V3 milestone for unlocks. Keep published keys and the meaning of active objectives stable.
 
+Older saves store Behén as the system for Tulant Kheont, the H'nookk blueprint seller on Taygete. When loading G2SV or importing RMS, Enhanced looks up [Taygete’s system](../../data/world/systems/pan.json) and corrects the seller’s records to Pan, including copies in station bars. A purchased plan remains unlocked.
+
 Price history omits empty entries. Untouched blueprints use catalog defaults. For saved plans, each ingredient key carries the tons already supplied. Reordering the ingredients preserves progress. If a quantity changes, the remaining requirement is the new total minus supplied tons, floored at zero.
 
 ### Medals and progress
