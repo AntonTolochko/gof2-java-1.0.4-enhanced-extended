@@ -17,7 +17,7 @@ $kem = 'C:\path\to\KEmulator'
 
 | Inputs | What runs |
 | --- | --- |
-| Working checkout | Stock and Enhanced builds, item tables and sprites, world, models, Hangar cancellation, Status and medals. `CheckGame.js -- current` follows the Enhanced catalog sizes, recipes and display order. `CheckStory.js -- current` follows the route and compiles every objective. `CheckStorySave.js -- current` compares the extra stage keys and their order with `data/missions/ids.json`. |
+| Working checkout | Stock and Enhanced builds, item tables and sprites, world, models and the [Enhanced baseline](#enhanced-baseline). `CheckGame.js -- current` follows the Enhanced catalog sizes, recipes and display order. `CheckStory.js -- current` follows the route and compiles every objective. `CheckStorySave.js -- current` compares the extra stage keys and their order with `data/missions/ids.json`. |
 | Fixed [f447ef5 inputs](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/f447ef55f6d0a9693140aa0fa11f7fa0c8c9b69b) | Git supplies only `data`, `assets`, `tables` and `content.json`. The current sources, build tools and tests run against these inputs. The strict Enhanced checks retain 177 items, 14 plans, 46 stages, price and inventory signatures, seeded draws, dialogue and the G2SV digest. Storage and conversion run in an isolated profile. |
 | Temporary additions | A copy of the working catalog gets a tractor beam. `current --item test-beam` checks its new key, text, 37 × 15 PNG and cargo after reload. [Catalog migration](#catalog-migration) exercises two more builds. The fixed inputs also get separate runs with four extra stages and three out-of-order orbits. |
 
@@ -68,7 +68,7 @@ Use `-- current` for the working Enhanced build. Append `--item <key>` to requir
 
 ### Hangar cancellation
 
-[CheckHangar.js](CheckHangar.js) opens Shop with first-use help dismissed and sends Fire, Left, Right and Back through `HangarWindow.handleKeyPressed`. It tries to buy past the station's stock limit, sell more than the ship carries and reverse direction during a trade. After each key it compares the [Shop and ship state](../docs/architecture/README.md#gameplay-invariants), including an unrelated partially supplied plan. Each cancellation must also reproduce the same in-memory G2SV bytes.
+[CheckHangar.js](CheckHangar.js) opens Shop with first-use help dismissed. It walks **Ship → Shop → Refinery → Blueprints** in both directions, checks the end stops and returns to Shop. It sends Fire, Left, Right and Back through `HangarWindow.handleKeyPressed`. It tries to buy past the station's stock limit, sell more than the ship carries and reverse direction during a trade. After each key it compares the [Shop and ship state](../docs/architecture/README.md#gameplay-invariants), including an unrelated partially supplied plan. Each cancellation must also reproduce the same in-memory G2SV bytes.
 
 Run in a fresh JVM with the [environment above](#environment-and-game-smoke-checks).
 
@@ -85,7 +85,7 @@ See the [medal guide](../docs/medals/README.md) for rule ownership and progress 
 
 The Enhanced game check covers the five medal keys, the missing lists at zero progress, the final docking, successful core extraction, VoidX stock and the campaign ending. For Engineer it checks one `???` per locked blueprint, the Khador Drive story unlock and the Particle Shield name between purchase and first production. It checks the wingman fee before Void Terror and the payment to the player after earning it, including a previously declined offer restored from a save and accepted with zero credits.
 
-[CheckMedalUI.js](CheckMedalUI.js) renders Status offscreen at 640 × 320. It checks navigation through all three tabs and the live clock in Statistics. It opens Info for locked and earned medals, scrolls an oversized list to both limits and checks the separate wingman and VoidX notices. It compares Keith’s portrait pixel by pixel before and after Void Terror, with all medals, after a collection becomes incomplete and on starting a new game.
+[CheckMedalUI.js](CheckMedalUI.js) renders Status offscreen at 640 × 320. It checks the order **Status → Medals → Statistics** in both directions and the live clock in Statistics. It opens Info for locked and earned medals, scrolls an oversized list to both limits and confirms that the separate wingman and VoidX notices stay dismissed after reloading. It compares Keith’s portrait pixel by pixel before and after Void Terror, with all medals, after a collection becomes incomplete and on starting a new game.
 
 ```powershell
 & $java -Xverify:all '-Djava.awt.headless=true' -cp "$enhanced;$libs" jdk.nashorn.tools.Shell tests/CheckMedalUI.js
@@ -133,9 +133,38 @@ Run [CheckCatalogMigration.ps1](CheckCatalogMigration.ps1) from the repository r
 ./tests/CheckCatalogMigration.ps1 -EmulatorDirectory $kem
 ```
 
+## Enhanced baseline
+
+Use the working Enhanced JAR to check the [shared rules](../docs/editions/README.md#shared-balance) before a refactor. The suite runs these tests alongside the independent Stock checks and the [fixed inputs](#run-the-suite). Run the following subset after the [environment block](#environment-and-game-smoke-checks), which already runs `CheckGame.js -- current`.
+
+```powershell
+foreach ($test in 'CheckEnhancedBalance','CheckCloaking','CheckPreSplit','CheckHangar','CheckMedalUI') {
+    & $java -Xverify:all '-Djava.awt.headless=true' -cp "$enhanced;$libs" jdk.nashorn.tools.Shell "tests/$test.js"
+    if ($LASTEXITCODE) { throw "$test failed" }
+}
+```
+
+| Scope | What the tests compare |
+| --- | --- |
+| Shared prices and plans | [CheckEnhancedBalance.js](CheckEnhancedBalance.js) pins both price bounds for the 11 original cores and Shadow Ninja, all 13 recipes by product key with ordered ingredient keys and quantities, and all 12 seller stations, quotes and unlock conditions. Khador's plan comes from the story. [CheckCatalog.js](CheckCatalog.js) also compares the two packaged tables and checks the fivefold increase over Stock for both core price bounds. |
+| Mining and refining | `checkMining` and `checkRefinery` in [CheckGame.js](CheckGame.js) cover core priority with 0–4 t free, ordinary and failed extractions, all ten 29/30 t boundaries, remainders and Void exclusions. Refining leaves credits and Geologist progress unchanged. [CheckHangar.js](CheckHangar.js) cancels two batches and compares the save bytes. |
+| Khador | `checkKhador` reloads the four-ton state, delivers the fifth ton and reloads again. The drive receives exactly five tons with zero invested credits. The 50 Void Crystals stay in the hold. The separate crystal delivery remains in [StoryFixture.js](StoryFixture.js). |
+| Cloaking | [CheckCloaking.js](CheckCloaking.js) compares Info and flight for [all three devices](../docs/editions/README.md#cloaking). It switches each off at a quarter of its duration, then lets the next activation expire. Expiry and readiness change on the first update **past** the limit. The test samples one millisecond before, exactly at and one millisecond after each boundary. Shadow Ninja needs the full 14,500 ms after either shutdown. |
+| Interface and rewards | [Hangar](#hangar-cancellation) and [Status](#medals) compare rendered tab labels and selection at 640 × 320 while moving both ways. `CheckGame.js` checks the Wolverine sale, buyers, wingmen and medals. Phantom costs 315,590 credits both before and after earning all five medals. Only the full set unlocks VoidX. |
+| Extended content | `checkParticleShield` in [CheckGame.js](CheckGame.js) checks Mashon's offer at K’ane separately. Completing the 13 original plans leaves Engineer locked in the current catalog. Buying the plan reveals the missing product. Crafting it earns Engineer. After equipping and reloading, `checkParticleReload` checks shield capacity and recharge, Mashon’s accepted offer and the absence of a second Engineer notice. |
+
+### Pre-split v3 samples
+
+[CheckPreSplit.js](CheckPreSplit.js) reads two fixed Base64 copies of G2SV v3 records generated in memory from a new game with seed 1 on [Enhanced before the split](https://github.com/AntonTolochko/gof2-java-1.0.4-enhanced-extended/tree/5d15fc5b039064ed166018e56c463d459229d3aa). It verifies the SHA-256 digest and header of each decoded record, checks the menu preview and restores the complete record. [SaveFixture.js](SaveFixture.js) also exercises writing and reloading the resulting state in memory. No emulator slot or player data is used.
+
+- [v3-khador](fixtures/v3-khador.b64) starts at Thynome with four Void Essence and no Particle Shield progress. Finish the delivery and retain the drive credit through a reload.
+- [v3-particle](fixtures/v3-particle.b64) starts at K’ane after the delivery. One Particle Shield is equipped. Four tons of Pure Wueterion are invested in the next one.
+
+Keep these inputs and the [46-stage v3 digest](CheckStorySave.js) fixed when introducing v4. Test v4 output separately. Under the [compatibility plan](../docs/saves/README.md#edition-compatibility-plan), Extended must load both samples and Classic must reject both, including the first one without the extra item.
+
 ## Edition acceptance checks
 
-These are planned checks for [roadmap tasks 1d and 3d–3g](../ROADMAP.md#stabilize-enhanced). The [current suite](#run-the-suite) runs Stock and Enhanced. Use the existing Enhanced expectations for shared rules in both editions. Keep separate assertions for added content and for Stock. Retain a v3 read fixture with the old digest and record v4 write expectations separately.
+**Still pending for Classic.** All rows below require a separate Classic build and a matching Extended run in [tasks 3d–3g](../ROADMAP.md#stabilize-enhanced). The [Enhanced baseline](#enhanced-baseline) supplies the shared expectations. Classic must prove that the shield and seller are absent, all rewards are attainable with 13 plans, and the two builds keep saves, settings and imports isolated. The current suite cannot verify these differences or the two build orders.
 
 | Area | Evidence required for the first two editions |
 | --- | --- |
@@ -145,7 +174,7 @@ These are planned checks for [roadmap tasks 1d and 3d–3g](../ROADMAP.md#stabil
 | Shield and seller | In Classic, check the catalog, shops, K’ane lounge, dialogue, jobs and Engineer list for any trace of the shield or its seller. In Extended buy once for 160,000, revisit Mashon, craft, equip and reload. In both editions try paying twice for an original plan and check the balance. Completing only the 13 original plans earns Engineer in Classic and leaves one outstanding in Extended. |
 | Ore and prices | In both editions drill with Gunant’s Drill at zero, one and three free tons. Expect 0/1/3 cores before ore. Verify Core Yield, fivefold price bounds for all cores including Void Essence, and the 30,000-credit Wolverine plan. Check Refinery navigation, 29 t, 30 t, cancellation, Void exclusion and no Geologist credit from refining. |
 | Recipes and campaign | Compare all 13 shared plans by product key, ingredient and quantity. In both editions save before and after the Khador hand-in. Verify that four units are insufficient and five Void Essence are consumed and credited exactly once, with `investedCredits == 0`. Keep the unrelated crystal delivery in [StoryFixture](StoryFixture.js) intact. |
-| Cloaking | Compare Info and flight timers against [all three devices](../docs/editions/README.md#cloaking). Check automatic expiry and manual shutdown at the first update past each time limit. Shadow Ninja lasts up to 40 seconds. After either expiry or manual shutdown at 10 seconds, expect 14.5 seconds of recharge in both editions. [CheckCatalog.js](CheckCatalog.js) verifies the timers and the 20,000-credit increase to both Stock price bounds. Verify the blueprint price and Pure Uranium requirement in both editions. |
+| Cloaking | Compare Info and flight timers against [all three devices](../docs/editions/README.md#cloaking). Switch off early and let the next activation expire. Check readiness on the first update past the full recharge time after each shutdown. Shadow Ninja lasts up to 40 seconds. After either expiry or manual shutdown at 10 seconds, expect 14.5 seconds of recharge in both editions. [CheckCatalog.js](CheckCatalog.js) verifies Shadow Ninja’s timers and the 20,000-credit increase to both Stock price bounds. Verify the blueprint price and Pure Uranium requirement in both editions. |
 | Additional content | Add temporary items, ships, a station, routes and stages in Extended. Verify that Classic retains its original world and campaign links and can earn all collection medals. Check both editions for dangling references and missing assets. |
 | Saves | Exercise every [compatibility case](../docs/saves/README.md#edition-compatibility-plan) with copies. Import the same Stock RMS in each edition and compare shared recipe progress and the Khador objective. Alternate games in the same disposable profile. Check manual slots, autosave, settings and interrupted writes. Copy a foreign slot into the other game, including a backup-only case. Check rejection without state changes or file replacement, even before acquiring the shield. |
 

@@ -53,12 +53,22 @@ function checkItemTable(path, enhanced) {
         });
         if (input.read() !== -1) throw 'Extra data after catalog';
         print('PASS: all ' + rows.length + ' records match items.bin in ' + jar.getName());
+        return rows;
     } finally { jar.close(); }
 }
 
 if (arguments.length === 2) {
-    checkItemTable(arguments[0], false);
-    checkItemTable(arguments[1], true);
+    var stockRows = checkItemTable(arguments[0], false);
+    var enhancedRows = checkItemTable(arguments[1], true);
+    var cores = stockRows.filter(function(row) { return row.type === 'ore-core'; });
+    if (cores.length !== 11) throw 'Expected 11 Stock cores';
+    cores.forEach(function(core) {
+        var item = enhancedRows.filter(function(row) { return row.key === core.key; })[0];
+        // The first nine attributes have fixed positions, including price bounds 7 and 8.
+        if (!item || item.type !== 'ore-core' || item.attributes[7].value !== 5 * core.attributes[7].value ||
+            item.attributes[8].value !== 5 * core.attributes[8].value) throw core.key + ': expected fivefold core prices';
+    });
+    print('PASS: both Enhanced price bounds for all 11 cores are five times Stock');
 }
 
 // No input list can assign IDs. Compile the same records in different orders.

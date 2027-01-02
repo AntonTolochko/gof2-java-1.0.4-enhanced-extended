@@ -4,7 +4,7 @@
 
 **Enhanced Classic** applies all Enhanced fixes, interface changes and balance updates to the original V3 content. **Enhanced Extended** uses the same rules and adds playable content.
 
-**Build status.** [Build.ps1](../../Build.ps1) currently builds Enhanced (the starting point for Extended) and Stock (the V3 reference). A separate Classic build is planned.
+**Build status.** [Build.ps1](../../Build.ps1) currently builds Enhanced (the starting point for Extended) and Stock (the V3 reference). A separate Classic build is planned. The [Enhanced tests](../../tests/README.md#enhanced-baseline) record shared behavior and check Particle Shield separately. [Two-edition checks](../../tests/README.md#edition-acceptance-checks) still require Classic.
 
 ## What both editions keep
 

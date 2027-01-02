@@ -4,7 +4,7 @@
 
 **Enhanced Classic** сохраняет исходный набор контента V3 со всеми исправлениями, обновлённым интерфейсом и балансом Enhanced. **Enhanced Extended** использует те же правила и добавляет новый игровой контент.
 
-**Статус сборки.** Сейчас [Build.ps1](../../Build.ps1) собирает Enhanced (основу Extended) и Stock (эталон V3). Отдельная сборка Classic запланирована.
+**Статус сборки.** Сейчас [Build.ps1](../../Build.ps1) собирает Enhanced (основу Extended) и Stock (эталон V3). Отдельная сборка Classic запланирована. [Тесты Enhanced](../../tests/README.md#enhanced-baseline) фиксируют общие правила и отдельно проверяют Particle Shield. Для [сравнения двух изданий](../../tests/README.md#edition-acceptance-checks) нужна сборка Classic.
 
 ## Что сохраняется в обоих изданиях
 
