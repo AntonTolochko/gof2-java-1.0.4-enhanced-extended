@@ -163,7 +163,7 @@ var World = (function() {
         row.field12 = [0,1,2]; // Unused V3 trailer.
     }
 
-    function resolve(tables) {
+    function resolve(tables, enhancedWorld) {
         // Raw V3 exports already contain the binary fields.
         if (tables.ships[0].key === undefined) return;
         ['ships', 'stations', 'systems'].forEach(function(kind) {
@@ -221,8 +221,9 @@ var World = (function() {
         var itemKeys = tables.items.map(function(item) { return item.key; });
         tables.agents.forEach(function(row) {
             row.stationId = id('stations', row.station);
-            // Agent 1 has a different system from its station in the original V3 data.
-            row.systemId = id('systems', row.system);
+            // Validate the V3 key in both builds. Only Stock keeps Taygete's old Behen mismatch.
+            var stockSystem = id('systems', row.system);
+            row.systemId = enhancedWorld ? owners[row.stationId] : stockSystem;
             row.coordinatesSystemId = row.coordinatesSystem === null ? -1 : id('systems', row.coordinatesSystem);
             row.blueprintItemId = -1;
             if (row.blueprint !== null) {

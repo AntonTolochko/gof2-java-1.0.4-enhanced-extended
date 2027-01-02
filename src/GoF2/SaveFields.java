@@ -622,6 +622,10 @@ abstract class SaveFields {
       int quantity = in.readInt();
       int station = readRef(in, StationIds.keys);
       int system = readRef(in, SystemIds.keys);
+      // Older G2SV and RMS records also store separate copies of the seller in station bars.
+      if (station == StationIds.TAYGETE && system == SystemIds.BEHEN && blueprint == ItemIds.HNOOKK) {
+         system = Galaxy.getStation(station).getSystemIndex();
+      }
       int friends = in.readInt();
       boolean male = in.readBoolean();
       boolean reward = in.readBoolean();

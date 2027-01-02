@@ -31,6 +31,9 @@ function fixture(name, hash, station, time, credits) {
     check(summary.stationName === Galaxy.getStation(station).getName() && Number(summary.playTime) === time,
           name + ' menu preview');
     SaveFixture.restore(bytes);
+    var seller = Status.getSpecialAgents()[1];
+    check(seller.getStationId() === Stations.TAYGETE && seller.getSystemId() === Java.type('GoF2.SystemIds').PAN &&
+          seller.getSellBlueprintIndex() === Items.HNOOKK, name + ' Taygete seller system');
     check(Status.getStation().getId() === station && Status.getCredits() === credits &&
           Number(Status.getPlayingTime()) === time, name + ' player state');
     check(Status.getShip().getIndex() === Java.type('GoF2.ShipIds').PHANTOM, name + ' ship');

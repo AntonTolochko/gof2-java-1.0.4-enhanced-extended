@@ -24,6 +24,14 @@ write.setAccessible(true);
 read.setAccessible(true);
 var digest = java.security.MessageDigest.getInstance('SHA-256');
 var seen = [], legacy = 0, added = 0;
+if (mode === 'base') {
+    // Reproduce the original 46 v3 inputs alongside new games with the corrected seller.
+    var oldDigest = java.security.MessageDigest.getInstance('SHA-256');
+    var oldSeller = FileRead.loadAgents()[1];
+    var oldSystem = oldSeller.getClass().getDeclaredField('systemId');
+    oldSystem.setAccessible(true);
+    oldSystem.setInt(oldSeller, Java.type('GoF2.SystemIds').BEHEN);
+}
 
 function check(ok, label) { if (!ok) throw new Error('Stage ' + id + ': ' + label); }
 function fields(m) {
@@ -44,6 +52,15 @@ for (;;) {
     var bytes = write.invoke(handler);
     check(java.nio.ByteBuffer.wrap(bytes).getInt(4) === 3, 'expected G2SV v3');
     digest.update(bytes);
+    if (mode === 'base') {
+        var agents = Status.getSpecialAgents(), seller = agents[1];
+        agents[1] = oldSeller;
+        var oldBytes = write.invoke(handler);
+        oldDigest.update(oldBytes);
+        agents[1] = read.invoke(handler, oldBytes).specialAgents[1];
+        check(java.util.Arrays.equals(bytes, write.invoke(handler)), 'Taygete seller migration');
+        agents[1] = seller;
+    }
     var record = read.invoke(handler, bytes);
     check(record.currentCampaignMissionIndex === id && record.currentStation, 'restore');
     check(fields(record.storyMission) === fields(Status.getCampaignMission()), 'campaign payload');
@@ -80,7 +97,10 @@ if (mode === 'current') {
     // Golden digest of all 46 in-memory G2SV v3 saves with keyed medals.
     check(added === 0, 'expected the unextended V3 route');
     var hash = String(new java.math.BigInteger(1, digest.digest()).toString(16));
-    check(hash === '3ae8248f32aad9051de1e8e6e22633eb91eff9fa7fd6eda84ca3edd1ec11f18f',
+    check(hash === 'dffbca4f728a924bbbcc7566d848a110fa0dc1860070dae1a7085ba6aaa16ba2',
           'G2SV v3 serialized bytes changed');
+    var oldHash = String(new java.math.BigInteger(1, oldDigest.digest()).toString(16));
+    check(oldHash === '3ae8248f32aad9051de1e8e6e22633eb91eff9fa7fd6eda84ca3edd1ec11f18f',
+          'Original G2SV v3 serialized bytes changed');
 }
 print('PASS: G2SV v3 stage keys and both mission slots for ' + legacy + ' V3 stages and ' + added + ' additions');

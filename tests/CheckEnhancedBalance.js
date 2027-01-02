@@ -126,7 +126,7 @@ function checkOffers(plans) {
         var sellers = sellersAt(station, key, StoryStage.DOCK_AT_ALIOTH);
         check(sellers.length === 1, key + ' sellers at ' + stationKey + ': ' + sellers.length);
         var seller = sellers[0];
-        // Generator uses the station. Taygete is in Pan even though its agent record lists Behen.
+        check(seller.getSystemId() === station.getSystemIndex(), key + ' seller system at ' + stationKey);
         check(seller.isSpecialAgent() && seller.getStationId() === stationId &&
               !seller.isKnown() && !seller.hasAcceptedOffer() && available.invoke(null, seller) === plans[key],
               key + ' unavailable at ' + stationKey);

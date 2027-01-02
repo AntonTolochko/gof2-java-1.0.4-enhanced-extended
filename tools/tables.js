@@ -268,7 +268,7 @@ function buildOverlay(zip, tableDir, command) {
                     throw kind + ' slot 0: expected ' + World.keys[kind][0] + ', got <missing> (keyless table)';
             });
         }
-        World.resolve(source);
+        World.resolve(source, enhancedWorld);
         if (enhancedWorld || (create && catalog)) ModelAssets.resolve(models, source);
     }
     var tables = [];
